@@ -390,9 +390,9 @@
   <body>
     <h1>2026-27 Best Non-Conference Games</h1>
     <p class="subtitle">
-      The table lists every non-conference game still to be played, best game
-      first. The order comes from the two teams' combined preseason efficiency
-      margin (EM).
+      The table lists every non-conference game still to be played, by date,
+      with the best game first on each date. The # column ranks each game by the
+      two teams' combined preseason efficiency margin (EM).
     </p>
     <p class="subtitle">
       Click a column header to sort by it. Click it again to reverse the order.
@@ -453,6 +453,15 @@
             10+</button
           ><button type="button" data-value="15" aria-pressed="false">
             15+
+          </button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="caption">Team EM</span>
+        <div class="buttons" id="em-presets">
+          <button type="button" data-value="any" aria-pressed="true">Any</button
+          ><button type="button" data-value="5" aria-pressed="false">
+            Both above +5.0
           </button>
         </div>
       </div>
@@ -544,7 +553,7 @@
       <p>TBD marks a scheduled game whose date no source lists yet.</p>
     </div>
     <p class="footer">
-      Updated November 30, 2026, 8:15 AM ET<br /><a
+      Updated November 30, 2026, 12:04 PM ET<br /><a
         href="https://thed3statlab.com"
         target="_blank"
         rel="noopener"
@@ -2139,10 +2148,11 @@
         cross: g => g.cross,
         ncaa: g => g.ncaa,
       };
-      let sortKey = 'num',
+      let sortKey = 'date',
         sortDir = 1,
         datePreset = 'all',
-        minLev = 0;
+        minLev = 0,
+        minEm = null;
 
       function fmtDate(d) {
         if (!d) return 'TBD';
@@ -2231,7 +2241,8 @@
           g =>
             inDates(g) &&
             matches(g) &&
-            (minLev === 0 || (g.lev !== null && g.lev >= minLev))
+            (minLev === 0 || (g.lev !== null && g.lev >= minLev)) &&
+            (minEm === null || (g.a[5] > minEm && g.b[5] > minEm))
         );
         rows.sort((x, y) => {
           const a = key(x),
@@ -2295,6 +2306,9 @@
       });
       wireGroup('lev-presets', v => {
         minLev = +v;
+      });
+      wireGroup('em-presets', v => {
+        minEm = v === 'any' ? null : +v;
       });
       document.getElementById('search').addEventListener('input', render);
       for (const id of ['date-from', 'date-to']) {
