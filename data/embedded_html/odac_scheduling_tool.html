@@ -412,6 +412,8 @@
         max-width: 760px;
       }
       .tablewrap {
+        width: fit-content;
+        max-width: 100%;
         overflow-x: auto;
         background: var(--surface);
         border: 1px solid transparent;
@@ -423,7 +425,7 @@
       }
       table {
         border-collapse: collapse;
-        width: 100%;
+        width: auto;
       }
       th,
       td {
@@ -16087,18 +16089,16 @@
                 OPPOSITE[a.res],
               ]);
             sides.forEach(([me, oppName, oppDc, loc, res]) => {
-              schedules
-                .get(me)
-                .push({
-                  date: 'added',
-                  opp: oppName,
-                  oppNpi: npi.get(oppDc),
-                  res: res,
-                  loc: loc,
-                  lg: false,
-                  score: '',
-                  post: false,
-                });
+              schedules.get(me).push({
+                date: 'added',
+                opp: oppName,
+                oppNpi: npi.get(oppDc),
+                res: res,
+                loc: loc,
+                lg: false,
+                score: '',
+                post: false,
+              });
             });
           });
           return schedules;

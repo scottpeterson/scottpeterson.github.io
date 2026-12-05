@@ -992,7 +992,8 @@ pre {
 }
 
 .table-container {
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
   height: 800px;
   overflow-y: auto;
@@ -1004,7 +1005,7 @@ pre {
 }
 
 .stats-table {
-  width: 100%;
+  width: auto;
   border-collapse: separate;
   border-spacing: 0;
   font-size: var(--fs-body);
@@ -1578,7 +1579,7 @@ body > footer {
 }
 
 .reference-table {
-  width: 100%;
+  width: auto;
   border-collapse: collapse;
   font-size: var(--fs-small);
 }
@@ -3662,7 +3663,7 @@ main:has(.bb) {
 }
 
 .conference-bids-table {
-  width: 100%;
+  width: auto;
   border-collapse: collapse;
   font-size: var(--fs-small);
 }
