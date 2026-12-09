@@ -15,11 +15,11 @@
       content="#15181d"
       media="(prefers-color-scheme: dark)"
     />
-    <meta name="ste-allow" content="ODAC,NPI,QWB,III" />
+    <meta name="ste-allow" content="ODAC,NPI,QWB,III,SUNY,UC" />
     <title>ODAC scheduling and NPI</title>
     <meta
       name="description"
-      content="What fewer or more ODAC league games would do to every ODAC team's NPI and NPI rank, in women's soccer, men's soccer, volleyball, field hockey, and football."
+      content="Fewer or more ODAC league games change each ODAC team's NPI and NPI rank. The page covers women's soccer, men's soccer, volleyball, field hockey, and football."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -751,12 +751,20 @@
           <div>
             <h1>ODAC scheduling and NPI</h1>
             <p class="sub">
-              What fewer or more league games, changed across the whole ODAC,
-              would do to each ODAC team's NPI. A league game ends in a win for
-              one ODAC team and a loss for the other, or in soccer a tie for
-              both. Played against a non-conference opponent instead, both teams
-              can win. The Change results section recalculates every ODAC team's
-              NPI for the results you choose.
+              If every ODAC team plays fewer or more league games, each ODAC
+              team's NPI changes.
+            </p>
+            <p class="sub">
+              A league game gives one ODAC team a win and the other a loss. In
+              soccer, it can give both teams a tie.
+            </p>
+            <p class="sub">
+              If both teams play a non-conference opponent instead, both teams
+              can win.
+            </p>
+            <p class="sub">
+              In Change results, you set game results, and the page recalculates
+              the NPI of each ODAC team.
             </p>
           </div>
           <img
@@ -793,28 +801,32 @@
       <details class="group" open>
         <summary><h2>League summary</h2></summary>
         <p class="lede small" id="sport-note"></p>
-        <p class="lede small" id="ref-note"></p>
+        <div id="ref-note"></div>
         <p class="lede small" id="avg-note"></p>
         <div id="summary"></div>
       </details>
       <details class="group" open>
         <summary><h2>League games and opponent strength</h2></summary>
         <p class="lede">
-          The chart shows the average strength of a team's opponents. The team's
-          own NPI is in the tables below. The average mixes the team's league
-          opponents with the non-conference opponents it schedules.
+          Each dot is the average strength of one ODAC team's opponents, league
+          and non-conference together.
+        </p>
+        <p class="lede">The team's own NPI is in the ODAC teams table below.</p>
+        <p class="lede">The shaded area is the range that average can take.</p>
+        <p class="lede">
+          At the left edge, a team plays no league games. There, the range goes
+          from the weakest non-conference schedule an ODAC team played this
+          season to the strongest.
+        </p>
+        <p class="lede">At the right edge, every game is a league game.</p>
+        <p class="lede">
+          For winning percentage, the range there is a single value: .500.
         </p>
         <p class="lede">
-          The shaded area is the range of that average. At the left edge, with
-          no league games, the range runs from the weakest non-conference
-          schedule any ODAC team played this season to the strongest. At the
-          right edge, every game is a league game.
-        </p>
-        <p class="lede">
-          For winning percentage, the range ends at .500. For NPI, league
-          schedules still differ. A team never plays itself, and a schedule
-          short of a full round robin skips some ODAC teams. So the low and high
-          ends are the weakest and strongest league schedules.
+          For NPI, league schedules still differ. A team never plays itself, and
+          a schedule shorter than a full round robin skips some ODAC teams. The
+          low and high ends of the NPI range are the weakest and strongest
+          league schedules.
         </p>
         <div class="ctl measure">
           <span class="caption" id="lbl-measure">Opponents' average</span>
@@ -825,18 +837,21 @@
           </div>
         </div>
         <div class="chart" id="funnel"></div>
-        <p class="lede small" id="funnel-note"></p>
-        <p class="lede small" id="funnel-note2"></p>
+        <div id="funnel-note"></div>
+        <div id="funnel-note2"></div>
         <div id="funnel-table"></div>
         <div id="funnel-teams"></div>
       </details>
       <details class="group" open>
         <summary><h2>ODAC teams</h2></summary>
+        <p class="lede">Teams are in order of NPI rank.</p>
         <p class="lede">
-          Sorted by NPI rank. Only games against Division III teams count in
-          NPI. So records and league game counts cover those games only. Every
-          ODAC team's NPI is recalculated together, so a change to one team
-          reaches its league opponents.
+          NPI counts only games against Division III teams, so the Record and
+          League games columns count only those games.
+        </p>
+        <p class="lede">
+          The page recalculates the NPI of every ODAC team at once. A change to
+          one team's results also changes the NPI of its league opponents.
         </p>
         <div id="teams"></div>
       </details>
@@ -891,9 +906,14 @@
       <details class="group" open>
         <summary><h2>Change results</h2></summary>
         <p class="lede">
-          Set any game's result, mark a game as not played, or add a game
-          against any Division III team. A game between two ODAC teams changes
-          for both teams. Every ODAC team's NPI is then recalculated together.
+          You can change the result of any game, set a game to not played, or
+          add a game against any Division III team.
+        </p>
+        <p class="lede">
+          A change to a game between two ODAC teams applies to both teams.
+        </p>
+        <p class="lede">
+          After each change, the page recalculates the NPI of every ODAC team.
           Teams outside the ODAC keep their current NPI.
         </p>
         <div class="controls">
@@ -914,10 +934,13 @@
         </div>
         <p class="lede small" id="wi-note" aria-live="polite"></p>
         <h3>Schedule</h3>
+        <p class="lede small">The Played column gives the real result.</p>
         <p class="lede small">
-          Played shows the real result. Game NPI is the value the result adds,
-          and a tie shows its win value and its loss value. Counts shows whether
-          that value is in the team's NPI.
+          The Game NPI column gives the value of the result. For a tie, it gives
+          the win value and the loss value.
+        </p>
+        <p class="lede small">
+          The Counts column says whether the team NPI includes that value.
         </p>
         <div id="wi-sched"></div>
         <div class="controls addrow">
@@ -946,9 +969,14 @@
         </div>
         <h3>Which games count</h3>
         <p class="lede small">
-          Each bar is one game NPI. The dark line is the team NPI. A gap of 1.0
-          or more between two wins is labeled. A tie shows twice: its win half
-          with the wins and its loss half with the losses.
+          Each bar is the game NPI of one game. The dark line is the team NPI.
+        </p>
+        <p class="lede small">
+          A label gives each gap of 1.0 or more between two wins.
+        </p>
+        <p class="lede small">
+          A tie has two bars. The bar for its win half is with the wins. The bar
+          for its loss half is with the losses.
         </p>
         <div class="legend">
           <span><i class="sw"></i>Counts</span
@@ -964,11 +992,19 @@
       <details class="group" open>
         <summary><h2>Choosing a non-conference opponent</h2></summary>
         <p class="lede">
-          The value of one more game depends on how far the opponent's NPI is
-          from the team's, and on which results would count. Each result is
-          weighted by its chance. The chances are fit on this season's Division
-          III results in the sport, from the NPI gap and the site. Those same
-          results set the NPIs, so the chances are somewhat too confident.
+          The value of one more game depends on the gap between the opponent's
+          NPI and the team's NPI, and on which results would count.
+        </p>
+        <p class="lede">
+          The expected value weights each result by its chance.
+        </p>
+        <p class="lede">
+          The chances come from a fit to this season's Division III results in
+          the sport, with the NPI gap and the site as inputs.
+        </p>
+        <p class="lede">
+          The NPIs come from the same results, so the chances are somewhat too
+          confident.
         </p>
         <div class="controls">
           <div class="ctl">
@@ -1021,20 +1057,26 @@
           </div>
         </div>
         <div id="pk-out"></div>
-        <p class="lede small" id="pk-note" aria-live="polite"></p>
+        <div id="pk-note" aria-live="polite"></div>
         <h3>Rules for this team</h3>
         <ul class="rules" id="pk-rules"></ul>
         <h3>Expected value by opponent</h3>
         <p class="lede small">
-          Expected value in game NPI points, for the team, wins setting, and
-          site above. Divide by the games that count, plus one, for the change
-          in team NPI.
+          The chart gives the expected value in game NPI points for the team,
+          wins setting, and site you chose above.
+        </p>
+        <p class="lede small">
+          To get the change in team NPI, divide the value by the number of games
+          that count plus one.
         </p>
         <div class="chart" id="pk-chart"></div>
         <h3>Best opponent by team rank</h3>
         <p class="lede small">
-          Neutral site, with the wins setting above. The last column gives the
-          opponent ranks worth more than an average league opponent.
+          Each row uses a neutral site and the wins setting above.
+        </p>
+        <p class="lede small">
+          The last column gives the opponent ranks that are worth more than an
+          average league opponent.
         </p>
         <div id="pk-ranks"></div>
       </details>
@@ -1043,50 +1085,85 @@
         <dl class="how">
           <dt>League game</dt>
           <dd>
-            A regular-season game between two ODAC teams, whether or not the
-            ODAC counts it in its standings. ODAC tournament games count in
-            every NPI, but no scenario removes or replaces them.
+            <p>
+              A league game is a regular-season game between two ODAC teams,
+              whether or not the ODAC counts it in its standings.
+            </p>
+            <p>
+              ODAC tournament games count in every NPI, but no scenario removes
+              or replaces them.
+            </p>
           </dd>
           <dt>Fewer league games</dt>
           <dd>
-            A league game can be removed only when two teams meet twice in the
-            regular season. The later meeting comes off both schedules, and each
-            team plays the replacement opponent in its place. A team that plays
-            each league opponent at most once has nothing removed.
+            <p>
+              The page removes a league game only when two teams meet twice in
+              the regular season.
+            </p>
+            <p>
+              It removes the later meeting from both schedules. Each team plays
+              the replacement opponent in its place.
+            </p>
+            <p>
+              A team that plays each league opponent at most once loses no
+              games.
+            </p>
           </dd>
           <dt>Random draws</dt>
           <dd>
-            The more league games columns average 200 random draws. One draw is
-            noisy. The non-conference games a team drops can be wins or losses.
-            That choice moves its NPI as much as the added league games do.
+            <p>
+              One draw is noisy, so the More league games columns average 200
+              random draws.
+            </p>
+            <p>
+              The non-conference games a team drops can be wins or losses. Which
+              games it drops changes its NPI as much as the added league games
+              do.
+            </p>
           </dd>
           <dt>More league games</dt>
           <dd>
             <p>
               Every ODAC team adds the chosen number of league games, from 1 to
-              5. For each league game it adds, it drops one non-conference game,
-              so its number of games stays the same. A team with fewer
-              non-conference games against Division III teams adds only as many
-              as it has. Games against teams outside Division III do not count
-              in NPI, so no scenario drops them.
+              5.
             </p>
             <p>
-              When the league total comes out odd, one randomly drawn team adds
-              one game fewer. Opponents, the home team, and the games given up
-              are drawn at random. A team cannot draw itself.
+              For each league game it adds, a team drops one non-conference
+              game, so its number of games stays the same.
+            </p>
+            <p>
+              A team with fewer non-conference games against Division III teams
+              adds only as many as it has.
+            </p>
+            <p>
+              Games against teams outside Division III do not count in NPI, so
+              no scenario drops them.
+            </p>
+            <p>
+              If the league total is odd, one team, drawn at random, adds one
+              game fewer.
+            </p>
+            <p>
+              The page draws the opponents, the home team, and the games given
+              up at random. A team cannot draw itself.
             </p>
           </dd>
           <dt>Results</dt>
           <dd>
-            The team with the higher NPI wins each added league game. A team
-            beats the replacement opponent when its NPI is higher than the
-            opponent's.
+            <p>The team with the higher NPI wins each added league game.</p>
+            <p>
+              A team beats the replacement opponent when its NPI is higher than
+              the opponent's.
+            </p>
           </dd>
           <dt>Replacement opponent</dt>
           <dd>
-            A team with the NPI of whoever holds the chosen national rank in the
-            D3 Datacast ratings named in the league summary. The default is rank
-            100.
+            <p>
+              The replacement opponent has the NPI of the team at the chosen
+              national rank in the D3 Datacast ratings. The league summary gives
+              the date of those ratings.
+            </p>
+            <p>The default rank is 100.</p>
           </dd>
         </dl>
       </details>
@@ -1097,31 +1174,48 @@
           <dd id="how-weights"></dd>
           <dt>Team NPI</dt>
           <dd>
-            Team NPI is the average of the team's game NPIs, with the location
-            weights above. Once the team has its minimum number of wins, a win
-            below its NPI does not count. The same goes for a loss at or above
-            its NPI, except the team's worst loss, which always counts. A tie
-            counts as half a win and half a loss. The win part follows the rule
-            for wins. The loss part follows the rule for losses.
+            <p>
+              Team NPI is the average of the team's game NPIs, with the location
+              weights above.
+            </p>
+            <p>
+              Once the team has its minimum number of wins, a win below the team
+              NPI does not count.
+            </p>
+            <p>
+              A loss at or above the team NPI never counts, unless it is the
+              team's worst loss. The worst loss always counts.
+            </p>
+            <p>
+              A tie counts as half a win and half a loss. The win half follows
+              the rule for wins, and the loss half follows the rule for losses.
+            </p>
           </dd>
           <dt>What changes</dt>
           <dd>
-            Every ODAC team's NPI, recalculated together. Teams outside the ODAC
-            keep their current NPI, so these numbers are estimates.
+            <p>The page recalculates the NPI of every ODAC team at once.</p>
+            <p>
+              Teams outside the ODAC keep their current NPI, so the new NPIs are
+              estimates.
+            </p>
           </dd>
           <dt>Rank</dt>
           <dd>
-            Where the team's new NPI falls among every Division III team, with
-            the other ODAC teams at their new NPIs.
+            <p>
+              Rank is the place of the team's new NPI among all Division III
+              teams, with the other ODAC teams at their new NPIs.
+            </p>
           </dd>
           <dt>Sources</dt>
           <dd>
-            NPI and ranks from D3 Datacast. Scores of ODAC teams' games from the
-            NCAA.com scoreboard.
+            <p>NPI and ranks come from D3 Datacast.</p>
+            <p>
+              Scores of ODAC teams' games come from the NCAA.com scoreboard.
+            </p>
           </dd>
         </dl>
       </details>
-      <footer>Built 2026-12-08 10:55 AM Eastern.</footer>
+      <footer>Built 2026-12-08 9:38 PM Eastern.</footer>
     </main>
     <script id="data" type="application/json">
       {
@@ -4500,7 +4594,7 @@
                 ]
               }
             ],
-            "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 54 adds 0.5 points per NPI point above it. Every game weighs the same, home or road. Minimum wins kept: 8.",
+            "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 54 adds 0.5 points per NPI point above it. Every game weighs the same, home or road. At least 8 wins always count.",
             "chances": {
               "slope": 0.3985618315495389,
               "home": 0.19173951325970023,
@@ -7731,7 +7825,7 @@
                 ]
               }
             ],
-            "weightsText": "The result counts 15% and the opponent's NPI counts 85%. A win over a team above 54 adds 0.75 points per NPI point above it. Every game weighs the same, home or road. Minimum wins kept: 10.",
+            "weightsText": "The result counts 15% and the opponent's NPI counts 85%. A win over a team above 54 adds 0.75 points per NPI point above it. Every game weighs the same, home or road. At least 10 wins always count.",
             "chances": {
               "slope": 0.4371428978349412,
               "home": 0.20724841330813323,
@@ -12191,7 +12285,7 @@
                 ]
               }
             ],
-            "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 55.5 adds 0.6 points per NPI point above it. Every game weighs the same, home or road. Minimum wins kept: 10.",
+            "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 55.5 adds 0.6 points per NPI point above it. Every game weighs the same, home or road. At least 10 wins always count.",
             "chances": {
               "slope": 0.42040427376415357,
               "home": 0.2590583594839134,
@@ -14401,7 +14495,7 @@
                 ]
               }
             ],
-            "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 52.5 adds 0.5 points per NPI point above it. Road wins and home losses weigh 1.1 games. Home wins and road losses weigh 0.9. Minimum wins kept: 6.5.",
+            "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 52.5 adds 0.5 points per NPI point above it. Road wins and home losses weigh 1.1 games. Home wins and road losses weigh 0.9. At least 6.5 wins always count.",
             "chances": {
               "slope": 0.38034355814582665,
               "home": 0.36742731482028435,
@@ -15943,7 +16037,7 @@
                 ]
               }
             ],
-            "weightsText": "The result counts 40% and the opponent's NPI counts 60%. A win over a team above 54 adds 0.25 points per NPI point above it. Road wins and home losses weigh 1.1 games. Home wins and road losses weigh 0.9. Minimum wins kept: 5.",
+            "weightsText": "The result counts 40% and the opponent's NPI counts 60%. A win over a team above 54 adds 0.25 points per NPI point above it. Road wins and home losses weigh 1.1 games. Home wins and road losses weigh 0.9. At least 5 wins always count.",
             "chances": {
               "slope": 0.26100330650843157,
               "home": 0.3451508125337715,
@@ -16741,19 +16835,24 @@
                 : ''),
             false
           );
-          $('ref-note').textContent = an.removed.length
-            ? 'The replacement opponent plays at an NPI of ' +
-              f3(an.ref) +
-              ', the rating of ' +
-              sport.rankingNames[an.refRank - 1] +
-              ' at rank ' +
-              an.refRank +
-              ' in the D3 Datacast ratings of ' +
-              sport.updated +
-              '.'
-            : 'No two ODAC ' +
-              sport.label.toLowerCase() +
-              ' teams meet twice in the regular season. A league game comes off only when two teams meet twice, so the fewer league games column shows dashes.';
+          $('ref-note').innerHTML = an.removed.length
+            ? paras([
+                'The replacement opponent has an NPI of ' +
+                  f3(an.ref) +
+                  ', the NPI of ' +
+                  sport.rankingNames[an.refRank - 1] +
+                  ', rank ' +
+                  an.refRank +
+                  ' in the D3 Datacast ratings of ' +
+                  sport.updated +
+                  '.',
+              ])
+            : paras([
+                'No two ODAC ' +
+                  sport.label.toLowerCase() +
+                  ' teams meet twice in the regular season, so the page removes no league games.',
+                'The Fewer league games column shows dashes.',
+              ]);
           $('avg-note').textContent = avg ? '' : 'Averaging random draws.';
           $('avg-note').hidden = Boolean(avg);
           if (!avg) startAverage();
@@ -16777,6 +16876,12 @@
             '.'
           );
         }
+        // Paragraphs for a note: one sentence group per <p>. esc() escapes each one.
+        const paras = list =>
+          list
+            .filter(x => x)
+            .map(x => '<p class="lede small">' + esc(x) + '</p>')
+            .join('');
         function countChange(now, then, mean) {
           const d = then - now;
           return Math.abs(d) < 0.05
@@ -16854,7 +16959,7 @@
             $('removed').innerHTML =
               '<p class="lede">No two ODAC teams meet twice in the ' +
               esc(sport.label.toLowerCase()) +
-              ' regular season, so no league game can be removed. The fewer columns stay empty.</p>';
+              ' regular season, so the page removes no league games.</p><p class="lede">The Fewer league games columns show dashes.</p>';
             return;
           }
           const ref = 'Rank ' + an.refRank + ' team';
@@ -16883,9 +16988,9 @@
             )
             .join('');
           $('removed').innerHTML =
-            '<p class="lede">Each removed game is the later of two regular-season meetings. Both teams play the ' +
+            '<p class="lede">Each removed game is the later of two regular-season meetings.</p><p class="lede">In its place, both teams play the ' +
             esc(ref.toLowerCase()) +
-            ' in its place, on the same date and site, and win when their NPI is higher.</p>' +
+            ' on the same date and site. A team wins that game when its NPI is higher.</p>' +
             wrap(
               '<tr><th class="lead" aria-sort="ascending">Date</th><th class="lead" aria-sort="none">Game removed</th><th class="txt" aria-sort="none">Result</th><th class="txt" aria-sort="none">First meeting</th><th class="lead" aria-sort="none">Results against the ' +
                 esc(ref.toLowerCase()) +
@@ -16962,23 +17067,23 @@
           }
           if (d.oneFewer)
             notes.push(
-              'The league total came out odd, so the draw picked ' +
+              'The league total was odd, so ' +
                 d.oneFewer +
-                ' to add one game fewer.'
+                ', drawn at random, adds one game fewer.'
             );
           $('added').innerHTML =
-            '<p class="lede">One example schedule: draw ' +
+            '<p class="lede">Draw ' +
             draw +
-            ', with ' +
+            ' is one example schedule, with ' +
             extra +
             ' added league game' +
             (extra === 1 ? '' : 's') +
-            ' per team. The NPI and rank columns are for this draw only. The more league games columns in the tables above average ' +
+            ' per team.</p>' +
+            '<p class="lede">The NPI and Rank columns in this table are for this draw only. The More league games columns in the tables above average ' +
             DATA.averageDraws +
-            ' draws. Select <b>Draw again</b> for a different example.</p>' +
-            (notes.length
-              ? '<p class="lede">' + esc(notes.join(' ')) + '</p>'
-              : '') +
+            ' draws.</p>' +
+            '<p class="lede">Select <b>Draw again</b> for a different example.</p>' +
+            notes.map(n => '<p class="lede">' + esc(n) + '</p>').join('') +
             wrap(
               '<tr><th class="lead" aria-sort="none">Team</th><th aria-sort="none">Added</th><th class="lead" aria-sort="none">League games added</th><th class="lead" aria-sort="none">Non-conference games given up</th><th aria-sort="none">NPI</th><th aria-sort="none">Rank</th></tr>',
               rows,
@@ -17005,23 +17110,25 @@
           const league = m.points
             .filter(p => p.leagueAvg !== null)
             .map(p => p.leagueAvg);
-          return (
-            "Each opponent's winning percentage leaves out its games against the team, as the NCAA does, with ties as half a win. In a season of league games only, with every ODAC team played the same number of times, every team's opponents come to " +
-            fmtM(m.fullHigh) +
-            ': each game among the other ODAC teams gives one win, and each of them plays the same number of those games.' +
-            " This season, league opponents' records also hold their non-conference games, so a team's league opponents run from " +
-            fmtM(Math.min(...league)) +
-            ' to ' +
-            fmtM(Math.max(...league)) +
-            '.' +
-            (off.length
-              ? ' For that reason ' +
+          return [
+            "Under the NCAA rule, each opponent's winning percentage omits its games against the team. A tie counts as half a win.",
+            "If each ODAC team plays only league games, and plays each other ODAC team equally often, its opponents' winning percentage is " +
+              fmtM(m.fullHigh) +
+              '.',
+            'Each game among the other ODAC teams gives one win, and each of those teams plays the same number of those games.',
+            "This season, league opponents' records include their non-conference games, so a team's league opponents range from " +
+              fmtM(Math.min(...league)) +
+              ' to ' +
+              fmtM(Math.max(...league)) +
+              '.',
+            off.length
+              ? 'Because of these non-conference games, ' +
                 off.length +
                 ' of ' +
                 m.points.length +
-                ' dots fall outside the band.'
-              : '')
-          );
+                ' dots are outside the shaded area.'
+              : '',
+          ];
         }
         function renderFunnel() {
           document
@@ -17335,33 +17442,41 @@
               .join(''),
             false
           );
-          $('funnel-note').textContent =
+          $('funnel-note').innerHTML = paras([
             'With ' +
-            now +
-            ' league games of ' +
-            G +
-            ", an ODAC team's " +
-            MEASURE_NAME[measure] +
-            ' can run from ' +
-            fmtM(bot(now / G)) +
-            ' to ' +
-            fmtM(top(now / G)) +
-            '. Each dot is an ODAC team this season, regular-season games against Division III teams only, placed at its own share of league games. The table uses a ' +
-            G +
-            "-game season, the middle ODAC team's count.";
-          $('funnel-note2').textContent =
+              now +
+              ' league games of ' +
+              G +
+              ", an ODAC team's " +
+              MEASURE_NAME[measure] +
+              ' can range from ' +
+              fmtM(bot(now / G)) +
+              ' to ' +
+              fmtM(top(now / G)) +
+              '.',
+            'Each dot is one ODAC team this season, at its own share of league games. The dots count only regular-season games against Division III teams.',
+            'The table uses a ' +
+              G +
+              '-game season, the number of games of the middle ODAC team.',
+          ]);
+          $('funnel-note2').innerHTML = paras(
             measure === 'npi'
-              ? "With every game a league game, the strongest and weakest league schedules come from this season's league schedules and from a full round robin against every other ODAC team. A full round robin alone runs from " +
-                fmtM(m.roundRobinLow) +
-                ' to ' +
-                fmtM(m.roundRobinHigh) +
-                '.' +
-                " In every game's NPI, the result counts " +
-                Math.round((1 - sport.params.sosWeight) * 100) +
-                "% and the opponent's NPI " +
-                Math.round(sport.params.sosWeight * 100) +
-                '%, and a win over a strong opponent adds a bonus. So a team that wins its league games and a team that loses them finish far apart in NPI even when their opponents are the same.'
-              : wpNote(m, G);
+              ? [
+                  "At the right edge, the strongest and weakest league schedules come from two sources. One is this season's league schedules. The other is a full round robin against every other ODAC team.",
+                  'A full round robin alone ranges from ' +
+                    fmtM(m.roundRobinLow) +
+                    ' to ' +
+                    fmtM(m.roundRobinHigh) +
+                    '.',
+                  "In each game's NPI, the result counts " +
+                    Math.round((1 - sport.params.sosWeight) * 100) +
+                    "% and the opponent's NPI counts " +
+                    Math.round(sport.params.sosWeight * 100) +
+                    '%. A win over a strong opponent also adds a bonus.',
+                  'Two teams with the same opponents can finish far apart in NPI if one wins its league games and the other loses them.',
+                ]
+              : wpNote(m, G)
+          );
           const rows = m.points
             .slice()
             .sort((a, b) => b.all - a.all)
@@ -17829,9 +17944,9 @@
                 if (cut === false && taken >= p.minWins - 1e-9) {
                   cut = true;
                   h +=
-                    '<div class="cut">Minimum of ' +
+                    '<div class="cut">The team has its minimum of ' +
                     p.minWins +
-                    ' wins reached. Wins below count only when they raise the NPI.</div>';
+                    ' wins here. A win below this line counts only when it raises the NPI.</div>';
                 }
               }
             });
@@ -18076,28 +18191,29 @@
             worst = curve
               .filter(c => c[0] > T)
               .reduce((a, b) => (b[1] < a[1] ? b : a));
-          $('pk-note').textContent =
-            'Expected value of this game: ' +
-            sgn2(g.ev) +
-            ' game NPI points, about ' +
-            per(g.ev) +
-            ' in team NPI with ' +
-            pick.counted +
-            ' game' +
-            (pick.counted === 1 ? '' : 's') +
-            ' counting.' +
-            (pick.opp === 'league'
+          $('pk-note').innerHTML = paras([
+            'The expected value of this game is ' +
+              sgn2(g.ev) +
+              ' game NPI points, or about ' +
+              per(g.ev) +
+              ' in team NPI with ' +
+              pick.counted +
+              ' game' +
+              (pick.counted === 1 ? '' : 's') +
+              ' counting.',
+            pick.opp === 'league'
               ? ''
-              : ' An average league opponent (about rank ' +
+              : 'An average league opponent (about rank ' +
                 rankAt(L) +
                 ', NPI ' +
                 f1(L) +
-                ') at the same site: ' +
+                ') at the same site is worth ' +
                 sgn2(gl.ev) +
-                ' points, about ' +
+                ' points, or about ' +
                 per(gl.ev) +
-                '.') +
-            " These values use a shortcut: each result's game NPI minus the team NPI, weighted by its chance. The shortcut leaves out the rule that keeps the worst loss.";
+                '.',
+            'Each value is a shortcut: the game NPI of each result minus the team NPI, weighted by the chance of that result. The shortcut omits the rule that the worst loss always counts.',
+          ]);
           // Range around the best opponent that beats an average league opponent.
           const bi = curve.indexOf(best);
           let a = bi,
@@ -18107,15 +18223,15 @@
           const xw = winBreakeven(T),
             xl = T / p.sosWeight;
           const rules = [
-            'Best opponent: about rank ' +
+            'The best opponent is about rank ' +
               rankAt(best[0]) +
               ' (NPI ' +
               f1(best[0]) +
-              '). The team is rank ' +
-              rankAt(T) +
-              '. Expected value ' +
+              '), with an expected value of ' +
               sgn2(best[1]) +
-              ' points.',
+              ' points. The team is rank ' +
+              rankAt(T) +
+              '.',
             gl.ev >= best[1] - 0.005
               ? 'An average league opponent is about as good as the best non-conference opponent.'
               : 'Opponents ranked about ' +
@@ -18129,19 +18245,19 @@
                 ') are worth more than an average league opponent.',
             worst[1] >= 0
               ? ''
-              : 'Worst stronger opponent: about rank ' +
+              : 'Of the opponents with a higher NPI than the team, the worst choice is about rank ' +
                 rankAt(worst[0]) +
                 ' (NPI ' +
                 f1(worst[0]) +
-                '). A loss there is likely, and its game NPI (' +
+                '). A loss to it is likely. The game NPI of that loss (' +
                 f1(NPI.lossValue(p, worst[0])) +
-                ') is under the team NPI, so it counts.',
+                ') is under the team NPI, so the loss counts.',
             pick.minMet
               ? 'A win over an opponent ranked worse than about ' +
                 rankAt(xw) +
                 ' (NPI ' +
                 f1(xw) +
-                ') is worth less than the team NPI, so it drops out. Those games add almost nothing, and a loss in one counts.'
+                ') is worth less than the team NPI, so the win does not count. A loss to such an opponent counts, so the game can only lower the team NPI or leave it the same.'
               : 'Until the team has ' +
                 mw +
                 ' wins, every win counts. A win over an opponent ranked worse than about ' +
@@ -18157,7 +18273,7 @@
                 rankAt(xl) +
                 ' or better (NPI ' +
                 f1(xl) +
-                ") is worth at least the team NPI, so it drops out, unless it is the team's worst loss.",
+                ") is worth at least the team NPI, so the loss does not count, unless it is the team's worst loss.",
           ];
           $('pk-rules').innerHTML = rules
             .filter(r => r)
