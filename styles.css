@@ -74,6 +74,15 @@
     var(--navy-700) 50%,
     var(--navy-900)
   );
+  /* Navy scrim laid over the arena-photo strip in the nav (.main-nav). It is
+     heavier on the left, behind the logo, and still at least 75% navy on the
+     right, so the light nav links stay legible over the bright arena windows. */
+  --grad-chrome-scrim: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--navy-900) 90%, transparent) 0%,
+    color-mix(in srgb, var(--navy-900) 78%, transparent) 55%,
+    color-mix(in srgb, var(--navy-900) 75%, transparent) 100%
+  );
   --grad-accent: linear-gradient(
     135deg,
     var(--blue-500),
@@ -166,9 +175,21 @@ body {
   min-height: 100vh;
 }
 
-/* Navigation */
+/* Navigation
+   INTENT: the nav bar is a short strip of the home page's arena photo
+   (images/arena-hero.jpg) under a navy scrim, so every page shares the hero's
+   look. The crop is pinned (center 35%, the same focal point as .home-hero) and
+   the strip is a fixed height, so every page shows the same band of the
+   photo: the scoreboard and upper seating. Do not replace it with a plain
+   gradient. --grad-chrome stays the fallback color layer and the chrome for
+   the footer and other dark bands.
+   The url() is written here, not in a custom property, so it resolves against
+   this stylesheet from pages in subfolders (reports/) as well. */
 .main-nav {
-  background: var(--grad-chrome);
+  background:
+    var(--grad-chrome-scrim),
+    url('images/arena-hero.jpg') center 35% / cover no-repeat,
+    var(--navy-900);
   box-shadow: var(--elev-bar);
   position: sticky;
   top: 0;
@@ -254,8 +275,13 @@ body.home .main-nav {
     backdrop-filter 0.25s ease;
 }
 
+/* Once the hero scrolls past, the nav becomes the same photo strip used on
+   every other page (see "Navigation" above). */
 body.home.nav-solid .main-nav {
-  background: var(--grad-chrome);
+  background:
+    var(--grad-chrome-scrim),
+    url('images/arena-hero.jpg') center 35% / cover no-repeat,
+    var(--navy-900);
   box-shadow: var(--elev-bar);
   backdrop-filter: blur(10px);
 }
