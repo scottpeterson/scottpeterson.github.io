@@ -832,10 +832,13 @@ class TableController {
         header.style.userSelect = 'none';
         // Don't override position - let CSS sticky positioning work
 
-        // Add sorting indicator
+        // Add sorting indicator. The span is empty on purpose: styles.css
+        // draws the icon (an SVG mask) from th[data-sort]. With no glyph text,
+        // header.textContent stays clean for the column-name lookups below.
+        // aria-sort carries the state for screen readers instead.
         const sortIndicator = document.createElement('span');
         sortIndicator.className = 'sort-indicator';
-        sortIndicator.innerHTML = ' &#8597;'; // HTML entity for up-down arrow
+        sortIndicator.setAttribute('aria-hidden', 'true');
         header.appendChild(sortIndicator);
 
         header.addEventListener('click', () => this.sortTable(index, header));
@@ -909,20 +912,18 @@ class TableController {
       const isAscending = header.getAttribute('data-sort') !== 'asc';
 
       // Clear all sort indicators
+      // (CSS swaps the icon from data-sort; see "Sort indicators" in styles.css)
       this.table.querySelectorAll('th .sort-indicator').forEach(indicator => {
-        indicator.innerHTML = ' &#8597;'; // HTML entity for up-down arrow
         indicator.parentElement.removeAttribute('data-sort');
+        indicator.parentElement.removeAttribute('aria-sort');
       });
 
       // Set current sort indicator
-      const indicator = header.querySelector('.sort-indicator');
-      if (isAscending) {
-        indicator.innerHTML = ' &#8593;'; // HTML entity for up arrow
-        header.setAttribute('data-sort', 'asc');
-      } else {
-        indicator.innerHTML = ' &#8595;'; // HTML entity for down arrow
-        header.setAttribute('data-sort', 'desc');
-      }
+      header.setAttribute('data-sort', isAscending ? 'asc' : 'desc');
+      header.setAttribute(
+        'aria-sort',
+        isAscending ? 'ascending' : 'descending'
+      );
 
       // Check if sorting Bid Type column
       const headerText = header.textContent.replace(/[↕↑↓]/g, '').trim();

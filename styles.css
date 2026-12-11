@@ -1380,22 +1380,52 @@ body > footer {
   border-radius: 10px;
 }
 
-/* Sort indicators */
+/* Sort indicators
+   The icon is an SVG drawn with mask-image and filled with currentColor, so it
+   follows the header's text color (no raw hex) and scales with its font size.
+   Text glyphs (the old up-down arrow, up arrow and down arrow) were dropped
+   because they rendered tiny and inconsistently across platform fonts, and
+   some phones turned the up-down arrow into an emoji.
+   - Unsorted: two stacked chevrons, dimmed, brightened on header hover.
+   - Sorted: one bold arrow at full strength, larger than the old glyph.
+   js/table-controls.js only toggles th[data-sort]; the span stays empty. The
+   -webkit- prefixes are still required by Safari < 15.4 and some WebViews. */
 .sort-indicator {
-  /* Opaque pale blue instead of a faded white: 4.7:1 on the header fill */
-  color: #edf3f9;
-  font-size: var(--fs-caption);
-  margin-left: 5px;
+  --sort-icon-unsorted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9.5l5-5 5 5M7 14.5l5 5 5-5'/%3E%3C/svg%3E");
+  --sort-icon-asc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V4.5M5.5 11l6.5-6.5 6.5 6.5'/%3E%3C/svg%3E");
+  --sort-icon-desc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v15.5M5.5 13l6.5 6.5 6.5-6.5'/%3E%3C/svg%3E");
+
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: -0.15em;
+  background-color: currentcolor;
+  opacity: 0.55;
   user-select: none;
-  font-family: var(--font-sans);
-  font-variant-emoji: text;
-  text-rendering: optimizelegibility;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  -webkit-mask: var(--sort-icon-unsorted) center / contain no-repeat;
+  mask: var(--sort-icon-unsorted) center / contain no-repeat;
+}
+
+.stats-table th:hover .sort-indicator {
+  opacity: 0.9;
 }
 
 .stats-table th[data-sort='asc'] .sort-indicator,
 .stats-table th[data-sort='desc'] .sort-indicator {
-  color: #fff;
-  font-weight: 600;
+  opacity: 1;
+}
+
+.stats-table th[data-sort='asc'] .sort-indicator {
+  -webkit-mask-image: var(--sort-icon-asc);
+  mask-image: var(--sort-icon-asc);
+}
+
+.stats-table th[data-sort='desc'] .sort-indicator {
+  -webkit-mask-image: var(--sort-icon-desc);
+  mask-image: var(--sort-icon-desc);
 }
 
 /* Contact Form Styles */
