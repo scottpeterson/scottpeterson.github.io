@@ -67,16 +67,20 @@
   <h2>Conference Bids</h2>
   <p class="conference-bids-note">
     Average bids per simulation for each conference: its automatic bid (AQ) plus
-    its at-large bids. Sorted by total bids.
+    its at-large bids. Sorted by total bids. Cumulative At-Large adds up the
+    at-large bids from the first row through each row, in the current sort
+    order.
   </p>
   <div class="conference-bids-wrap">
-    <table class="conference-bids-table" id="conferenceBidsTable">
+    <table class="stats-table conference-bids-table" id="conferenceBidsTable">
       <thead>
         <tr>
+          <th scope="col">#</th>
           <th scope="col" data-key="conf">Conference</th>
           <th scope="col" data-key="aq">AQ</th>
           <th scope="col" data-key="atLarge">At-Large</th>
           <th scope="col" data-key="total">Total</th>
+          <th scope="col">Cumulative At-Large</th>
         </tr>
       </thead>
       <tbody></tbody>

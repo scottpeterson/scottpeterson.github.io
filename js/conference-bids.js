@@ -18,6 +18,12 @@
 //      with the largest remainder method, so the displayed cells add up to the
 //      displayed total.
 //
+// The # and Cumulative At-Large columns follow the current sort order: row N
+// shows its position and the at-large bids of rows 1 through N together. That
+// answers "the top 7 conferences get 16 of the 21 at-large bids". Neither
+// column has a sort button, because sorting by either gives back the order
+// already on screen.
+//
 // The raw at-large sum can differ from that count by more than
 // AT_LARGE_TOLERANCE. Then the data does not describe a FIELD_SIZE-team field.
 // The card then shows plain rounded sums instead.
@@ -99,16 +105,22 @@
   }
 
   function drawRows(tbody, rows) {
+    // Add whole hundredths, so 0.1 + 0.2 style float error never shows.
+    let runningHundredths = 0;
     tbody.replaceChildren(
-      ...rows.map(row => {
+      ...rows.map((row, index) => {
+        runningHundredths += Math.round(row.atLarge * 100);
+        const conference = cell('th', row.conf, false);
+        conference.scope = 'row';
         const tr = document.createElement('tr');
         tr.append(
-          cell('th', row.conf, false),
+          cell('td', String(index + 1), false),
+          conference,
           cell('td', row.aq, true),
           cell('td', row.atLarge, true),
-          cell('td', row.total, true)
+          cell('td', row.total, true),
+          cell('td', runningHundredths / 100, true)
         );
-        tr.firstChild.scope = 'row';
         return tr;
       })
     );
@@ -140,17 +152,22 @@
     const sum = key =>
       Math.round(rows.reduce((total, row) => total + row[key], 0) * 100) / 100;
     const footer = document.createElement('tr');
+    const label = cell('th', 'Total', false);
+    label.scope = 'row';
+    // No colspan: the rank and conference columns are sticky on a phone, and
+    // a merged cell would shift the second sticky cell onto the AQ total.
     footer.append(
-      cell('th', 'Total', false),
+      cell('td', '', false),
+      label,
       cell('td', sum('aq'), true),
       cell('td', sum('atLarge'), true),
-      cell('td', sum('total'), true)
+      cell('td', sum('total'), true),
+      cell('td', '', false)
     );
-    footer.firstChild.scope = 'row';
     table.querySelector('tfoot').replaceChildren(footer);
 
     const tbody = table.querySelector('tbody');
-    const headers = [...table.querySelectorAll('thead th')];
+    const headers = [...table.querySelectorAll('thead th[data-key]')];
     const sortBy = (header, descending) => {
       sortRows(rows, header.dataset.key, descending);
       headers.forEach(other => other.removeAttribute('aria-sort'));

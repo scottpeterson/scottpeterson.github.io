@@ -3700,73 +3700,115 @@ main:has(.bb) {
 /* ===========================================================================
    Conference Bids card (Season Simulations)
    ---------------------------------------------------------------------------
-   INTENT: a four-column summary under the team table. The table is as wide as
-   its content needs, never the full card, so each number sits near its
-   conference. Numeric columns are right-aligned so place values line up.
-   js/conference-bids.js fills the rows and puts a sort button in each header.
+   INTENT: a six-column summary under the team table. It reuses .stats-table
+   (gradient header, striped rows, cell borders) so it reads as the same kind
+   of table as the one above it. The rules here change only what differs:
+   - The box is as wide as its columns, never the full card, so each number
+     sits near its conference.
+   - Numeric columns are right-aligned so place values line up (.stats-table
+     centers them).
+   - No fixed-height scroll box: the table is short, so the page scrolls it.
+   - The conference cell is a row header (th), so it gets the td look here.
+   js/conference-bids.js fills the rows and puts a sort button in each keyed
+   header.
    =========================================================================== */
 .conference-bids-note {
   color: var(--text-3);
   font-size: var(--fs-small);
   line-height: 1.5;
   margin: var(--space-1) 0 var(--space-2);
-  max-width: 30rem;
+  max-width: 36rem;
 }
 
+/* Same frame as .table-container, without its fixed height. overflow-x
+   clips the header gradient to the rounded corners and scrolls the table
+   sideways on a phone. */
 .conference-bids-wrap {
-  max-width: 30rem;
+  width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
 }
 
-.conference-bids-table {
-  width: auto;
-  border-collapse: collapse;
-  font-size: var(--fs-small);
-}
-
-.conference-bids-table th,
-.conference-bids-table td {
-  padding: var(--space-1) 12px;
-  border-bottom: 1px solid var(--border);
+.conference-bids-table td,
+.conference-bids-table tbody th,
+.conference-bids-table tfoot th {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
   text-align: right;
-  color: var(--text-2);
-  font-weight: 400;
-}
-
-/* The outer columns drop their side padding, so the table's edges line up
-   with the heading and the note above it. */
-.conference-bids-table th:first-child {
-  padding-left: 0;
-  text-align: left;
-}
-
-.conference-bids-table tr > :last-child {
-  padding-right: 0;
+  white-space: nowrap;
 }
 
 .conference-bids-table thead th {
-  border-bottom: 1px solid var(--navy-900);
-  padding-top: 0;
-  padding-bottom: 0;
+  padding: 0 var(--space-2);
+  text-align: right;
 }
 
-.conference-bids-table tbody tr:last-child > * {
-  border-bottom: 1px solid var(--navy-900);
+/* Rank and conference read left to right, like the team column above. */
+.conference-bids-table tr > :nth-child(-n + 2),
+.conference-bids-table tfoot th {
+  text-align: left;
+}
+
+.conference-bids-table td:first-child {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.conference-bids-table tbody th {
+  color: var(--navy-900);
+  font-weight: 500;
+}
+
+/* On a phone the table scrolls sideways. .stats-table keeps the first column
+   (rank) in place; the conference column stays beside it, so every number
+   keeps its label in view. That needs a fixed rank width to offset from. */
+.conference-bids-table tr > :first-child {
+  box-sizing: border-box;
+  width: var(--rank-w);
+  min-width: var(--rank-w);
+}
+
+.conference-bids-table {
+  --rank-w: 3rem;
+}
+
+.conference-bids-table tr > :nth-child(2) {
+  position: sticky;
+  left: var(--rank-w);
+  z-index: 50;
+}
+
+.conference-bids-table thead th:nth-child(2) {
+  z-index: 150;
+}
+
+/* A sticky cell needs its own fill, or the scrolled numbers show through.
+   These match the .stats-table row stripes. */
+.conference-bids-table tbody tr:nth-child(odd) th,
+.conference-bids-table tfoot th {
+  background-color: #fff;
+}
+
+.conference-bids-table tbody tr:nth-child(even) th {
+  background-color: #e9ecef;
 }
 
 .conference-bids-table tfoot th,
 .conference-bids-table tfoot td {
-  border-bottom: none;
+  border-top: 1px solid var(--navy-900);
   color: var(--navy-900);
   font-weight: 600;
 }
 
-/* A header is a button, so the keyboard reaches it. The arrow shows the
-   sorted column and its direction. */
+/* A header is a button, so the keyboard reaches it. It sits on the gradient,
+   so it takes the header's white text. The arrow shows the sorted column and
+   its direction. */
 .conference-bids-sort {
   background: none;
   border: none;
-  color: var(--navy-900);
+  color: inherit;
   cursor: pointer;
   font: inherit;
   font-weight: 600;
@@ -3776,11 +3818,12 @@ main:has(.bb) {
 }
 
 .conference-bids-sort:hover {
-  color: var(--blue-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .conference-bids-sort:focus-visible {
-  outline: 2px solid var(--blue-500);
+  outline: 2px solid currentcolor;
   outline-offset: 2px;
 }
 
