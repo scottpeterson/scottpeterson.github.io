@@ -3803,8 +3803,8 @@ main:has(.bb) {
 }
 
 /* A header is a button, so the keyboard reaches it. It sits on the gradient,
-   so it takes the header's white text. The arrow shows the sorted column and
-   its direction. */
+   so it takes the header's white text. Its .sort-indicator span shows the
+   shared sort icon (see "Sort indicators"). */
 .conference-bids-sort {
   background: none;
   border: none;
@@ -3825,14 +3825,6 @@ main:has(.bb) {
 .conference-bids-sort:focus-visible {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
-}
-
-.conference-bids-table th[aria-sort='descending'] .conference-bids-sort::after {
-  content: ' \2193';
-}
-
-.conference-bids-table th[aria-sort='ascending'] .conference-bids-sort::after {
-  content: ' \2191';
 }
 
 @media screen and (max-width: 600px) {

@@ -170,8 +170,13 @@
     const headers = [...table.querySelectorAll('thead th[data-key]')];
     const sortBy = (header, descending) => {
       sortRows(rows, header.dataset.key, descending);
-      headers.forEach(other => other.removeAttribute('aria-sort'));
+      headers.forEach(other => {
+        other.removeAttribute('aria-sort');
+        other.removeAttribute('data-sort');
+      });
       header.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+      // data-sort draws the shared .sort-indicator icon (see styles.css).
+      header.setAttribute('data-sort', descending ? 'desc' : 'asc');
       drawRows(tbody, rows);
     };
 
@@ -180,6 +185,11 @@
       button.type = 'button';
       button.className = 'conference-bids-sort';
       button.textContent = header.textContent;
+      // The same empty icon span the team table uses; CSS draws the arrow.
+      const indicator = document.createElement('span');
+      indicator.className = 'sort-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      button.append(indicator);
       header.replaceChildren(button);
       button.addEventListener('click', () => {
         const current = header.getAttribute('aria-sort');
