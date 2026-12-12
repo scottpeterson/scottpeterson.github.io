@@ -1,6 +1,6 @@
 // Display formats for numbers a reader sees in the data tables and the team
-// summary. Scott approved one format per kind of value on 2026-11-12 (the
-// "Formats" section of TERMINOLOGY.md in the d3-bball-npi repo). The D3 WBB
+// summary. Scott approved one format per kind of value on 2026-11-12. The
+// formats are in the "Formats" section of TERMINOLOGY.md in the d3-bball-npi repo. The D3 WBB
 // sites and the team PDFs all follow it, so keep this file in step with it:
 //
 //   rank                  #54

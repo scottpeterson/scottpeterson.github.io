@@ -1249,8 +1249,8 @@ ${cards.join('\n')}
       let tableContent = '';
       if (pageKey === 'index') {
         // Use the home content template for the index page. It renders through
-        // renderTemplate so the hero can read
-        // {{PAGE_HEADING}}/{{PAGE_DESCRIPTION}} from config/pages.json. It also
+        // renderTemplate. The hero reads {{PAGE_HEADING}}/{{PAGE_DESCRIPTION}}
+        // from config/pages.json. It also
         // gets the {{PREMIUM_BAND}} teaser, built from the active premium
         // product so its copy and price match the Premium page. Config stays
         // the single source of truth for home copy.
