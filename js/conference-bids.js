@@ -5,8 +5,8 @@
 // numbers come from the team rows the main table already loaded. A team's AQ%
 // is its share of simulations with the automatic bid. So the sum of AQ% over a
 // conference's teams is that conference's average automatic bids per
-// simulation. The same holds for At-Large%. No second data file exists, so the
-// card always agrees with the table above it.
+// simulation. The sum of At-Large% is its average at-large bids. No second data file
+// exists, so the card always agrees with the table above it.
 //
 // The published percentages are rounded to 0.1%, so raw sums drift by a few
 // thousandths (42.993 automatic bids where the field has 43).
@@ -20,9 +20,9 @@
 //
 // The # and Cumulative At-Large columns follow the current sort order: row N
 // shows its position and the at-large bids of rows 1 through N together. That
-// answers "the top 7 conferences get 16 of the 21 at-large bids". Neither
-// column has a sort button, because sorting by either gives back the order
-// already on screen.
+// answers "the top 7 conferences get 16 of the 21 at-large bids". Sorting by
+// either column gives back the order already on screen. So neither column has
+// a sort button.
 //
 // The raw at-large sum can differ from that count by more than
 // AT_LARGE_TOLERANCE. Then the data does not describe a FIELD_SIZE-team field.
@@ -154,8 +154,8 @@
     const footer = document.createElement('tr');
     const label = cell('th', 'Total', false);
     label.scope = 'row';
-    // No colspan: the rank and conference columns are sticky on a phone, and
-    // a merged cell would shift the second sticky cell onto the AQ total.
+    // No colspan. The rank and conference columns are sticky on a phone. A
+    // merged cell would shift the second sticky cell onto the AQ total.
     footer.append(
       cell('td', '', false),
       label,
@@ -185,7 +185,8 @@
       button.type = 'button';
       button.className = 'conference-bids-sort';
       button.textContent = header.textContent;
-      // The same empty icon span the team table uses; CSS draws the arrow.
+      // The indicator is the same empty `<span>` as in the team table. CSS draws
+      // the arrow.
       const indicator = document.createElement('span');
       indicator.className = 'sort-indicator';
       indicator.setAttribute('aria-hidden', 'true');

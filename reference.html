@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- data-theme="light": the site ships one light theme. An embedded report (bethany.html)
-     carries its own dark theme keyed on :root:not([data-theme="light"]). -->
+     has its own dark theme keyed on :root:not([data-theme="light"]). -->
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
@@ -13,15 +13,18 @@
     <title>Basketball Statistics - Reference</title>
     <meta
       name="description"
-      content="Reference notes on Division III women's basketball and how The D3 Stat Lab's numbers work."
+      content="Notes on provisional members and on how The D3 Stat Lab calculates the NPI."
     />
-    <!-- Abbreviations every reader of the site knows; the prose style checker
+    <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
-    <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT" />
+    <meta
+      name="ste-allow"
+      content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
+    />
 
-    <!-- Per-page runtime config + early data fetch. Inlined by build.js so the
-         client doesn't round-trip to config/pages.json on every navigation, and
-         the data download starts here (during head parse) instead of waiting for
+    <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
+         client does not fetch config/pages.json on every navigation. The data
+         download starts here, during head parse, instead of after
          DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
     <script>
       window.__PAGE_CONFIG__ = {};
@@ -60,7 +63,7 @@
     <meta name="googlebot" content="noai, noimageai" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <!-- IBM Plex Sans and Mono, the site's type (styles.css --font-sans). -->
+    <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -69,7 +72,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
 
-    <!-- Command Palette (CMD+K) - Feature flagged via ?cmdK=true URL parameter -->
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <link rel="stylesheet" href="css/command-palette.css" />
 
     <!-- GoatCounter Analytics -->
@@ -152,24 +155,24 @@
       <header>
         <h1>Reference</h1>
         <p>
-          Reference notes on Division III women's basketball and how The D3 Stat
-          Lab's numbers work.
+          Notes on provisional members and on how The D3 Stat Lab calculates the
+          NPI.
         </p>
       </header>
       <!--
   Reference page body (inside <main>).
 
   INTENT: A growing library of evergreen reference notes for D3 women's
-  basketball and for how The D3 Stat Lab's numbers work. Each note is one
-  self-contained "chunk": an <h2> header plus body text, wrapped in the shared
-  .table-section content card and scoped by .reference-section for prose/table
-  styling (see the "Reference page" block in styles.css). To add a note, copy an
+  basketball and for how The D3 Stat Lab's numbers work. A note is one
+  self-contained "chunk": an <h2> header plus body text. The shared
+  .table-section content card wraps it, and .reference-section scopes its prose
+  and table styles (see the "Reference page" block in styles.css). To add a note, copy an
   existing <section class="table-section reference-section"> block. Keep the copy
   factual and concise. Use no em dashes (site-wide copy rule).
 
-  The two tables have no sort controls on purpose. Each is a short fixed list:
-  the members table is ordered by membership stage, and the dials table is a
-  legend for the formula above it.
+  Neither table has sort controls, on purpose. Both are short fixed lists.
+  The members table is ordered by membership stage. The dials table is a legend
+  for the formula above it.
 
   Sources for the current notes:
    - Provisional Members: /Users/scottpeterson/d3_basketball_provisional_members_npi.md
@@ -178,9 +181,8 @@
       <section class="table-section reference-section">
         <h2>Provisional Members</h2>
         <p>
-          A provisional or reclassifying member's stage decides whether games
-          against it count toward the NCAA Power Index (NPI). The stage also
-          decides whether the member can reach the NCAA postseason.
+          Whether games against a provisional or reclassifying member count
+          toward the NCAA Power Index (NPI) depends on the member's stage.
         </p>
         <ul>
           <li>
@@ -313,15 +315,15 @@
           That difference does not change the result in practice. After the
           ratings settle, further passes do not move them. A
           convergence-threshold stop and a fixed high-count stop therefore
-          arrive at the same ratings. This holds as long as the system settles
-          at all (the condition below).
+          arrive at the same ratings. The two stops agree only if the system
+          settles, under the condition below.
         </p>
         <p>
-          How readily it settles is governed by how strongly each team's rating
-          amplifies changes in its opponents' ratings. The formula for that
-          amplification uses three weights: the strength-of-schedule weight
-          (SW), the quality bonus multiplier (QBM), and the result weight (RW).
-          For one team the amplification is:
+          How readily the system settles depends on how strongly each team's
+          rating amplifies changes in its opponents' ratings. The formula for
+          that amplification uses the strength-of-schedule weight (SW), the
+          quality bonus multiplier (QBM), and the result weight (RW). For one
+          team the amplification is:
         </p>
         <p class="reference-formula">
           &#945; = SW + QBM &#215; (quality wins &#247; counting games)
@@ -329,7 +331,8 @@
         <ul>
           <li>
             The system is guaranteed to settle when the largest &#945; across
-            all teams stays below 1. This is sufficient, not necessary.
+            all teams stays below 1. The system can also settle when this
+            condition fails.
           </li>
           <li>
             A schedule-proof bound is SW + QBM &#8804; 1, equivalently QBM
@@ -381,7 +384,7 @@
           At these defaults the breakpoint is 0.30, so any team whose counting
           games are more than 30% quality wins has &#945; above 1. The system
           still settles. The margin in the &#945; bound does not explain why.
-          The quantity that actually governs convergence is the
+          Convergence depends on the
           <a
             href="https://en.wikipedia.org/wiki/Spectral_radius"
             target="_blank"
@@ -406,13 +409,15 @@
     <!-- Premium Buy Button (Feature Flagged) -->
     <div class="premium-cta-banner">
       <div class="premium-cta-content">
-        <h3>Want personalized insights for your team?</h3>
+        <h3>Single Team Report</h3>
         <p>
           <!-- ste-keep: word-choice leverage = Fixed name -->
-          Get a weekly report with NCAA Tournament chances, the Leverage of each
-          game, and more
+          A weekly PDF report on your team gives its NCAA Tournament chance and
+          the Leverage of each game.
         </p>
-        <a href="premium.html" class="cta-button">Get Premium Access →</a>
+        <a href="premium.html" class="cta-button btn--arrow"
+          >Get Premium Access</a
+        >
       </div>
     </div>
 
@@ -435,7 +440,7 @@
     <script src="js/data-loader.js"></script>
     <script src="js/main.js"></script>
 
-    <!-- Command Palette (CMD+K) - Feature flagged via ?cmdK=true URL parameter -->
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <script src="js/team-summary.js"></script>
     <script src="js/command-palette.js"></script>
   </body>

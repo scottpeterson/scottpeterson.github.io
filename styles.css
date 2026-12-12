@@ -6,10 +6,9 @@
 }
 
 /* ===========================================================================
-   DESIGN TOKENS — single source of truth for color, type, elevation, radius.
-   See docs/design-system.md. RULE: new UI must use these tokens; do not
-   introduce raw hex/px or one-off gradients/shadows. Values alias what the
-   codebase already used, so adopting them is visually a no-op.
+   DESIGN TOKENS: the single source of truth for the site's design values. See docs/design-system.md. RULE: new UI must use these tokens. Do
+   not introduce raw hex/px or one-off gradients/shadows. Values alias what the
+   codebase already used, so adopting them changes nothing on screen.
    =========================================================================== */
 :root {
   /* The site ships one light theme. Declaring it stops Firefox for iOS and
@@ -20,9 +19,9 @@
      ring and shadow read as one edge. Single light theme, so no dark value. */
   --edge: rgb(37 39 59 / 10%);
 
-  /* Brand / chrome. The blues clear WCAG AA (4.5:1) with white text on them
-     and as link text on white; the 2026-11-07 contrast sweep measured the
-     old #3498db at 3.2:1. */
+  /* Brand / chrome. The blues pass Web Content Accessibility Guidelines (WCAG)
+     AA (4.5:1) with white text on them and as link text on white. The
+     2026-11-07 contrast sweep measured the old #3498db at 3.2:1. */
   --navy-900: #2c3e50;
   --navy-700: #34495e;
   --blue-500: #216a9c;
@@ -31,29 +30,29 @@
   --orange-500: #ff4f00;
   --orange-300: #ff9a6b;
 
-  /* Text ramp (replaces 15+ ad-hoc grays). --text-3 clears 4.5:1 on the dark
-     end of the body gradient; --text-4 clears it on white. */
+  /* Text ramp (replaces 15+ ad-hoc grays). `--text-3` passes 4.5:1 on the
+     dark end of the body gradient. `--text-4` passes it on white. */
   --text-1: #2c3e50; /* headings        */
   --text-2: #333; /* body            */
   --text-3: #555; /* secondary       */
   --text-4: #707070; /* tertiary / hint */
 
-  /* Lines & surfaces. --border is a hairline for cards; a field edge needs
-     3:1 against white (SC 1.4.11), which --border-control provides. */
+  /* Lines & surfaces. `--border` is a hairline for cards. A field edge needs
+     3:1 against white (WCAG success criterion 1.4.11), and `--border-control` gives it. */
   --border: #e1e5e8;
   --border-control: #8a9199;
   --surface: rgb(255 255 255 / 95%);
   --surface-line: rgb(255 255 255 / 20%);
 
-  /* Status: white text passes 4.5:1 on success and danger; warning carries dark text */
+  /* Status: white text passes 4.5:1 on success and danger. Warning uses dark text. */
   --success: #1e8449;
   --danger: #b03a2e;
   --warning: #f0a500;
   /* Amber edge for a warning-tinted note: 3.9:1 on the #fff8e6 tint, so the
-     note's outline marks it off the white card behind it. */
+     note's outline separates it from the white card behind it. */
   --warning-edge: #a87200;
 
-  /* Gradients (single definitions; default stops match the literals in use) */
+  /* Gradients. Each is defined once, and the default stops match the literals in use. */
   --grad-brand: linear-gradient(135deg, var(--blue-500), var(--blue-600));
   --grad-success: linear-gradient(135deg, var(--success), #196f3d);
   /* Premium nav link text. Every stop clears 4.5:1 on the nav chrome. */
@@ -75,7 +74,7 @@
     var(--navy-900)
   );
   /* Navy scrim laid over the arena-photo strip in the nav (.main-nav). It is
-     heavier on the left, behind the logo, and still at least 75% navy on the
+     heavier on the left, behind the logo. It stays at least 75% navy on the
      right, so the light nav links stay legible over the bright arena windows. */
   --grad-chrome-scrim: linear-gradient(
     90deg,
@@ -90,15 +89,18 @@
     var(--orange-500)
   );
 
-  /* Shadow system — every box-shadow in the codebase resolves to one of these.
-     Neutral elevation is a weight ladder (--elev-0..3 + modal); the role-named
-     neutral tokens (bar/top/menu/inset/drawer/hover) cover shadows whose
-     geometry or direction is outside that ladder. Colored shadows are semantic
-     (brand action, success, gold) + small accent glows. Components REUSE these
-     (e.g. a card hover lifts to --elev-3) rather than hand-rolling values.
-     See docs/design-system.md §3 for the snap decisions behind the tight set. */
+  /* Shadow system. Every box-shadow in the codebase resolves to one of these.
+     Neutral elevation is a weight ladder (`--elev-0..3` + modal). The
+     role-named neutral tokens (bar/top/menu/inset/drawer/hover) cover shadows
+     whose geometry or direction is outside that ladder.
 
-  /* Neutral elevation — ambient drop shadows */
+     Colored shadows are semantic (brand action, success, gold) + small accent
+     glows. Components
+     REUSE these (for example, a card hover lifts to `--elev-3`) instead of
+     hand-rolling values. See docs/design-system.md §3 for the snap decisions
+     behind the small set. */
+
+  /* Neutral elevation: ambient drop shadows */
   --elev-0: 0 2px 8px rgb(0 0 0 / 8%); /* resting: inputs, small chips      */
   --elev-1: 0 4px 16px rgb(0 0 0 / 8%); /* low card                          */
   --elev-2: 0 8px 32px rgb(0 0 0 / 10%); /* standard card                     */
@@ -111,7 +113,7 @@
   --elev-inset: inset 0 2px 4px rgb(0 0 0 / 10%); /* recessed (progress track) */
   --elev-drawer: -5px 0 15px rgb(0 0 0 / 10%); /* leftward (mobile slide-in)   */
 
-  /* Colored shadows — semantic action + accent glows */
+  /* Colored shadows: semantic action + accent glows */
   --shadow-action: 0 4px 16px rgb(52 152 219 / 35%); /* primary button rest    */
   --shadow-action-hover: 0 6px 22px rgb(52 152 219 / 50%); /* primary hover     */
   --shadow-success: 0 4px 16px rgb(39 174 96 / 30%); /* success button rest     */
@@ -129,7 +131,7 @@
   --r-lg: 16px;
   --r-pill: 999px;
 
-  /* Brand layer: IBM Plex type, type scale, control size.
+  /* Brand layer for the IBM Plex type, the type scale, and the control size.
      Source: ~/.claude/skills/design/assets/brand.css (version 2026-11-08).
      The site builds without access to ~/.claude, so the tokens live here. The
      font link is in templates/base.html and the wrap-reports.js shell. */
@@ -138,7 +140,7 @@
   --font-mono:
     'IBM Plex Mono', ui-monospace, 'SF Mono', menlo, consolas, monospace;
 
-  /* Type scale: 12, 14, 16, 20, 24, 32 px. Every font-size uses one of these. */
+  /* Type scale in px. Every font-size uses one of these sizes. */
   --fs-caption: 0.75rem;
   --fs-small: 0.875rem;
   --fs-body: 1rem;
@@ -146,7 +148,7 @@
   --fs-h2: 1.5rem;
   --fs-h1: 2rem;
 
-  /* Controls: 32px minimum hit size; 36px is the default height. */
+  /* Controls: 32px minimum hit size. 36px is the default height. */
   --control-h: 36px;
   --control-gap: 8px;
 
@@ -177,11 +179,13 @@ body {
 
 /* Navigation
    INTENT: the nav bar is a short strip of the home page's arena photo
-   (images/arena-hero.jpg) under a navy scrim, so every page shares the hero's
-   look. The crop is pinned (center 35%, the same focal point as .home-hero) and
-   the strip is a fixed height, so every page shows the same band of the
+   (images/arena-hero.jpg) under a navy scrim. Every page then shares the
+   hero's look.
+
+   The crop is fixed at center 35%, the same focal point as .home-hero.
+   The strip has a fixed height. So every page shows the same band of the
    photo: the scoreboard and upper seating. Do not replace it with a plain
-   gradient. --grad-chrome stays the fallback color layer and the chrome for
+   gradient. `--grad-chrome` stays the fallback color layer and the chrome for
    the footer and other dark bands.
    The url() is written here, not in a custom property, so it resolves against
    this stylesheet from pages in subfolders (reports/) as well. */
@@ -215,7 +219,7 @@ body {
   font-weight: 600;
   color: #fff;
   padding: 15px 0;
-  /* Keep the site name on one line; the links wrap instead. */
+  /* Keep the site name on one line. The links wrap instead. */
   white-space: nowrap;
   flex-shrink: 0;
   margin-right: var(--space-2);
@@ -256,12 +260,13 @@ body {
   border-radius: var(--r-pill);
 }
 
-/* ── Home page: transparent nav over the hero ─────────────────────────────────
-   On the landing page the nav floats transparent over the arena photo so the
-   image owns the first screen. JS adds body.nav-solid (navigation.js
-   initHomeNavScrim) to restore the solid chrome once the hero scrolls past —
-   otherwise the light nav text would disappear over the white content below.
-   Scoped to body.home so every other page keeps the default solid sticky nav. */
+/* Home page: transparent nav over the hero.
+   On the landing page the nav floats transparent over the arena photo. The
+   image fills the first screen. After the hero scrolls past, JS adds
+   body.nav-solid (navigation.js initHomeNavScrim) to restore the solid
+   chrome. Without it, the light nav text would disappear over the white
+   content below. Scoped to body.home so every other page keeps the default
+   solid sticky nav. */
 body.home .main-nav {
   position: fixed;
   left: 0;
@@ -386,11 +391,13 @@ body.home.nav-solid .home-hero::before {
 
 /* Desktop hover behavior for dropdown */
 @media screen and (min-width: 769px) {
-  .nav-dropdown:hover .dropdown-menu {
+  .nav-dropdown:hover .dropdown-menu,
+  .nav-dropdown:focus-within .dropdown-menu {
     display: block;
   }
 
-  .nav-dropdown:hover .dropdown-arrow {
+  .nav-dropdown:hover .dropdown-arrow,
+  .nav-dropdown:focus-within .dropdown-arrow {
     transform: rotate(180deg);
   }
 }
@@ -409,10 +416,10 @@ header {
   box-shadow: var(--elev-2);
   backdrop-filter: blur(10px);
   /* Brand-gradient border that RESPECTS the rounded corners. border-image can't
-     follow border-radius (it lays a square-cornered line that overshoots the
-     corners), so we layer two backgrounds instead: the translucent white fill
-     clipped to the padding box, and the brand gradient clipped to the border box
-     — the 2px transparent border reveals the gradient, rounded corners and all. */
+     follow border-radius. It draws a square-cornered line that overshoots the
+     corners. So this rule layers two backgrounds instead. The translucent white
+     fill is clipped to the padding box, and the brand gradient to the border
+     box. The 2px transparent border shows the gradient with rounded corners. */
   border: 2px solid transparent;
   background:
     linear-gradient(rgb(255 255 255 / 95%), rgb(255 255 255 / 95%)) padding-box,
@@ -486,30 +493,33 @@ pre {
 }
 
 /* ===========================================================================
-   Home page — full-bleed cinematic hero + explore hub + premium funnel
-   ---------------------------------------------------------------------------
-   INTENT: A true full-bleed dark hero (templates/home-hero.html, rendered into
-   base.html's {{HERO}} slot as a full-width sibling of <main> — no 100vw hacks).
-   The arena photo is dimmed by a dark overlay so white text stays legible over a
-   busy, bright image. Below it, an "explore" hub of cards links to the main data
-   pages, then a premium teaser band (built in build.js from the active product).
+   Home page: full-bleed cinematic hero + explore hub + premium funnel
+
+   INTENT: A true full-bleed dark hero (templates/home-hero.html). It renders
+   into base.html's {{HERO}} slot as a full-width sibling of <main>, with no
+   100vw hacks. A dark overlay dims the arena photo so white text stays legible
+   over a busy, bright image.
+
+   Below the hero, an "explore" hub of cards links to the main data pages. A premium teaser band follows. build.js builds it from
+   the active product.
    The generic <header> is suppressed on the home page (SHOW_DEFAULT_HEADER).
    Reuses brand tokens: var(--blue-500)->var(--blue-600) button gradient, var(--orange-500) orange accent.
    =========================================================================== */
 
 /* ===========================================================================
-   BUTTON SYSTEM — design-system phase 1 (single source of truth)
+   BUTTON SYSTEM: design-system phase 1, the single source of truth
 
    INTENT: One tokenized button look, shared by every button-like element on the
    site. The legacy class names (.cta-button, .premium-button, .sample-button,
-   .form-submit, .button/.button-primary) are GROUPED into these rules rather
-   than renamed — that keeps existing JS selectors (premium.js, distances.js,
-   ryan.js) and HTML untouched while unifying padding / radius / gradient /
-   shadow / hover. For any NEW button, use `.btn` + a variant; do not add a new
-   bespoke button class.
+   .form-submit, .button/.button-primary) are GROUPED into these rules instead
+   of renamed. Existing JS selectors (premium.js, distances.js, ryan.js) and
+   HTML then stay untouched, and padding, radius, gradient, shadow, and hover
+   match. For any NEW button, use `.btn` + a variant. Do not add a new bespoke
+   button class.
 
-   Variants: --primary (brand gradient) · --secondary (white-on-band) ·
-   --success (green) · --ghost (on dark) · --lg (size) · --block (full width).
+   Variants: `--primary` (brand gradient) · `--secondary` (white-on-band) ·
+   `--success` (green) · `--ghost` (on dark) · `--lg` (size) · `--block` (full
+   width). `--arrow` adds an arrow after the label.
    =========================================================================== */
 .btn,
 .button,
@@ -535,7 +545,7 @@ pre {
     background 0.15s ease;
 }
 
-/* Keyboard focus ring — was missing site-wide (a11y gap fixed here) */
+/* Keyboard focus ring. The site had none before this rule. */
 .btn:focus-visible,
 .button:focus-visible,
 .cta-button:focus-visible,
@@ -546,9 +556,10 @@ pre {
   outline-offset: 2px;
 }
 
-/* Same keyboard ring for links — buttons had one but links didn't, so the only
-   focus indicator was the browser default outline, which is invisible over the
-   dark navy nav. :focus-visible keeps it keyboard-only (no ring on mouse/tap). */
+/* Same keyboard ring for links. Buttons had one and links did not. The only
+   focus indicator for links was the browser default outline. That outline is
+   invisible over the dark navy nav. The :focus-visible selector shows the ring
+   for the keyboard only, not for a mouse click or tap. */
 .main-nav .logo a:focus-visible,
 .nav-links a:focus-visible,
 .dropdown-menu a:focus-visible,
@@ -560,7 +571,7 @@ pre {
   outline-offset: 2px;
 }
 
-/* Primary — brand gradient (the default call-to-action everywhere) */
+/* Primary: brand gradient, the default call-to-action everywhere */
 .btn--primary,
 .button-primary,
 .premium-button,
@@ -578,7 +589,7 @@ pre {
   box-shadow: var(--shadow-action-hover);
 }
 
-/* Secondary — white button for use on a colored / dark band */
+/* Secondary: white button for use on a colored or dark band */
 .cta-button {
   background: #fff;
   color: var(--blue-600);
@@ -591,7 +602,7 @@ pre {
   box-shadow: var(--elev-hover);
 }
 
-/* Success — semantic green (sample / download actions) */
+/* Success: semantic green for sample and download actions */
 .sample-button {
   background: var(--grad-success);
   color: #fff;
@@ -603,7 +614,7 @@ pre {
   box-shadow: var(--shadow-success-hover);
 }
 
-/* Ghost — reads on the dark hero photo */
+/* Ghost: readable on the dark hero photo */
 .btn--ghost {
   background: rgb(255 255 255 / 8%);
   color: #fff;
@@ -616,9 +627,19 @@ pre {
   transform: translateY(-2px);
 }
 
-/* Size + width modifiers. The prominent form/checkout buttons get --lg so they
-   stay as substantial as before the consolidation. */
-/* Outline — secondary action on a light surface */
+/* The arrow after a link label is decoration, so CSS draws it. The empty alt
+   text after the slash keeps screen readers from reading it. */
+.btn--arrow::after {
+  content: '\2192' / '';
+}
+
+.explore-card__cta::after {
+  content: '\00a0\2192' / '';
+}
+
+/* Size + width modifiers. The prominent form/checkout buttons use `--lg` to
+   keep their size from before the consolidation. */
+/* Outline: secondary action on a light surface */
 .btn--outline {
   background: #fff;
   color: var(--blue-600);
@@ -642,7 +663,7 @@ pre {
   width: 100%;
 }
 
-/* Disabled — ONE definition (was duplicated: old styles.css ~2024 & ~2447) */
+/* Disabled: ONE definition. Old styles.css had two, near lines 2024 and 2447. */
 .btn:disabled,
 .button:disabled,
 .premium-button:disabled,
@@ -666,7 +687,7 @@ pre {
   display: flex;
   align-items: center;
   min-height: 78vh;
-  /* Image lives at /images (served from repo root, same dir as this CSS). */
+  /* The image is in /images, served from the repository root, the same folder as this CSS. */
   background: #0f1720 url('images/arena-hero.jpg') center 35% / cover no-repeat;
   overflow: hidden;
 }
@@ -696,11 +717,13 @@ pre {
   color: #fff;
 }
 
-/* Clean eyebrow (not a status pill): a small uppercase label that establishes
-   hierarchy above a heading with type alone — no decorative pill chrome. One
-   shared treatment; only margin + accent color differ per context. Tracking
-   kept modest (0.08em, the legible range for small caps). Use `.eyebrow` for new
-   markup; the two named variants below are kept for the existing templates. */
+/* Clean eyebrow: a small uppercase label above a heading. It sets the
+   hierarchy with type alone, with no status-pill chrome. Only margin and
+   accent color change by context. Tracking stays at 0.08em, the legible range
+   for small caps.
+
+   Use `.eyebrow` for new markup. The two named variants below stay for the
+   existing templates. */
 .eyebrow,
 .home-badge,
 .home-premium__eyebrow {
@@ -763,9 +786,9 @@ pre {
   margin-bottom: 26px;
 }
 
-/* Surface card — the shared frosted-white box (design-system phase 2).
-   .home-card uses the same surface; .explore-card adds the link + hover lift.
-   Both point at the same tokens so they can no longer drift apart. */
+/* Surface card: the shared frosted-white box (design-system phase 2).
+   .home-card uses the same surface. .explore-card adds the link + hover lift.
+   Both use the same tokens, so the two cards keep one look. */
 .explore-card,
 .home-card {
   background: var(--surface);
@@ -775,8 +798,8 @@ pre {
   box-shadow: var(--elev-2);
 }
 
-/* Flex column: the "View ..." link sits at the bottom of every card, so the links
-   in one row line up whatever the description length. */
+/* Flex column: the "View" link is at the bottom of every card. The links in one
+   row then line up whatever the description length. */
 .explore-card {
   display: flex;
   flex-direction: column;
@@ -815,9 +838,9 @@ pre {
 }
 
 /* --- Premium teaser band -------------------------------------------------- */
-/* Home page: one card per product on sale, side by side; one column on phones.
-   Each card stacks its copy at the top and its price and button at the bottom,
-   so the two buttons line up whatever the copy length. */
+/* Home page: one card per product on sale, side by side. Phones get one column.
+   A card stacks its copy at the top and its price and button at the bottom.
+   The two buttons then line up whatever the copy length. */
 .home-premium {
   margin: 50px 0;
   display: grid;
@@ -921,8 +944,8 @@ pre {
   gap: 20px;
 }
 
-/* Contact page: the long data-sources card spans the full width, and the two short
-   cards share the row below it, so no card sits half empty beside a tall one. */
+/* Contact page: the long data-sources card is full width. The two short cards
+   share the row below it. No card is then half empty beside a tall one. */
 .about-data .home-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -1038,12 +1061,14 @@ pre {
   line-height: 1.5;
 }
 
-/* Reveal-on-load: TableController hides the table while it's empty and fades it
-   in once rows are populated, so the FIRST visible paint already has all rows
-   and the auto-sized columns are final — no narrow→wide "blip". Column widths
-   still modulate to content (table-layout stays auto; no fixed width). The
-   is-loading class is only added to JS-driven tables, so any static .stats-table
-   is unaffected and visible by default. */
+/* Reveal-on-load: TableController hides the table while it is empty. It fades
+   the table in after the rows are populated. The FIRST visible paint then has
+   all rows and final auto-sized columns, with no "blip" from narrow to wide.
+   Column widths still follow the content. table-layout stays auto. The table
+   has no fixed width.
+
+   TableController adds the is-loading class only to JS-driven tables. A static
+   .stats-table stays visible by default. */
 .stats-table.is-loading {
   opacity: 0;
 }
@@ -1141,8 +1166,8 @@ body > footer {
   margin-top: 40px;
   box-shadow: var(--elev-top);
   backdrop-filter: blur(10px);
-  /* No accent stroke above the footer (design skill anti-patterns); the navy
-     chrome and the upward shadow mark its edge. */
+  /* No accent stroke above the footer (design skill anti-patterns). The navy
+     chrome and the upward shadow show its edge. */
   background: var(--grad-chrome);
 }
 
@@ -1407,15 +1432,17 @@ body > footer {
 }
 
 /* Sort indicators
-   The icon is an SVG drawn with mask-image and filled with currentColor, so it
+   The icon is an SVG drawn with mask-image and filled with currentColor. It
    follows the header's text color (no raw hex) and scales with its font size.
-   Text glyphs (the old up-down arrow, up arrow and down arrow) were dropped
-   because they rendered tiny and inconsistently across platform fonts, and
-   some phones turned the up-down arrow into an emoji.
-   - Unsorted: two stacked chevrons, dimmed, brightened on header hover.
+   The old text glyphs (up-down arrow, up arrow, down arrow) rendered tiny and
+   differently across platform fonts. Some phones turned the up-down arrow into
+   an emoji. So the glyphs are gone.
+
+   - Unsorted: two stacked chevrons. They are dim, and bright on header hover.
    - Sorted: one bold arrow at full strength, larger than the old glyph.
-   js/table-controls.js only toggles th[data-sort]; the span stays empty. The
-   -webkit- prefixes are still required by Safari < 15.4 and some WebViews. */
+
+   js/table-controls.js only toggles th[data-sort]. The `<span>` stays empty.
+   Safari before 15.4 and some WebViews still need the `-webkit-` prefixes. */
 .sort-indicator {
   --sort-icon-unsorted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9.5l5-5 5 5M7 14.5l5 5 5-5'/%3E%3C/svg%3E");
   --sort-icon-asc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V4.5M5.5 11l6.5-6.5 6.5 6.5'/%3E%3C/svg%3E");
@@ -1435,7 +1462,8 @@ body > footer {
   mask: var(--sort-icon-unsorted) center / contain no-repeat;
 }
 
-.stats-table th:hover .sort-indicator {
+.stats-table th:hover .sort-indicator,
+.stats-table th:focus-within .sort-indicator {
   opacity: 0.9;
 }
 
@@ -1513,7 +1541,7 @@ body > footer {
   min-height: 120px;
 }
 
-/* .form-submit styling now lives in the BUTTON SYSTEM block (primary + lg + block). */
+/* The .form-submit styles are in the BUTTON SYSTEM block (primary + lg + block). */
 
 .contact-info {
   background: var(--surface);
@@ -1558,13 +1586,13 @@ body > footer {
 }
 
 /* ===========================================================================
-   Reference page — evergreen reference notes
-   ---------------------------------------------------------------------------
+   Reference page: evergreen reference notes
+
    INTENT: Long-form factual notes, each a chunk of <h2> + prose inside the
    shared .table-section content card. These rules are SCOPED to
-   .reference-section so the generic prose/table styling never leaks onto other
-   pages that also use .table-section (legend, contact). All values come from
-   the design tokens; the fact tables and formula callouts are the only
+   .reference-section. The generic prose and table styles then never apply to
+   other pages that also use .table-section (legend, contact). All values come
+   from the design tokens. The fact tables and formula callouts are the only
    reference-specific components.
    =========================================================================== */
 .reference-section {
@@ -1611,13 +1639,14 @@ body > footer {
   color: var(--text-3);
 }
 
-/* Monospace callout for a single display formula. Tinted block (no left-border
-   accent — those are reserved for semantic alerts), token radius. */
+/* Monospace callout for a single display formula. A tinted block with the
+   token radius. Left-border accents are for semantic alerts only, so this
+   block has none. */
 .reference-formula {
   font-family: var(--font-mono);
   background: rgb(44 62 80 / 5%);
   border-radius: var(--r-sm);
-  /* The 5% tint alone is 1.09:1 on the card; the shadow marks its edge. */
+  /* The 5% tint alone is 1.09:1 on the card. The shadow shows its edge. */
   box-shadow: var(--elev-0);
   padding: 12px 16px;
   color: var(--navy-900);
@@ -1625,9 +1654,9 @@ body > footer {
   overflow-x: auto;
 }
 
-/* Compact static fact table. Distinct from .stats-table (the JS data grid):
-   no sticky gradient header, no fixed-height scroll container, just a clean
-   read. Wrapped in .reference-table-wrap so it scrolls horizontally on narrow
+/* Compact static fact table. Unlike .stats-table (the JS data grid), it has
+   neither a sticky gradient header nor a fixed-height scroll container. It is
+   wrapped in .reference-table-wrap so it scrolls horizontally on narrow
    viewports instead of overflowing the card. */
 .reference-table-wrap {
   overflow-x: auto;
@@ -1704,7 +1733,7 @@ body > footer {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  /* 32px hit area; the padding keeps the three bars at their 30 x 21 size. */
+  /* 32px hit area. The padding keeps the three bars at their 30 x 21 size. */
   width: 32px;
   height: 32px;
   padding: 5px 1px;
@@ -1762,10 +1791,11 @@ body > footer {
 
   /* Home page: the transparent-over-hero nav is a desktop flourish. On phones
      the short hero leaves no room for it, so the fixed, background-less nav
-     floats its hamburger on top of the hero copy. Restore the normal solid
-     sticky bar here — sticky reserves its own space, so the hero starts cleanly
-     below it and the hamburger sits inside the bar. Desktop keeps the
-     transparent treatment (the body.home rules above still apply >768px). */
+     floats its hamburger on top of the hero copy. Desktop keeps the
+     transparent treatment (the body.home rules above still apply >768px).
+
+     Restore the normal solid sticky bar here. A sticky bar reserves its own
+     space. The hero then starts below it. The hamburger is inside the bar. */
   body.home .main-nav {
     position: sticky;
     background: var(--grad-chrome);
@@ -1817,8 +1847,8 @@ body > footer {
     align-items: flex-start;
     /* The desktop rule sets flex-wrap: wrap so the horizontal bar can break
        into rows. In a column drawer with a fixed height, wrap has the opposite
-       effect: items that do not fit vertically start a second column to the
-       right of the drawer, off screen. Nowrap forces one column so overflow-y
+       effect. Items that do not fit vertically start a second column off
+       screen, to the right of the drawer. Nowrap forces one column so overflow-y
        takes over and the drawer scrolls. */
     flex-wrap: nowrap;
     padding: 60px 0 30px;
@@ -1947,7 +1977,7 @@ body > footer {
   background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
   border-radius: var(--r-sm);
   border: 1px solid transparent;
-  /* The fill matches the legend panel behind it, so a resting shadow marks
+  /* The fill matches the legend panel behind it, so a resting shadow shows
      each item's edge (surface contrast, 2026-11-07). */
   box-shadow:
     0 0 0 1px var(--edge),
@@ -2111,7 +2141,7 @@ body > footer {
   background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
   border-radius: 10px;
   border: 1px solid transparent;
-  /* The fill matches the page card behind it; the shadow marks its edge. */
+  /* The fill matches the page card behind it. The shadow shows its edge. */
   box-shadow:
     0 0 0 1px var(--edge),
     var(--elev-0);
@@ -2232,7 +2262,7 @@ body > footer {
   width: 100%;
 }
 
-/* Give Team column more room; let other columns share the rest */
+/* Give the Team column more room. The other columns share the rest. */
 .ryan-table-wrap .stats-table th:nth-child(1),
 .ryan-table-wrap .stats-table td:nth-child(1) {
   width: 45%;
@@ -2247,21 +2277,21 @@ body > footer {
   width: 18%;
 }
 
-/* Disable sticky first-column behavior inherited from stats-table —
-   it forces left:0 positioning that breaks the two-column grid layout */
+/* Disable the sticky first column inherited from stats-table. Its left:0
+   positioning breaks the two-column grid layout. */
 .ryan-table-wrap .stats-table td:first-child,
 .ryan-table-wrap .stats-table th:first-child {
   position: static;
   text-align: left;
 }
 
-/* Nonconference opponents section — narrower than the distance tables above */
+/* Nonconference opponents section: narrower than the distance tables above */
 .ryan-nonconf {
   margin-top: 30px;
   max-width: 280px;
 }
 
-/* NCAA Tournament matchups — 5-column table needs more room than nonconf */
+/* NCAA Tournament matchups: the 5-column table needs more room than nonconference */
 .ryan-ncaa-matchups {
   margin-top: 30px;
   max-width: 600px;
@@ -2323,7 +2353,7 @@ body > footer {
 .feature-icon {
   margin-bottom: 15px;
   text-align: center;
-  /* Line-icon SVGs (design system phase 5) inherit this via stroke=currentColor */
+  /* Line-icon SVGs (design system phase 5) inherit this through stroke=currentColor */
   color: var(--blue-500);
 }
 
@@ -2428,7 +2458,7 @@ body > footer {
   border-bottom: none;
 }
 
-/* .premium-button styling now lives in the BUTTON SYSTEM block (primary + lg). */
+/* The .premium-button styles are in the BUTTON SYSTEM block (primary + lg). */
 
 .trust-signal {
   margin-top: 15px;
@@ -2436,7 +2466,7 @@ body > footer {
   color: var(--text-3);
 }
 
-/* Inline lock glyph in the trust signal — matches the SVG icon system (phase 5) */
+/* Inline lock glyph in the trust signal. It matches the SVG icon system (phase 5). */
 .trust-signal svg {
   width: 0.95em;
   height: 0.95em;
@@ -2451,7 +2481,7 @@ body > footer {
   padding: 30px 20px;
 }
 
-/* .sample-button styling now lives in the BUTTON SYSTEM block (success variant). */
+/* The .sample-button styles are in the BUTTON SYSTEM block (success variant). */
 
 /* Premium Audience Section */
 .premium-audience {
@@ -2570,7 +2600,7 @@ body > footer {
   gap: var(--control-gap);
 }
 
-/* .button / .button-primary styling now lives in the BUTTON SYSTEM block. */
+/* The .button / .button-primary styles are in the BUTTON SYSTEM block. */
 
 /* Premium Honor Section */
 .premium-honor {
@@ -2663,8 +2693,9 @@ body > footer {
   color: var(--navy-900);
 }
 
-/* Inactive/upcoming products: the dashed card edge and the badge carry the
-   state. No opacity fade, which pushed the section's text under 4.5:1. */
+/* Inactive/upcoming products: the dashed card edge and the badge show the
+   state. An opacity fade pushed the section's text under 4.5:1, so there is
+   none. */
 .product-section--inactive .pricing-card {
   border: 2px dashed #ccc;
 }
@@ -2679,9 +2710,9 @@ body > footer {
 }
 
 /* Secondary "offseason" area: one large caret collapses the inactive product(s)
-   plus the shared "Perfect For" appeal. Native <details>, defaults closed, no
-   JS — the [open] state rotates the caret. The lead product's header is the
-   summary, so the collapsed bar still announces what's inside. */
+   plus the shared "Readers" section. It uses a native <details> that defaults
+   closed, with no JS. The [open] state rotates the caret. The lead product's
+   header is the summary, so the collapsed bar still names what is inside. */
 .offseason-collapse {
   max-width: 900px;
   margin: var(--space-4) auto var(--space-5);
@@ -2713,7 +2744,7 @@ body > footer {
   outline-offset: var(--space-1);
 }
 
-/* The single, prominent caret. Closed → points right; open → points down. */
+/* The single, prominent caret. It points right when closed and down when open. */
 .offseason-collapse__caret {
   flex: 0 0 auto;
   width: 44px;
@@ -2727,8 +2758,8 @@ body > footer {
   transform: rotate(0deg);
 }
 
-/* Header fills the rest of the bar; drop its own bottom margin since the bar
-   provides the spacing, and keep it left-aligned next to the caret. */
+/* The header fills the rest of the bar. The bar gives the spacing, so drop the
+   header's bottom margin. Keep the header left-aligned next to the caret. */
 .offseason-collapse__heading {
   flex: 1 1 auto;
 }
@@ -2859,10 +2890,10 @@ body > footer {
   font-size: var(--fs-body);
 }
 
-/* Premium CTA Banner (Buy Button) */
-/* Premium CTA band — the brand-blue "action" tier. Sits at the top of the
-   footer zone on pages that show it. No top stroke: the saturated blue against
-   the light content is contrast enough (structure via color, not chrome). */
+/* Premium call-to-action (CTA) banner (Buy Button) */
+/* Premium CTA band: the brand-blue "action" tier, at the top of the footer
+   zone on pages that show it. It has no top stroke. The saturated blue against
+   the light content gives enough contrast, so color sets the structure. */
 .premium-cta-banner {
   background: var(--grad-brand);
   padding: 36px 20px;
@@ -2870,10 +2901,10 @@ body > footer {
   text-align: center;
 }
 
-/* When the band precedes the footer, fuse them into one footer zone: drop the
-   gray gap (footer's top margin) and the footer's own accent stroke so the blue
-   "action" tier flows straight into the navy "chrome" tier. The footer's soft
-   upward shadow is the only seam — elevation, not a competing border. */
+/* When the band precedes the footer, join them into one footer zone. Drop the
+   gray gap (the footer's top margin) and the footer's own accent stroke. The
+   blue "action" tier then meets the navy "chrome" tier directly. The
+   footer's soft upward shadow is the only boundary between the two. */
 .premium-cta-banner + footer {
   margin-top: 0;
   border-top-width: 0;
@@ -2897,7 +2928,7 @@ body > footer {
   margin-bottom: 20px;
 }
 
-/* .cta-button styling now lives in the BUTTON SYSTEM block (secondary variant). */
+/* The .cta-button styles are in the BUTTON SYSTEM block (secondary variant). */
 
 /* Fire/Flame Text Effect for Premium Nav Link */
 @keyframes fire-flow {
@@ -3032,12 +3063,12 @@ body > footer {
 
 /* ===========================================================================
    Embedded standalone HTML (pages with `embedHtml` in config/pages.json)
-   ---------------------------------------------------------------------------
+
    INTENT: build.js scopes the embedded document's own CSS under
    .embed-<page>, so its rules only apply inside that wrapper. The rules here
-   are site-owned fixes for how that document behaves INSIDE the site shell.
-   Keep them here, not in the source file under data/embedded_html/: that file
-   is regenerated by an outside process and any edits there are lost.
+   are the site's fixes for how that document behaves INSIDE the site shell.
+   Keep them in this file. An outside process regenerates the source file
+   under data/embedded_html/, and any edits there are lost.
 
    - The report's .container adds a third layer of padding on top of main and
      .table-section, which squeezes tables on phones. The section already
@@ -3058,8 +3089,8 @@ body > footer {
 /* ===========================================================================
    Bracket Builder page (bracket_builder.html)
    Field list on the left, quadrants on the right. While the bracket column is
-   narrower than 1000px, one quadrant shows at a time behind tabs; at 1000px
-   and up all four show in a 2x2 grid.
+   narrower than 1000px, tabs show one quadrant at a time. At 1000px and up,
+   all four show in a 2x2 grid.
    =========================================================================== */
 .bb-intro {
   color: var(--text-2);
@@ -3374,7 +3405,7 @@ body > footer {
   padding: var(--space-2);
 }
 
-/* Each quadrant gets a faint tint of its own color; the tab dot matches. */
+/* A quadrant has a faint tint of its own color. The tab dot matches it. */
 .bb-quadrant--0,
 .bb-tab--0 {
   --bb-quad: var(--blue-500);
@@ -3691,7 +3722,7 @@ main:has(.bb) {
 }
 
 /* The site ships one light theme (data-theme="light" on <html>). Wrapped and
-   embedded reports carry their own Light/Dark control; hide it here so a reader
+   embedded reports have their own Light/Dark control. Hide it here so a reader
    cannot switch one report to dark inside a light page. */
 .theme-ctl {
   display: none;
@@ -3699,16 +3730,19 @@ main:has(.bb) {
 
 /* ===========================================================================
    Conference Bids card (Season Simulations)
-   ---------------------------------------------------------------------------
+
    INTENT: a six-column summary under the team table. It reuses .stats-table
    (gradient header, striped rows, cell borders) so it reads as the same kind
-   of table as the one above it. The rules here change only what differs:
-   - The box is as wide as its columns, never the full card, so each number
-     sits near its conference.
-   - Numeric columns are right-aligned so place values line up (.stats-table
-     centers them).
-   - No fixed-height scroll box: the table is short, so the page scrolls it.
-   - The conference cell is a row header (th), so it gets the td look here.
+   of table as the one above it. The rules here change only what differs.
+
+   - The box is as wide as its columns, never the full card. Each number is
+     then close to its conference name.
+   - Numeric columns are right-aligned so place values line up. (.stats-table
+     centers them.)
+   - The table is short, so it has no fixed-height scroll box. The page
+     scrolls it.
+   - The conference cell is a row header (th). The td look applies to it here.
+
    js/conference-bids.js fills the rows and puts a sort button in each keyed
    header.
    =========================================================================== */
@@ -3762,8 +3796,8 @@ main:has(.bb) {
 }
 
 /* On a phone the table scrolls sideways. .stats-table keeps the first column
-   (rank) in place; the conference column stays beside it, so every number
-   keeps its label in view. That needs a fixed rank width to offset from. */
+   (rank) in place. The conference column stays beside it, so every number
+   keeps its label in view. The sticky offset needs a fixed rank width. */
 .conference-bids-table tr > :first-child {
   box-sizing: border-box;
   width: var(--rank-w);
@@ -3802,9 +3836,9 @@ main:has(.bb) {
   font-weight: 600;
 }
 
-/* A header is a button, so the keyboard reaches it. It sits on the gradient,
-   so it takes the header's white text. Its .sort-indicator span shows the
-   shared sort icon (see "Sort indicators"). */
+/* A header is a button, so the keyboard reaches it. The button is on the
+   gradient, so it uses the header's white text. Its .sort-indicator
+   `<span>` shows the shared sort icon (see "Sort indicators"). */
 .conference-bids-sort {
   background: none;
   border: none;

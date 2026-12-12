@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- data-theme="light": the site ships one light theme. An embedded report (bethany.html)
-     carries its own dark theme keyed on :root:not([data-theme="light"]). -->
+     has its own dark theme keyed on :root:not([data-theme="light"]). -->
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
@@ -15,13 +15,16 @@
       name="description"
       content="Compare the real NCAA Power Index at-large field and seeds with alternate quality win bonus settings and a top-8 re-seed for 2025 and 2026."
     />
-    <!-- Abbreviations every reader of the site knows; the prose style checker
+    <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
-    <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT" />
+    <meta
+      name="ste-allow"
+      content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
+    />
 
-    <!-- Per-page runtime config + early data fetch. Inlined by build.js so the
-         client doesn't round-trip to config/pages.json on every navigation, and
-         the data download starts here (during head parse) instead of waiting for
+    <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
+         client does not fetch config/pages.json on every navigation. The data
+         download starts here, during head parse, instead of after
          DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
     <script>
       window.__PAGE_CONFIG__ = {};
@@ -60,7 +63,7 @@
     <meta name="googlebot" content="noai, noimageai" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <!-- IBM Plex Sans and Mono, the site's type (styles.css --font-sans). -->
+    <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -69,7 +72,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
 
-    <!-- Command Palette (CMD+K) - Feature flagged via ?cmdK=true URL parameter -->
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <link rel="stylesheet" href="css/command-palette.css" />
 
     <!-- GoatCounter Analytics -->
@@ -71468,13 +71471,15 @@ ${p2SeedTable(rs)}`;
     <!-- Premium Buy Button (Feature Flagged) -->
     <div class="premium-cta-banner">
       <div class="premium-cta-content">
-        <h3>Want personalized insights for your team?</h3>
+        <h3>Single Team Report</h3>
         <p>
           <!-- ste-keep: word-choice leverage = Fixed name -->
-          Get a weekly report with NCAA Tournament chances, the Leverage of each
-          game, and more
+          A weekly PDF report on your team gives its NCAA Tournament chance and
+          the Leverage of each game.
         </p>
-        <a href="premium.html" class="cta-button">Get Premium Access →</a>
+        <a href="premium.html" class="cta-button btn--arrow"
+          >Get Premium Access</a
+        >
       </div>
     </div>
 
@@ -71497,7 +71502,7 @@ ${p2SeedTable(rs)}`;
     <script src="js/data-loader.js"></script>
     <script src="js/main.js"></script>
 
-    <!-- Command Palette (CMD+K) - Feature flagged via ?cmdK=true URL parameter -->
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <script src="js/team-summary.js"></script>
     <script src="js/command-palette.js"></script>
   </body>

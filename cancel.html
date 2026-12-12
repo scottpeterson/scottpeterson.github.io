@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- data-theme="light": the site ships one light theme. An embedded report (bethany.html)
-     carries its own dark theme keyed on :root:not([data-theme="light"]). -->
+     has its own dark theme keyed on :root:not([data-theme="light"]). -->
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
@@ -15,13 +15,16 @@
       name="description"
       content="Your payment was canceled. You were not charged."
     />
-    <!-- Abbreviations every reader of the site knows; the prose style checker
+    <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
-    <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT" />
+    <meta
+      name="ste-allow"
+      content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
+    />
 
-    <!-- Per-page runtime config + early data fetch. Inlined by build.js so the
-         client doesn't round-trip to config/pages.json on every navigation, and
-         the data download starts here (during head parse) instead of waiting for
+    <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
+         client does not fetch config/pages.json on every navigation. The data
+         download starts here, during head parse, instead of after
          DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
     <script>
       window.__PAGE_CONFIG__ = {};
@@ -60,7 +63,7 @@
     <meta name="googlebot" content="noai, noimageai" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <!-- IBM Plex Sans and Mono, the site's type (styles.css --font-sans). -->
+    <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -69,7 +72,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
 
-    <!-- Command Palette (CMD+K) - Feature flagged via ?cmdK=true URL parameter -->
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <link rel="stylesheet" href="css/command-palette.css" />
 
     <!-- GoatCounter Analytics -->
@@ -184,7 +187,7 @@
     <script src="js/data-loader.js"></script>
     <script src="js/main.js"></script>
 
-    <!-- Command Palette (CMD+K) - Feature flagged via ?cmdK=true URL parameter -->
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <script src="js/team-summary.js"></script>
     <script src="js/command-palette.js"></script>
   </body>

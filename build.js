@@ -523,7 +523,7 @@ ${dropdownItems}
       .map(
         r => `        <a href="${r.slug}.html" class="report-card">
           <h3>${this.escapeHtml(r.title)}</h3>
-          <span class="report-card-arrow">→</span>
+          <span class="report-card-arrow" aria-hidden="true"></span>
         </a>`
       )
       .join('\n');
@@ -546,7 +546,7 @@ ${dropdownItems}
     <title>Reports - The D3 Stat Lab</title>
     <meta name="description" content="Standalone reports on Division III women's basketball from The D3 Stat Lab." />
     <!-- Abbreviations every reader of the site knows, as in templates/base.html. -->
-    <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT" />
+    <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI" />
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -569,7 +569,6 @@ ${dropdownItems}
     <main>
       <header>
         <h1>Reports</h1>
-        <p>Interactive reports and visualizations for D3 Women's Basketball</p>
       </header>
 
       <div class="reports-grid">
@@ -664,6 +663,7 @@ ${cards}
       HERO: data.hero || '',
       HEAD_PRELOAD: data.headPreload || '',
       BODY_CLASS: data.bodyClass || '',
+      STE_DIRECTIVES: data.steDirectives || '',
     };
 
     for (const [key, value] of Object.entries(textMappings)) {
@@ -787,7 +787,7 @@ ${cards}
         .map(
           ([column, description]) =>
             `          <div class="legend-item">
-            <span class="legend-column">${this.escapeHtml(column)}</span>
+            <strong class="legend-column">${this.escapeHtml(column)}</strong>
             <span class="legend-description">${this.escapeHtml(description)}</span>
           </div>`
         )
@@ -911,8 +911,7 @@ ${cards}
 
     // Build sample section
     let sampleHtml = '';
-    // eslint-disable-next-line quotes
-    const defaultSampleHeading = "See Exactly What You'll Get";
+    const defaultSampleHeading = 'Sample report';
     if (product.samplePdf) {
       sampleHtml = `
       <section class="premium-sample">
@@ -1036,7 +1035,7 @@ ${cards}
                 placeholder="your@email.com"
                 class="form-input product-email"
               />
-              <span class="form-hint">We'll send your report to this email (check spam if needed). You'll select your team during checkout.</span>
+              <span class="form-hint">We send your report to this email. If it does not arrive, check your spam folder. You select your team during checkout.</span>
             </div>
 
             <div class="form-group form-checkbox-group">
@@ -1129,8 +1128,8 @@ ${pricingFeaturesHtml}
       .join('\n');
   }
 
-  // Render the collapsible "secondary" area. It holds inactive or upcoming
-  // products plus the shared audience ("Perfect For") section, all under ONE
+  // Render the collapsible "secondary" area. It contains inactive or upcoming
+  // products plus the shared audience ("Readers") section, all under ONE
   // large caret in a native <details> that defaults closed. An out-of-season
   // product, and the appeal copy after it, then can't fill a full screen above
   // the FAQ. The lead inactive product's header is the <summary>, so the
@@ -1233,7 +1232,7 @@ ${pricingFeaturesHtml}
         ${originalPrice}<span class="home-premium__price-now">${this.escapeHtml(product.price)}</span>
         <span class="home-premium__price-period">${this.escapeHtml(product.pricePeriod)}</span>
       </div>
-      <a href="${href}" class="btn btn--primary btn--lg">${this.escapeHtml(buttonText)} &rarr;</a>
+      <a href="${href}" class="btn btn--primary btn--lg btn--arrow">${this.escapeHtml(buttonText)}</a>
     </div>
   </div>`;
     });
@@ -1281,7 +1280,7 @@ ${cards.join('\n')}
           pageConfig.products.length > 0
         ) {
           // Multi-product mode: active products render expanded at the top.
-          // Inactive or upcoming products, plus the shared "Perfect For" appeal,
+          // Inactive or upcoming products, plus the shared "Readers" appeal,
           // go into one large-caret collapse below. So an out-of-season product
           // doesn't bury the FAQ. Order keeps config order within each group.
           const activeProducts = pageConfig.products.filter(p => p.active);
@@ -1438,9 +1437,9 @@ ${cards.join('\n')}
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above
         // <main>) instead of the generic header.
         showDefaultHeader: pageKey !== 'index',
-        // The home page gets body.home for the transparent-over-hero nav
-        // treatment. Other pages get an empty class (the default solid sticky
-        // nav).
+        // The home page body has the class home, for the transparent-over-hero
+        // nav. Other pages have no body class and use the default solid sticky
+        // nav.
         bodyClass: pageKey === 'index' ? 'home' : '',
         hero:
           pageKey === 'index'
@@ -1460,6 +1459,11 @@ ${cards.join('\n')}
         commandPaletteEnabled: commandPaletteEnabled,
         navItems: navItems,
         headPreload: headPreload,
+        // Keep entries for the prose style checker (check_page.py), from the
+        // page's steKeep list in config/pages.json.
+        steDirectives: (pageConfig.steKeep || [])
+          .map(entry => `<!-- ste-keep: ${entry} -->`)
+          .join('\n    '),
       });
 
       // Determine output filename

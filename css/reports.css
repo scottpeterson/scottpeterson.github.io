@@ -56,6 +56,10 @@
   transition: transform 0.2s ease;
 }
 
+.report-card-arrow::before {
+  content: '\2192' / '';
+}
+
 .report-card:hover .report-card-arrow {
   transform: translateX(4px);
 }
@@ -119,9 +123,9 @@
    report's scoped styles can take effect without conflicts.
    ========================================================================== */
 
-/* styles.css gives h1 and h2 the site navy (--navy-900). A report that leaves
-   its headings to inherit the body color (the normal case for a themed report)
-   would otherwise show navy headings on its own dark background. Inherit from
+/* styles.css gives h1 and h2 the site navy (`--navy-900`). A themed report
+   usually lets its headings inherit the body color. Without this rule, it
+   would show navy headings on its own dark background. Inherit from
    the report container instead. A report that sets its own heading color still
    wins: its scoped rule has the same specificity and loads after this file. */
 [class^='report-'] h1,
@@ -129,11 +133,13 @@
   color: inherit;
 }
 
-/* styles.css styles bare header and footer elements as site chrome (rounded
-   white card with a gradient stroke; navy footer bar with a top stroke). A
-   report's own <header> or <footer> (a title band, card headers, a source note)
-   would pick up that chrome on top of its own styles: an extra margin, border,
-   shadow, and padding on the header, and a dark bar behind the footer text.
+/* styles.css styles bare header and footer elements as site chrome. The header
+   is a rounded white card with a gradient stroke. The footer is a navy bar with
+   a top stroke. A report's own <header> or <footer> (a title band, card
+   headers, a source note) would get that chrome on top of its own styles. The
+   header would gain margin, border, shadow, and padding. The footer text would
+   get a dark bar behind it.
+
    Strip the chrome inside report containers. The report's scoped rules have
    the same specificity and load after this file, so whatever a report sets
    for its header or footer still wins. */
@@ -183,8 +189,9 @@
   color: inherit;
 }
 
-/* Reset .stats-table styles from site - reports define their own table styling
-   Using !important because site styles have high specificity and load first */
+/* Reset the site's .stats-table styles. Reports define their own table styles.
+   The site styles have high specificity and load first, so these rules use
+   `!important`. */
 [class^='report-'] .stats-table {
   border-collapse: collapse !important;
   border-spacing: 0 !important;

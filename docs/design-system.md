@@ -131,7 +131,7 @@ These tokens live in `styles.css` `:root`. They alias the values already in use,
 
 ### Buttons: about 7 systems merged into 1, done
 
-The `BUTTON SYSTEM` block in `styles.css` holds the button rules. Renaming the legacy classes
+The `BUTTON SYSTEM` block in `styles.css` contains the button rules. Renaming the legacy classes
 would break JS selectors in `premium.js`, `distances.js`, and `ryan.js`, and in the HTML. So the
 classes are **grouped into shared rules** instead.
 
@@ -152,6 +152,7 @@ For any NEW button, use `.btn` plus a variant. Do not add a custom button class.
 | `.btn--ghost`              | `.btn--ghost`                                                         | transparent with a white border (on dark)            |
 | `.btn--success`            | `.sample-button`                                                      | green, which has a meaning, so it stays distinct     |
 | `.btn--lg` / `.btn--block` | size and full-width one-offs                                          | modifiers instead of new classes                     |
+| `.btn--arrow`              | a typed `→` after the label                                           | CSS draws the arrow, and screen readers skip it      |
 
 Buttons have one padding scale and one hover: `translateY(-2px)` plus a deeper `--shadow-action`.
 The hover gradient that reversed direction is gone.
@@ -188,7 +189,7 @@ are context variants of one base. New markup should use `.eyebrow`.
 ## 3. Foundations: list of inconsistencies
 
 > The line numbers from the original audit moved during the refactor, so this list omits
-> them. A check mark (✅) marks a resolved item. To find current uses, grep for the token or
+> them. A check mark (✅) means the item is resolved. To find current uses, grep for the token or
 > literal.
 
 **Gradients (copied literals replaced by tokens):** ✅ done

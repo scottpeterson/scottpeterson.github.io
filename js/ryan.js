@@ -133,8 +133,8 @@
         .slice()
         .sort((a, b) => a.quadrant_seed - b.quadrant_seed);
 
-      // Split the rows into two tables. The left table gets the
-      // extra row if the count is odd.
+      // Split the rows into two tables. If the count is odd, the left table
+      // has the extra row.
       const mid = Math.ceil(sorted.length / 2);
       const leftRows = sorted.slice(0, mid);
       const rightRows = sorted.slice(mid);

@@ -38,8 +38,8 @@ module.exports = [
         {
           argsIgnorePattern: '^_',
           varsIgnorePattern: '^_',
-          // ESLint 9 changed the default to 'all'; 'none' keeps the v8 behavior
-          // of not flagging unused catch-clause bindings.
+          // ESLint 9 changed the default to 'all'. The value 'none' keeps the v8
+          // behavior of not flagging unused catch-clause bindings.
           caughtErrors: 'none',
         },
       ],
@@ -53,7 +53,7 @@ module.exports = [
       quotes: ['error', 'single'],
       semi: ['error', 'always'],
       'no-inner-declarations': 'off', // Allow function declarations inside blocks
-      'no-undef': 'off', // Turn off for now due to global functions
+      'no-undef': 'off', // Disabled because the scripts share global functions
     },
   },
 ];

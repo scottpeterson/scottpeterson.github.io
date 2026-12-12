@@ -14,7 +14,7 @@
   "publishing_tracker": {
     "title": "Publishing Tracker",
     "heading": "Publishing Tracker",
-    "description": "D3 WBB schedule and roster publishing progress for 2026-27.",
+    "description": "D3 WBB teams publish their 2026-27 schedules and rosters at different times.",
     "sectionTitle": "Team Publishing Status",
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
@@ -28,14 +28,14 @@
       "Roster Published?": "Roster Published?"
     },
     "legend": {
-      "Schedule Published?": "Schedule Published? shows whether the team has published its 2026-27 schedule.",
-      "Roster Published?": "Roster Published? shows whether the team has published its 2026-27 roster."
+      "Schedule Published?": "Schedule Published? shows whether the team published its 2026-27 schedule.",
+      "Roster Published?": "Roster Published? shows whether the team published its 2026-27 roster."
     }
   },
   "preseason_rankings": {
     "title": "26-27 Preseason Rankings",
     "heading": "26-27 Preseason Rankings",
-    "description": "D3 WBB preseason rankings: way too early, for the 2026-27 season.",
+    "description": "These are way-too-early D3 WBB preseason rankings for the 2026-27 season.",
     "sectionTitle": "Preseason Team Rankings",
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
@@ -81,7 +81,7 @@
   "returners": {
     "title": "Returning and Non-Returning",
     "heading": "Returning and Non-Returning",
-    "description": "D3 WBB Returning Minutes for teams with published rosters: underclassmen minutes lost, minutes incoming from D3 transfers, minutes back from fifth-years, and more.",
+    "description": "Returning minutes for each D3 WBB team with a published roster. The table also shows minutes lost to underclassmen who left, minutes added by D3 transfers, and minutes back from fifth-year players.",
     "sectionTitle": "Returning and Non-Returning",
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
@@ -107,7 +107,7 @@
       "5th Year Last Names": "5th Year Last Names"
     },
     "legend": {
-      "Pub?": "Pub? shows whether the team has published its 2026-27 roster.",
+      "Pub?": "Pub? shows whether the team published its 2026-27 roster.",
       "Surp Gone": "Surp Gone is the minutes lost to players who left with eligibility remaining.",
       "Exp Gone": "Exp Gone is the minutes lost to players who were expected to leave, such as graduating seniors.",
       "Transfers In": "Transfers In is the minutes that incoming D3 transfers played last season.",
@@ -118,7 +118,7 @@
   "npi": {
     "title": "NPI",
     "heading": "NPI",
-    "description": "D3 WBB NCAA Power Index (NPI): daily values, rankings, and analysis.",
+    "description": "The D3 Stat Lab updates the NCAA Power Index (NPI) for each D3 WBB team every day.",
     "sectionTitle": "NPI",
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
@@ -163,11 +163,11 @@
     },
     "legend": {
       "NPI Value": "NPI Value is the team's current NPI.",
-      "Value Old": "Value Old is the team's NPI at the previous update.",
+      "Value Old": "Value Old is the team's NPI at the previous update of this page.",
       "Value Diff": "Value Diff is NPI Value minus Value Old.",
       "NPI Rank": "NPI Rank is the team's rank by NPI.",
-      "Rank Old": "Rank Old is the team's NPI rank at the previous update.",
-      "Rank Diff": "Rank Diff is the number of places the team moved since the previous update. A positive number means it moved up.",
+      "Rank Old": "Rank Old is the team's NPI rank at the previous update of this page.",
+      "Rank Diff": "Rank Diff is the number of places the team moved since the previous update of this page. A positive number means it moved up.",
       "Bid Type": "Bid Type is AQ for a projected automatic bid. Otherwise it is AL with the team's place in the at-large order, for example AL-05.",
       "Qual Games": "Qual Games is the number of games the NPI counts.",
       "Qual Wins": "Qual Wins is the number of wins the NPI counts.",
@@ -182,7 +182,7 @@
   "season_simulations": {
     "title": "Season Simulations",
     "heading": "Season Simulations",
-    "description": "D3 WBB season simulations: Efficiency-Rating-based projections of NCAA qualification rates.",
+    "description": "The simulations use efficiency ratings to project how often each D3 WBB team makes the NCAA Tournament.",
     "sectionTitle": "Season Simulations",
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
@@ -234,7 +234,7 @@
       "Tourn%": "Tourn% is the share of simulations in which the team makes the NCAA Tournament.",
       "AQ%": "AQ% is the share of simulations in which the team wins its conference's automatic bid.",
       "At-Large%": "At-Large% is the share of simulations in which the team gets an at-large bid.",
-      "ALWYNI": "ALWYNI (At Large When You Need It): of the simulations where a team doesn't get the automatic bid, the share where it gets an at-large bid",
+      "ALWYNI": "ALWYNI (At Large When You Need It) is the share of simulations without the automatic bid in which the team gets an at-large bid.",
       "F-AL%": "F-AL% is the share of at-large bids in the simulations where the team loses in its conference tournament final.",
       "SF-AL%": "SF-AL% is the share of at-large bids in the simulations where the team loses in its conference tournament semifinal.",
       "QF-AL%": "QF-AL% is the share of at-large bids in the simulations where the team loses in its conference tournament quarterfinal.",
@@ -250,7 +250,11 @@
   "current_season_rankings": {
     "title": "Current Season Rankings",
     "heading": "Current Season Rankings",
-    "description": "D3 WBB team rankings based on this season's results.",
+    "steKeep": [
+      "signposted-conclusion Overall = Fixed name",
+      "undefined-abbreviation OF = Fixed name"
+    ],
+    "description": "STAT ranks D3 WBB teams by this season's results.",
     "sectionTitle": "Current Season Rankings",
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
@@ -284,16 +288,16 @@
       "Value of Results": "Value of Results is the sum of the team's game values so far. Each game's value comes from the opponent's preseason rank.",
       "TOP 50 W": "TOP 50 W is the number of wins over teams ranked in the preseason top 50.",
       "OUT OF TOP 30 L": "OUT OF TOP 30 L is the number of losses to teams ranked outside the preseason top 30.",
-      "Overall Wins Massey": "Overall Wins Massey is the average preseason rank of the teams this team has beaten. A team with no wins gets 450.",
+      "Overall Wins Massey": "Overall Wins Massey is the average preseason rank of the teams this team beat. A team with no wins gets 450.",
       "Eff": "Eff is the team's adjusted efficiency margin (adjEM): how many points per 100 possessions it is better than an average D3 team.",
-      "STAT": "STAT combines five stats into one score. Each stat is compared with the D3 average and weighted: Eff counts 16, OUT OF TOP 30 L counts 10 against the team, Value of Results counts 5.5, TOP 50 W counts 5, and Overall Wins Massey counts 2 against the team.",
+      "STAT": "STAT compares five stats with the D3 average and combines them into one score with weights. Eff counts 16, Value of Results counts 5.5, and TOP 50 W counts 5. OUT OF TOP 30 L counts 10 against the team, and Overall Wins Massey counts 2 against the team.",
       "STDEV": "STDEV is how many standard deviations the team's STAT is above the D3 average. A negative number means below average."
     }
   },
   "composite_rankings": {
     "title": "Composite Rankings",
     "heading": "Composite Rankings",
-    "description": "D3 WBB team rankings from the median of NPI, Massey, Efficiency, and current-season results.",
+    "description": "OVR_RANK orders D3 WBB teams by the median of their Massey, Eff, NPI, Curr Season Results, Strength of Record, and Wins Above Bubble ranks.",
     "sectionTitle": "Composite Rankings",
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
@@ -337,7 +341,7 @@
       "Strength of Record": "Strength of Record is the team's rank by SOR, which measures how hard its record is to match against its schedule.",
       "Wins Above Bubble": "Wins Above Bubble is the team's rank by WAB: its wins minus the wins a bubble team would expect against its schedule.",
       "Preseason Rank": "Preseason Rank is the team's rank before the season started.",
-      "MEDIAN": "MEDIAN is the median of the team's Massey, Eff, NPI, Curr Season Results, Strength of Record, and Wins Above Bubble ranks. It leaves out Preseason Rank.",
+      "MEDIAN": "MEDIAN is the median of the team's Massey, Eff, NPI, Curr Season Results, Strength of Record, and Wins Above Bubble ranks. Preseason Rank does not count toward MEDIAN.",
       "OVR_RANK": "OVR_RANK orders teams by MEDIAN, lowest first.",
       "Stdev": "Stdev is the standard deviation of the team's Massey, Eff, NPI, and Curr Season Results ranks. A high Stdev means those rankings disagree about the team."
     }
@@ -345,7 +349,7 @@
   "conference_rankings": {
     "title": "Conference Rankings",
     "heading": "Conference Rankings",
-    "description": "D3 WBB conference rankings based on non-conference results.",
+    "description": "STAT ranks D3 WBB conferences by their teams' non-conference results.",
     "sectionTitle": "Conference Rankings",
     "hasSearch": true,
     "searchPlaceholder": "Search for conference...",
@@ -376,14 +380,14 @@
       "Win": "Win is the number of non-conference games the conference's teams have won.",
       "Loss": "Loss is the number of non-conference games the conference's teams have lost.",
       "Win%": "Win% is the conference's winning percentage in non-conference games.",
-      "Wins": "Wins is the average Massey rank of the non-conference opponents the conference's teams have beaten.",
+      "Wins": "Wins is the average Massey rank of the non-conference opponents the conference's teams beat.",
       "STAT": "STAT combines two non-conference results into one score: the conference's Win% and Wins, the average Massey rank of the opponents its teams beat."
     }
   },
   "distances": {
     "title": "Distances",
     "heading": "School Distance Calculator",
-    "description": "Driving distance between any two D3 basketball schools.",
+    "description": "Pick two D3 basketball schools to see the driving distance between them.",
     "sectionTitle": "Distance Calculator",
     "hasSearch": false,
     "dataSource": null,
@@ -402,7 +406,7 @@
   "reference": {
     "title": "Reference",
     "heading": "Reference",
-    "description": "Reference notes on Division III women's basketball and how The D3 Stat Lab's numbers work.",
+    "description": "Notes on provisional members and on how The D3 Stat Lab calculates the NPI.",
     "hasSearch": false,
     "dataSource": null,
     "isReferencePage": true
@@ -415,12 +419,12 @@
     "showInNav": true,
     "isPremiumPage": true,
     "multiProductHeading": "Premium Reports",
-    "multiProductDescription": "Weekly team reports by email. School Report Cards grades all 411 programs.",
+    "multiProductDescription": "The Single Team Report arrives by email every week. School Report Cards grades all 411 programs.",
     "products": [
       {
         "id": "offseason-report",
         "name": "Offseason Outlook Report",
-        "tagline": "Know exactly where your team stands heading into next season. Returning Scoring, conference outlook, regional rankings, and roster analysis, all in one report.",
+        "tagline": "The report shows where your team stands heading into next season. It covers Returning Scoring, conference outlook, regional rankings, and roster analysis.",
         "active": false,
         "salesEnabled": false,
         "emailSignup": true,
@@ -429,7 +433,7 @@
         "signupClosedMessage": "Sign-up opens after the 2026-27 season ends.",
         "badgeText": "Free: Returns After the Season",
         "samplePdf": "data/FDU_Florham_OffseasonOutlook_2026.pdf",
-        "sampleHeading": "See Exactly What You'll Get",
+        "sampleHeading": "Sample report",
         "sampleDescription": "The 12-page offseason report covers Returning Scoring, graduation vulnerability, conference and regional outlook, coaching changes, top returners, and full roster analysis.",
         "sampleButtonText": "View Full Sample Report (12 pages)",
         "price": "Free",
@@ -438,9 +442,9 @@
         "pricingHeading": "Offseason Access",
         "pricingClarification": "Enter your email and your team. The report arrives by email at no charge.",
         "pricingFeatures": [
-          "12-page offseason outlook for your team",
-          "Delivered by email within 24 hours",
-          "One report per offseason"
+          "The offseason outlook for your team runs 12 pages.",
+          "The report arrives by email within 24 hours.",
+          "You get one report per offseason."
         ],
         "urgencyNote": null,
         "buttonText": "Send Me the Offseason Report",
@@ -448,22 +452,22 @@
           {
             "icon": "chart",
             "title": "Season Summary & Returning Scoring",
-            "description": "Your team's record, NPI, NCAA Tournament result, returning scoring percentage, and scoring distribution by class with a conference-wide heat map"
+            "description": "The report gives your team's record, NPI, NCAA Tournament result, and returning scoring percentage. A conference-wide heat map shows scoring by class."
           },
           {
             "icon": "alert",
             "title": "Graduation Vulnerability & Coaching Changes",
-            "description": "Which conference teams lose the most from their top 5 scorers, key departures by name, and head coaching changes in your conference and region"
+            "description": "The report lists the conference teams that lose the most from their top 5 scorers. It also lists their key departures and the head coaching changes in your conference and region."
           },
           {
             "icon": "trophy",
             "title": "Conference & Regional Outlook",
-            "description": "Full conference standings with returning %, NCAA Tournament drought history, Region Top 25 projected preseason rankings, and returning All-Americans"
+            "description": "Conference standings include each team's returning percentage and NCAA Tournament drought history. The section also lists the projected preseason Region Top 25 and returning All-Americans."
           },
           {
             "icon": "clipboard",
             "title": "Roster Outlook & Top Returners",
-            "description": "Your full roster split into potential returners and graduates with per-30 stats, Impact scores, and minutes share, plus the top returning players across your conference"
+            "description": "Your roster is split into potential returners and graduates, with per-30 stats, Impact scores, and minutes share. The section also lists the top returning players in your conference."
           }
         ]
       },
@@ -476,17 +480,17 @@
         "badgeText": "Available Now",
         "salesEnabled": true,
         "samplePdf": "data/Clark_2026-11-30_sample.pdf",
-        "sampleHeading": "See Exactly What You'll Get",
-        "sampleDescription": "The report covers tournament chances, player impact rankings, and exactly why each upcoming game matters. This preseason sample runs 12 pages. In-season reports run more than 20 pages.",
+        "sampleHeading": "Sample report",
+        "sampleDescription": "The report covers tournament chances, player impact rankings, and why each upcoming game matters. This preseason sample runs 12 pages. In-season reports run more than 20 pages.",
         "sampleButtonText": "View Preseason Sample Report",
         "price": "$39",
         "priceOriginal": null,
         "pricePeriod": "one-time payment",
         "pricingHeading": "Premium Access",
-        "pricingClarification": "One-time purchase for the 2026-27 season. Not a subscription, no recurring charges.",
+        "pricingClarification": "You pay once for the 2026-27 season. There is no subscription.",
         "pricingFeatures": [
-          "Weekly PDF report delivered every Monday",
-          "Full coverage from November through March"
+          "Each in-season report runs more than 20 pages.",
+          "Reports run from November through March."
         ],
         "urgencyNote": "Your first report arrives the Monday after you purchase. Reports continue every Monday through March.",
         "buttonText": "Get Premium Access",
@@ -494,23 +498,23 @@
         "features": [
           {
             "icon": "chart",
-            "title": "Complete Team Analytics",
-            "description": "NPI, efficiency margins, tempo, height rankings, Returning Scoring, roster breakdown, radar charts, and composite rankings across multiple rating systems"
+            "title": "Team Analytics",
+            "description": "The report shows your team's NPI, efficiency margins, tempo, height rankings, Returning Scoring, and roster breakdown. It also has radar charts and composite rankings from several rating systems."
           },
           {
             "icon": "target",
             "title": "Tournament Projections",
-            "description": "NCAA Tournament chances from 10,000+ simulations, auto-bid vs. at-large percentages, Top-4/8/16 probabilities, at-large bid scenarios, and conference tournament outlook"
+            "description": "NCAA Tournament chances come from 10,000 or more simulations. The section also shows automatic bid and at-large percentages, Top-4/8/16 chances, at-large bid scenarios, and the conference tournament outlook."
           },
           {
             "icon": "trending",
             "title": "Weekly Game Previews",
-            "description": "Upcoming matchups with win probabilities, each game's Leverage, opponent key players, past week results, and NPI change attribution"
+            "description": "The previews give your win probability, the Leverage of each upcoming game, and the opponent's key players. They also cover last week's results and what changed your NPI."
           },
           {
             "icon": "users",
             "title": "Player Impact Analysis",
-            "description": "Full roster with Pts/30, Reb/30, Ast/30, impact scores, plus/minus stats, playing time percentages, and week-over-week performance tracking"
+            "description": "For each player, the report lists Pts/30, Reb/30, Ast/30, impact score, plus/minus, and share of playing time. It also tracks each player from week to week."
           }
         ]
       },
@@ -525,8 +529,8 @@
         "homeEyebrow": "Recruiting website",
         "homeTagline": "School Report Cards grades all 411 programs on nine criteria and ranks them by the priorities you set.",
         "homeFeatures": [
-          "Nine grades for each program, from A+ to F",
-          "Filters, school profiles, and side-by-side comparisons"
+          "Each grade runs from A+ to F.",
+          "You can filter the list, open school profiles, and compare schools side by side."
         ],
         "homeButtonText": "Get School Report Cards",
         "sampleHeading": "Using the site",
@@ -537,7 +541,7 @@
         "pricingHeading": "Access",
         "pricingClarification": "You pay once. Your access ends 365 days after the purchase date and does not renew.",
         "pricingFeatures": [
-          "Every grade, filter, profile, and comparison for all 411 programs",
+          "You get the grades, filters, profiles, and comparisons for all 411 programs.",
           "You sign in with the email you use at checkout. There is no password.",
           "You can save your top 20 as a PDF."
         ],
@@ -616,6 +620,7 @@
   },
   "odac": {
     "title": "ODAC",
+    "steKeep": ["undefined-abbreviation ODAC = Audience abbreviation"],
     "heading": "ODAC scheduling and NPI",
     "description": "",
     "sectionTitle": "ODAC scheduling and NPI",

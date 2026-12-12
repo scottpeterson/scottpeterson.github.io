@@ -31,8 +31,8 @@
     // build-generated markup with no active state from the server. The function
     // setActiveNavLink in navigation.js matches only root pages by filename.
     // The dropdown's report links are absolute /reports/* paths. So on the
-    // reports index or any wrapped report page, this code marks the Reports
-    // trigger and the matching dropdown entry active, client-side.
+    // reports index or any wrapped report page, this code adds the active class
+    // to the Reports trigger and the matching dropdown entry.
     const currentPath = window.location.pathname;
     if (currentPath.startsWith('/reports/') || currentPath === '/reports') {
       trigger.classList.add('active');

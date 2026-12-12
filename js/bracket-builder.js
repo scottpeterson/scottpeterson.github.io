@@ -16,7 +16,7 @@
   // Quadrants in bracket order. The semifinals pair the two left quadrants
   // and the two right quadrants.
   const QUADRANTS = ['Top left', 'Bottom left', 'Top right', 'Bottom right'];
-  // Tint per quadrant. Matches .bb-quadrant--N in styles.css
+  // Tint per quadrant. Matches `.bb-quadrant--N` in styles.css.
   const QUADRANT_COLORS = [
     '--blue-500',
     '--orange-500',
@@ -24,9 +24,9 @@
     '--warning',
   ];
 
-  // Each quadrant has four pods. Each pod holds two first-round games,
-  // listed as the seed lines the committee pattern expects. Pods A and B are
-  // on one side of the quadrant. Pods C and D are on the other side.
+  // A pod has two first-round games, listed as the seed lines the committee
+  // pattern expects. Pods A and B are on one side of the quadrant. Pods C and
+  // D are on the other side.
   const PODS = [
     {
       name: 'A',

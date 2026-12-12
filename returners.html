@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- data-theme="light": the site ships one light theme. An embedded report (bethany.html)
-     carries its own dark theme keyed on :root:not([data-theme="light"]). -->
+     has its own dark theme keyed on :root:not([data-theme="light"]). -->
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
@@ -13,15 +13,18 @@
     <title>Basketball Statistics - Returning and Non-Returning</title>
     <meta
       name="description"
-      content="D3 WBB Returning Minutes for teams with published rosters: underclassmen minutes lost, minutes incoming from D3 transfers, minutes back from fifth-years, and more."
+      content="Returning minutes for each D3 WBB team with a published roster. The table also shows minutes lost to underclassmen who left, minutes added by D3 transfers, and minutes back from fifth-year players."
     />
-    <!-- Abbreviations every reader of the site knows; the prose style checker
+    <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
-    <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT" />
+    <meta
+      name="ste-allow"
+      content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
+    />
 
-    <!-- Per-page runtime config + early data fetch. Inlined by build.js so the
-         client doesn't round-trip to config/pages.json on every navigation, and
-         the data download starts here (during head parse) instead of waiting for
+    <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
+         client does not fetch config/pages.json on every navigation. The data
+         download starts here, during head parse, instead of after
          DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
     <script>
       window.__PAGE_CONFIG__ = {
@@ -72,7 +75,7 @@
     <meta name="googlebot" content="noai, noimageai" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <!-- IBM Plex Sans and Mono, the site's type (styles.css --font-sans). -->
+    <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -81,7 +84,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
 
-    <!-- Command Palette (CMD+K) - Feature flagged via ?cmdK=true URL parameter -->
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <link rel="stylesheet" href="css/command-palette.css" />
 
     <!-- GoatCounter Analytics -->
@@ -164,9 +167,9 @@
       <header>
         <h1>Returning and Non-Returning</h1>
         <p>
-          D3 WBB Returning Minutes for teams with published rosters:
-          underclassmen minutes lost, minutes incoming from D3 transfers,
-          minutes back from fifth-years, and more.
+          Returning minutes for each D3 WBB team with a published roster. The
+          table also shows minutes lost to underclassmen who left, minutes added
+          by D3 transfers, and minutes back from fifth-year players.
         </p>
 
         <p class="last-updated">
@@ -182,21 +185,27 @@
             <input
               type="text"
               id="teamSearch"
+              aria-label="Search teams"
               placeholder="Search for team..."
               class="search-input"
             />
           </div>
           <div class="filter-container">
-            <select id="conferenceFilter" class="filter-select">
+            <select
+              id="conferenceFilter"
+              class="filter-select"
+              aria-label="Filter by conference"
+            >
               <option value="">All Conferences</option>
             </select>
           </div>
         </div>
 
         <div class="table-container">
-          <!-- is-loading hides the table until JS populates it (data is loaded/decoded
-         client-side), so the first visible paint already has content-sized columns
-         and there's no narrow→wide blip. TableController.revealTable() fades it in. -->
+          <!-- is-loading hides the table until JS populates it. The data loads and
+         decodes client-side. The first visible paint then has content-sized
+         columns, with no blip from narrow to wide. TableController.revealTable()
+         fades the table in. -->
           <table class="stats-table is-loading" id="statsTable">
             <thead>
               <tr>
@@ -222,42 +231,41 @@
           <h2>Column Legend</h2>
           <div class="legend-grid">
             <div class="legend-item">
-              <span class="legend-column">Pub?</span>
+              <strong class="legend-column">Pub?</strong>
               <span class="legend-description"
-                >Pub? shows whether the team has published its 2026-27
-                roster.</span
+                >Pub? shows whether the team published its 2026-27 roster.</span
               >
             </div>
             <div class="legend-item">
-              <span class="legend-column">Surp Gone</span>
+              <strong class="legend-column">Surp Gone</strong>
               <span class="legend-description"
                 >Surp Gone is the minutes lost to players who left with
                 eligibility remaining.</span
               >
             </div>
             <div class="legend-item">
-              <span class="legend-column">Exp Gone</span>
+              <strong class="legend-column">Exp Gone</strong>
               <span class="legend-description"
                 >Exp Gone is the minutes lost to players who were expected to
                 leave, such as graduating seniors.</span
               >
             </div>
             <div class="legend-item">
-              <span class="legend-column">Transfers In</span>
+              <strong class="legend-column">Transfers In</strong>
               <span class="legend-description"
                 >Transfers In is the minutes that incoming D3 transfers played
                 last season.</span
               >
             </div>
             <div class="legend-item">
-              <span class="legend-column">5th</span>
+              <strong class="legend-column">5th</strong>
               <span class="legend-description"
                 >5th is the minutes that fifth-year players back for another
                 season played last season.</span
               >
             </div>
             <div class="legend-item">
-              <span class="legend-column">5th Year Last Names</span>
+              <strong class="legend-column">5th Year Last Names</strong>
               <span class="legend-description"
                 >5th Year Last Names lists the last names of the fifth-year
                 players on the roster.</span
@@ -271,13 +279,15 @@
     <!-- Premium Buy Button (Feature Flagged) -->
     <div class="premium-cta-banner">
       <div class="premium-cta-content">
-        <h3>Want personalized insights for your team?</h3>
+        <h3>Single Team Report</h3>
         <p>
           <!-- ste-keep: word-choice leverage = Fixed name -->
-          Get a weekly report with NCAA Tournament chances, the Leverage of each
-          game, and more
+          A weekly PDF report on your team gives its NCAA Tournament chance and
+          the Leverage of each game.
         </p>
-        <a href="premium.html" class="cta-button">Get Premium Access →</a>
+        <a href="premium.html" class="cta-button btn--arrow"
+          >Get Premium Access</a
+        >
       </div>
     </div>
 
@@ -300,7 +310,7 @@
     <script src="js/data-loader.js"></script>
     <script src="js/main.js"></script>
 
-    <!-- Command Palette (CMD+K) - Feature flagged via ?cmdK=true URL parameter -->
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <script src="js/team-summary.js"></script>
     <script src="js/command-palette.js"></script>
   </body>

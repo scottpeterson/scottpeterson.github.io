@@ -304,7 +304,7 @@ class TableController {
     const currentPage =
       path.substring(path.lastIndexOf('/') + 1).replace('.html', '') || 'index';
 
-    // Every column here holds a rank. On the composite page, "Strength of
+    // Each column here is a rank. On the composite page, "Strength of
     // Record" and "Wins Above Bubble" are ranks, and the metric values are
     // elsewhere.
     const rankColumns = [
@@ -334,8 +334,8 @@ class TableController {
       'top8%',
       'top16%',
     ];
-    // Values that can go below zero, with their decimals. STDEV on the
-    // current season page goes below zero. The composite page's Stdev does not.
+    // Values that can go below zero, with their decimals. `STDEV` on the
+    // current season page goes below zero. The composite page's `Stdev` does not.
     const signedColumns = {
       'value diff': 3,
       'rank diff': 0,
@@ -832,10 +832,10 @@ class TableController {
         header.style.userSelect = 'none';
         // Don't override position - let CSS sticky positioning work
 
-        // Add sorting indicator. The span is empty on purpose: styles.css
+        // Add sorting indicator. The `<span>` is empty on purpose: styles.css
         // draws the icon (an SVG mask) from th[data-sort]. With no glyph text,
         // header.textContent stays clean for the column-name lookups below.
-        // aria-sort carries the state for screen readers instead.
+        // aria-sort gives screen readers the state instead.
         const sortIndicator = document.createElement('span');
         sortIndicator.className = 'sort-indicator';
         sortIndicator.setAttribute('aria-hidden', 'true');
@@ -848,9 +848,9 @@ class TableController {
     }
   }
 
-  // Parse bid type value for sorting
-  // Returns a numeric value: AQ (automatic qualifier) = 0, AL-01 = 1, AL-02 = 2, and so on.
-  // Non-bid values get a high number to sort last
+  // Parse bid type value for sorting. AQ (automatic qualifier) returns 0.
+  // AL-01 returns 1, AL-02 returns 2, and so on. Non-bid values return a high
+  // number so they sort last.
   parseBidTypeValue(value) {
     if (typeof value !== 'string') {
       return 9999;
@@ -911,8 +911,8 @@ class TableController {
       );
       const isAscending = header.getAttribute('data-sort') !== 'asc';
 
-      // Clear all sort indicators
-      // (CSS swaps the icon from data-sort; see "Sort indicators" in styles.css)
+      // Clear all sort indicators. CSS swaps the icon from data-sort. See
+      // "Sort indicators" in styles.css.
       this.table.querySelectorAll('th .sort-indicator').forEach(indicator => {
         indicator.parentElement.removeAttribute('data-sort');
         indicator.parentElement.removeAttribute('aria-sort');

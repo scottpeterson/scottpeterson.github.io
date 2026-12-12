@@ -140,7 +140,7 @@ function initHomeNavScrim() {
     const hero = document.querySelector('.home-hero');
     const nav = document.querySelector('.main-nav');
     if (!hero || !nav) {
-      return; // Not the home page (or markup missing) — leave the solid nav.
+      return; // Not the home page, or the markup is missing. Keep the solid nav.
     }
 
     // Fallback for the (rare) browser without IntersectionObserver: keep the

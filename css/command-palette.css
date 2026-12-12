@@ -2,7 +2,7 @@
  * Command Palette (CMD+K) Styles
  *
  * A Superhuman-inspired command palette for quick navigation and team search.
- * Feature-flagged via URL parameter: ?cmdK=true
+ * Feature-flagged through a URL parameter: ?cmdK=true
  *
  * Structure:
  * - .command-palette-overlay: Dark backdrop
@@ -378,7 +378,7 @@
   gap: 12px;
 }
 
-/* Compact grid for sections with few items (e.g., Publishing Status) */
+/* Compact grid for sections with few items, for example Publishing Status */
 /* Uses the same 4-column grid but items stay on the left */
 .team-summary-grid.compact {
   grid-template-columns: repeat(4, 1fr);

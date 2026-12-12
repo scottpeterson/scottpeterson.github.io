@@ -40,7 +40,7 @@ class DataLoader {
   }
 
   // Load this page's configuration. The build inlines the current page's config
-  // into the document <head> as window.__PAGE_CONFIG__. It holds only
+  // into the document <head> as window.__PAGE_CONFIG__. It has only
   // dataSource and columnMappings, the only fields read at runtime. So the
   // common path needs no network request. If the inline config is absent, the
   // loader fetches the full config/pages.json and selects the current page.
