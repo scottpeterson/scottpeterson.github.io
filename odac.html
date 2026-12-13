@@ -1006,7 +1006,6 @@
             </details>
             <details class="group" open>
               <summary><h2>ODAC teams</h2></summary>
-              <p class="lede">Teams are in order of NPI rank.</p>
               <p class="lede">
                 NPI counts only games against Division III teams, so the Record
                 and League games columns count only those games.
@@ -1141,8 +1140,8 @@
                 A label gives each gap of 1.0 or more between two wins.
               </p>
               <p class="lede small">
-                A tie has two bars. The bar for its win half is with the wins.
-                The bar for its loss half is with the losses.
+                A tie's win half is a bar with the wins. Its loss half is a bar
+                with the losses.
               </p>
               <div class="legend">
                 <span><i class="sw"></i>Counts</span
@@ -1234,8 +1233,8 @@
               <ul class="rules" id="pk-rules"></ul>
               <h3>Expected value by opponent</h3>
               <p class="lede small">
-                The chart gives the expected value in game NPI points for the
-                team, wins setting, and site you chose above.
+                The values are in game NPI points. They use the team, wins
+                setting, and site you chose above.
               </p>
               <p class="lede small">
                 To get the change in team NPI, divide the value by the number of
@@ -1393,7 +1392,7 @@
                 </dd>
               </dl>
             </details>
-            <footer>Built 2026-12-08 9:38 PM Eastern.</footer>
+            <footer>Built 2026-12-12 9:36 PM Eastern.</footer>
           </main>
         </div>
       </section>
@@ -18223,7 +18222,7 @@
             return [1 - pLT, pLT - pL, pL];
           }
           // Shortcut: each result's game NPI minus the team NPI, kept or dropped by the selection rules, weighted by its chance.
-          // It leaves out the worst-loss rule and the shift one more game gives the team NPI.
+          // It omits the worst-loss rule and the change that one more game makes to the team NPI.
           function gameValue(x, T, site, minMet) {
             const p = sport.params,
               [pw, pt, pl] = chances(T - x, site),
@@ -18658,7 +18657,7 @@
                 )
                 .join('') +
               '"/>';
-            // Each marker's label sits in its own row above the plot, with a line down to the dot.
+            // The label of a marker is in its own row above the plot, with a line down to the dot.
             // Right-aligned labels go rightmost first, so no label crosses a line from a row above it.
             const placed = marks.map(([r, v, label]) => ({
               x: r,

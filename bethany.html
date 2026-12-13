@@ -166,11 +166,11 @@
         }
         .embed-bethany {
           color-scheme: light;
-          --edge: rgba(37, 39, 59, 0.1);
           --bg: #f4f3ef;
           --surface: #ffffff;
           --surface2: #ecebe5;
           --line: #d8d5cb;
+          --edge: rgba(37, 39, 59, 0.1);
           --ink: #1e2229;
           --muted: #616873;
           --faint: #7f868f;
@@ -199,11 +199,11 @@
         }
         :root[data-theme='dark'] .embed-bethany {
           color-scheme: dark;
-          --edge: rgba(255, 255, 255, 0.1);
           --bg: #15181d;
           --surface: #1d2128;
           --surface2: #252a32;
           --line: #363c46;
+          --edge: rgba(255, 255, 255, 0.1);
           --ink: #e7e9ec;
           --muted: #a7adb7;
           --faint: #7d848f;
@@ -236,11 +236,11 @@
           }
           :root:not([data-theme='light']) .embed-bethany {
             color-scheme: dark;
-            --edge: rgba(255, 255, 255, 0.1);
             --bg: #15181d;
             --surface: #1d2128;
             --surface2: #252a32;
             --line: #363c46;
+            --edge: rgba(255, 255, 255, 0.1);
             --ink: #e7e9ec;
             --muted: #a7adb7;
             --faint: #7d848f;
@@ -303,10 +303,19 @@
         .embed-bethany .theme-ctl .seglabel {
           font-size: 0.75rem;
           font-weight: 600;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
           color: var(--muted);
           padding-left: 2px;
+        }
+        @media (max-width: 600px) {
+          .embed-bethany :where(h1, h2, h3, h4, h5, h6) {
+            color: inherit;
+          }
+          .embed-bethany button,
+          .embed-bethany select,
+          .embed-bethany .theme-seg button,
+          .embed-bethany .seg button {
+            min-height: 44px;
+          }
         }
         .embed-bethany * {
           box-sizing: border-box;
@@ -390,8 +399,6 @@
         .embed-bethany .toggle-row .label {
           font-size: 0.75em;
           color: var(--muted);
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
           font-weight: 600;
           min-width: 120px;
           text-align: right;
@@ -456,12 +463,10 @@
         .embed-bethany .stat .l {
           font-size: 12px;
           color: var(--muted);
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
         }
         .embed-bethany table {
           border-collapse: collapse;
-          width: 100%;
+          width: auto;
           background: var(--surface);
           font-size: 14px;
           box-shadow: var(--lift);
@@ -479,7 +484,7 @@
         }
         .embed-bethany th.num,
         .embed-bethany td.num {
-          text-align: center;
+          text-align: right;
         }
         .embed-bethany tr.changed td {
           background: var(--row-changed);
@@ -610,10 +615,10 @@
             </p>
             <div class="method">
               <p>
-                <strong>Proposal 1:</strong> the selected multiplier, threshold,
-                and top-wins limit. The at-large field and all seeds are
-                compared against the real system using this run. Automatic bids
-                stay fixed. The same number of at-large slots is filled by
+                <strong>Proposal 1</strong> uses the selected multiplier,
+                threshold, and top-wins limit. The at-large field and all seeds
+                from this run are compared against the real system. Automatic
+                bids stay fixed. The same number of at-large slots is filled by
                 scenario rank.
               </p>
               <p>
@@ -71326,7 +71331,7 @@
             .sort((a, b) => a.p1Rank - b.p1Rank);
           let h =
             `<p class="sub">Last at-large in: real rank ${cutReal}, scenario rank ${cutSc} (${slots} slots).</p>` +
-            '<div class="wrap"><table><tr><th class="num">Scenario rank</th><th class="num">Real rank</th><th class="num">&Delta;</th>' +
+            '<div class="wrap"><table><tr><th>Scenario rank</th><th class="num">Real rank</th><th class="num">&Delta;</th>' +
             '<th>Team</th><th>Conf</th><th class="num">W-L</th><th class="num">Real NPI</th><th class="num">Scenario NPI</th>' +
             '<th class="num">Real QWB</th><th class="num">Scenario QWB</th><th>Real bid</th><th>Scenario bid</th></tr>';
           for (const r of near) {
@@ -71337,7 +71342,7 @@
                   : 'out'
                 : '';
             h +=
-              `<tr class="${cls}"><td class="num">${r.p1Rank}</td><td class="num">${r.realRank}</td>${delta(r.realRank, r.p1Rank)}` +
+              `<tr class="${cls}"><td>${r.p1Rank}</td><td class="num">${r.realRank}</td>${delta(r.realRank, r.p1Rank)}` +
               `<td>${esc(r.name)}</td><td>${esc(r.conf)}</td><td class="num">${r.w}-${r.l}</td>` +
               `<td class="num">${r.realNpi.toFixed(3)}</td><td class="num">${r.p1Npi.toFixed(3)}</td>` +
               `<td class="num">${r.realQwb.toFixed(2)}</td><td class="num">${r.p1Qwb.toFixed(2)}</td>` +
@@ -71351,7 +71356,7 @@
             .filter(r => r.p1Rank <= limit || r.realRank <= limit)
             .sort((a, b) => a.p1Rank - b.p1Rank);
           let h =
-            '<div class="wrap"><table><tr><th class="num">Scenario rank</th><th class="num">Real rank</th><th class="num">&Delta;</th>' +
+            '<div class="wrap"><table><tr><th>Scenario rank</th><th class="num">Real rank</th><th class="num">&Delta;</th>' +
             '<th>Team</th><th>Conf</th><th class="num">W-L</th><th class="num">Real NPI</th><th class="num">Scenario NPI</th>' +
             '<th class="num">NPI &Delta;</th><th class="num">Real QWB</th><th class="num">Scenario QWB</th><th>Bid (scenario)</th></tr>';
           for (const r of shown) {
@@ -71360,7 +71365,7 @@
             if (r.p1Rank <= 4 || r.realRank <= 4) cls.push('top4');
             const d = r.p1Npi - r.realNpi;
             h +=
-              `<tr class="${cls.join(' ')}"><td class="num">${r.p1Rank}</td><td class="num">${r.realRank}</td>${delta(r.realRank, r.p1Rank)}` +
+              `<tr class="${cls.join(' ')}"><td>${r.p1Rank}</td><td class="num">${r.realRank}</td>${delta(r.realRank, r.p1Rank)}` +
               `<td>${esc(r.name)}</td><td>${esc(r.conf)}</td><td class="num">${r.w}-${r.l}</td>` +
               `<td class="num">${r.realNpi.toFixed(3)}</td><td class="num">${r.p1Npi.toFixed(3)}</td>` +
               `<td class="num">${d >= 0 ? '+' : ''}${d.toFixed(3)}</td>` +
@@ -71374,7 +71379,7 @@
             .filter(r => r.p1Rank <= POOL)
             .sort((a, b) => a.seed - b.seed);
           let h =
-            '<div class="wrap"><table><tr><th class="num">Final seed</th><th class="num">Scenario rank</th><th class="num">&Delta; vs scenario</th>' +
+            '<div class="wrap"><table><tr><th>Final seed</th><th class="num">Scenario rank</th><th class="num">&Delta; vs scenario</th>' +
             '<th class="num">Real rank</th><th class="num">&Delta; vs real</th><th>Team</th><th>Conf</th><th class="num">W-L</th>' +
             '<th class="num">Scenario NPI</th><th class="num">Scenario QWB</th><th class="num">Re-seed NPI (10 wins)</th>' +
             '<th class="num">Re-seed QWB (10 wins)</th><th class="num">Qualifying W-L (10 wins)</th></tr>';
@@ -71383,7 +71388,7 @@
             if (r.p1Rank !== r.seed) cls.push('changed');
             if (r.seed <= 4 || r.p1Rank <= 4) cls.push('top4');
             h +=
-              `<tr class="${cls.join(' ')}"><td class="num">${r.seed}</td><td class="num">${r.p1Rank}</td>${delta(r.p1Rank, r.seed)}` +
+              `<tr class="${cls.join(' ')}"><td>${r.seed}</td><td class="num">${r.p1Rank}</td>${delta(r.p1Rank, r.seed)}` +
               `<td class="num">${r.realRank}</td>${delta(r.realRank, r.seed)}` +
               `<td>${esc(r.name)}</td><td>${esc(r.conf)}</td><td class="num">${r.w}-${r.l}</td>` +
               `<td class="num">${r.p1Npi.toFixed(3)}</td><td class="num">${r.p1Qwb.toFixed(2)}</td>` +
@@ -71422,8 +71427,8 @@
             : '';
           return `
 <h2>${season.year} season: multiplier ${state.mult}, threshold ${state.threshold}, top ${state.topWins} wins</h2>
-<p class="sub">Games through ${season.cutoff} (Selection Sunday): ${season.games} games, ${season.teams.length} teams,
-${season.autoBids} automatic bids, ${season.atLargeSlots} at-large slots.</p>
+<p class="sub">Games through ${season.cutoff} (Selection Sunday). The season has ${season.games} games, ${season.teams.length} teams,
+${season.autoBids} automatic bids, and ${season.atLargeSlots} at-large slots.</p>
 ${realNote}${notes}
 <div class="summary">
   <div class="stat"><div class="v">${swaps}</div><div class="l">At-large swaps (P1)</div></div>
