@@ -700,6 +700,7 @@ ${cards}
       SECTION_TITLE: data.sectionTitle,
       SEARCH_PLACEHOLDER: data.searchPlaceholder,
       LAST_UPDATED: data.lastUpdated,
+      TOP_FILTER_LABEL: data.topFilter ? data.topFilter.label : '',
     };
 
     // Pre-rendered, build-generated markup, inserted verbatim. These are
@@ -713,6 +714,7 @@ ${cards}
       HEAD_PRELOAD: data.headPreload || '',
       BODY_CLASS: data.bodyClass || '',
       STE_DIRECTIVES: data.steDirectives || '',
+      TOP_FILTER_OPTIONS: data.topFilterOptions || '',
     };
 
     for (const [key, value] of Object.entries(textMappings)) {
@@ -730,6 +732,26 @@ ${cards}
     }
 
     return result;
+  }
+
+  // Options for a table page's top-N filter. config topFilter has these keys:
+  //   source  the data file that ranks the teams (seasonSimulations)
+  //   field   the field to rank by, highest first (Med-NPI)
+  //   sizes   the top-N choices, for example [4, 8, 16]
+  //   label   the accessible name of the select
+  //   option  the option text, with N where the size goes
+  // The first option keeps every team.
+  renderTopFilterOptions(topFilter) {
+    if (!topFilter) {
+      return '';
+    }
+    const options = ['<option value="">All teams</option>'].concat(
+      topFilter.sizes.map(
+        size =>
+          `<option value="${size}">${this.escapeHtml(topFilter.option.replace('N', String(size)))}</option>`
+      )
+    );
+    return options.join('\n        ');
   }
 
   // HTML-escape a dynamic text value before it goes into generated markup.
@@ -788,6 +810,7 @@ ${cards}
       HAS_SEARCH: data.hasSearch,
       SHOW_PROGRESS: data.showProgress,
       CONFERENCE_BIDS: data.conferenceBids,
+      TOP_FILTER: data.topFilter,
       LAST_UPDATED: data.lastUpdated,
       LEGEND: data.legend,
       salesEnabled: data.salesEnabled,
@@ -1406,6 +1429,8 @@ ${cards.join('\n')}
           hasSearch: pageConfig.hasSearch,
           showProgress: pageConfig.showProgress,
           conferenceBids: pageConfig.conferenceBids,
+          topFilter: pageConfig.topFilter,
+          topFilterOptions: this.renderTopFilterOptions(pageConfig.topFilter),
           searchPlaceholder: pageConfig.searchPlaceholder,
           columns: pageConfig.columns,
         });
@@ -1446,7 +1471,7 @@ ${cards.join('\n')}
       const commandPaletteEnabled = true;
 
       // Per-page runtime config inlined into <head>. The client only reads
-      // dataSource, columnMappings, and columnFormats (main.js and
+      // dataSource, columnMappings, columnFormats, and topFilter (main.js and
       // table-controls.js). So we
       // inline only those, and do not ship or fetch the whole multi-page config.
       // When a dataSource exists, we also start its (cacheable) fetch here. The
@@ -1461,6 +1486,12 @@ ${cards.join('\n')}
       }
       if (pageConfig.columnFormats) {
         runtimeConfig.columnFormats = pageConfig.columnFormats;
+      }
+      if (pageConfig.topFilter) {
+        runtimeConfig.topFilter = {
+          source: pageConfig.topFilter.source,
+          field: pageConfig.topFilter.field,
+        };
       }
 
       // Inline the canonical nav list so the Command+K command palette renders

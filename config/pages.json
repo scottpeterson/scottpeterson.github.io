@@ -354,6 +354,13 @@
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
     "dataSource": "efficiencyMargin",
+    "topFilter": {
+      "source": "seasonSimulations",
+      "field": "Med-NPI",
+      "sizes": [4, 8, 16, 32, 64, 128],
+      "label": "Limit to the top teams by median NPI",
+      "option": "Top N by median NPI"
+    },
     "columns": [
       "Team",
       "Conf",
@@ -432,6 +439,13 @@
     "hasSearch": true,
     "searchPlaceholder": "Search for team...",
     "dataSource": "strengthOfSchedule",
+    "topFilter": {
+      "source": "seasonSimulations",
+      "field": "Med-NPI",
+      "sizes": [4, 8, 16, 32, 64, 128],
+      "label": "Limit to the top teams by median NPI",
+      "option": "Top N by median NPI"
+    },
     "columns": [
       "Team",
       "Conf",

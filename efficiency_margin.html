@@ -65,6 +65,7 @@
           'Season Weight': 'percent',
           'Preseason Weight': 'percent',
         },
+        topFilter: { source: 'seasonSimulations', field: 'Med-NPI' },
       };
       window.__NAV_ITEMS__ = [
         { title: 'Home', href: '/' },
@@ -238,6 +239,25 @@
               aria-label="Filter by conference"
             >
               <option value="">All Conferences</option>
+            </select>
+          </div>
+
+          <!-- Top-N filter (config topFilter). Each option keeps the teams ranked
+         that high by a field of another data file, Med-NPI in
+         seasonSimulations. js/table-controls.js loads that file. -->
+          <div class="filter-container">
+            <select
+              id="topFilter"
+              class="filter-select"
+              aria-label="Limit to the top teams by median NPI"
+            >
+              <option value="">All teams</option>
+              <option value="4">Top 4 by median NPI</option>
+              <option value="8">Top 8 by median NPI</option>
+              <option value="16">Top 16 by median NPI</option>
+              <option value="32">Top 32 by median NPI</option>
+              <option value="64">Top 64 by median NPI</option>
+              <option value="128">Top 128 by median NPI</option>
             </select>
           </div>
         </div>

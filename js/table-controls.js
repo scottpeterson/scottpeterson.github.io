@@ -14,6 +14,7 @@ class TableController {
       // Get DOM elements
       this.searchInput = document.getElementById('teamSearch');
       this.conferenceFilter = document.getElementById('conferenceFilter');
+      this.topFilter = document.getElementById('topFilter');
       this.table = document.getElementById('statsTable');
 
       // Table is required, but search/filter elements are optional
@@ -37,6 +38,10 @@ class TableController {
         );
       }
 
+      if (this.topFilter) {
+        this.topFilter.addEventListener('change', () => this.filterTable());
+      }
+
       // Initialize table sorting
       this.initTableSorting();
 
@@ -57,6 +62,9 @@ class TableController {
       this.columnMappings = pageConfig ? pageConfig.columnMappings : {};
       this.columnFormats =
         pageConfig && pageConfig.columnFormats ? pageConfig.columnFormats : {};
+      if (pageConfig && pageConfig.topFilter && this.topFilter) {
+        await this.loadTopRanks(pageConfig.topFilter);
+      }
 
       if (this.currentData && this.currentData.length > 0) {
         this.populateTable(this.currentData);
@@ -73,6 +81,34 @@ class TableController {
       // Reveal the fully rendered table, on success or error, so the user
       // never sees the intermediate empty or narrow state.
       this.revealTable();
+    }
+  }
+
+  // Rank every team by a field of another data file, for the top-N filter
+  // (config topFilter). The highest value is rank 1, and tied values share a
+  // rank, so a Top 16 can show more than 16 teams when teams tie at 16th. A
+  // team missing from that file, or with no value, is outside every top N.
+  // If the file fails to load, the select is disabled instead of hiding every
+  // row.
+  async loadTopRanks(topFilter) {
+    const rows = await window.dataLoader.loadData(topFilter.source);
+    const values = (rows || [])
+      .map(row => ({
+        team: row.Team,
+        value: window.D3Formats.toNumber(row[topFilter.field]),
+      }))
+      .filter(entry => isNaN(entry.value) === false)
+      .sort((a, b) => b.value - a.value);
+    this.topRanks = new Map();
+    values.forEach((entry, index) => {
+      const tiedAbove =
+        index > 0 && values[index - 1].value === entry.value
+          ? this.topRanks.get(values[index - 1].team)
+          : index + 1;
+      this.topRanks.set(entry.team, tiedAbove);
+    });
+    if (this.topRanks.size === 0) {
+      this.topFilter.disabled = true;
     }
   }
 
@@ -721,6 +757,8 @@ class TableController {
       const conference = this.conferenceFilter
         ? this.conferenceFilter.value
         : '';
+      const topN =
+        this.topFilter && this.topRanks ? Number(this.topFilter.value) : 0;
 
       const tbody = this.table.querySelector('tbody');
       if (!tbody) {
@@ -742,6 +780,7 @@ class TableController {
         // Get conference from data using the stored data index
         // This works correctly even after sorting because we store the original index
         let rowConference = '';
+        let rowTeam = '';
         const dataIndex = parseInt(row.getAttribute('data-index'));
         if (
           this.currentData &&
@@ -753,14 +792,18 @@ class TableController {
             this.currentData[dataIndex].conference ||
             this.currentData[dataIndex].Conf ||
             '';
+          rowTeam = this.currentData[dataIndex].Team || '';
         }
 
         // Check matches
         const matchesSearch = teamName.includes(searchTerm);
         const matchesConference =
           conference === '' || rowConference === conference;
+        const teamRank = topN > 0 ? this.topRanks.get(rowTeam) : undefined;
+        const matchesTop =
+          topN === 0 || (teamRank !== undefined && teamRank <= topN);
 
-        if (matchesSearch && matchesConference) {
+        if (matchesSearch && matchesConference && matchesTop) {
           row.style.display = '';
           visibleRows++;
         } else {

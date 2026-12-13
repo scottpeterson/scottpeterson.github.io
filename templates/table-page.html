@@ -44,6 +44,20 @@
         <option value="">All Conferences</option>
       </select>
     </div>
+    {{#TOP_FILTER}}
+    <!-- Top-N filter (config topFilter). Each option keeps the teams ranked
+         that high by a field of another data file, Med-NPI in
+         seasonSimulations. js/table-controls.js loads that file. -->
+    <div class="filter-container">
+      <select
+        id="topFilter"
+        class="filter-select"
+        aria-label="{{TOP_FILTER_LABEL}}"
+      >
+        {{TOP_FILTER_OPTIONS}}
+      </select>
+    </div>
+    {{/TOP_FILTER}}
   </div>
   {{/HAS_SEARCH}}
 
