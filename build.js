@@ -271,6 +271,16 @@ class TemplateEngine {
         label: 'Composite Rankings',
         href: 'composite_rankings.html',
       },
+      {
+        key: 'efficiency_margin',
+        label: 'Efficiency Margin',
+        href: 'efficiency_margin.html',
+      },
+      {
+        key: 'strength_of_schedule',
+        label: 'Strength of Schedule',
+        href: 'strength_of_schedule.html',
+      },
       { key: 'distances', label: 'Distances', href: 'distances.html' },
       { key: 'reports', label: 'Reports', href: 'reports/', isDropdown: true },
       // A folder of pages that are out of season. The dropdown has no landing

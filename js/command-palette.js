@@ -63,6 +63,14 @@
       icon: 'layers',
       description: 'Combined ranking systems',
     },
+    'efficiency_margin.html': {
+      icon: 'chart',
+      description: 'Adjusted offense, defense, and tempo',
+    },
+    'strength_of_schedule.html': {
+      icon: 'ranking',
+      description: 'Opponent strength by game group',
+    },
     'distances.html': {
       icon: 'mapPin',
       description: 'Travel distances between schools',

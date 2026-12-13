@@ -96,6 +96,28 @@
         },
       ],
     },
+    efficiencyMargin: {
+      title: 'Efficiency Margin',
+      fields: [
+        { key: 'AdjEM Rank', label: 'AdjEM Rank', format: 'rank' },
+        { key: 'AdjEM', label: 'AdjEM', decimals: 1, format: 'signed' },
+        { key: 'AdjO', label: 'AdjO', decimals: 1 },
+        { key: 'AdjD', label: 'AdjD', decimals: 1 },
+        { key: 'Pre Rank', label: 'Preseason Rank', format: 'rank' },
+      ],
+    },
+    strengthOfSchedule: {
+      title: 'Strength of Schedule',
+      fields: [
+        { key: 'SOS Rank', label: 'SOS Rank', format: 'rank' },
+        {
+          key: 'NC SOS Rank',
+          label: 'Non-Conference SOS Rank',
+          format: 'rank',
+        },
+        { key: 'Future SOS Rank', label: 'Future SOS Rank', format: 'rank' },
+      ],
+    },
     preseasonRankings: {
       title: 'Preseason Rankings',
       fields: [
