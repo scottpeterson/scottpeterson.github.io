@@ -5,7 +5,10 @@
   full-bleed hero is in
   templates/home-hero.html, rendered into base.html's HERO slot above <main>.
   Below the hero come these parts:
-   1. .home-explore: a hub of cards linking to the primary data pages.
+   1. .home-explore: a hub of cards linking to the primary data pages, then a
+      second .home-explore of the out-of-season pages. Those pages are in the
+      nav's Hibernating folder (build.js navConfig). Move a card back to the
+      first hub when its page leaves that folder.
    2. The PREMIUM_BAND slot for the premium product teaser. build.js generates
       the teaser from the ACTIVE product in config.premium.products. The teaser
       then shows the same copy and price as the Premium page. It is empty when the premium flag is off.
@@ -56,6 +59,26 @@
       <p>Pick two D3 schools to see the driving distance between them.</p>
       <span class="explore-card__cta">Find a distance</span>
     </a>
+    <a href="reports/" class="explore-card">
+      <h3>Reports</h3>
+      <p>
+        The reports include the schedule builder, the transfer report, and the
+        NPI calculator.
+      </p>
+      <span class="explore-card__cta">View reports</span>
+    </a>
+    <a href="reference.html" class="explore-card">
+      <h3>Reference</h3>
+      <p>
+        The notes cover provisional members and how the site calculates the NPI.
+      </p>
+      <span class="explore-card__cta">Read the reference</span>
+    </a>
+  </div>
+</section>
+<section class="home-explore" id="hibernating">
+  <h2 class="home-section__title">Hibernating</h2>
+  <div class="home-grid home-grid--explore">
     <a href="preseason_rankings.html" class="explore-card">
       <h3>26-27 Preseason Rankings</h3>
       <p>The projection ranks teams before the 2026&#8209;27 season starts.</p>
@@ -76,21 +99,6 @@
         roster.
       </p>
       <span class="explore-card__cta">View tracker</span>
-    </a>
-    <a href="reports/" class="explore-card">
-      <h3>Reports</h3>
-      <p>
-        The reports include the schedule builder, the transfer report, and the
-        NPI calculator.
-      </p>
-      <span class="explore-card__cta">View reports</span>
-    </a>
-    <a href="reference.html" class="explore-card">
-      <h3>Reference</h3>
-      <p>
-        The notes cover provisional members and how the site calculates the NPI.
-      </p>
-      <span class="explore-card__cta">Read the reference</span>
     </a>
   </div>
 </section>

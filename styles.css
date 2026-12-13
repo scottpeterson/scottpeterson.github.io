@@ -400,6 +400,15 @@ body.home.nav-solid .home-hero::before {
   .nav-dropdown:focus-within .dropdown-arrow {
     transform: rotate(180deg);
   }
+
+  /* A folder menu (build.js generateFolderDropdown) lists a few pages, so it
+     takes one column as wide as its longest label instead of the Reports
+     menu's two 220px columns. The mobile drawer is one column already. */
+  .dropdown-menu--single {
+    columns: 1;
+    min-width: 0;
+    white-space: nowrap;
+  }
 }
 
 /* Main Content */

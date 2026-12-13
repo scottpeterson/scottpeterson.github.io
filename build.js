@@ -240,7 +240,8 @@ class TemplateEngine {
   // Generate navigation HTML based on config and feature flags. This list is the
   // single source of truth for the site's top-level navigation. It sets the
   // order, labels, and hrefs, and the config key each item maps to. 'reports' is
-  // special. It renders as a dropdown in the header nav.
+  // special. It renders as a dropdown of the files in reports/. An item with
+  // `children` renders as a dropdown of those pages (see generateFolderDropdown).
   //
   // The header nav HTML, the reports/index.html nav, and the Command+K command
   // palette all derive from this one list. So the menu can't drift between those
@@ -271,22 +272,31 @@ class TemplateEngine {
         href: 'composite_rankings.html',
       },
       { key: 'distances', label: 'Distances', href: 'distances.html' },
-      {
-        key: 'preseason_rankings',
-        label: '26-27 Preseason Rankings',
-        href: 'preseason_rankings.html',
-      },
-      {
-        key: 'returners',
-        label: 'Returning and Non-Returning',
-        href: 'returners.html',
-      },
-      {
-        key: 'publishing_tracker',
-        label: 'Publishing Tracker',
-        href: 'publishing_tracker.html',
-      },
       { key: 'reports', label: 'Reports', href: 'reports/', isDropdown: true },
+      // A folder of pages that are out of season. The dropdown has no landing
+      // page of its own, so its trigger only opens the menu. Move a page back
+      // to the top level when its season starts again.
+      {
+        key: 'hibernating',
+        label: 'Hibernating',
+        children: [
+          {
+            key: 'preseason_rankings',
+            label: '26-27 Preseason Rankings',
+            href: 'preseason_rankings.html',
+          },
+          {
+            key: 'returners',
+            label: 'Returning and Non-Returning',
+            href: 'returners.html',
+          },
+          {
+            key: 'publishing_tracker',
+            label: 'Publishing Tracker',
+            href: 'publishing_tracker.html',
+          },
+        ],
+      },
       { key: 'premium', label: 'Premium', href: 'premium.html' },
       { key: 'contact', label: 'Contact & About', href: 'contact.html' },
       { key: 'reference', label: 'Reference', href: 'reference.html' },
@@ -314,16 +324,13 @@ class TemplateEngine {
         continue;
       }
 
-      const pageConfig = this.config[item.key];
-      if (
-        !pageConfig ||
-        pageConfig.showInNav === false ||
-        !this.shouldShowPage(pageConfig)
-      ) {
-        continue;
+      // A folder's pages are palette destinations of their own. The folder
+      // has no page to open, so it gets no entry.
+      for (const page of item.children || [item]) {
+        if (this.isNavPageVisible(page)) {
+          items.push({ title: page.label, href: page.href });
+        }
       }
-
-      items.push({ title: item.label, href: item.href });
     }
     return items;
   }
@@ -354,20 +361,15 @@ class TemplateEngine {
         continue;
       }
 
-      const pageConfig = this.config[item.key];
-
-      // Skip if page doesn't exist in config
-      if (!pageConfig) {
+      if (item.children) {
+        const folder = this.generateFolderDropdown(item, href);
+        if (folder) {
+          navItems.push(folder);
+        }
         continue;
       }
 
-      // Skip if page shouldn't be shown in nav
-      if (pageConfig.showInNav === false) {
-        continue;
-      }
-
-      // Skip if feature flag is not enabled
-      if (!this.shouldShowPage(pageConfig)) {
+      if (!this.isNavPageVisible(item)) {
         continue;
       }
 
@@ -377,6 +379,43 @@ class TemplateEngine {
     }
 
     return navItems.join('\n          ');
+  }
+
+  // A nav page shows when its config exists, showInNav is not false, and its
+  // feature flag (if any) is on. The header nav and the palette both use this.
+  isNavPageVisible(item) {
+    const pageConfig = this.config[item.key];
+    return (
+      Boolean(pageConfig) &&
+      pageConfig.showInNav !== false &&
+      this.shouldShowPage(pageConfig)
+    );
+  }
+
+  // A navConfig item with `children` renders as a dropdown of those pages. It
+  // reuses the Reports dropdown markup and CSS. The trigger has href="#"
+  // because the folder has no page of its own: href keeps it focusable, so the
+  // desktop :focus-within rule opens the menu from the keyboard, and
+  // js/reports-nav.js stops the click from jumping to the top of the page.
+  // data-folder marks the trigger for that script. The menu is short, so it
+  // takes one column (.dropdown-menu--single) instead of the Reports menu's two.
+  generateFolderDropdown(item, href) {
+    const pages = item.children.filter(page => this.isNavPageVisible(page));
+    if (pages.length === 0) {
+      return null;
+    }
+    const links = pages
+      .map(
+        page =>
+          `              <li><a href="${href(page.href)}">${this.escapeHtml(page.label)}</a></li>`
+      )
+      .join('\n');
+    return `<li class="nav-dropdown">
+            <a href="#" class="dropdown-trigger" data-folder aria-haspopup="true">${this.escapeHtml(item.label)} <span class="dropdown-arrow">▾</span></a>
+            <ul class="dropdown-menu dropdown-menu--single">
+${links}
+            </ul>
+          </li>`;
   }
 
   // Render the complete <nav class="main-nav"> block: the chrome wrapper plus
