@@ -1397,7 +1397,8 @@ ${cards.join('\n')}
       const commandPaletteEnabled = true;
 
       // Per-page runtime config inlined into <head>. The client only reads
-      // dataSource and columnMappings (main.js and table-controls.js). So we
+      // dataSource, columnMappings, and columnFormats (main.js and
+      // table-controls.js). So we
       // inline only those, and do not ship or fetch the whole multi-page config.
       // When a dataSource exists, we also start its (cacheable) fetch here. The
       // download then overlaps document parsing instead of starting after
@@ -1408,6 +1409,9 @@ ${cards.join('\n')}
       }
       if (pageConfig.columnMappings) {
         runtimeConfig.columnMappings = pageConfig.columnMappings;
+      }
+      if (pageConfig.columnFormats) {
+        runtimeConfig.columnFormats = pageConfig.columnFormats;
       }
 
       // Inline the canonical nav list so the Command+K command palette renders

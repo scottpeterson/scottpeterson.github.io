@@ -55,6 +55,8 @@ class TableController {
       // Get page config for column mappings
       const pageConfig = window.dataLoader.getCurrentPageConfig();
       this.columnMappings = pageConfig ? pageConfig.columnMappings : {};
+      this.columnFormats =
+        pageConfig && pageConfig.columnFormats ? pageConfig.columnFormats : {};
 
       if (this.currentData && this.currentData.length > 0) {
         this.populateTable(this.currentData);
@@ -298,6 +300,34 @@ class TableController {
     }
 
     const F = window.D3Formats;
+
+    // A page can name the format of each column in config/pages.json
+    // (columnFormats): "rank", "percent", "signed:N", or "fixed:N", where N
+    // is the decimals. "percent" takes a 0-100 number and shows up to one
+    // decimal, so 37.5 shows as 37.5% and 100 as 100%. The setting wins over the header lists below. Those lists
+    // match a header name on every page, and the same name can mean different
+    // values: "SOS" is a 0-1 fraction on the preseason page and an average
+    // efficiency margin on the Strength of Schedule page.
+    const pageFormat = this.columnFormats
+      ? this.columnFormats[headerText.replace(/[↕↑↓]/g, '').trim()]
+      : undefined;
+    if (pageFormat) {
+      const [kind, decimals] = pageFormat.split(':');
+      if (kind === 'rank') {
+        return F.rank(value);
+      }
+      if (kind === 'percent') {
+        const n = F.toNumber(value);
+        return isNaN(n) ? value : String(parseFloat(F.fixed(n, 1))) + '%';
+      }
+      if (kind === 'signed') {
+        return F.signed(value, Number(decimals));
+      }
+      if (kind === 'fixed') {
+        return F.fixed(value, Number(decimals));
+      }
+    }
+
     // Clean header text by removing sort indicators and other symbols
     const cleanHeader = headerText.replace(/[↕↑↓]/g, '').toLowerCase().trim();
     const path = window.location.pathname;
@@ -936,6 +966,14 @@ class TableController {
         const sortText = cell => (cell.dataset.sort ?? cell.textContent).trim();
         const aVal = sortText(a.cells[columnIndex]);
         const bVal = sortText(b.cells[columnIndex]);
+
+        // A blank cell (no value yet, such as Conf SOS before a team's first
+        // conference game) sorts last in both directions. Otherwise blanks
+        // would fall back to text comparison and land at the top of an
+        // ascending rank sort.
+        if (aVal === '' || bVal === '') {
+          return (aVal === '') - (bVal === '');
+        }
 
         let result;
 
