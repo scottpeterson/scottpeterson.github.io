@@ -751,7 +751,7 @@
         The D3hoops.com Women's Top 25 poll is published at
         <a href="https://www.d3hoops.com" target="_blank" rel="noopener"
           >D3hoops.com</a
-        >. Built December 12, 2026. Conferences and regions follow each season's
+        >. Built December 13, 2026. Conferences and regions follow each season's
         alignment.
       </footer>
     </div>
@@ -1471,10 +1471,10 @@
           picker.appendChild(group);
         });
 
-        // Fill a table. cols: [label, type, className]; cells are [html, sortValue].
+        // Fill a table. Each entry in cols is [label, type, className]. Each cell is [html, sortValue].
         function fill(id, cols, rows, onSort) {
           const tbl = document.getElementById(id);
-          // Identifier columns carry their own class; other numeric columns align right, text columns left.
+          // Identifier columns have their own class. Other numeric columns align right, and text columns align left.
           const cls = c => c[2] || (c[1] === 'num' ? 'num' : 'txt');
           tbl.tHead.innerHTML =
             '<tr>' +
@@ -1592,7 +1592,7 @@
             }
             return { team: t.team, cells };
           });
-          // One list split 13 and 12; a header click sorts all 25, then splits again.
+          // The list splits into 13 and 12 rows. A header click sorts all 25, then splits them again.
           function drawBallot(col, dir) {
             let list = rows;
             if (col !== null) {
