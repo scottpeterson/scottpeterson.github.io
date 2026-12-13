@@ -359,8 +359,6 @@
       "Conf",
       "Record",
       "Rated Games",
-      "Season Weight",
-      "Preseason Weight",
       "AdjEM",
       "AdjEM Rank",
       "AdjO",
@@ -372,15 +370,15 @@
       "Pre AdjEM",
       "Pre Rank",
       "EM Change",
-      "Rank Change"
+      "Rank Change",
+      "Season Weight",
+      "Preseason Weight"
     ],
     "columnMappings": {
       "Team": "Team",
       "Conf": "Conf",
       "Record": "Record",
       "Rated Games": "Rated Games",
-      "Season Weight": "Season Weight",
-      "Preseason Weight": "Preseason Weight",
       "AdjEM": "AdjEM",
       "AdjEM Rank": "AdjEM Rank",
       "AdjO": "AdjO",
@@ -392,11 +390,11 @@
       "Pre AdjEM": "Pre AdjEM",
       "Pre Rank": "Pre Rank",
       "EM Change": "EM Change",
-      "Rank Change": "Rank Change"
+      "Rank Change": "Rank Change",
+      "Season Weight": "Season Weight",
+      "Preseason Weight": "Preseason Weight"
     },
     "columnFormats": {
-      "Season Weight": "percent",
-      "Preseason Weight": "percent",
       "AdjEM": "signed:1",
       "AdjEM Rank": "rank",
       "AdjO": "fixed:1",
@@ -408,20 +406,22 @@
       "Pre AdjEM": "signed:1",
       "Pre Rank": "rank",
       "EM Change": "signed:1",
-      "Rank Change": "signed:0"
+      "Rank Change": "signed:0",
+      "Season Weight": "percent",
+      "Preseason Weight": "percent"
     },
     "legend": {
       "Record": "Record is the team's wins and losses against Division III opponents.",
       "Rated Games": "Rated Games is the number of the team's games with box scores for both teams. The season rating uses only those games.",
-      "Season Weight": "Season Weight is the share of AdjEM, AdjO, AdjD, and Tempo that comes from this season's box scores. Each rated game adds 12.5%, up to 100% after 8 rated games.",
-      "Preseason Weight": "Preseason Weight is the share that still comes from the preseason projection (Pre AdjEM).",
       "AdjEM": "AdjEM (adjusted efficiency margin) is how many points per 100 possessions the team is better than an average D3 team on a neutral court. AdjEM is AdjO minus AdjD.",
       "AdjO": "AdjO is the points the team scores per 100 possessions, adjusted for the defenses it played.",
       "AdjD": "AdjD is the points the team allows per 100 possessions, adjusted for the offenses it played. A lower AdjD is better, so AdjD Rank #1 is the lowest AdjD.",
       "Tempo": "Tempo is the team's possessions per game, adjusted for its opponents. Tempo Rank #1 is the fastest team.",
       "Pre AdjEM": "Pre AdjEM is the team's preseason projection, from last season's rating and its roster and coaching changes.",
       "EM Change": "EM Change is AdjEM minus Pre AdjEM.",
-      "Rank Change": "Rank Change is Pre Rank minus AdjEM Rank. A positive number means the team moved up."
+      "Rank Change": "Rank Change is Pre Rank minus AdjEM Rank. A positive number means the team moved up.",
+      "Season Weight": "Season Weight is the share of AdjEM, AdjO, AdjD, and Tempo that comes from this season's box scores. Each rated game adds 12.5%, up to 100% after 8 rated games.",
+      "Preseason Weight": "Preseason Weight is the share that still comes from the preseason projection (Pre AdjEM)."
     }
   },
   "strength_of_schedule": {

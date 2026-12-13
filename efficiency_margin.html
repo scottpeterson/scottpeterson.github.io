@@ -34,8 +34,6 @@
           Conf: 'Conf',
           Record: 'Record',
           'Rated Games': 'Rated Games',
-          'Season Weight': 'Season Weight',
-          'Preseason Weight': 'Preseason Weight',
           AdjEM: 'AdjEM',
           'AdjEM Rank': 'AdjEM Rank',
           AdjO: 'AdjO',
@@ -48,10 +46,10 @@
           'Pre Rank': 'Pre Rank',
           'EM Change': 'EM Change',
           'Rank Change': 'Rank Change',
+          'Season Weight': 'Season Weight',
+          'Preseason Weight': 'Preseason Weight',
         },
         columnFormats: {
-          'Season Weight': 'percent',
-          'Preseason Weight': 'percent',
           AdjEM: 'signed:1',
           'AdjEM Rank': 'rank',
           AdjO: 'fixed:1',
@@ -64,6 +62,8 @@
           'Pre Rank': 'rank',
           'EM Change': 'signed:1',
           'Rank Change': 'signed:0',
+          'Season Weight': 'percent',
+          'Preseason Weight': 'percent',
         },
       };
       window.__NAV_ITEMS__ = [
@@ -254,8 +254,6 @@
                 <th>Conf</th>
                 <th>Record</th>
                 <th>Rated Games</th>
-                <th>Season Weight</th>
-                <th>Preseason Weight</th>
                 <th>AdjEM</th>
                 <th>AdjEM Rank</th>
                 <th>AdjO</th>
@@ -268,6 +266,8 @@
                 <th>Pre Rank</th>
                 <th>EM Change</th>
                 <th>Rank Change</th>
+                <th>Season Weight</th>
+                <th>Preseason Weight</th>
               </tr>
             </thead>
             <tbody id="tableBody">
@@ -293,21 +293,6 @@
               <span class="legend-description"
                 >Rated Games is the number of the team's games with box scores
                 for both teams. The season rating uses only those games.</span
-              >
-            </div>
-            <div class="legend-item">
-              <strong class="legend-column">Season Weight</strong>
-              <span class="legend-description"
-                >Season Weight is the share of AdjEM, AdjO, AdjD, and Tempo that
-                comes from this season's box scores. Each rated game adds 12.5%,
-                up to 100% after 8 rated games.</span
-              >
-            </div>
-            <div class="legend-item">
-              <strong class="legend-column">Preseason Weight</strong>
-              <span class="legend-description"
-                >Preseason Weight is the share that still comes from the
-                preseason projection (Pre AdjEM).</span
               >
             </div>
             <div class="legend-item">
@@ -358,6 +343,21 @@
               <span class="legend-description"
                 >Rank Change is Pre Rank minus AdjEM Rank. A positive number
                 means the team moved up.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Season Weight</strong>
+              <span class="legend-description"
+                >Season Weight is the share of AdjEM, AdjO, AdjD, and Tempo that
+                comes from this season's box scores. Each rated game adds 12.5%,
+                up to 100% after 8 rated games.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Preseason Weight</strong>
+              <span class="legend-description"
+                >Preseason Weight is the share that still comes from the
+                preseason projection (Pre AdjEM).</span
               >
             </div>
           </div>
