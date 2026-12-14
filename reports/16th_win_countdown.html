@@ -168,6 +168,7 @@
       }
       .report-16th_win_countdown .theme-ctl .seglabel {
         font-size: 0.75rem;
+        letter-spacing: 0.027em;
         font-weight: 600;
         color: var(--muted);
         padding-left: 2px;
@@ -246,36 +247,6 @@
       .report-16th_win_countdown .explanation strong {
         color: var(--accent-text);
       }
-      .report-16th_win_countdown .stats-row {
-        display: flex;
-        justify-content: center;
-        gap: 30px;
-        margin-bottom: 30px;
-        flex-wrap: wrap;
-      }
-      .report-16th_win_countdown .stat-box {
-        background: var(--surface);
-        border-radius: 12px;
-        padding: 20px 30px;
-        text-align: center;
-        border: 1px solid transparent;
-        box-shadow:
-          0 0 0 1px var(--edge),
-          var(--lift);
-      }
-      .report-16th_win_countdown .stat-value {
-        font-size: 2rem;
-        font-weight: 600;
-        color: var(--accent-text);
-      }
-      .report-16th_win_countdown .stat-value.achieved {
-        color: var(--pos);
-      }
-      .report-16th_win_countdown .stat-label {
-        font-size: 0.875rem;
-        color: var(--muted);
-        margin-top: 5px;
-      }
       .report-16th_win_countdown .table-container {
         background: var(--surface);
         border-radius: 16px;
@@ -298,6 +269,7 @@
         vertical-align: middle;
         font-weight: 600;
         font-size: 0.75rem;
+        letter-spacing: 0.027em;
         color: var(--ink);
         line-height: 1.3;
       }
@@ -461,6 +433,7 @@
       .report-16th_win_countdown .location-tag {
         display: inline-block;
         font-size: 0.75rem;
+        letter-spacing: 0.027em;
         padding: 2px 6px;
         border-radius: 4px;
         margin-left: 4px;
@@ -491,12 +464,6 @@
       @media (max-width: 768px) {
         .report-16th_win_countdown :where(h1, h2, h3, h4, h5, h6) {
           color: inherit;
-        }
-        .report-16th_win_countdown .stats-row {
-          gap: 15px;
-        }
-        .report-16th_win_countdown .stat-box {
-          padding: 15px 20px;
         }
         .report-16th_win_countdown th,
         .report-16th_win_countdown td {
@@ -680,7 +647,7 @@
           <div class="top">
             <h1>16th Win Countdown</h1>
             <p class="subtitle">D3 women's basketball 2026-27</p>
-            <p class="subtitle">Updated December 14, 2026, 8:47 AM ET</p>
+            <p class="subtitle">Updated December 14, 2026, 1:36 PM ET</p>
             <div class="theme-ctl">
               <span class="seglabel" id="lbl-theme">Theme</span>
               <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
@@ -709,21 +676,6 @@
               chance comes from the win probability of each remaining game.
               Almost Certain uses a 95% chance.
             </p>
-          </div>
-
-          <div class="stats-row">
-            <div class="stat-box">
-              <div class="stat-value achieved">0</div>
-              <div class="stat-label">Teams at 16+ Wins</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-value">100</div>
-              <div class="stat-label">Teams Below 16 Wins</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-value">100</div>
-              <div class="stat-label">Teams Listed</div>
-            </div>
           </div>
 
           <div class="filter-chips">
@@ -4086,7 +4038,7 @@
               Remaining SOS (strength of schedule) is the average NPI of the
               opponents left on the schedule.
             </p>
-            <p>Updated December 14, 2026, 8:47 AM ET</p>
+            <p>Updated December 14, 2026, 1:36 PM ET</p>
             <p>
               <a href="https://thed3statlab.com" target="_blank" rel="noopener"
                 >The D3 Stat Lab</a
