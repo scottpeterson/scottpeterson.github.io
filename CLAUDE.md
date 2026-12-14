@@ -148,6 +148,18 @@ After you edit `config/pages.json`, `templates/`, `build.js`, `styles.css`, or a
 commit the regenerated HTML. Nothing rebuilds in CI, so **the commit is the build**. If you
 forget, the published site lags your source changes without any warning.
 
+After `npm run wrap-reports`, check the wrapped report pages before you commit:
+
+```bash
+cd ../d3-bball-npi && uv run python scripts/check_site_reports.py
+```
+
+A report can look right on its own and break inside the site's content column. The check opens
+each page in `reports/` at 1280px and 390px, in light and dark. It fails a page when a table
+scrolls sideways at 1280px, when the report box has under 16px of space above or below its
+content, or when the dark background is gray instead of navy. Fix a failure in the report's
+generator in `d3-bball-npi`, not in the wrapped HTML.
+
 ---
 
 ## Code Documentation Best Practices
