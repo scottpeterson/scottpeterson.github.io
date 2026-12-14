@@ -140,6 +140,7 @@
       }
       .report-best_nonconference_games .caption {
         font-size: 12px;
+        letter-spacing: 0.027em;
         font-weight: 600;
         color: var(--muted);
       }
@@ -231,13 +232,15 @@
         color: #fff;
         padding: 12px 10px;
         font-size: 12px;
+        letter-spacing: 0.027em;
         font-weight: 600;
         text-align: right;
         position: sticky;
         top: 0;
         z-index: 10;
         border-bottom: 2px solid #e94560;
-        white-space: nowrap;
+
+        vertical-align: bottom;
         cursor: pointer;
         user-select: none;
       }
@@ -247,10 +250,12 @@
       .report-best_nonconference_games th[aria-sort='ascending']::after {
         content: ' \25B2';
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       .report-best_nonconference_games th[aria-sort='descending']::after {
         content: ' \25BC';
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       .report-best_nonconference_games th.num::after {
         content: none;
@@ -258,10 +263,12 @@
       .report-best_nonconference_games th.num[aria-sort='ascending']::before {
         content: '\25B2 ';
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       .report-best_nonconference_games th.num[aria-sort='descending']::before {
         content: '\25BC ';
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       .report-best_nonconference_games td {
         padding: 8px 10px;
@@ -303,6 +310,7 @@
       .report-best_nonconference_games .conf {
         color: var(--faint);
         font-size: 12px;
+        letter-spacing: 0.027em;
         font-weight: 400;
         margin-left: 6px;
       }
@@ -319,6 +327,7 @@
         border-radius: 4px;
         font-weight: 600;
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       .report-best_nonconference_games .rank-elite {
         background: linear-gradient(135deg, #8b2635 0%, #5a1a23 100%);
@@ -343,6 +352,7 @@
       .report-best_nonconference_games .row-num {
         color: var(--faint);
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       .report-best_nonconference_games .team-lev {
         color: var(--muted);
@@ -378,6 +388,7 @@
         margin: 20px auto 0;
         color: var(--muted);
         font-size: 12px;
+        letter-spacing: 0.027em;
         line-height: 1.6;
         text-align: center;
       }
@@ -386,6 +397,7 @@
         margin-top: 16px;
         color: var(--faint);
         font-size: 12px;
+        letter-spacing: 0.027em;
         line-height: 1.6;
       }
       .report-best_nonconference_games .footer a {
@@ -532,8 +544,7 @@
         </p>
         <p class="subtitle">
           Leverage measures what a game puts at stake. It ignores win
-          probability.
-          <a href="#about-leverage">How to read leverage</a>
+          probability. <a href="#about-leverage">How to read leverage</a>
         </p>
 
         <div class="controls">
@@ -700,7 +711,7 @@
           </p>
         </div>
         <p class="footer">
-          Updated December 14, 2026, 8:46 AM ET<br /><a
+          Updated December 14, 2026, 1:58 PM ET<br /><a
             href="https://thed3statlab.com"
             target="_blank"
             rel="noopener"

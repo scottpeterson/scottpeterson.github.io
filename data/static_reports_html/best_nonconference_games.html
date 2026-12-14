@@ -138,6 +138,7 @@
       }
       .caption {
         font-size: 12px;
+        letter-spacing: 0.027em;
         font-weight: 600;
         color: var(--muted);
       }
@@ -224,13 +225,16 @@
         color: #fff;
         padding: 12px 10px;
         font-size: 12px;
+        letter-spacing: 0.027em;
         font-weight: 600;
         text-align: right;
         position: sticky;
         top: 0;
         z-index: 10;
         border-bottom: 2px solid #e94560;
-        white-space: nowrap;
+        /* Headers wrap, so the 11 columns fit the site's 1200px content
+               column. On one line, "Both in NCAA Tournament" alone took 165px. */
+        vertical-align: bottom;
         cursor: pointer;
         user-select: none;
       }
@@ -240,10 +244,12 @@
       th[aria-sort='ascending']::after {
         content: ' \25B2';
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       th[aria-sort='descending']::after {
         content: ' \25BC';
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       th.num::after {
         content: none;
@@ -251,10 +257,12 @@
       th.num[aria-sort='ascending']::before {
         content: '\25B2 ';
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       th.num[aria-sort='descending']::before {
         content: '\25BC ';
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       td {
         padding: 8px 10px;
@@ -296,6 +304,7 @@
       .conf {
         color: var(--faint);
         font-size: 12px;
+        letter-spacing: 0.027em;
         font-weight: 400;
         margin-left: 6px;
       }
@@ -312,6 +321,7 @@
         border-radius: 4px;
         font-weight: 600;
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       .rank-elite {
         background: linear-gradient(135deg, #8b2635 0%, #5a1a23 100%);
@@ -336,6 +346,7 @@
       .row-num {
         color: var(--faint);
         font-size: 12px;
+        letter-spacing: 0.027em;
       }
       .team-lev {
         color: var(--muted);
@@ -371,6 +382,7 @@
         margin: 20px auto 0;
         color: var(--muted);
         font-size: 12px;
+        letter-spacing: 0.027em;
         line-height: 1.6;
         text-align: center;
       }
@@ -379,6 +391,7 @@
         margin-top: 16px;
         color: var(--faint);
         font-size: 12px;
+        letter-spacing: 0.027em;
         line-height: 1.6;
       }
       .footer a {
@@ -549,7 +562,7 @@
       <p>TBD means that no source lists a date for the scheduled game yet.</p>
     </div>
     <p class="footer">
-      Updated December 14, 2026, 8:46 AM ET<br /><a
+      Updated December 14, 2026, 1:58 PM ET<br /><a
         href="https://thed3statlab.com"
         target="_blank"
         rel="noopener"

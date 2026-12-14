@@ -247,13 +247,17 @@
           0 0 0 1px var(--edge),
           var(--lift);
       }
+      /* Headers wrap, so the 17 columns fit the site's 1200px content column.
+           With width: max-content every header stayed on one line and the table
+           was 1436px wide. The 6px cell padding and 120px game cells also
+           serve that fit. */
       table {
-        width: max-content;
+        width: auto;
         border-collapse: collapse;
       }
       th {
         background: var(--head-bg);
-        padding: 12px 8px;
+        padding: 12px 6px;
         text-align: left;
         vertical-align: middle;
         font-weight: 600;
@@ -270,7 +274,8 @@
         padding-left: 12px;
       }
       td {
-        padding: 10px 8px;
+        padding: 10px 6px;
+        white-space: nowrap;
         border-bottom: 1px solid var(--line);
         text-align: left;
         vertical-align: middle;
@@ -319,8 +324,9 @@
         font-weight: 600;
         text-align: left;
         padding: 10px 4px 10px 12px;
-        width: 160px;
-        max-width: 160px;
+        width: 140px;
+        max-width: 140px;
+        white-space: normal;
       }
       .wins {
         font-weight: 600;
@@ -343,6 +349,14 @@
           Menlo,
           Consolas,
           monospace;
+      }
+      /* 14px numbers, so 17 one-line columns fit the site's 1200px column. */
+      .npi-value,
+      .lowest-win,
+      .win-16-npi,
+      .delta,
+      .projection {
+        font-size: 0.875rem;
       }
       .rank {
         color: var(--muted);
@@ -379,14 +393,14 @@
       }
       .game-cell {
         font-size: 0.875rem;
-        width: 140px;
-        max-width: 140px;
-        min-width: 140px;
+        width: 120px;
+        max-width: 120px;
+        min-width: 120px;
       }
       .game-opp {
         font-weight: 500;
         display: inline-block;
-        max-width: 100px;
+        max-width: 82px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -467,7 +481,7 @@
       <div class="top">
         <h1>16th Win Countdown</h1>
         <p class="subtitle">D3 women's basketball 2026-27</p>
-        <p class="subtitle">Updated December 14, 2026, 1:36 PM ET</p>
+        <p class="subtitle">Updated December 14, 2026, 2:06 PM ET</p>
         <div class="theme-ctl">
           <span class="seglabel" id="lbl-theme">Theme</span>
           <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
@@ -894,7 +908,7 @@
               <td class="projection likely">Jan 30</td>
             </tr>
             <tr data-low-alwyni="0">
-              <td class="team-name">Randolph-Macon</td>
+              <td class="team-name">Randolph&#8209;Macon</td>
               <td class="wins">9</td>
               <td class="npi-value">61.908</td>
               <td class="rank">#3</td>
@@ -960,7 +974,7 @@
               <td class="projection likely">Jan 30</td>
             </tr>
             <tr data-low-alwyni="0">
-              <td class="team-name">UW-Whitewater</td>
+              <td class="team-name">UW&#8209;Whitewater</td>
               <td class="wins">7</td>
               <td class="npi-value">59.879</td>
               <td class="rank">#12</td>
@@ -1026,7 +1040,7 @@
               <td class="projection likely">Feb 1</td>
             </tr>
             <tr data-low-alwyni="0">
-              <td class="team-name">UW-Oshkosh</td>
+              <td class="team-name">UW&#8209;Oshkosh</td>
               <td class="wins">7</td>
               <td class="npi-value">58.965</td>
               <td class="rank">#18</td>
@@ -1224,7 +1238,7 @@
               <td class="projection likely">Feb 3</td>
             </tr>
             <tr data-low-alwyni="1">
-              <td class="team-name">Hardin-Simmons</td>
+              <td class="team-name">Hardin&#8209;Simmons</td>
               <td class="wins">8</td>
               <td class="npi-value">60.460</td>
               <td class="rank">#7</td>
@@ -2082,7 +2096,7 @@
               <td class="projection likely">Feb 17</td>
             </tr>
             <tr data-low-alwyni="0">
-              <td class="team-name">UW-Stout</td>
+              <td class="team-name">UW&#8209;Stout</td>
               <td class="wins">8</td>
               <td class="npi-value">59.620</td>
               <td class="rank">#14</td>
@@ -2643,7 +2657,7 @@
               <td class="projection far">TBD</td>
             </tr>
             <tr data-low-alwyni="1">
-              <td class="team-name">UW-Eau Claire</td>
+              <td class="team-name">UW&#8209;Eau Claire</td>
               <td class="wins">8</td>
               <td class="npi-value">56.457</td>
               <td class="rank">#39</td>
@@ -2676,7 +2690,7 @@
               <td class="projection far">TBD</td>
             </tr>
             <tr data-low-alwyni="1">
-              <td class="team-name">UW-Stevens Point</td>
+              <td class="team-name">UW&#8209;Stevens Point</td>
               <td class="wins">8</td>
               <td class="npi-value">55.829</td>
               <td class="rank">#44</td>
@@ -3567,7 +3581,7 @@
               <td class="projection far">TBD</td>
             </tr>
             <tr data-low-alwyni="0">
-              <td class="team-name">UW-La Crosse</td>
+              <td class="team-name">UW&#8209;La Crosse</td>
               <td class="wins">5</td>
               <td class="npi-value">53.999</td>
               <td class="rank">#76</td>
@@ -3854,7 +3868,7 @@
           Remaining SOS (strength of schedule) is the average NPI of the
           opponents left on the schedule.
         </p>
-        <p>Updated December 14, 2026, 1:36 PM ET</p>
+        <p>Updated December 14, 2026, 2:06 PM ET</p>
         <p>
           <a href="https://thed3statlab.com" target="_blank" rel="noopener"
             >The D3 Stat Lab</a
