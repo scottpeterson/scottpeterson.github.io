@@ -1,0 +1,1314 @@
+<!doctype html>
+<!-- Generator: uv run python create_host_projections.py -->
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="darkreader-lock" />
+    <meta
+      name="theme-color"
+      content="#f4f3ef"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1a1a2e"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="description"
+      content="Opening weekend host projections for the NCAA Division III women&#x27;s basketball tournament, by geographic region, from the season simulations."
+    />
+    <meta name="ste-allow" content="MBB,NPI,NCAA,CMS,NE,MA,GL,MW,NYU,ET" />
+    <title>D3 Women's Basketball Host Projections</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f3ef;
+        --surface: #ffffff;
+        --surface2: #ecebe5;
+        --line: #d8d5cb;
+        --edge: rgba(37, 39, 59, 0.1);
+        --ink: #1e2229;
+        --muted: #616873;
+        --faint: #7f868f;
+        --accent: #1f5fbf;
+        --on-accent: #ffffff;
+        --pos: #1e7a46;
+        --neg: #b3261e;
+        --warn: #9a5b00;
+        --link: #1f4e79;
+        --page-bg: #f4f3ef;
+        --title-bg: linear-gradient(90deg, #1e2229, #1e2229);
+        --head-bg: #ecebe5;
+        --chip-bg: #e3e1da;
+        --npi: #0369a1;
+        --divider: #7f868f;
+        --mbb-lock-bg: #b91c1c;
+        --mbb-lock-ink: #ffffff;
+        --mbb-gray-bg: #f6d9a8;
+        --mbb-gray-ink: #1e2229;
+        --strike: #b91c1c;
+        --method-fill: #616873;
+        --method-head: #ecebe5;
+        --lift:
+          0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
+        --ne-fill: #5b21b6;
+        --ne-text: #5b21b6;
+        --ne-ink: #ffffff;
+        --ne-head: #ebe4f6;
+        --ma-fill: #075985;
+        --ma-text: #075985;
+        --ma-ink: #ffffff;
+        --ma-head: #e1ebf0;
+        --gl-fill: #065f46;
+        --gl-text: #065f46;
+        --gl-ink: #ffffff;
+        --gl-head: #e1ece9;
+        --mw-fill: #92400e;
+        --mw-text: #92400e;
+        --mw-ink: #ffffff;
+        --mw-head: #f2e8e2;
+        --w-fill: #9d174d;
+        --w-text: #9d174d;
+        --w-ink: #ffffff;
+        --w-head: #f3e3ea;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --bg: #1a1a2e;
+        --surface: #16213e;
+        --surface2: #1f2b4d;
+        --line: #2d3a5c;
+        --edge: rgba(255, 255, 255, 0.1);
+        --ink: #ffffff;
+        --muted: #8892b0;
+        --faint: #8892b0;
+        --accent: #00d4ff;
+        --on-accent: #1a1a2e;
+        --pos: #10b981;
+        --neg: #f87171;
+        --warn: #f59e0b;
+        --link: #64ffda;
+        --page-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        --title-bg: linear-gradient(90deg, #00d4ff, #8b5cf6);
+        --head-bg: rgba(0, 0, 0, 0.2);
+        --chip-bg: rgba(255, 255, 255, 0.1);
+        --npi: #00d4ff;
+        --divider: rgba(255, 255, 255, 0.4);
+        --mbb-lock-bg: linear-gradient(135deg, #dc2626, #991b1b);
+        --mbb-lock-ink: #ffffff;
+        --mbb-gray-bg: linear-gradient(135deg, #f59e0b, #d97706);
+        --mbb-gray-ink: #000000;
+        --strike: #dc2626;
+        --method-fill: #8892b0;
+        --method-head: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        --lift: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        --ne-fill: #7c3aed;
+        --ne-text: #ab81f3;
+        --ne-ink: #ffffff;
+        --ne-head: linear-gradient(90deg, #7c3aed40, transparent);
+        --ma-fill: #00d4ff;
+        --ma-text: #00d4ff;
+        --ma-ink: #0f172a;
+        --ma-head: linear-gradient(90deg, #00d4ff40, transparent);
+        --gl-fill: #10b981;
+        --gl-text: #10b981;
+        --gl-ink: #0f172a;
+        --gl-head: linear-gradient(90deg, #10b98140, transparent);
+        --mw-fill: #f59e0b;
+        --mw-text: #f59e0b;
+        --mw-ink: #0f172a;
+        --mw-head: linear-gradient(90deg, #f59e0b40, transparent);
+        --w-fill: #ec4899;
+        --w-text: #f072b0;
+        --w-ink: #0f172a;
+        --w-head: linear-gradient(90deg, #ec489940, transparent);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          color-scheme: dark;
+          --bg: #1a1a2e;
+          --surface: #16213e;
+          --surface2: #1f2b4d;
+          --line: #2d3a5c;
+          --edge: rgba(255, 255, 255, 0.1);
+          --ink: #ffffff;
+          --muted: #8892b0;
+          --faint: #8892b0;
+          --accent: #00d4ff;
+          --on-accent: #1a1a2e;
+          --pos: #10b981;
+          --neg: #f87171;
+          --warn: #f59e0b;
+          --link: #64ffda;
+          --page-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+          --title-bg: linear-gradient(90deg, #00d4ff, #8b5cf6);
+          --head-bg: rgba(0, 0, 0, 0.2);
+          --chip-bg: rgba(255, 255, 255, 0.1);
+          --npi: #00d4ff;
+          --divider: rgba(255, 255, 255, 0.4);
+          --mbb-lock-bg: linear-gradient(135deg, #dc2626, #991b1b);
+          --mbb-lock-ink: #ffffff;
+          --mbb-gray-bg: linear-gradient(135deg, #f59e0b, #d97706);
+          --mbb-gray-ink: #000000;
+          --strike: #dc2626;
+          --method-fill: #8892b0;
+          --method-head: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.1),
+            transparent
+          );
+          --lift: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+          --ne-fill: #7c3aed;
+          --ne-text: #ab81f3;
+          --ne-ink: #ffffff;
+          --ne-head: linear-gradient(90deg, #7c3aed40, transparent);
+          --ma-fill: #00d4ff;
+          --ma-text: #00d4ff;
+          --ma-ink: #0f172a;
+          --ma-head: linear-gradient(90deg, #00d4ff40, transparent);
+          --gl-fill: #10b981;
+          --gl-text: #10b981;
+          --gl-ink: #0f172a;
+          --gl-head: linear-gradient(90deg, #10b98140, transparent);
+          --mw-fill: #f59e0b;
+          --mw-text: #f59e0b;
+          --mw-ink: #0f172a;
+          --mw-head: linear-gradient(90deg, #f59e0b40, transparent);
+          --w-fill: #ec4899;
+          --w-text: #f072b0;
+          --w-ink: #0f172a;
+          --w-head: linear-gradient(90deg, #ec489940, transparent);
+        }
+      }
+      .theme-seg {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .theme-seg button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 14px;
+        font: inherit;
+        cursor: pointer;
+        min-width: 44px;
+      }
+      .theme-seg button + button {
+        border-left: 1px solid var(--line);
+      }
+      .theme-seg button.active {
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 600;
+      }
+      .theme-seg button.active::before {
+        content: '\2713\00a0';
+      }
+      .theme-ctl {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .theme-ctl .seglabel {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        padding-left: 2px;
+      }
+      @media (max-width: 600px) {
+        button,
+        select,
+        .theme-seg button,
+        .seg button {
+          min-height: 44px;
+        }
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          IBM Plex Sans,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        background: var(--page-bg);
+        min-height: 100vh;
+        padding: 40px 16px;
+        color: var(--ink);
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 2rem;
+        background: var(--title-bg);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        max-width: 64ch;
+        font-size: 1rem;
+      }
+
+      .regions-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 30px;
+        justify-content: center;
+      }
+
+      .region-card {
+        flex: 0 1 auto;
+        background: var(--surface);
+        border-radius: 16px;
+        overflow-x: auto;
+        max-width: 100%;
+        border: 1px solid transparent;
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--lift);
+      }
+
+      .region-header {
+        padding: 14px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .region-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 32px;
+        height: 32px;
+        padding: 0 6px;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .region-expected {
+        margin-left: auto;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--muted);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        padding: 10px 6px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.75rem;
+        color: var(--muted);
+        background: var(--head-bg);
+      }
+
+      td {
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.875rem;
+        text-align: right;
+      }
+
+      th:nth-child(-n + 3),
+      td:nth-child(-n + 3) {
+        text-align: left;
+      }
+      th {
+        text-align: right;
+      }
+      th:nth-child(-n + 3) {
+        text-align: left;
+      }
+
+      tr:hover {
+        background: var(--surface2);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr.divider td {
+        border-bottom: 2px dashed var(--divider);
+      }
+
+      .team-name {
+        font-weight: 600;
+      }
+
+      .conf-name {
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      .stat-col {
+        font-weight: 600;
+      }
+
+      .npi-value {
+        color: var(--npi);
+      }
+
+      .top16-value {
+        color: var(--pos);
+      }
+
+      .region-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background: var(--chip-bg);
+        color: var(--ink);
+      }
+
+      .team-green {
+        color: var(--pos) !important;
+      }
+
+      .mbb-lock {
+        display: inline-block;
+        background: var(--mbb-lock-bg);
+        color: var(--mbb-lock-ink);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+
+      .team-name-strikethrough {
+        text-decoration: line-through;
+        text-decoration-color: var(--strike);
+        text-decoration-thickness: 1px;
+      }
+
+      .mbb-gray {
+        display: inline-block;
+        background: var(--mbb-gray-bg);
+        color: var(--mbb-gray-ink);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+
+      .mbb-priority {
+        flex-basis: 100%;
+        max-width: 70ch;
+        margin: 0 auto;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      .top .subtitle {
+        max-width: 70ch;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .mbb-legend {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        padding: 0 16px;
+      }
+
+      .mbb-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.875rem;
+        color: var(--ink);
+      }
+
+      .region-note {
+        padding: 10px 20px;
+        font-size: 0.875rem;
+        color: var(--muted);
+        font-style: italic;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        margin-top: 30px;
+        font-size: 0.875rem;
+      }
+      .footer a {
+        color: var(--link);
+        text-decoration: underline;
+      }
+
+      .methodology table {
+        width: auto;
+        font-size: 0.875rem;
+      }
+
+      .methodology th {
+        background: var(--head-bg);
+        padding: 6px 8px;
+        text-align: right;
+      }
+
+      .methodology td {
+        padding: 6px 8px;
+        text-align: right;
+      }
+      .methodology th:first-child,
+      .methodology td:first-child {
+        text-align: left;
+      }
+      .top {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+      .subtitle.small {
+        font-size: 0.875rem;
+      }
+      .method-body {
+        padding: 12px 16px;
+      }
+      .card-note {
+        padding: 8px 16px 12px;
+        color: var(--muted);
+        font-size: 0.75rem;
+        width: 0;
+        min-width: 100%;
+      }
+      .card-note.callout {
+        margin: 0 16px 12px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: var(--chip-bg);
+        color: var(--ink);
+        min-width: calc(100% - 32px);
+      }
+      .method-body p {
+        color: var(--muted);
+        font-size: 0.875rem;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+      .methodology .region-header {
+        background: var(--method-head);
+      }
+      .methodology .region-icon {
+        background: var(--method-fill);
+        color: var(--on-accent);
+      }
+      .methodology .region-title {
+        color: var(--ink);
+      }
+      .region-header {
+        border-radius: 15px 15px 0 0;
+      }
+      .methodology td:first-child {
+        font-weight: 600;
+      }
+      .rg-ne .region-header {
+        background: var(--ne-head);
+      }
+      .rg-ne .region-icon {
+        background: var(--ne-fill);
+        color: var(--ne-ink);
+      }
+      .rg-ne .region-title,
+      .rgname-ne {
+        color: var(--ne-text);
+      }
+      .rg-ma .region-header {
+        background: var(--ma-head);
+      }
+      .rg-ma .region-icon {
+        background: var(--ma-fill);
+        color: var(--ma-ink);
+      }
+      .rg-ma .region-title,
+      .rgname-ma {
+        color: var(--ma-text);
+      }
+      .rg-gl .region-header {
+        background: var(--gl-head);
+      }
+      .rg-gl .region-icon {
+        background: var(--gl-fill);
+        color: var(--gl-ink);
+      }
+      .rg-gl .region-title,
+      .rgname-gl {
+        color: var(--gl-text);
+      }
+      .rg-mw .region-header {
+        background: var(--mw-head);
+      }
+      .rg-mw .region-icon {
+        background: var(--mw-fill);
+        color: var(--mw-ink);
+      }
+      .rg-mw .region-title,
+      .rgname-mw {
+        color: var(--mw-text);
+      }
+      .rg-w .region-header {
+        background: var(--w-head);
+      }
+      .rg-w .region-icon {
+        background: var(--w-fill);
+        color: var(--w-ink);
+      }
+      .rg-w .region-title,
+      .rgname-w {
+        color: var(--w-text);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="top">
+        <h1>Opening Weekend Host Projections</h1>
+        <p class="subtitle">
+          Projected host sites for the NCAA D3 Women's Basketball Tournament
+        </p>
+        <p class="subtitle">
+          The simulations include results through December 13, 2026.
+        </p>
+        <p class="subtitle small">
+          <span data-ste="quote"
+            >"The deadline to submit all materials for hosting preliminary
+            rounds is Feb. 20 at 5 p.m. Eastern time."</span
+          >
+          (NCAA D3 Women's Basketball Pre-Championship Handbook)
+        </p>
+        <p class="subtitle small" data-ste="quote">
+          Without a Region 10 host, the area that receives the most flown-in Reg
+          10 teams will likely get an "extra" host.
+        </p>
+        <div class="theme-ctl">
+          <span class="seglabel" id="lbl-theme">Theme</span>
+          <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
+            <button type="button" class="th" data-theme="light">Light</button
+            ><button type="button" class="th" data-theme="dark">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mbb-legend">
+        <p class="mbb-priority">
+          Women's basketball has hosting priority in the opening rounds this
+          season. If both teams at a school are in hosting position, the women's
+          team hosts.
+        </p>
+        <div class="mbb-legend-item">
+          <span class="mbb-lock">MBB</span>
+          <span
+            >The men's basketball (MBB) team's projected NPI puts it in hosting
+            position in 60% or more of D3 Datacast's simulations.</span
+          >
+        </div>
+        <div class="mbb-legend-item">
+          <span class="mbb-gray">MBB</span>
+          <span
+            >The MBB team is in hosting position in 30% to 60% of those
+            simulations.</span
+          >
+        </div>
+      </div>
+
+      <div class="regions-grid">
+        <div class="region-card rg-ne">
+          <div class="region-header">
+            <span class="region-icon">NE</span>
+            <span class="region-title">Reg 1 to 4: Northeast</span>
+            <span class="region-expected"
+              >26 field teams, 5.42 expected hosts</span
+            >
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Reg</th>
+                <th>Team</th>
+                <th>Conf</th>
+                <th>NPI</th>
+                <th>Host%</th>
+                <th>Top16%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="region-num">1</span></td>
+                <td class="team-name">Amherst</td>
+                <td class="conf-name">NESCAC</td>
+                <td class="stat-col npi-value">70.069</td>
+                <td class="stat-col top16-value">92%</td>
+                <td class="stat-col">>99%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">4</span></td>
+                <td class="team-name">
+                  NYU <span class="mbb-gray" title="MBB 53% to host">MBB</span>
+                </td>
+                <td class="conf-name">UAA</td>
+                <td class="stat-col npi-value">68.096</td>
+                <td class="stat-col top16-value">91%</td>
+                <td class="stat-col">>99%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">1</span></td>
+                <td class="team-name">Bowdoin</td>
+                <td class="conf-name">NESCAC</td>
+                <td class="stat-col npi-value">68.418</td>
+                <td class="stat-col top16-value">87%</td>
+                <td class="stat-col">>99%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">2</span></td>
+                <td class="team-name">Babson</td>
+                <td class="conf-name">NEWMAC</td>
+                <td class="stat-col npi-value">62.518</td>
+                <td class="stat-col top16-value">51%</td>
+                <td class="stat-col">59%</td>
+              </tr>
+              <tr class="divider">
+                <td><span class="region-num">1</span></td>
+                <td class="team-name">Williams</td>
+                <td class="conf-name">NESCAC</td>
+                <td class="stat-col npi-value">61.083</td>
+                <td class="stat-col top16-value">34%</td>
+                <td class="stat-col">29%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">3</span></td>
+                <td class="team-name">St. Joseph's Long Island</td>
+                <td class="conf-name">SKY</td>
+                <td class="stat-col npi-value">61.079</td>
+                <td class="stat-col top16-value">30%</td>
+                <td class="stat-col">24%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">2</span></td>
+                <td class="team-name">Clark</td>
+                <td class="conf-name">NEWMAC</td>
+                <td class="stat-col npi-value">60.614</td>
+                <td class="stat-col top16-value">26%</td>
+                <td class="stat-col">20%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">1</span></td>
+                <td class="team-name">Bates</td>
+                <td class="conf-name">NESCAC</td>
+                <td class="stat-col npi-value">60.299</td>
+                <td class="stat-col top16-value">22%</td>
+                <td class="stat-col">18%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="region-card rg-ma">
+          <div class="region-header">
+            <span class="region-icon">MA</span>
+            <span class="region-title">Reg 5 to 6: Mid-Atlantic</span>
+            <span class="region-expected"
+              >12 field teams, 4.68 expected hosts</span
+            >
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Reg</th>
+                <th>Team</th>
+                <th>Conf</th>
+                <th>NPI</th>
+                <th>Host%</th>
+                <th>Top16%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="region-num">5</span></td>
+                <td class="team-name">Johns Hopkins</td>
+                <td class="conf-name">CC</td>
+                <td class="stat-col npi-value">65.836</td>
+                <td class="stat-col top16-value">85%</td>
+                <td class="stat-col">99%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">5</span></td>
+                <td class="team-name">Scranton</td>
+                <td class="conf-name">LAND</td>
+                <td class="stat-col npi-value">65.305</td>
+                <td class="stat-col top16-value">83%</td>
+                <td class="stat-col">97%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">5</span></td>
+                <td class="team-name">Gettysburg</td>
+                <td class="conf-name">CC</td>
+                <td class="stat-col npi-value">65.455</td>
+                <td class="stat-col top16-value">82%</td>
+                <td class="stat-col">98%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">6</span></td>
+                <td class="team-name">
+                  Randolph-Macon
+                  <span class="mbb-gray" title="MBB 38% to host">MBB</span>
+                </td>
+                <td class="conf-name">ODAC</td>
+                <td class="stat-col npi-value">65.116</td>
+                <td class="stat-col top16-value">80%</td>
+                <td class="stat-col">94%</td>
+              </tr>
+              <tr class="divider">
+                <td><span class="region-num">6</span></td>
+                <td class="team-name">Christopher Newport</td>
+                <td class="conf-name">C2C</td>
+                <td class="stat-col npi-value">63.788</td>
+                <td class="stat-col top16-value">62%</td>
+                <td class="stat-col">83%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">6</span></td>
+                <td class="team-name">Washington & Lee</td>
+                <td class="conf-name">ODAC</td>
+                <td class="stat-col npi-value">61.591</td>
+                <td class="stat-col top16-value">39%</td>
+                <td class="stat-col">40%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">5</span></td>
+                <td class="team-name">Messiah</td>
+                <td class="conf-name">MACC</td>
+                <td class="stat-col npi-value">60.099</td>
+                <td class="stat-col top16-value">16%</td>
+                <td class="stat-col">5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="region-card rg-mw">
+          <div class="region-header">
+            <span class="region-icon">MW</span>
+            <span class="region-title">Reg 8 to 9: Midwest</span>
+            <span class="region-expected"
+              >15 field teams, 3.03 expected hosts</span
+            >
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Reg</th>
+                <th>Team</th>
+                <th>Conf</th>
+                <th>NPI</th>
+                <th>Host%</th>
+                <th>Top16%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="region-num">9</span></td>
+                <td class="team-name">UW-Oshkosh</td>
+                <td class="conf-name">WIAC</td>
+                <td class="stat-col npi-value">65.131</td>
+                <td class="stat-col top16-value">77%</td>
+                <td class="stat-col">93%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">9</span></td>
+                <td class="team-name">UW-Whitewater</td>
+                <td class="conf-name">WIAC</td>
+                <td class="stat-col npi-value">63.918</td>
+                <td class="stat-col top16-value">65%</td>
+                <td class="stat-col">83%</td>
+              </tr>
+              <tr class="divider">
+                <td><span class="region-num">9</span></td>
+                <td class="team-name">Wartburg</td>
+                <td class="conf-name">ARC</td>
+                <td class="stat-col npi-value">63.471</td>
+                <td class="stat-col top16-value">60%</td>
+                <td class="stat-col">86%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">9</span></td>
+                <td class="team-name">UW-Stout</td>
+                <td class="conf-name">WIAC</td>
+                <td class="stat-col npi-value">60.285</td>
+                <td class="stat-col top16-value">19%</td>
+                <td class="stat-col">18%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">8</span></td>
+                <td class="team-name">Chicago</td>
+                <td class="conf-name">UAA</td>
+                <td class="stat-col npi-value">60.008</td>
+                <td class="stat-col top16-value">18%</td>
+                <td class="stat-col">15%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">8</span></td>
+                <td class="team-name">Illinois Wesleyan</td>
+                <td class="conf-name">CCIW</td>
+                <td class="stat-col npi-value">60.097</td>
+                <td class="stat-col top16-value">17%</td>
+                <td class="stat-col">7%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="region-card rg-gl">
+          <div class="region-header">
+            <span class="region-icon">GL</span>
+            <span class="region-title">Reg 7: Great Lakes</span>
+            <span class="region-expected"
+              >6 field teams, 1.72 expected hosts</span
+            >
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Reg</th>
+                <th>Team</th>
+                <th>Conf</th>
+                <th>NPI</th>
+                <th>Host%</th>
+                <th>Top16%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="region-num">7</span></td>
+                <td class="team-name">Hope</td>
+                <td class="conf-name">MIAA</td>
+                <td class="stat-col npi-value">62.895</td>
+                <td class="stat-col top16-value">54%</td>
+                <td class="stat-col">69%</td>
+              </tr>
+              <tr class="divider">
+                <td><span class="region-num">7</span></td>
+                <td class="team-name">Denison</td>
+                <td class="conf-name">NCAC</td>
+                <td class="stat-col npi-value">62.102</td>
+                <td class="stat-col top16-value">42%</td>
+                <td class="stat-col">50%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">7</span></td>
+                <td class="team-name">Trine</td>
+                <td class="conf-name">MIAA</td>
+                <td class="stat-col npi-value">61.866</td>
+                <td class="stat-col top16-value">39%</td>
+                <td class="stat-col">44%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">7</span></td>
+                <td class="team-name">Otterbein</td>
+                <td class="conf-name">OAC</td>
+                <td class="stat-col npi-value">61.430</td>
+                <td class="stat-col top16-value">35%</td>
+                <td class="stat-col">34%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="region-card rg-w">
+          <div class="region-header">
+            <span class="region-icon">W</span>
+            <span class="region-title">Reg 10: West/Southwest</span>
+            <span class="region-expected"
+              >5 field teams, 1.15 expected hosts</span
+            >
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Reg</th>
+                <th>Team</th>
+                <th>Conf</th>
+                <th>NPI</th>
+                <th>Host%</th>
+                <th>Top16%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="divider">
+                <td><span class="region-num">10</span></td>
+                <td class="team-name">East Texas Baptist</td>
+                <td class="conf-name">ASC</td>
+                <td class="stat-col npi-value">58.572</td>
+                <td class="stat-col top16-value">43%</td>
+                <td class="stat-col">3%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">6</span></td>
+                <td class="team-name">Berry</td>
+                <td class="conf-name">SAA</td>
+                <td class="stat-col npi-value">60.166</td>
+                <td class="stat-col top16-value">23%</td>
+                <td class="stat-col">18%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">10</span></td>
+                <td class="team-name">Redlands</td>
+                <td class="conf-name">SCIAC</td>
+                <td class="stat-col npi-value">59.047</td>
+                <td class="stat-col top16-value">12%</td>
+                <td class="stat-col">5%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">10</span></td>
+                <td class="team-name">Hardin-Simmons</td>
+                <td class="conf-name">ASC</td>
+                <td class="stat-col npi-value">57.189</td>
+                <td class="stat-col top16-value">10%</td>
+                <td class="stat-col">1%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">10</span></td>
+                <td class="team-name">Whitman</td>
+                <td class="conf-name">NWC</td>
+                <td class="stat-col npi-value">59.805</td>
+                <td class="stat-col top16-value">6%</td>
+                <td class="stat-col">2%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">10</span></td>
+                <td class="team-name">Ozarks</td>
+                <td class="conf-name">SCAC</td>
+                <td class="stat-col npi-value">57.045</td>
+                <td class="stat-col top16-value">7%</td>
+                <td class="stat-col"><1%</td>
+              </tr>
+              <tr>
+                <td><span class="region-num">10</span></td>
+                <td class="team-name">Hendrix</td>
+                <td class="conf-name">SCAC</td>
+                <td class="stat-col npi-value">55.225</td>
+                <td class="stat-col top16-value">1%</td>
+                <td class="stat-col"><1%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="card-note">Rows 5 to 7 are the next teams by Tourn%.</p>
+          <p class="card-note callout">
+            The SAA teams are in Region 6. Their rows show 6, and this card
+            counts them as West field teams.
+          </p>
+        </div>
+        <div class="region-card methodology">
+          <div class="region-header">
+            <span class="region-icon">M</span>
+            <span class="region-title">Methodology</span>
+          </div>
+          <div class="method-body">
+            <p>
+              Host% is the share of 1,000 simulated seasons in which the team
+              hosts a pod. For each season, the field of 64 is seeded by that
+              season's NPI. A bracket builder then places the pods so that most
+              teams ride a bus less than 500 miles. A host must be seed 24 or
+              better. Top16% is the share of seasons in which the team is a top
+              16 seed.
+            </p>
+            <p>
+              If two Region 10 or SAA field teams are within 500 miles of each
+              other, the better seed hosts a pod. The seed 24 limit does not
+              apply to that host. A card's expected hosts are the sum of its
+              teams' Host%.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>Regions</th>
+                  <th>Field teams</th>
+                  <th>Expected hosts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="rgname-ne">Northeast</td>
+                  <td>1 to 4</td>
+                  <td>26</td>
+                  <td>5.42</td>
+                </tr>
+                <tr>
+                  <td class="rgname-ma">Mid-Atlantic</td>
+                  <td>5 to 6</td>
+                  <td>12</td>
+                  <td>4.68</td>
+                </tr>
+                <tr>
+                  <td class="rgname-mw">Midwest</td>
+                  <td>8 to 9</td>
+                  <td>15</td>
+                  <td>3.03</td>
+                </tr>
+                <tr>
+                  <td class="rgname-gl">Great Lakes</td>
+                  <td>7</td>
+                  <td>6</td>
+                  <td>1.72</td>
+                </tr>
+                <tr>
+                  <td class="rgname-w">West/Southwest</td>
+                  <td>10</td>
+                  <td>5</td>
+                  <td>1.15</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="footer">
+        Updated December 14, 2026, 8:46 AM ET<br />
+        <a href="https://thed3statlab.com" target="_blank" rel="noopener"
+          >The D3 Stat Lab</a
+        >
+      </p>
+    </main>
+    <script>
+      (function () {
+        const root = document.documentElement,
+          KEY = 'host-projections';
+        let saved = null;
+        try {
+          saved = localStorage.getItem(KEY + '-theme');
+        } catch (e) {}
+        if (saved === 'dark' || saved === 'light')
+          root.setAttribute('data-theme', saved);
+        function isDark() {
+          const t = root.getAttribute('data-theme');
+          return (
+            t === 'dark' ||
+            (!t && matchMedia('(prefers-color-scheme:dark)').matches)
+          );
+        }
+        function paint() {
+          const dark = isDark();
+          document
+            .querySelectorAll('.th')
+            .forEach(b =>
+              b.classList.toggle(
+                'active',
+                (b.dataset.theme === 'dark') === dark
+              )
+            );
+          const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+          document.querySelectorAll('meta[name=theme-color]').forEach(m => {
+            m.removeAttribute('media');
+            m.content = bg;
+          });
+          document.dispatchEvent(new Event('themechange'));
+        }
+        document.querySelectorAll('.th').forEach(b =>
+          b.addEventListener('click', () => {
+            root.setAttribute('data-theme', b.dataset.theme);
+            try {
+              localStorage.setItem(KEY + '-theme', b.dataset.theme);
+            } catch (e) {}
+            paint();
+          })
+        );
+        matchMedia('(prefers-color-scheme:dark)').addEventListener(
+          'change',
+          paint
+        );
+        paint();
+      })();
+    </script>
+    <style>
+      th[data-sort-col] {
+        cursor: pointer;
+        user-select: none;
+      }
+      th[data-sort-col]::after {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        text-align: center;
+      }
+      th[data-sort-col][aria-sort='ascending']::after {
+        content: '\25B4';
+      }
+      th[data-sort-col][aria-sort='descending']::after {
+        content: '\25BE';
+      }
+      th[data-sort-col]:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+      th[data-sort-col].sort-num::after {
+        content: none;
+      }
+      th[data-sort-col].sort-num::before {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        text-align: center;
+      }
+      th[data-sort-col].sort-num[aria-sort='ascending']::before {
+        content: '\25B4';
+      }
+      th[data-sort-col].sort-num[aria-sort='descending']::before {
+        content: '\25BE';
+      }
+    </style>
+    <script id="table-sort">
+      (function () {
+        function key(td) {
+          if (!td) return null;
+          var raw = (
+            td.dataset.sort !== undefined ? td.dataset.sort : td.textContent
+          ).trim();
+          if (
+            raw === '' ||
+            raw === '-' ||
+            raw === '–' ||
+            raw === '—' ||
+            raw === 'N/A'
+          )
+            return null;
+          var m = raw
+            .replace(/[,$#%]/g, '')
+            .replace(/^[+▲▼]/, '')
+            .match(/^[-−]?\d*\.?\d+/);
+          return m ? parseFloat(m[0].replace('−', '-')) : raw.toLowerCase();
+        }
+        function isGroup(r) {
+          return r.cells.length === 1 && r.cells[0].colSpan > 1;
+        }
+        function bind(t) {
+          var head = t.tHead,
+            body = t.tBodies[0];
+          if (
+            !head ||
+            !head.rows.length ||
+            !body ||
+            t.hasAttribute('data-own-sort')
+          )
+            return;
+          if (head.querySelector('th[aria-sort],th[onclick]')) return;
+          if (
+            [].filter.call(body.rows, function (r) {
+              return !isGroup(r);
+            }).length <= 3
+          )
+            return;
+          var ths = [].slice.call(head.rows[head.rows.length - 1].cells);
+          ths.forEach(function (th, i) {
+            if (!th.textContent.trim()) return;
+            th.setAttribute('data-sort-col', '');
+            th.setAttribute('aria-sort', 'none');
+            th.tabIndex = 0;
+            if (/^(right|end)$/.test(getComputedStyle(th).textAlign))
+              th.classList.add('sort-num');
+            function go() {
+              var dir =
+                th.getAttribute('aria-sort') === 'ascending'
+                  ? 'descending'
+                  : 'ascending';
+              ths.forEach(function (h) {
+                if (h.hasAttribute('data-sort-col'))
+                  h.setAttribute('aria-sort', 'none');
+              });
+              th.setAttribute('aria-sort', dir);
+              var groups = [[null, []]];
+              [].slice.call(body.rows).forEach(function (r) {
+                if (isGroup(r)) groups.push([r, []]);
+                else groups[groups.length - 1][1].push(r);
+              });
+              function cmp(a, b) {
+                var x = key(a.cells[i]),
+                  y = key(b.cells[i]);
+                if (x === null || y === null)
+                  return x === y ? 0 : x === null ? 1 : -1;
+                var r =
+                  typeof x === 'number' && typeof y === 'number'
+                    ? x - y
+                    : typeof x === 'number'
+                      ? -1
+                      : typeof y === 'number'
+                        ? 1
+                        : String(x).localeCompare(String(y));
+                return dir === 'ascending' ? r : -r;
+              }
+              groups.forEach(function (g) {
+                if (g[0]) body.appendChild(g[0]);
+                g[1].sort(cmp).forEach(function (r) {
+                  body.appendChild(r);
+                });
+              });
+            }
+            th.addEventListener('click', go);
+            th.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                go();
+              }
+            });
+          });
+        }
+        [].forEach.call(document.querySelectorAll('table'), bind);
+      })();
+    </script>
+  </body>
+</html>

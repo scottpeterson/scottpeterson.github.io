@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- One light theme. These stop Firefox for iOS "Website Dark Mode" (Dark
+         Reader) and similar overlays from recoloring the page. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#2c3e50" />
+    <meta name="darkreader-lock" />
+    <meta
+      name="description"
+      content="D3 women&#x27;s basketball games on December 14, 2026 in order of an interest score. The score uses efficiency ranks, tournament chances, and expected margin."
+    />
+    <title>D3hoops.com Schedule - The D3 Stat Lab</title>
+
+    <!-- Block AI/LLM crawlers from using content for training -->
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="googlebot" content="noai, noimageai" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- IBM Plex Sans and Mono, the site's type (styles.css --font-sans). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/css/reports.css" />
+
+    <!-- Scoped report styles -->
+    <style>
+      .report-d3hoops_schedule_report :where(h1, h2, h3, h4, h5, h6) {
+        color: inherit;
+      }
+      .report-d3hoops_schedule_report {
+        color-scheme: light;
+        --bg: #f4f3ef;
+        --surface: #ffffff;
+        --surface2: #ecebe5;
+        --line: #d8d5cb;
+        --edge: rgba(37, 39, 59, 0.1);
+        --ink: #1e2229;
+        --muted: #616873;
+        --faint: #7f868f;
+        --accent: #1f5fbf;
+        --on-accent: #ffffff;
+        --pos: #1e7a46;
+        --neg: #b3261e;
+        --warn: #9a5b00;
+        --link: #1f4e79;
+        --head-bg: #2c3e50;
+        --head-ink: #ffffff;
+        --row-hover: #e3eef8;
+        --lift: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      :root[data-theme='dark'] .report-d3hoops_schedule_report {
+        color-scheme: dark;
+        --bg: #15181d;
+        --surface: #1d2128;
+        --surface2: #252a32;
+        --line: #363c46;
+        --edge: rgba(255, 255, 255, 0.1);
+        --ink: #e7e9ec;
+        --muted: #a7adb7;
+        --faint: #7d848f;
+        --accent: #7fb0ff;
+        --on-accent: #15181d;
+        --pos: #6fd09a;
+        --neg: #f08a84;
+        --warn: #e8b04b;
+        --link: #8ab8e6;
+        --head-bg: #2a3442;
+        --head-ink: #e7e9ec;
+        --row-hover: #2b3340;
+        --lift: 0 2px 4px rgba(0, 0, 0, 0.4);
+      }
+      @media (prefers-color-scheme: dark) {
+        .report-d3hoops_schedule_report :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        :root:not([data-theme='light']) .report-d3hoops_schedule_report {
+          color-scheme: dark;
+          --bg: #15181d;
+          --surface: #1d2128;
+          --surface2: #252a32;
+          --line: #363c46;
+          --edge: rgba(255, 255, 255, 0.1);
+          --ink: #e7e9ec;
+          --muted: #a7adb7;
+          --faint: #7d848f;
+          --accent: #7fb0ff;
+          --on-accent: #15181d;
+          --pos: #6fd09a;
+          --neg: #f08a84;
+          --warn: #e8b04b;
+          --link: #8ab8e6;
+          --head-bg: #2a3442;
+          --head-ink: #e7e9ec;
+          --row-hover: #2b3340;
+          --lift: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+      }
+      .report-d3hoops_schedule_report .theme-seg {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .report-d3hoops_schedule_report .theme-seg button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 14px;
+        font: inherit;
+        cursor: pointer;
+        min-width: 44px;
+      }
+      .report-d3hoops_schedule_report .theme-seg button + button {
+        border-left: 1px solid var(--line);
+      }
+      .report-d3hoops_schedule_report .theme-seg button.active {
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 600;
+      }
+      .report-d3hoops_schedule_report .theme-seg button.active::before {
+        content: '\2713\00a0';
+      }
+      .report-d3hoops_schedule_report .theme-ctl {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .report-d3hoops_schedule_report .theme-ctl .seglabel {
+        font-size: 0.75rem;
+        letter-spacing: 0.027em;
+        font-weight: 600;
+        color: var(--muted);
+        padding-left: 2px;
+      }
+      @media (max-width: 600px) {
+        .report-d3hoops_schedule_report :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-d3hoops_schedule_report button,
+        .report-d3hoops_schedule_report select,
+        .report-d3hoops_schedule_report .theme-seg button,
+        .report-d3hoops_schedule_report .seg button {
+          min-height: 44px;
+        }
+      }
+      .report-d3hoops_schedule_report .footer {
+        text-align: center;
+        color: inherit;
+        margin-top: 40px;
+        font-size: 0.875rem;
+      }
+      .report-d3hoops_schedule_report .footer a {
+        color: inherit;
+        text-decoration: underline;
+      }
+      .report-d3hoops_schedule_report .footer a {
+        color: var(--link);
+      }
+      .report-d3hoops_schedule_report {
+        font-family:
+          IBM Plex Sans,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        margin: 20px 16px;
+        background-color: var(--bg);
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .report-d3hoops_schedule_report h1 {
+        color: var(--ink);
+        margin-bottom: 5px;
+        text-align: center;
+      }
+      .report-d3hoops_schedule_report .date-header {
+        color: var(--muted);
+        font-size: 1.25em;
+        margin-bottom: 10px;
+      }
+      .report-d3hoops_schedule_report .intro {
+        max-width: 64ch;
+        margin: 8px 0;
+        text-align: center;
+      }
+      .report-d3hoops_schedule_report .table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        border-radius: 8px;
+        box-shadow: var(--lift);
+      }
+      .report-d3hoops_schedule_report table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: auto;
+        background-color: var(--surface);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .report-d3hoops_schedule_report td,
+      .report-d3hoops_schedule_report th {
+        white-space: nowrap;
+      }
+      .report-d3hoops_schedule_report th {
+        background-color: var(--head-bg);
+        color: var(--head-ink);
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+      }
+      .report-d3hoops_schedule_report td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .report-d3hoops_schedule_report th.num,
+      .report-d3hoops_schedule_report td.num {
+        text-align: right;
+      }
+      .report-d3hoops_schedule_report th.center,
+      .report-d3hoops_schedule_report td.center {
+        text-align: center;
+      }
+      .report-d3hoops_schedule_report tbody tr:nth-child(even) {
+        background-color: var(--surface2);
+      }
+      .report-d3hoops_schedule_report tbody tr:hover {
+        background-color: var(--row-hover);
+      }
+      .report-d3hoops_schedule_report tr.cancelled {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .report-d3hoops_schedule_report a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      .report-d3hoops_schedule_report a:hover {
+        text-decoration: underline;
+      }
+      .report-d3hoops_schedule_report .undefeated,
+      .report-d3hoops_schedule_report .legend-undefeated {
+        color: var(--pos);
+        font-weight: 600;
+      }
+      .report-d3hoops_schedule_report .winless,
+      .report-d3hoops_schedule_report .legend-winless {
+        color: var(--neg);
+        font-weight: 600;
+      }
+      .report-d3hoops_schedule_report .legend {
+        margin: 15px 0;
+        padding: 10px 15px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        font-size: 0.875em;
+      }
+      .report-d3hoops_schedule_report .tourney-update {
+        margin: 5px 0 15px 0;
+        font-size: 0.875em;
+        color: var(--muted);
+        font-style: italic;
+      }
+      .report-d3hoops_schedule_report .top {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .report-d3hoops_schedule_report th[data-sort-col] {
+        cursor: pointer;
+        user-select: none;
+      }
+      .report-d3hoops_schedule_report th[data-sort-col]::after {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        text-align: center;
+      }
+      .report-d3hoops_schedule_report
+        th[data-sort-col][aria-sort='ascending']::after {
+        content: '\25B4';
+      }
+      .report-d3hoops_schedule_report
+        th[data-sort-col][aria-sort='descending']::after {
+        content: '\25BE';
+      }
+      .report-d3hoops_schedule_report th[data-sort-col]:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+      .report-d3hoops_schedule_report th[data-sort-col].sort-num::after {
+        content: none;
+      }
+      .report-d3hoops_schedule_report th[data-sort-col].sort-num::before {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        text-align: center;
+      }
+      .report-d3hoops_schedule_report
+        th[data-sort-col].sort-num[aria-sort='ascending']::before {
+        content: '\25B4';
+      }
+      .report-d3hoops_schedule_report
+        th[data-sort-col].sort-num[aria-sort='descending']::before {
+        content: '\25BE';
+      }
+    </style>
+
+    <!-- GoatCounter Analytics -->
+    <script
+      data-goatcounter="https://thed3statlab.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="main-nav">
+      <div class="nav-container">
+        <div class="logo"><a href="/">The D3 Stat Lab</a></div>
+
+        <!-- Hamburger Menu Toggle (only appears on mobile) -->
+        <div class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navMenu">
+          <!-- Close button placed separately at the top of the menu -->
+          <div class="menu-close" id="menuClose"></div>
+
+          <li><a href="/">Home</a></li>
+          <li><a href="/npi.html">NPI</a></li>
+          <li><a href="/season_simulations.html">Season Simulations</a></li>
+          <li>
+            <a href="/current_season_rankings.html">Current Season Rankings</a>
+          </li>
+          <li><a href="/conference_rankings.html">Conference Rankings</a></li>
+          <li><a href="/composite_rankings.html">Composite Rankings</a></li>
+          <li><a href="/efficiency_margin.html">Efficiency Margin</a></li>
+          <li><a href="/strength_of_schedule.html">Strength of Schedule</a></li>
+          <li><a href="/distances.html">Distances</a></li>
+          <li class="nav-dropdown">
+            <a href="/reports/" class="dropdown-trigger"
+              >Reports <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu">
+              <li><a href="/reports/">All Reports</a></li>
+              <li class="dropdown-divider"></li>
+              <li>
+                <a href="/reports/16th_win_countdown.html"
+                  >16th Win Countdown</a
+                >
+              </li>
+              <li>
+                <a href="/reports/best_nonconference_games.html"
+                  >2026-27 Best Non-Conference Games</a
+                >
+              </li>
+              <li>
+                <a href="/reports/alwyni_comparison.html"
+                  >At Large When You Need It (ALWYNI) changes</a
+                >
+              </li>
+              <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
+              <li>
+                <a href="/reports/bubble_watch.html"
+                  >D3 WBB At-Large Bubble Watch</a
+                >
+              </li>
+              <li>
+                <a href="/reports/host_projections.html"
+                  >D3 Women's Basketball Host Projections</a
+                >
+              </li>
+              <li>
+                <a href="/reports/schedule_builder.html"
+                  >D3 Women's Basketball Schedule Builder: 2026-27</a
+                >
+              </li>
+              <li>
+                <a href="/reports/transfer_report.html"
+                  >D3 Women's Basketball Transfer Report</a
+                >
+              </li>
+              <li>
+                <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
+              </li>
+              <li>
+                <a href="/reports/d3hoops_schedule_report.html"
+                  >D3hoops.com Schedule</a
+                >
+              </li>
+              <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
+              <li>
+                <a href="/reports/tournament_field_infographic.html"
+                  >Tournament Field</a
+                >
+              </li>
+              <li>
+                <a href="/reports/undefeated_watch.html"
+                  >Undefeated Teams Watch - D3 WBB</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <a
+              href="#"
+              class="dropdown-trigger"
+              data-folder
+              aria-haspopup="true"
+              >Hibernating <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu dropdown-menu--single">
+              <li>
+                <a href="/preseason_rankings.html">26-27 Preseason Rankings</a>
+              </li>
+              <li><a href="/returners.html">Returning and Non-Returning</a></li>
+              <li><a href="/publishing_tracker.html">Publishing Tracker</a></li>
+            </ul>
+          </li>
+          <li><a href="/premium.html">Premium</a></li>
+          <li><a href="/contact.html">Contact &amp; About</a></li>
+          <li><a href="/reference.html">Reference</a></li>
+        </ul>
+      </div>
+
+      <!-- Overlay for mobile -->
+      <div class="nav-overlay" id="navOverlay"></div>
+    </nav>
+
+    <div class="report-wrapper">
+      <div class="report-back-link">
+        <a href="/reports/">← Back to Reports</a>
+      </div>
+
+      <div class="report-d3hoops_schedule_report">
+        <div class="top">
+          <h1>D3 Women's Basketball - Most Interesting Games</h1>
+          <div class="date-header">December 14, 2026</div>
+          <div class="theme-ctl">
+            <span class="seglabel" id="lbl-theme">Theme</span>
+            <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
+              <button type="button" class="th" data-theme="light">Light</button
+              ><button type="button" class="th" data-theme="dark">Dark</button>
+            </div>
+          </div>
+        </div>
+        <p class="intro">
+          Interest runs from 0 to 100. A better season efficiency rank for
+          either team raises it. A bigger swing in a team's tournament chance
+          between a win and a loss raises it. A closer expected game raises it.
+        </p>
+        <p class="intro">
+          A game between two teams with no tournament chance scores 0. A pregame
+          score is at most 100. The score is the one tonightind3wbb.com shows
+          before tipoff.
+        </p>
+        <div class="legend">
+          <span class="legend-item"
+            >🏀 = In Simulated NCAA Tournament field</span
+          >
+          <span class="legend-item"
+            ><span class="legend-undefeated">■ Green</span> = Undefeated
+            team</span
+          >
+          <span class="legend-item"
+            ><span class="legend-winless">■ Red</span> = Winless team</span
+          >
+          <span class="legend-item">N = Neutral site</span>
+        </div>
+        <div class="tourney-update">
+          Simulated NCAA Tournament field: Updated December 14, 2026, 8:39 AM ET
+          (through Dec 13 games)
+        </div>
+        <div class="table-wrap">
+          <table id="gamesTable">
+            <thead>
+              <tr>
+                <th class="num">Interest</th>
+                <th>Home Team</th>
+                <th>Home Conf</th>
+                <th class="num">Home Tourn %</th>
+                <th class="num">Home Win Prob</th>
+                <th>Away Team</th>
+                <th>Away Conf</th>
+                <th class="num">Away Tourn %</th>
+                <th class="num">Away Win Prob</th>
+                <th class="num">Pred (H-A)</th>
+                <th>Line</th>
+                <th class="center">Site</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">75</td>
+                <td>🏀 Johnson & Wales Providence (8-1)</td>
+                <td>CNE</td>
+                <td class="num">71.6%</td>
+                <td class="num">61.4%</td>
+                <td>
+                  🏀 <span class="undefeated">Connecticut College (10-0)</span>
+                </td>
+                <td>NESCAC</td>
+                <td class="num">67.0%</td>
+                <td class="num">38.6%</td>
+                <td class="num" data-sort="139">71-68</td>
+                <td data-sort="-3">Johnson & Wales Providence -3</td>
+                <td class="center"></td>
+                <td data-sort="1050">5:30 PM</td>
+              </tr>
+              <tr>
+                <td class="num">45</td>
+                <td>🏀 <span class="undefeated">NYU (7-0)</span></td>
+                <td>UAA</td>
+                <td class="num">100.0%</td>
+                <td class="num">100.0%</td>
+                <td>Yeshiva (1-8)</td>
+                <td>SKY</td>
+                <td class="num">0.0%</td>
+                <td class="num">0.0%</td>
+                <td class="num" data-sort="145">100-45</td>
+                <td data-sort="-55.5">NYU -55.5</td>
+                <td class="center"></td>
+                <td data-sort="1200">8:00 PM</td>
+              </tr>
+              <tr>
+                <td class="num">23</td>
+                <td>Berea (4-4)</td>
+                <td>HCAC</td>
+                <td class="num">0.5%</td>
+                <td class="num">48.0%</td>
+                <td>🏀 Piedmont (7-2)</td>
+                <td>CCS</td>
+                <td class="num">61.4%</td>
+                <td class="num">52.0%</td>
+                <td class="num" data-sort="112">56-56</td>
+                <td data-sort="-0.5">Piedmont -0.5</td>
+                <td class="center"></td>
+                <td data-sort="900">3:00 PM</td>
+              </tr>
+              <tr>
+                <td class="num">6</td>
+                <td><span class="winless">Pitt-Greensburg (0-7)</span></td>
+                <td>AMCC</td>
+                <td class="num">0.0%</td>
+                <td class="num">0.8%</td>
+                <td>Chatham (4-5)</td>
+                <td>PAC</td>
+                <td class="num">2.6%</td>
+                <td class="num">99.2%</td>
+                <td class="num" data-sort="125">49-76</td>
+                <td data-sort="-26.5">Chatham -26.5</td>
+                <td class="center"></td>
+                <td data-sort="660">11:00 AM</td>
+              </tr>
+              <tr>
+                <td class="num">1</td>
+                <td>Wittenberg (3-6)</td>
+                <td>NCAC</td>
+                <td class="num">0.1%</td>
+                <td class="num">87.4%</td>
+                <td>Adrian (3-6)</td>
+                <td>MIAA</td>
+                <td class="num">0.0%</td>
+                <td class="num">12.6%</td>
+                <td class="num" data-sort="130">71-59</td>
+                <td data-sort="-12.5">Wittenberg -12.5</td>
+                <td class="center"></td>
+                <td data-sort="1170">7:30 PM</td>
+              </tr>
+              <tr>
+                <td class="num">0</td>
+                <td>Clarkson (4-4)</td>
+                <td>LL</td>
+                <td class="num">0.0%</td>
+                <td class="num">66.4%</td>
+                <td>Plattsburgh St. (3-5)</td>
+                <td>SUNYAC</td>
+                <td class="num">0.1%</td>
+                <td class="num">33.6%</td>
+                <td class="num" data-sort="110">57-53</td>
+                <td data-sort="-4.5">Clarkson -4.5</td>
+                <td class="center"></td>
+                <td data-sort="720">12:00 PM</td>
+              </tr>
+              <tr>
+                <td class="num">0</td>
+                <td>Elmira (1-6)</td>
+                <td>E8</td>
+                <td class="num">0.0%</td>
+                <td class="num">42.3%</td>
+                <td>Thiel (3-4)</td>
+                <td>PAC</td>
+                <td class="num">0.1%</td>
+                <td class="num">57.7%</td>
+                <td class="num" data-sort="106">52-54</td>
+                <td data-sort="-2">Thiel -2</td>
+                <td class="center"></td>
+                <td data-sort="840">2:00 PM</td>
+              </tr>
+              <tr>
+                <td class="num">0</td>
+                <td>North Central (MN) (2-5)</td>
+                <td>UMAC</td>
+                <td class="num">0.0%</td>
+                <td class="num">91.5%</td>
+                <td>Alverno (2-4)</td>
+                <td>C2C</td>
+                <td class="num">0.0%</td>
+                <td class="num">8.5%</td>
+                <td class="num" data-sort="135">75-60</td>
+                <td data-sort="-15">North Central (MN) -15</td>
+                <td class="center"></td>
+                <td data-sort="1080">6:00 PM</td>
+              </tr>
+              <tr>
+                <td class="num">0</td>
+                <td>Concordia (TX) (1-5)</td>
+                <td>SCAC</td>
+                <td class="num">0.0%</td>
+                <td class="num">80.6%</td>
+                <td><span class="winless">Mary Hardin-Baylor (0-6)</span></td>
+                <td>ASC</td>
+                <td class="num">0.0%</td>
+                <td class="num">19.4%</td>
+                <td class="num" data-sort="108">59-49</td>
+                <td data-sort="-9.5">Concordia (TX) -9.5</td>
+                <td class="center"></td>
+                <td data-sort="1080">6:00 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="footer">
+          Updated December 14, 2026, 1:32 PM ET<br />
+          <a href="https://thed3statlab.com" target="_blank" rel="noopener"
+            >The D3 Stat Lab</a
+          >
+        </p>
+
+        <style>
+          th[data-sort-col] {
+            cursor: pointer;
+            user-select: none;
+          }
+          th[data-sort-col]::after {
+            content: '';
+            display: inline-block;
+            width: 0.9em;
+            text-align: center;
+          }
+          th[data-sort-col][aria-sort='ascending']::after {
+            content: '\25B4';
+          }
+          th[data-sort-col][aria-sort='descending']::after {
+            content: '\25BE';
+          }
+          th[data-sort-col]:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -2px;
+          }
+          th[data-sort-col].sort-num::after {
+            content: none;
+          }
+          th[data-sort-col].sort-num::before {
+            content: '';
+            display: inline-block;
+            width: 0.9em;
+            text-align: center;
+          }
+          th[data-sort-col].sort-num[aria-sort='ascending']::before {
+            content: '\25B4';
+          }
+          th[data-sort-col].sort-num[aria-sort='descending']::before {
+            content: '\25BE';
+          }
+        </style>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        &copy; <span id="currentYear">2026</span> D3 Stat Lab. All rights
+        reserved.
+      </p>
+    </footer>
+    <script>
+      document.getElementById('currentYear').textContent =
+        new Date().getFullYear();
+    </script>
+
+    <!-- JavaScript for navigation -->
+    <script src="/js/navigation.js"></script>
+    <script src="/js/reports-nav.js"></script>
+
+    <script>
+      (function () {
+        const root = document.documentElement,
+          KEY = 'd3hoops-schedule';
+        let saved = null;
+        try {
+          saved = localStorage.getItem(KEY + '-theme');
+        } catch (e) {}
+        if (saved === 'dark' || saved === 'light')
+          root.setAttribute('data-theme', saved);
+        function isDark() {
+          const t = root.getAttribute('data-theme');
+          return (
+            t === 'dark' ||
+            (!t && matchMedia('(prefers-color-scheme:dark)').matches)
+          );
+        }
+        function paint() {
+          const dark = isDark();
+          document
+            .querySelectorAll('.th')
+            .forEach(b =>
+              b.classList.toggle(
+                'active',
+                (b.dataset.theme === 'dark') === dark
+              )
+            );
+          const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+          document.querySelectorAll('meta[name=theme-color]').forEach(m => {
+            m.removeAttribute('media');
+            m.content = bg;
+          });
+          document.dispatchEvent(new Event('themechange'));
+        }
+        document.querySelectorAll('.th').forEach(b =>
+          b.addEventListener('click', () => {
+            root.setAttribute('data-theme', b.dataset.theme);
+            try {
+              localStorage.setItem(KEY + '-theme', b.dataset.theme);
+            } catch (e) {}
+            paint();
+          })
+        );
+        matchMedia('(prefers-color-scheme:dark)').addEventListener(
+          'change',
+          paint
+        );
+        paint();
+      })();
+    </script>
+    <script id="table-sort">
+      (function () {
+        function key(td) {
+          if (!td) return null;
+          var raw = (
+            td.dataset.sort !== undefined ? td.dataset.sort : td.textContent
+          ).trim();
+          if (
+            raw === '' ||
+            raw === '-' ||
+            raw === '–' ||
+            raw === '—' ||
+            raw === 'N/A'
+          )
+            return null;
+          var m = raw
+            .replace(/[,$#%]/g, '')
+            .replace(/^[+▲▼]/, '')
+            .match(/^[-−]?\d*\.?\d+/);
+          return m ? parseFloat(m[0].replace('−', '-')) : raw.toLowerCase();
+        }
+        function isGroup(r) {
+          return r.cells.length === 1 && r.cells[0].colSpan > 1;
+        }
+        function bind(t) {
+          var head = t.tHead,
+            body = t.tBodies[0];
+          if (
+            !head ||
+            !head.rows.length ||
+            !body ||
+            t.hasAttribute('data-own-sort')
+          )
+            return;
+          if (head.querySelector('th[aria-sort],th[onclick]')) return;
+          if (
+            [].filter.call(body.rows, function (r) {
+              return !isGroup(r);
+            }).length <= 3
+          )
+            return;
+          var ths = [].slice.call(head.rows[head.rows.length - 1].cells);
+          ths.forEach(function (th, i) {
+            if (!th.textContent.trim()) return;
+            th.setAttribute('data-sort-col', '');
+            th.setAttribute('aria-sort', 'none');
+            th.tabIndex = 0;
+            if (/^(right|end)$/.test(getComputedStyle(th).textAlign))
+              th.classList.add('sort-num');
+            function go() {
+              var dir =
+                th.getAttribute('aria-sort') === 'ascending'
+                  ? 'descending'
+                  : 'ascending';
+              ths.forEach(function (h) {
+                if (h.hasAttribute('data-sort-col'))
+                  h.setAttribute('aria-sort', 'none');
+              });
+              th.setAttribute('aria-sort', dir);
+              var groups = [[null, []]];
+              [].slice.call(body.rows).forEach(function (r) {
+                if (isGroup(r)) groups.push([r, []]);
+                else groups[groups.length - 1][1].push(r);
+              });
+              function cmp(a, b) {
+                var x = key(a.cells[i]),
+                  y = key(b.cells[i]);
+                if (x === null || y === null)
+                  return x === y ? 0 : x === null ? 1 : -1;
+                var r =
+                  typeof x === 'number' && typeof y === 'number'
+                    ? x - y
+                    : typeof x === 'number'
+                      ? -1
+                      : typeof y === 'number'
+                        ? 1
+                        : String(x).localeCompare(String(y));
+                return dir === 'ascending' ? r : -r;
+              }
+              groups.forEach(function (g) {
+                if (g[0]) body.appendChild(g[0]);
+                g[1].sort(cmp).forEach(function (r) {
+                  body.appendChild(r);
+                });
+              });
+            }
+            th.addEventListener('click', go);
+            th.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                go();
+              }
+            });
+          });
+        }
+        [].forEach.call(document.querySelectorAll('table'), bind);
+      })();
+    </script>
+  </body>
+</html>

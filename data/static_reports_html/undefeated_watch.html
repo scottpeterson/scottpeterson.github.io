@@ -1,0 +1,786 @@
+<!doctype html>
+<!-- Generator: uv run python create_undefeated_watch.py -->
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="darkreader-lock" />
+    <meta
+      name="theme-color"
+      content="#f4f3ef"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1a1a2e"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="description"
+      content="Undefeated Division III women&#x27;s basketball teams in 2026-27, with each team&#x27;s next game and win probability."
+    />
+    <meta
+      name="ste-allow"
+      content="ASC,C2C,ET,LAND,MIAA,MWC,NESCAC,NWC,OAC,ODAC,SAA,SCIAC,SKY,UAA,WIAC"
+    />
+    <title>Undefeated Teams Watch - D3 WBB</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f3ef;
+        --surface: #ffffff;
+        --surface2: #ecebe5;
+        --line: #d8d5cb;
+        --edge: rgba(37, 39, 59, 0.1);
+        --ink: #1e2229;
+        --muted: #616873;
+        --faint: #7f868f;
+        --accent: #1f5fbf;
+        --on-accent: #ffffff;
+        --pos: #1e7a46;
+        --neg: #b3261e;
+        --warn: #9a5b00;
+        --link: #1f4e79;
+        --page-bg: #f4f3ef;
+        --title-bg: linear-gradient(90deg, #1e2229, #1e2229);
+        --gold: #8a4b00;
+        --head-bg: #f6ead3;
+        --lift:
+          0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --bg: #1a1a2e;
+        --surface: #16213e;
+        --surface2: #1f2b4d;
+        --line: #2d3a5c;
+        --edge: rgba(255, 255, 255, 0.1);
+        --ink: #ffffff;
+        --muted: #8892b0;
+        --faint: #8892b0;
+        --accent: #00d4ff;
+        --on-accent: #1a1a2e;
+        --pos: #10b981;
+        --neg: #f87171;
+        --warn: #f59e0b;
+        --link: #64ffda;
+        --page-bg: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+        --title-bg: linear-gradient(90deg, #fbbf24, #f59e0b);
+        --gold: #fbbf24;
+        --head-bg: rgba(251, 191, 36, 0.2);
+        --lift: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          color-scheme: dark;
+          --bg: #1a1a2e;
+          --surface: #16213e;
+          --surface2: #1f2b4d;
+          --line: #2d3a5c;
+          --edge: rgba(255, 255, 255, 0.1);
+          --ink: #ffffff;
+          --muted: #8892b0;
+          --faint: #8892b0;
+          --accent: #00d4ff;
+          --on-accent: #1a1a2e;
+          --pos: #10b981;
+          --neg: #f87171;
+          --warn: #f59e0b;
+          --link: #64ffda;
+          --page-bg: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+          --title-bg: linear-gradient(90deg, #fbbf24, #f59e0b);
+          --gold: #fbbf24;
+          --head-bg: rgba(251, 191, 36, 0.2);
+          --lift: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+      }
+      .theme-seg {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .theme-seg button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 14px;
+        font: inherit;
+        cursor: pointer;
+        min-width: 44px;
+      }
+      .theme-seg button + button {
+        border-left: 1px solid var(--line);
+      }
+      .theme-seg button.active {
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 600;
+      }
+      .theme-seg button.active::before {
+        content: '\2713\00a0';
+      }
+      .theme-ctl {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .theme-ctl .seglabel {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        padding-left: 2px;
+      }
+      @media (max-width: 600px) {
+        button,
+        select,
+        .theme-seg button,
+        .seg button {
+          min-height: 44px;
+        }
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          IBM Plex Sans,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        background: var(--page-bg);
+        min-height: 100vh;
+        padding: 40px 16px;
+        color: var(--ink);
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 2rem;
+        background: var(--title-bg);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .stats-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .stat-box {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 20px 30px;
+        text-align: center;
+        border: 1px solid var(--line);
+      }
+
+      .stat-value {
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--gold);
+      }
+
+      .stat-label {
+        font-size: 0.875rem;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+
+      .table-container {
+        width: fit-content;
+        max-width: 100%;
+        background: var(--surface);
+        border-radius: 16px;
+        overflow-x: auto;
+        border: 1px solid transparent;
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--lift);
+      }
+
+      table {
+        width: auto;
+        border-collapse: collapse;
+      }
+
+      th {
+        background: var(--head-bg);
+        padding: 16px 12px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.875rem;
+        color: var(--gold);
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+
+      th.num,
+      td.num {
+        text-align: right;
+      }
+
+      tr:hover {
+        background: var(--surface2);
+      }
+
+      .team-name {
+        font-weight: 600;
+      }
+
+      .conf-name {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .record {
+        font-weight: 600;
+        color: var(--pos);
+      }
+
+      .game-date,
+      .no-games {
+        color: var(--muted);
+      }
+
+      .game-date.today,
+      .today-key {
+        color: var(--gold);
+        font-weight: 600;
+      }
+
+      .location {
+        font-size: 0.875rem;
+      }
+
+      .location.home {
+        color: var(--pos);
+      }
+
+      .location.away {
+        color: var(--neg);
+      }
+
+      .location.neutral {
+        color: var(--muted);
+      }
+
+      .win-prob {
+        font-weight: 600;
+        font-family:
+          IBM Plex Mono,
+          ui-monospace,
+          SF Mono,
+          Menlo,
+          Consolas,
+          monospace;
+      }
+
+      .prob-high {
+        color: var(--pos);
+      }
+
+      .prob-med {
+        color: var(--warn);
+      }
+
+      .prob-low {
+        color: var(--neg);
+      }
+
+      .tourn-pct {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        margin-top: 30px;
+        line-height: 1.6;
+        font-size: 0.875rem;
+      }
+      .footer a {
+        color: var(--link);
+        text-decoration: underline;
+      }
+
+      .sortable th {
+        cursor: pointer;
+        user-select: none;
+      }
+      .sortable th::after {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+      }
+      .sortable th[aria-sort='ascending']::after {
+        content: '\25B4';
+      }
+      .sortable th[aria-sort='descending']::after {
+        content: '\25BE';
+      }
+      .sortable th.num::after {
+        content: none;
+      }
+      .sortable th.num::before {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+      }
+      .sortable th.num[aria-sort='ascending']::before {
+        content: '\25B4';
+      }
+      .sortable th.num[aria-sort='descending']::before {
+        content: '\25BE';
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2rem;
+        }
+        table {
+          font-size: 0.875rem;
+        }
+        th,
+        td {
+          padding: 10px 8px;
+        }
+        .stats-row {
+          flex-wrap: nowrap;
+          gap: 12px;
+        }
+        .stat-box {
+          flex: 1 1 0;
+          max-width: 200px;
+          padding: 16px 12px;
+        }
+      }
+      .top {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top">
+        <h1>Undefeated Teams Watch</h1>
+        <p class="subtitle">
+          D3 Women's Basketball 2026-27<br />Updated December 14, 2026, 8:46 AM
+          ET
+        </p>
+        <div class="theme-ctl">
+          <span class="seglabel" id="lbl-theme">Theme</span>
+          <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
+            <button type="button" class="th" data-theme="light">Light</button
+            ><button type="button" class="th" data-theme="dark">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-value">19</div>
+          <div class="stat-label">Undefeated Teams</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">2</div>
+          <div class="stat-label">In Action Tonight</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="sortable">
+          <thead>
+            <tr>
+              <th role="button" tabindex="0" aria-sort="none">Team</th>
+              <th class="num" role="button" tabindex="0" aria-sort="none">
+                Record
+              </th>
+              <th class="num" role="button" tabindex="0" aria-sort="none">
+                Tourn%
+              </th>
+              <th role="button" tabindex="0" aria-sort="none">Next opponent</th>
+              <th role="button" tabindex="0" aria-sort="ascending">Date</th>
+              <th role="button" tabindex="0" aria-sort="none">Location</th>
+              <th class="num" role="button" tabindex="0" aria-sort="none">
+                Win prob
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-sort="Connecticut College">
+                <div class="team-name">Connecticut College</div>
+                <div class="conf-name">NESCAC</div>
+              </td>
+              <td class="num record" data-sort="10">10-0</td>
+              <td class="num tourn-pct" data-sort="67.0">67%</td>
+              <td class="opponent">Johnson & Wales Providence</td>
+              <td class="game-date today" data-sort="20261214">Dec 14</td>
+              <td class="location away">Away</td>
+              <td class="num win-prob prob-low" data-sort="38.6">39%</td>
+            </tr>
+            <tr>
+              <td data-sort="NYU">
+                <div class="team-name">NYU</div>
+                <div class="conf-name">UAA</div>
+              </td>
+              <td class="num record" data-sort="7">7-0</td>
+              <td class="num tourn-pct" data-sort="100.0">>99%</td>
+              <td class="opponent">Yeshiva</td>
+              <td class="game-date today" data-sort="20261214">Dec 14</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="100.0">100%</td>
+            </tr>
+            <tr>
+              <td data-sort="Chapman">
+                <div class="team-name">Chapman</div>
+                <div class="conf-name">SCIAC</div>
+              </td>
+              <td class="num record" data-sort="4">4-0</td>
+              <td class="num tourn-pct" data-sort="26.1">26%</td>
+              <td class="opponent">McMurry</td>
+              <td class="game-date" data-sort="20261215">Dec 15</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="77.5">78%</td>
+            </tr>
+            <tr>
+              <td data-sort="Redlands">
+                <div class="team-name">Redlands</div>
+                <div class="conf-name">SCIAC</div>
+              </td>
+              <td class="num record" data-sort="4">4-0</td>
+              <td class="num tourn-pct" data-sort="73.4">73%</td>
+              <td class="opponent">Whittier</td>
+              <td class="game-date" data-sort="20261215">Dec 15</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="89.4">89%</td>
+            </tr>
+            <tr>
+              <td data-sort="Christopher Newport">
+                <div class="team-name">Christopher Newport</div>
+                <div class="conf-name">C2C</div>
+              </td>
+              <td class="num record" data-sort="9">9-0</td>
+              <td class="num tourn-pct" data-sort="99.9">>99%</td>
+              <td class="opponent">Batten</td>
+              <td class="game-date" data-sort="20261215">Dec 15</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="89.5">89%</td>
+            </tr>
+            <tr>
+              <td data-sort="Otterbein">
+                <div class="team-name">Otterbein</div>
+                <div class="conf-name">OAC</div>
+              </td>
+              <td class="num record" data-sort="7">7-0</td>
+              <td class="num tourn-pct" data-sort="96.2">96%</td>
+              <td class="opponent">Marietta</td>
+              <td class="game-date" data-sort="20261215">Dec 15</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="92.1">92%</td>
+            </tr>
+            <tr>
+              <td data-sort="Chicago">
+                <div class="team-name">Chicago</div>
+                <div class="conf-name">UAA</div>
+              </td>
+              <td class="num record" data-sort="8">8-0</td>
+              <td class="num tourn-pct" data-sort="76.1">76%</td>
+              <td class="opponent">Illinois Wesleyan</td>
+              <td class="game-date" data-sort="20261216">Dec 16</td>
+              <td class="location away">Away</td>
+              <td class="num win-prob prob-low" data-sort="43.1">43%</td>
+            </tr>
+            <tr>
+              <td data-sort="Ripon">
+                <div class="team-name">Ripon</div>
+                <div class="conf-name">MWC</div>
+              </td>
+              <td class="num record" data-sort="8">8-0</td>
+              <td class="num tourn-pct" data-sort="89.8">90%</td>
+              <td class="opponent">Gettysburg</td>
+              <td class="game-date" data-sort="20261218">Dec 18</td>
+              <td class="location neutral">Neutral</td>
+              <td class="num win-prob prob-low" data-sort="12.0">12%</td>
+            </tr>
+            <tr>
+              <td data-sort="Hardin-Simmons">
+                <div class="team-name">Hardin-Simmons</div>
+                <div class="conf-name">ASC</div>
+              </td>
+              <td class="num record" data-sort="8">8-0</td>
+              <td class="num tourn-pct" data-sort="35.4">35%</td>
+              <td class="opponent">Belhaven</td>
+              <td class="game-date" data-sort="20261218">Dec 18</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="97.6">98%</td>
+            </tr>
+            <tr>
+              <td data-sort="Berry">
+                <div class="team-name">Berry</div>
+                <div class="conf-name">SAA</div>
+              </td>
+              <td class="num record" data-sort="9">9-0</td>
+              <td class="num tourn-pct" data-sort="84.6">85%</td>
+              <td class="opponent">Rhodes</td>
+              <td class="game-date" data-sort="20261218">Dec 18</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="98.8">99%</td>
+            </tr>
+            <tr>
+              <td data-sort="UW-Stevens Point">
+                <div class="team-name">UW-Stevens Point</div>
+                <div class="conf-name">WIAC</div>
+              </td>
+              <td class="num record" data-sort="8">8-0</td>
+              <td class="num tourn-pct" data-sort="14.3">14%</td>
+              <td class="opponent">Rockford</td>
+              <td class="game-date" data-sort="20261218">Dec 18</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="100.0">100%</td>
+            </tr>
+            <tr>
+              <td data-sort="Eastern Mennonite">
+                <div class="team-name">Eastern Mennonite</div>
+                <div class="conf-name">ODAC</div>
+              </td>
+              <td class="num record" data-sort="6">6-0</td>
+              <td class="num tourn-pct" data-sort="0.9">1%</td>
+              <td class="opponent">Notre Dame (MD)</td>
+              <td class="game-date" data-sort="20261219">Dec 19</td>
+              <td class="location home">Home</td>
+              <td class="num win-prob prob-high" data-sort="77.5">78%</td>
+            </tr>
+            <tr>
+              <td data-sort="Scranton">
+                <div class="team-name">Scranton</div>
+                <div class="conf-name">LAND</div>
+              </td>
+              <td class="num record" data-sort="9">9-0</td>
+              <td class="num tourn-pct" data-sort="100.0">>99%</td>
+              <td class="opponent">Bethel</td>
+              <td class="game-date" data-sort="20261220">Dec 20</td>
+              <td class="location neutral">Neutral</td>
+              <td class="num win-prob prob-high" data-sort="93.2">93%</td>
+            </tr>
+            <tr>
+              <td data-sort="Whitman">
+                <div class="team-name">Whitman</div>
+                <div class="conf-name">NWC</div>
+              </td>
+              <td class="num record" data-sort="6">6-0</td>
+              <td class="num tourn-pct" data-sort="91.2">91%</td>
+              <td class="opponent">Emerson</td>
+              <td class="game-date" data-sort="20261221">Dec 21</td>
+              <td class="location neutral">Neutral</td>
+              <td class="num win-prob prob-high" data-sort="81.2">81%</td>
+            </tr>
+            <tr>
+              <td data-sort="Amherst">
+                <div class="team-name">Amherst</div>
+                <div class="conf-name">NESCAC</div>
+              </td>
+              <td class="num record" data-sort="8">8-0</td>
+              <td class="num tourn-pct" data-sort="100.0">>99%</td>
+              <td class="opponent">LaGrange</td>
+              <td class="game-date" data-sort="20261228">Dec 28</td>
+              <td class="location neutral">Neutral</td>
+              <td class="num win-prob prob-high" data-sort="99.9">100%</td>
+            </tr>
+            <tr>
+              <td data-sort="Randolph-Macon">
+                <div class="team-name">Randolph-Macon</div>
+                <div class="conf-name">ODAC</div>
+              </td>
+              <td class="num record" data-sort="9">9-0</td>
+              <td class="num tourn-pct" data-sort="100.0">>99%</td>
+              <td class="opponent">Amherst</td>
+              <td class="game-date" data-sort="20261229">Dec 29</td>
+              <td class="location neutral">Neutral</td>
+              <td class="num win-prob prob-low" data-sort="23.3">23%</td>
+            </tr>
+            <tr>
+              <td data-sort="Bowdoin">
+                <div class="team-name">Bowdoin</div>
+                <div class="conf-name">NESCAC</div>
+              </td>
+              <td class="num record" data-sort="9">9-0</td>
+              <td class="num tourn-pct" data-sort="100.0">>99%</td>
+              <td class="opponent">Pomona-Pitzer</td>
+              <td class="game-date" data-sort="20261229">Dec 29</td>
+              <td class="location away">Away</td>
+              <td class="num win-prob prob-high" data-sort="95.6">96%</td>
+            </tr>
+            <tr>
+              <td data-sort="Hope">
+                <div class="team-name">Hope</div>
+                <div class="conf-name">MIAA</div>
+              </td>
+              <td class="num record" data-sort="10">10-0</td>
+              <td class="num tourn-pct" data-sort="99.6">>99%</td>
+              <td class="opponent">Manchester</td>
+              <td class="game-date" data-sort="20261229">Dec 29</td>
+              <td class="location neutral">Neutral</td>
+              <td class="num win-prob prob-high" data-sort="99.8">100%</td>
+            </tr>
+            <tr>
+              <td data-sort="St. Joseph's Long Island">
+                <div class="team-name">St. Joseph's Long Island</div>
+                <div class="conf-name">SKY</div>
+              </td>
+              <td class="num record" data-sort="11">11-0</td>
+              <td class="num tourn-pct" data-sort="92.7">93%</td>
+              <td class="opponent">Mt. St. Mary</td>
+              <td class="game-date" data-sort="20270102">Jan 2</td>
+              <td class="location away">Away</td>
+              <td class="num win-prob prob-med" data-sort="68.5">69%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="footer">
+        Win probability uses each team's efficiency margin.<br />
+        A <span class="today-key">gold date</span> means the game is today.<br />
+        Updated December 14, 2026, 8:46 AM ET<br />
+        <a href="https://thed3statlab.com" target="_blank" rel="noopener"
+          >The D3 Stat Lab</a
+        >
+      </p>
+    </div>
+    <script>
+      function cellKey(td) {
+        const raw =
+          td.dataset.sort !== undefined
+            ? td.dataset.sort
+            : td.textContent.trim();
+        const n = parseFloat(raw);
+        return isNaN(n) || !/^[-+]?[\d.]+$/.test(raw) ? raw.toLowerCase() : n;
+      }
+      document.querySelectorAll('table.sortable').forEach(t => {
+        const ths = [...t.querySelectorAll('thead th')],
+          body = t.tBodies[0];
+        if (!body) return;
+        ths.forEach((th, i) => {
+          const go = () => {
+            const dir =
+              th.getAttribute('aria-sort') === 'ascending'
+                ? 'descending'
+                : 'ascending';
+            ths.forEach(h => h.setAttribute('aria-sort', 'none'));
+            th.setAttribute('aria-sort', dir);
+            const rs = [...body.rows];
+            rs.sort((a, b) => {
+              const x = cellKey(a.cells[i]),
+                y = cellKey(b.cells[i]);
+              const r =
+                typeof x === 'number' && typeof y === 'number'
+                  ? x - y
+                  : String(x).localeCompare(String(y));
+              return dir === 'ascending' ? r : -r;
+            });
+            rs.forEach(r => body.appendChild(r));
+          };
+          th.addEventListener('click', go);
+          th.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              go();
+            }
+          });
+        });
+      });
+    </script>
+    <script>
+      (function () {
+        const root = document.documentElement,
+          KEY = 'undefeated-watch';
+        let saved = null;
+        try {
+          saved = localStorage.getItem(KEY + '-theme');
+        } catch (e) {}
+        if (saved === 'dark' || saved === 'light')
+          root.setAttribute('data-theme', saved);
+        function isDark() {
+          const t = root.getAttribute('data-theme');
+          return (
+            t === 'dark' ||
+            (!t && matchMedia('(prefers-color-scheme:dark)').matches)
+          );
+        }
+        function paint() {
+          const dark = isDark();
+          document
+            .querySelectorAll('.th')
+            .forEach(b =>
+              b.classList.toggle(
+                'active',
+                (b.dataset.theme === 'dark') === dark
+              )
+            );
+          const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+          document.querySelectorAll('meta[name=theme-color]').forEach(m => {
+            m.removeAttribute('media');
+            m.content = bg;
+          });
+          document.dispatchEvent(new Event('themechange'));
+        }
+        document.querySelectorAll('.th').forEach(b =>
+          b.addEventListener('click', () => {
+            root.setAttribute('data-theme', b.dataset.theme);
+            try {
+              localStorage.setItem(KEY + '-theme', b.dataset.theme);
+            } catch (e) {}
+            paint();
+          })
+        );
+        matchMedia('(prefers-color-scheme:dark)').addEventListener(
+          'change',
+          paint
+        );
+        paint();
+      })();
+    </script>
+  </body>
+</html>
