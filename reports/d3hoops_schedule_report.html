@@ -50,6 +50,7 @@
         --neg: #b3261e;
         --warn: #9a5b00;
         --link: #1f4e79;
+        --page-bg: #f4f3ef;
         --head-bg: #2c3e50;
         --head-ink: #ffffff;
         --row-hover: #e3eef8;
@@ -57,23 +58,29 @@
       }
       :root[data-theme='dark'] .report-d3hoops_schedule_report {
         color-scheme: dark;
-        --bg: #15181d;
-        --surface: #1d2128;
-        --surface2: #252a32;
-        --line: #363c46;
+        --bg: #1a1a2e;
+        --surface: #16213e;
+        --surface2: #1f2b4d;
+        --line: #2d3a5c;
         --edge: rgba(255, 255, 255, 0.1);
-        --ink: #e7e9ec;
-        --muted: #a7adb7;
-        --faint: #7d848f;
-        --accent: #7fb0ff;
-        --on-accent: #15181d;
-        --pos: #6fd09a;
-        --neg: #f08a84;
-        --warn: #e8b04b;
-        --link: #8ab8e6;
-        --head-bg: #2a3442;
-        --head-ink: #e7e9ec;
-        --row-hover: #2b3340;
+        --ink: #ffffff;
+        --muted: #8892b0;
+        --faint: #8892b0;
+        --accent: #00d4ff;
+        --on-accent: #1a1a2e;
+        --pos: #10b981;
+        --neg: #f87171;
+        --warn: #f59e0b;
+        --link: #64ffda;
+        --page-bg: linear-gradient(
+          135deg,
+          #0f0f1a 0%,
+          #1a1a2e 50%,
+          #0f0f1a 100%
+        );
+        --head-bg: #2d1f5e;
+        --head-ink: #ffffff;
+        --row-hover: #2d3a5c;
         --lift: 0 2px 4px rgba(0, 0, 0, 0.4);
       }
       @media (prefers-color-scheme: dark) {
@@ -82,23 +89,29 @@
         }
         :root:not([data-theme='light']) .report-d3hoops_schedule_report {
           color-scheme: dark;
-          --bg: #15181d;
-          --surface: #1d2128;
-          --surface2: #252a32;
-          --line: #363c46;
+          --bg: #1a1a2e;
+          --surface: #16213e;
+          --surface2: #1f2b4d;
+          --line: #2d3a5c;
           --edge: rgba(255, 255, 255, 0.1);
-          --ink: #e7e9ec;
-          --muted: #a7adb7;
-          --faint: #7d848f;
-          --accent: #7fb0ff;
-          --on-accent: #15181d;
-          --pos: #6fd09a;
-          --neg: #f08a84;
-          --warn: #e8b04b;
-          --link: #8ab8e6;
-          --head-bg: #2a3442;
-          --head-ink: #e7e9ec;
-          --row-hover: #2b3340;
+          --ink: #ffffff;
+          --muted: #8892b0;
+          --faint: #8892b0;
+          --accent: #00d4ff;
+          --on-accent: #1a1a2e;
+          --pos: #10b981;
+          --neg: #f87171;
+          --warn: #f59e0b;
+          --link: #64ffda;
+          --page-bg: linear-gradient(
+            135deg,
+            #0f0f1a 0%,
+            #1a1a2e 50%,
+            #0f0f1a 100%
+          );
+          --head-bg: #2d1f5e;
+          --head-ink: #ffffff;
+          --row-hover: #2d3a5c;
           --lift: 0 2px 4px rgba(0, 0, 0, 0.4);
         }
       }
@@ -173,8 +186,12 @@
           Segoe UI,
           Roboto,
           sans-serif;
-        margin: 20px 16px;
-        background-color: var(--bg);
+
+        margin: 0;
+        padding: 30px 16px;
+        min-height: 100vh;
+        box-sizing: border-box;
+        background: var(--page-bg);
         color: var(--ink);
         display: flex;
         flex-direction: column;
@@ -710,7 +727,7 @@
         </div>
 
         <p class="footer">
-          Updated December 14, 2026, 1:49 PM ET<br />
+          Updated December 14, 2026, 1:53 PM ET<br />
           <a href="https://thed3statlab.com" target="_blank" rel="noopener"
             >The D3 Stat Lab</a
           >
