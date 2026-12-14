@@ -1720,6 +1720,12 @@
         });
 
         // Fill a table. Each entry in cols is [label, type, className]. Each cell is [html, sortValue].
+        function keyClick(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.currentTarget.click();
+          }
+        }
         function fill(id, cols, rows, onSort) {
           const tbl = document.getElementById(id);
           // Identifier columns have their own class. Other numeric columns align right, and text columns align left.
@@ -1729,7 +1735,7 @@
             cols
               .map(
                 c =>
-                  `<th scope="col" class="${cls(c)}" data-type="${c[1]}" aria-sort="none">${c[0]}</th>`
+                  `<th scope="col" class="${cls(c)}" data-type="${c[1]}" aria-sort="none" tabindex="0">${c[0]}</th>`
               )
               .join('') +
             '</tr>';
@@ -1747,6 +1753,8 @@
             )
             .join('');
           const ths = tbl.tHead.querySelectorAll('th');
+          // Headers and rows take Tab focus, and Enter or Space acts as a click.
+          ths.forEach(th => th.addEventListener('keydown', keyClick));
           ths.forEach((th, i) =>
             th.addEventListener('click', () => {
               const dir =
@@ -1870,9 +1878,11 @@
                   h.rows[0].cells[col].setAttribute('aria-sort', dir)
                 );
             document.querySelectorAll('.ballot tbody tr').forEach(tr => {
+              tr.tabIndex = 0;
               tr.addEventListener('click', () =>
                 showTeam(tr.dataset.team, true)
               );
+              tr.addEventListener('keydown', keyClick);
               tr.classList.toggle('picked', tr.dataset.team === pickedTeam);
             });
           }

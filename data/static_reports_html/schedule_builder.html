@@ -12775,6 +12775,8 @@
           const select = document.createElement('select');
           select.className = 'opp-select';
           select.dataset.idx = r.idx;
+          // The select has no visible label of its own; the row's opponent column names it.
+          select.setAttribute('aria-label', `Opponent for game ${r.idx + 1}`);
           const emptyOpt = document.createElement('option');
           emptyOpt.value = '';
           emptyOpt.textContent = '(empty)';
