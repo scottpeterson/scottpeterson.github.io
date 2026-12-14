@@ -285,10 +285,10 @@
     },
     "legend": {
       "Rank": "Rank orders teams by STAT.",
-      "Value of Results": "Value of Results is the sum of the team's game values so far. Each game's value comes from the opponent's preseason rank.",
-      "TOP 50 W": "TOP 50 W is the number of wins over teams ranked in the preseason top 50.",
-      "OUT OF TOP 30 L": "OUT OF TOP 30 L is the number of losses to teams ranked outside the preseason top 30.",
-      "Overall Wins Massey": "Overall Wins Massey is the average preseason rank of the teams this team beat. A team with no wins gets 450.",
+      "Value of Results": "Value of Results is the sum of the team's game values so far. Each game's value comes from the opponent's current Massey rank, the site, and the number of days since the game.",
+      "TOP 50 W": "TOP 50 W is the number of wins over teams in the current Massey top 50.",
+      "OUT OF TOP 30 L": "OUT OF TOP 30 L is the number of losses to teams outside the current Massey top 30.",
+      "Overall Wins Massey": "Overall Wins Massey is the average current Massey rank of the teams this team beat. A team with no wins gets 450.",
       "Eff": "Eff is the team's adjusted efficiency margin (adjEM): how many points per 100 possessions it is better than an average D3 team.",
       "STAT": "STAT compares five stats with the D3 average and combines them into one score with weights. Eff counts 16, Value of Results counts 5.5, and TOP 50 W counts 5. OUT OF TOP 30 L counts 10 against the team, and Overall Wins Massey counts 2 against the team.",
       "STDEV": "STDEV is how many standard deviations the team's STAT is above the D3 average. A negative number means below average."
