@@ -333,6 +333,7 @@ body.home.nav-solid .home-hero::before {
 
 .dropdown-arrow {
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   transition: transform 0.2s ease;
 }
 
@@ -2665,6 +2666,7 @@ body > footer {
   padding: 4px 14px;
   border-radius: var(--r-pill);
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   font-weight: 600;
   margin-left: 12px;
   vertical-align: middle;
@@ -3133,6 +3135,7 @@ body > footer {
 .bb-counts dt {
   color: var(--text-3);
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
 }
 
 .bb-counts dd {
@@ -3246,6 +3249,7 @@ body > footer {
 
 .bb-chip-count {
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
 }
 
 .bb-field-list {
@@ -3349,6 +3353,7 @@ body > footer {
 .bb-team-meta {
   color: var(--text-3);
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
 }
 
 /* Quadrant tabs */
@@ -3385,6 +3390,7 @@ body > footer {
 
 .bb-tab-count {
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
 }
 
 .bb-tab.has-error::after {
@@ -3395,6 +3401,7 @@ body > footer {
   border-radius: var(--r-pill);
   color: #fff;
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   font-weight: 600;
   line-height: 16px;
   text-align: center;
@@ -3471,6 +3478,7 @@ body > footer {
 .bb-pod-flights {
   color: var(--text-3);
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
 }
 
 .bb-pods {
@@ -3554,6 +3562,7 @@ body > footer {
   border-radius: var(--r-pill);
   color: var(--danger);
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   font-weight: 600;
   padding: 2px var(--space-1) 2px 4px;
 }
@@ -3578,6 +3587,7 @@ body > footer {
   cursor: pointer;
   font: inherit;
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   padding: 4px var(--space-1);
 }
 
@@ -3615,6 +3625,7 @@ body > footer {
   position: relative;
   color: var(--text-2);
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   line-height: 1.4;
   padding: 2px 0 2px 16px;
 }
@@ -3642,6 +3653,7 @@ body > footer {
   border-radius: var(--r-sm);
   color: var(--text-1);
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   margin: 0 0 var(--space-1);
   padding: 4px var(--space-1);
 }

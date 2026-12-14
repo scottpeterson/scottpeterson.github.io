@@ -123,6 +123,7 @@
   gap: 4px;
   color: #999;
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   margin-left: 12px;
 }
 
@@ -133,6 +134,7 @@
   border-radius: 4px;
   font-family: inherit;
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   font-weight: 500;
   border: 1px solid rgb(255 255 255 / 20%);
 }
@@ -226,6 +228,7 @@
 
 .command-palette-item-description {
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   color: #666;
   margin-top: 2px;
   white-space: nowrap;
@@ -235,6 +238,7 @@
 
 .command-palette-item-shortcut {
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   color: #999;
   margin-left: 12px;
   flex-shrink: 0;
@@ -247,6 +251,7 @@
   border-radius: 4px;
   font-family: inherit;
   font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
   font-weight: 500;
   border: 1px solid rgb(255 255 255 / 20%);
 }
