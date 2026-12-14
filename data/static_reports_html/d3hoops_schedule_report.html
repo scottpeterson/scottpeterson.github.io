@@ -243,6 +243,15 @@
         padding: 10px 5px;
         border-bottom: 1px solid var(--line);
       }
+      /* Space between the table's edges and its first and last columns. */
+      th:first-child,
+      td:first-child {
+        padding-left: 12px;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 12px;
+      }
       th.num,
       td.num {
         text-align: right;
@@ -546,7 +555,7 @@
     </div>
 
     <p class="footer">
-      Updated December 14, 2026, 1:53 PM ET<br />
+      Updated December 14, 2026, 3:27 PM ET<br />
       <a href="https://thed3statlab.com" target="_blank" rel="noopener"
         >The D3 Stat Lab</a
       >
