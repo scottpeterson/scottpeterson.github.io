@@ -209,19 +209,26 @@
         border-radius: 8px;
         overflow: hidden;
       }
-      .report-d3hoops_schedule_report td,
-      .report-d3hoops_schedule_report th {
+      .report-d3hoops_schedule_report td {
+        white-space: nowrap;
+      }
+      .report-d3hoops_schedule_report td.line,
+      .report-d3hoops_schedule_report td.team {
+        white-space: normal;
+      }
+      .report-d3hoops_schedule_report .nw {
         white-space: nowrap;
       }
       .report-d3hoops_schedule_report th {
         background-color: var(--head-bg);
         color: var(--head-ink);
-        padding: 12px;
+        padding: 12px 5px;
         text-align: left;
         font-weight: 600;
+        vertical-align: bottom;
       }
       .report-d3hoops_schedule_report td {
-        padding: 10px 12px;
+        padding: 10px 5px;
         border-bottom: 1px solid var(--line);
       }
       .report-d3hoops_schedule_report th.num,
@@ -506,7 +513,7 @@
                 <th>Away Conf</th>
                 <th class="num">Away Tourn %</th>
                 <th class="num">Away Win Prob</th>
-                <th class="num">Pred (H-A)</th>
+                <th class="num">Pred (H&#8209;A)</th>
                 <th>Line</th>
                 <th class="center">Site</th>
                 <th>Time</th>
@@ -515,138 +522,186 @@
             <tbody>
               <tr>
                 <td class="num">75</td>
-                <td>🏀 Johnson & Wales Providence (8-1)</td>
+                <td class="team">
+                  <span class="nw">🏀 Johnson & Wales Providence</span>
+                  <span class="nw">(8-1)</span>
+                </td>
                 <td>CNE</td>
                 <td class="num">71.6%</td>
                 <td class="num">61.4%</td>
-                <td>
-                  🏀 <span class="undefeated">Connecticut College (10-0)</span>
+                <td class="team">
+                  <span class="nw undefeated">🏀 Connecticut College</span>
+                  <span class="nw undefeated">(10-0)</span>
                 </td>
                 <td>NESCAC</td>
                 <td class="num">67.0%</td>
                 <td class="num">38.6%</td>
                 <td class="num" data-sort="139">71-68</td>
-                <td data-sort="-3">Johnson & Wales Providence -3</td>
+                <td class="line" data-sort="-3">
+                  Johnson & Wales Providence&nbsp;-3
+                </td>
                 <td class="center"></td>
                 <td data-sort="1050">5:30 PM</td>
               </tr>
               <tr>
                 <td class="num">45</td>
-                <td>🏀 <span class="undefeated">NYU (7-0)</span></td>
+                <td class="team">
+                  <span class="nw undefeated">🏀 NYU</span>
+                  <span class="nw undefeated">(7-0)</span>
+                </td>
                 <td>UAA</td>
                 <td class="num">100.0%</td>
                 <td class="num">100.0%</td>
-                <td>Yeshiva (1-8)</td>
+                <td class="team">
+                  <span class="nw">Yeshiva</span> <span class="nw">(1-8)</span>
+                </td>
                 <td>SKY</td>
                 <td class="num">0.0%</td>
                 <td class="num">0.0%</td>
                 <td class="num" data-sort="145">100-45</td>
-                <td data-sort="-55.5">NYU -55.5</td>
+                <td class="line" data-sort="-55.5">NYU&nbsp;-55.5</td>
                 <td class="center"></td>
                 <td data-sort="1200">8:00 PM</td>
               </tr>
               <tr>
                 <td class="num">23</td>
-                <td>Berea (4-4)</td>
+                <td class="team">
+                  <span class="nw">Berea</span> <span class="nw">(4-4)</span>
+                </td>
                 <td>HCAC</td>
                 <td class="num">0.5%</td>
                 <td class="num">48.0%</td>
-                <td>🏀 Piedmont (7-2)</td>
+                <td class="team">
+                  <span class="nw">🏀 Piedmont</span>
+                  <span class="nw">(7-2)</span>
+                </td>
                 <td>CCS</td>
                 <td class="num">61.4%</td>
                 <td class="num">52.0%</td>
                 <td class="num" data-sort="112">56-56</td>
-                <td data-sort="-0.5">Piedmont -0.5</td>
+                <td class="line" data-sort="-0.5">Piedmont&nbsp;-0.5</td>
                 <td class="center"></td>
                 <td data-sort="900">3:00 PM</td>
               </tr>
               <tr>
                 <td class="num">6</td>
-                <td><span class="winless">Pitt-Greensburg (0-7)</span></td>
+                <td class="team">
+                  <span class="nw winless">Pitt-Greensburg</span>
+                  <span class="nw winless">(0-7)</span>
+                </td>
                 <td>AMCC</td>
                 <td class="num">0.0%</td>
                 <td class="num">0.8%</td>
-                <td>Chatham (4-5)</td>
+                <td class="team">
+                  <span class="nw">Chatham</span> <span class="nw">(4-5)</span>
+                </td>
                 <td>PAC</td>
                 <td class="num">2.6%</td>
                 <td class="num">99.2%</td>
                 <td class="num" data-sort="125">49-76</td>
-                <td data-sort="-26.5">Chatham -26.5</td>
+                <td class="line" data-sort="-26.5">Chatham&nbsp;-26.5</td>
                 <td class="center"></td>
                 <td data-sort="660">11:00 AM</td>
               </tr>
               <tr>
                 <td class="num">1</td>
-                <td>Wittenberg (3-6)</td>
+                <td class="team">
+                  <span class="nw">Wittenberg</span>
+                  <span class="nw">(3-6)</span>
+                </td>
                 <td>NCAC</td>
                 <td class="num">0.1%</td>
                 <td class="num">87.4%</td>
-                <td>Adrian (3-6)</td>
+                <td class="team">
+                  <span class="nw">Adrian</span> <span class="nw">(3-6)</span>
+                </td>
                 <td>MIAA</td>
                 <td class="num">0.0%</td>
                 <td class="num">12.6%</td>
                 <td class="num" data-sort="130">71-59</td>
-                <td data-sort="-12.5">Wittenberg -12.5</td>
+                <td class="line" data-sort="-12.5">Wittenberg&nbsp;-12.5</td>
                 <td class="center"></td>
                 <td data-sort="1170">7:30 PM</td>
               </tr>
               <tr>
                 <td class="num">0</td>
-                <td>Clarkson (4-4)</td>
+                <td class="team">
+                  <span class="nw">Clarkson</span> <span class="nw">(4-4)</span>
+                </td>
                 <td>LL</td>
                 <td class="num">0.0%</td>
                 <td class="num">66.4%</td>
-                <td>Plattsburgh St. (3-5)</td>
+                <td class="team">
+                  <span class="nw">Plattsburgh St.</span>
+                  <span class="nw">(3-5)</span>
+                </td>
                 <td>SUNYAC</td>
                 <td class="num">0.1%</td>
                 <td class="num">33.6%</td>
                 <td class="num" data-sort="110">57-53</td>
-                <td data-sort="-4.5">Clarkson -4.5</td>
+                <td class="line" data-sort="-4.5">Clarkson&nbsp;-4.5</td>
                 <td class="center"></td>
                 <td data-sort="720">12:00 PM</td>
               </tr>
               <tr>
                 <td class="num">0</td>
-                <td>Elmira (1-6)</td>
+                <td class="team">
+                  <span class="nw">Elmira</span> <span class="nw">(1-6)</span>
+                </td>
                 <td>E8</td>
                 <td class="num">0.0%</td>
                 <td class="num">42.3%</td>
-                <td>Thiel (3-4)</td>
+                <td class="team">
+                  <span class="nw">Thiel</span> <span class="nw">(3-4)</span>
+                </td>
                 <td>PAC</td>
                 <td class="num">0.1%</td>
                 <td class="num">57.7%</td>
                 <td class="num" data-sort="106">52-54</td>
-                <td data-sort="-2">Thiel -2</td>
+                <td class="line" data-sort="-2">Thiel&nbsp;-2</td>
                 <td class="center"></td>
                 <td data-sort="840">2:00 PM</td>
               </tr>
               <tr>
                 <td class="num">0</td>
-                <td>North Central (MN) (2-5)</td>
+                <td class="team">
+                  <span class="nw">North Central (MN)</span>
+                  <span class="nw">(2-5)</span>
+                </td>
                 <td>UMAC</td>
                 <td class="num">0.0%</td>
                 <td class="num">91.5%</td>
-                <td>Alverno (2-4)</td>
+                <td class="team">
+                  <span class="nw">Alverno</span> <span class="nw">(2-4)</span>
+                </td>
                 <td>C2C</td>
                 <td class="num">0.0%</td>
                 <td class="num">8.5%</td>
                 <td class="num" data-sort="135">75-60</td>
-                <td data-sort="-15">North Central (MN) -15</td>
+                <td class="line" data-sort="-15">
+                  North Central (MN)&nbsp;-15
+                </td>
                 <td class="center"></td>
                 <td data-sort="1080">6:00 PM</td>
               </tr>
               <tr>
                 <td class="num">0</td>
-                <td>Concordia (TX) (1-5)</td>
+                <td class="team">
+                  <span class="nw">Concordia (TX)</span>
+                  <span class="nw">(1-5)</span>
+                </td>
                 <td>SCAC</td>
                 <td class="num">0.0%</td>
                 <td class="num">80.6%</td>
-                <td><span class="winless">Mary Hardin-Baylor (0-6)</span></td>
+                <td class="team">
+                  <span class="nw winless">Mary Hardin-Baylor</span>
+                  <span class="nw winless">(0-6)</span>
+                </td>
                 <td>ASC</td>
                 <td class="num">0.0%</td>
                 <td class="num">19.4%</td>
                 <td class="num" data-sort="108">59-49</td>
-                <td data-sort="-9.5">Concordia (TX) -9.5</td>
+                <td class="line" data-sort="-9.5">Concordia (TX)&nbsp;-9.5</td>
                 <td class="center"></td>
                 <td data-sort="1080">6:00 PM</td>
               </tr>
@@ -655,7 +710,7 @@
         </div>
 
         <p class="footer">
-          Updated December 14, 2026, 1:41 PM ET<br />
+          Updated December 14, 2026, 1:49 PM ET<br />
           <a href="https://thed3statlab.com" target="_blank" rel="noopener"
             >The D3 Stat Lab</a
           >
