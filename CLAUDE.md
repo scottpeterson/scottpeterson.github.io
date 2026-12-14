@@ -151,8 +151,12 @@ forget, the published site lags your source changes without any warning.
 After `npm run wrap-reports`, check the wrapped report pages before you commit:
 
 ```bash
-cd ../d3-bball-npi && uv run python scripts/check_site_reports.py
+cd ../d3-bball-npi && uv run python scripts/check_site_reports.py --design --only REPORT_NAME
 ```
+
+`--design` also runs the five `/design` skill scripts on the wrapped page, as the site serves it.
+A report that passes them on its own file can fail them inside the site. Drop `--only` to check
+every report page (about 10 minutes).
 
 A report can look right on its own and break inside the site's content column. The check opens
 each page in `reports/` at 1280px and 390px, in light and dark. It fails a page when a table
