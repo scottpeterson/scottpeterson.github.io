@@ -273,7 +273,6 @@
       }
       .report-alwyni_comparison .t {
         min-width: 0;
-        overflow: hidden;
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
@@ -283,7 +282,7 @@
         font-size: 0.75rem;
         letter-spacing: 0.027em;
         font-weight: 500;
-        white-space: nowrap;
+        overflow-wrap: break-word;
       }
       .report-alwyni_comparison .conf {
         font-size: 0.75rem;
@@ -391,6 +390,10 @@
         text-align: left;
         white-space: nowrap;
         border-bottom: 1px solid var(--line);
+      }
+      .report-alwyni_comparison table.movers td.team {
+        white-space: normal;
+        overflow-wrap: break-word;
       }
       .report-alwyni_comparison table.movers th {
         color: var(--muted);
@@ -1443,7 +1446,7 @@
               <tbody>
                 <tr>
                   <td class="num">1</td>
-                  <td>Johnson & Wales Providence</td>
+                  <td class="team">Johnson & Wales Providence</td>
                   <td>CNE</td>
                   <td class="num">72%</td>
                   <td class="num">95%</td>
@@ -1457,7 +1460,7 @@
                 </tr>
                 <tr>
                   <td class="num">2</td>
-                  <td>Smith</td>
+                  <td class="team">Smith</td>
                   <td>NEWMAC</td>
                   <td class="num">63%</td>
                   <td class="num">72%</td>
@@ -1471,7 +1474,7 @@
                 </tr>
                 <tr>
                   <td class="num">3</td>
-                  <td>SUNY Cobleskill</td>
+                  <td class="team">SUNY Cobleskill</td>
                   <td>SUNYAC</td>
                   <td class="num">42%</td>
                   <td class="num">47%</td>
@@ -1485,7 +1488,7 @@
                 </tr>
                 <tr>
                   <td class="num">4</td>
-                  <td>Middlebury</td>
+                  <td class="team">Middlebury</td>
                   <td>NESCAC</td>
                   <td class="num">60%</td>
                   <td class="num">64%</td>
@@ -1499,7 +1502,7 @@
                 </tr>
                 <tr>
                   <td class="num">5</td>
-                  <td>Pfeiffer</td>
+                  <td class="team">Pfeiffer</td>
                   <td>USAC</td>
                   <td class="num">54%</td>
                   <td class="num">56%</td>
@@ -1513,7 +1516,7 @@
                 </tr>
                 <tr>
                   <td class="num">6</td>
-                  <td>Asbury</td>
+                  <td class="team">Asbury</td>
                   <td>CCS</td>
                   <td class="num">25%</td>
                   <td class="num">27%</td>
@@ -1527,7 +1530,7 @@
                 </tr>
                 <tr>
                   <td class="num">7</td>
-                  <td>Hamilton</td>
+                  <td class="team">Hamilton</td>
                   <td>NESCAC</td>
                   <td class="num">22%</td>
                   <td class="num">24%</td>
@@ -1541,7 +1544,7 @@
                 </tr>
                 <tr>
                   <td class="num">8</td>
-                  <td>Worcester St.</td>
+                  <td class="team">Worcester St.</td>
                   <td>MASCAC</td>
                   <td class="num">21%</td>
                   <td class="num">23%</td>
@@ -1555,7 +1558,7 @@
                 </tr>
                 <tr>
                   <td class="num">9</td>
-                  <td>Tufts</td>
+                  <td class="team">Tufts</td>
                   <td>NESCAC</td>
                   <td class="num">18%</td>
                   <td class="num">20%</td>
@@ -1569,7 +1572,7 @@
                 </tr>
                 <tr>
                   <td class="num">10</td>
-                  <td>Rochester</td>
+                  <td class="team">Rochester</td>
                   <td>UAA</td>
                   <td class="num">33%</td>
                   <td class="num">35%</td>
@@ -1583,7 +1586,7 @@
                 </tr>
                 <tr>
                   <td class="num">11</td>
-                  <td>WPI</td>
+                  <td class="team">WPI</td>
                   <td>NEWMAC</td>
                   <td class="num">43%</td>
                   <td class="num">45%</td>
@@ -1597,7 +1600,7 @@
                 </tr>
                 <tr>
                   <td class="num">12</td>
-                  <td>Colby</td>
+                  <td class="team">Colby</td>
                   <td>NESCAC</td>
                   <td class="num">26%</td>
                   <td class="num">28%</td>
@@ -1611,7 +1614,7 @@
                 </tr>
                 <tr>
                   <td class="num">13</td>
-                  <td>Huntingdon</td>
+                  <td class="team">Huntingdon</td>
                   <td>CCS</td>
                   <td class="num">10%</td>
                   <td class="num">11%</td>
@@ -1625,7 +1628,7 @@
                 </tr>
                 <tr>
                   <td class="num">14</td>
-                  <td>McDaniel</td>
+                  <td class="team">McDaniel</td>
                   <td>CC</td>
                   <td class="num">28%</td>
                   <td class="num">29%</td>
@@ -1639,7 +1642,7 @@
                 </tr>
                 <tr>
                   <td class="num">15</td>
-                  <td>Clark</td>
+                  <td class="team">Clark</td>
                   <td>NEWMAC</td>
                   <td class="num">87%</td>
                   <td class="num">88%</td>
@@ -1681,7 +1684,7 @@
               <tbody>
                 <tr>
                   <td class="num">1</td>
-                  <td>Connecticut College</td>
+                  <td class="team">Connecticut College</td>
                   <td>NESCAC</td>
                   <td class="num">67%</td>
                   <td class="num">27%</td>
@@ -1695,7 +1698,7 @@
                 </tr>
                 <tr>
                   <td class="num">2</td>
-                  <td>University of New England</td>
+                  <td class="team">University of New England</td>
                   <td>CNE</td>
                   <td class="num">49%</td>
                   <td class="num">43%</td>
@@ -1709,7 +1712,7 @@
                 </tr>
                 <tr>
                   <td class="num">3</td>
-                  <td>Western New England</td>
+                  <td class="team">Western New England</td>
                   <td>CNE</td>
                   <td class="num">78%</td>
                   <td class="num">74%</td>
@@ -1723,7 +1726,7 @@
                 </tr>
                 <tr>
                   <td class="num">4</td>
-                  <td>Piedmont</td>
+                  <td class="team">Piedmont</td>
                   <td>CCS</td>
                   <td class="num">61%</td>
                   <td class="num">58%</td>
@@ -1737,7 +1740,7 @@
                 </tr>
                 <tr>
                   <td class="num">5</td>
-                  <td>Endicott</td>
+                  <td class="team">Endicott</td>
                   <td>CNE</td>
                   <td class="num">19%</td>
                   <td class="num">15%</td>
@@ -1751,7 +1754,7 @@
                 </tr>
                 <tr>
                   <td class="num">6</td>
-                  <td>Eastern Connecticut St.</td>
+                  <td class="team">Eastern Connecticut St.</td>
                   <td>LEC</td>
                   <td class="num">15%</td>
                   <td class="num">12%</td>
@@ -1765,7 +1768,7 @@
                 </tr>
                 <tr>
                   <td class="num">7</td>
-                  <td>Framingham St.</td>
+                  <td class="team">Framingham St.</td>
                   <td>MASCAC</td>
                   <td class="num">27%</td>
                   <td class="num">25%</td>
@@ -1779,7 +1782,7 @@
                 </tr>
                 <tr>
                   <td class="num">8</td>
-                  <td>SUNY Cortland</td>
+                  <td class="team">SUNY Cortland</td>
                   <td>SUNYAC</td>
                   <td class="num">49%</td>
                   <td class="num">47%</td>
@@ -1793,7 +1796,7 @@
                 </tr>
                 <tr>
                   <td class="num">9</td>
-                  <td>William Peace</td>
+                  <td class="team">William Peace</td>
                   <td>USAC</td>
                   <td class="num">36%</td>
                   <td class="num">34%</td>
@@ -1807,7 +1810,7 @@
                 </tr>
                 <tr>
                   <td class="num">10</td>
-                  <td>Gustavus Adolphus</td>
+                  <td class="team">Gustavus Adolphus</td>
                   <td>MIAC</td>
                   <td class="num">69%</td>
                   <td class="num">67%</td>
@@ -1821,7 +1824,7 @@
                 </tr>
                 <tr>
                   <td class="num">11</td>
-                  <td>Cedar Crest</td>
+                  <td class="team">Cedar Crest</td>
                   <td>UEC</td>
                   <td class="num">26%</td>
                   <td class="num">25%</td>
@@ -1835,7 +1838,7 @@
                 </tr>
                 <tr>
                   <td class="num">12</td>
-                  <td>Chatham</td>
+                  <td class="team">Chatham</td>
                   <td>PAC</td>
                   <td class="num">3%</td>
                   <td class="num">1%</td>
@@ -1849,7 +1852,7 @@
                 </tr>
                 <tr>
                   <td class="num">13</td>
-                  <td>Hartford</td>
+                  <td class="team">Hartford</td>
                   <td>CNE</td>
                   <td class="num">4%</td>
                   <td class="num">3%</td>
@@ -1863,7 +1866,7 @@
                 </tr>
                 <tr>
                   <td class="num">14</td>
-                  <td>Carnegie Mellon</td>
+                  <td class="team">Carnegie Mellon</td>
                   <td>UAA</td>
                   <td class="num">11%</td>
                   <td class="num">10%</td>
@@ -1877,7 +1880,7 @@
                 </tr>
                 <tr>
                   <td class="num">15</td>
-                  <td>DeSales</td>
+                  <td class="team">DeSales</td>
                   <td>MACF</td>
                   <td class="num">43%</td>
                   <td class="num">42%</td>
@@ -1893,7 +1896,7 @@
             </table>
           </div>
           <p class="footer">
-            Updated December 15, 2026, 8:13 AM ET<br />
+            Updated December 15, 2026, 7:46 PM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >

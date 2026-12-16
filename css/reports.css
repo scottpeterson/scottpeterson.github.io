@@ -172,6 +172,7 @@
 
 [class^='report-'] .table-container {
   height: auto;
+  max-height: none; /* styles.css caps it at 70vh on phones, and rows past the cap ran over the text below */
   overflow: visible;
   border: none;
   border-radius: 0;
