@@ -211,11 +211,22 @@ async function processReport(filename) {
   const extractedTitle = extractTitle(html);
   const title = extractedTitle || slugToTitle(slug);
   const rawStyles = extractStyles(html);
-  const styles = scopeCSS(rawStyles, `.report-${slug}`);
-  // The wrapper is the page's one <main> landmark, so a report's own <main>
-  // becomes a <div> with the same class (axe: one main landmark).
+  // The wrapper is the page's one <main> landmark (axe: one main landmark), so
+  // a report's own <main> becomes <div class="report-main">, and the report's
+  // main rules move to that class. Without the class, the rules matched
+  // nothing: on 2026-12-18 the daily schedule page lost the centering from
+  // its main rule, and its intro sat at the left edge.
+  const scopeClass = `.report-${slug}`;
+  const styles = scopeCSS(rawStyles, scopeClass).replace(
+    new RegExp(`(\\${scopeClass} )main\\b`, 'g'),
+    '$1.report-main'
+  );
   const body = extractBody(html)
-    .replace(/<main\b/gi, '<div')
+    .replace(/<main\b([^>]*)>/gi, (tag, attrs) =>
+      /\bclass\s*=\s*["']/i.test(attrs)
+        ? `<div${attrs.replace(/\bclass\s*=\s*(["'])/i, 'class=$1report-main ')}>`
+        : `<div class="report-main"${attrs}>`
+    )
     .replace(/<\/main>/gi, '</div>');
   const externalScripts = extractExternalScripts(html);
   const inlineScripts = extractInlineScripts(html);
