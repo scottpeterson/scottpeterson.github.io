@@ -249,14 +249,17 @@
         width: auto;
       }
       /* Cells stay on one line, except the betting line, which repeats a team
-           name, and the team cells, where the record can move under the name.
-           Headers wrap. With every cell and header on one line, the 13
+           name, the team cells, where the record can move under the name, and
+           the Ripple and Height Gap cells, which hold team names.
+           Headers wider than their values break onto two lines (<br>), so the
+           values set the column width. With every cell and header on one line, the 13
            columns made a 2000px table, wider than the site's content area. */
       td {
         white-space: nowrap;
       }
       td.line,
-      td.team {
+      td.team,
+      td.wrap {
         white-space: normal;
       }
       .nw {
@@ -265,13 +268,41 @@
       th {
         background-color: var(--head-bg);
         color: var(--head-ink);
-        padding: 12px 5px;
+        padding: 12px 4px;
         text-align: left;
         font-weight: 600;
         vertical-align: bottom;
       }
+      /* The shared sort script (myapp/html_table_sort.py) puts a 0.9em
+           inline-block after each header for the arrow. In a narrow column it
+           wrapped onto its own line under "Away Conf". A no-break space keeps
+           the arrow on the line with the last word, and the numeric headers'
+           arrow on the line with the first word. */
+      table th[data-sort-col]:not(.sort-num)::after {
+        display: inline;
+        width: auto;
+        content: '\00a0';
+      }
+      table th[data-sort-col]:not(.sort-num)[aria-sort='ascending']::after {
+        content: '\00a0\25B4';
+      }
+      table th[data-sort-col]:not(.sort-num)[aria-sort='descending']::after {
+        content: '\00a0\25BE';
+      }
+      /* Numeric headers show the arrow before the label (::before). */
+      table th[data-sort-col].sort-num::before {
+        display: inline;
+        width: auto;
+        content: '\00a0';
+      }
+      table th[data-sort-col].sort-num[aria-sort='ascending']::before {
+        content: '\25B4\00a0';
+      }
+      table th[data-sort-col].sort-num[aria-sort='descending']::before {
+        content: '\25BE\00a0';
+      }
       td {
-        padding: 10px 5px;
+        padding: 10px 4px;
         border-bottom: 1px solid var(--line);
       }
       /* Space between the table's edges and its first and last columns. */
@@ -431,19 +462,19 @@
             <tr>
               <th class="num">Interest</th>
               <th>Home Team</th>
-              <th>Home Conf</th>
-              <th class="num">Home Tourn %</th>
-              <th class="num">Home Win Prob</th>
+              <th>Home<br />Conf</th>
+              <th class="num">Home<br />Tourn&nbsp;%</th>
+              <th class="num">Home<br />Win&nbsp;Prob</th>
               <th>Away Team</th>
-              <th>Away Conf</th>
-              <th class="num">Away Tourn %</th>
-              <th class="num">Away Win Prob</th>
-              <th class="num">Pred (H&#8209;A)</th>
+              <th>Away<br />Conf</th>
+              <th class="num">Away<br />Tourn&nbsp;%</th>
+              <th class="num">Away<br />Win&nbsp;Prob</th>
+              <th class="num">Pred<br />(H&#8209;A)</th>
               <th>Line</th>
               <th class="center">Site</th>
               <th>Time</th>
               <th>Ripple</th>
-              <th>Height Gap</th>
+              <th>Height<br />Gap</th>
             </tr>
           </thead>
           <tbody>
@@ -501,8 +532,8 @@
               <td class="line" data-sort="-10">Denison&nbsp;-10</td>
               <td class="center"></td>
               <td data-sort="1080">6:00 PM</td>
-              <td></td>
-              <td>Denison +2.4 in</td>
+              <td class="wrap"></td>
+              <td class="wrap">Denison <span class="nw">+2.4&nbsp;in</span></td>
             </tr>
             <tr>
               <td class="num">67</td>
@@ -541,8 +572,8 @@
               <td class="line" data-sort="-9.5">Trine&nbsp;-9.5</td>
               <td class="center"></td>
               <td data-sort="1185">7:45 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">63</td>
@@ -598,8 +629,8 @@
               <td class="line" data-sort="-14">Gettysburg&nbsp;-14</td>
               <td class="center">N</td>
               <td data-sort="840">2:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">50</td>
@@ -638,8 +669,8 @@
               <td class="line" data-sort="-10.5">Bates&nbsp;-10.5</td>
               <td class="center">N</td>
               <td data-sort="1020">5:00 PM</td>
-              <td>Bates, Bridgewater (VA)</td>
-              <td></td>
+              <td class="wrap">Bates, Bridgewater (VA)</td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">47</td>
@@ -677,8 +708,10 @@
               <td class="line" data-sort="-19">Christopher Newport&nbsp;-19</td>
               <td class="center"></td>
               <td data-sort="1140">7:00 PM</td>
-              <td></td>
-              <td>Christopher Newport +2.5 in</td>
+              <td class="wrap"></td>
+              <td class="wrap">
+                Christopher Newport <span class="nw">+2.5&nbsp;in</span>
+              </td>
             </tr>
             <tr>
               <td class="num">44</td>
@@ -718,8 +751,8 @@
               </td>
               <td class="center">N</td>
               <td data-sort="840">2:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">35</td>
@@ -739,8 +772,8 @@
               <td class="line" data-sort="-5">Sewanee&nbsp;-5</td>
               <td class="center"></td>
               <td data-sort="960">4:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">35</td>
@@ -761,8 +794,8 @@
               <td class="line" data-sort="-3">Texas Lutheran&nbsp;-3</td>
               <td class="center"></td>
               <td data-sort="1110">6:30 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">34</td>
@@ -783,8 +816,8 @@
               <td class="line" data-sort="-1">Trinity (TX)&nbsp;-1</td>
               <td class="center"></td>
               <td data-sort="1050">5:30 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">34</td>
@@ -822,8 +855,8 @@
               <td class="line" data-sort="-25.5">Berry&nbsp;-25.5</td>
               <td class="center"></td>
               <td data-sort="1080">6:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">32</td>
@@ -846,8 +879,8 @@
               </td>
               <td class="center"></td>
               <td data-sort="780">1:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">30</td>
@@ -885,8 +918,8 @@
               <td class="line" data-sort="-22">Redlands&nbsp;-22</td>
               <td class="center"></td>
               <td data-sort="1320">10:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">25</td>
@@ -907,8 +940,8 @@
               <td class="line" data-sort="-12">Ursinus&nbsp;-12</td>
               <td class="center">N</td>
               <td data-sort="780">1:00 PM</td>
-              <td>Ursinus</td>
-              <td></td>
+              <td class="wrap">Ursinus</td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">25</td>
@@ -929,8 +962,10 @@
               <td class="line" data-sort="-22">Hardin-Simmons&nbsp;-22</td>
               <td class="center"></td>
               <td data-sort="1020">5:00 PM</td>
-              <td></td>
-              <td>Hardin-Simmons +2.7 in</td>
+              <td class="wrap"></td>
+              <td class="wrap">
+                Hardin-Simmons <span class="nw">+2.7&nbsp;in</span>
+              </td>
             </tr>
             <tr>
               <td class="num">25</td>
@@ -969,8 +1004,8 @@
               <td class="line" data-sort="-8.5">Ozarks&nbsp;-8.5</td>
               <td class="center"></td>
               <td data-sort="1110">6:30 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">24</td>
@@ -1009,8 +1044,8 @@
               <td class="line" data-sort="-11.5">Webster&nbsp;-11.5</td>
               <td class="center"></td>
               <td data-sort="1020">5:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">22</td>
@@ -1031,8 +1066,8 @@
               <td class="line" data-sort="-0.5">Southwestern&nbsp;-0.5</td>
               <td class="center"></td>
               <td data-sort="1080">6:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">20</td>
@@ -1052,8 +1087,8 @@
               <td class="line" data-sort="-9">Marietta&nbsp;-9</td>
               <td class="center">N</td>
               <td data-sort="660">11:00 AM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">16</td>
@@ -1073,8 +1108,8 @@
               <td class="line" data-sort="-11">Carthage&nbsp;-11</td>
               <td class="center">N</td>
               <td data-sort="900">3:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">15</td>
@@ -1113,8 +1148,10 @@
               <td class="line" data-sort="-8.5">Piedmont&nbsp;-8.5</td>
               <td class="center">N</td>
               <td data-sort="1020">5:00 PM</td>
-              <td></td>
-              <td>Piedmont +2.1 in</td>
+              <td class="wrap"></td>
+              <td class="wrap">
+                Piedmont <span class="nw">+2.1&nbsp;in</span>
+              </td>
             </tr>
             <tr>
               <td class="num">14</td>
@@ -1135,8 +1172,8 @@
               <td class="line" data-sort="-3">Lebanon Valley&nbsp;-3</td>
               <td class="center">N</td>
               <td data-sort="960">4:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">11</td>
@@ -1156,8 +1193,8 @@
               <td class="line" data-sort="-1">Oglethorpe&nbsp;-1</td>
               <td class="center"></td>
               <td data-sort="1080">6:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">11</td>
@@ -1177,8 +1214,8 @@
               <td class="line" data-sort="-14.5">Augustana&nbsp;-14.5</td>
               <td class="center"></td>
               <td data-sort="1200">8:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">11</td>
@@ -1201,8 +1238,8 @@
               </td>
               <td class="center">N</td>
               <td data-sort="1020">5:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">10</td>
@@ -1223,8 +1260,8 @@
               <td class="line" data-sort="-3">Loras&nbsp;-3</td>
               <td class="center"></td>
               <td data-sort="930">3:30 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">9</td>
@@ -1244,8 +1281,8 @@
               <td class="line" data-sort="-1.5">Albright&nbsp;-1.5</td>
               <td class="center"></td>
               <td data-sort="1080">6:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">9</td>
@@ -1267,8 +1304,8 @@
               <td class="line" data-sort="-27">St. Thomas (TX)&nbsp;-27</td>
               <td class="center"></td>
               <td data-sort="1110">6:30 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">7</td>
@@ -1288,8 +1325,8 @@
               <td class="line" data-sort="-20.5">Austin&nbsp;-20.5</td>
               <td class="center"></td>
               <td data-sort="1140">7:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">4</td>
@@ -1309,8 +1346,8 @@
               <td class="line" data-sort="-1">Franklin&nbsp;-1</td>
               <td class="center"></td>
               <td data-sort="1020">5:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">4</td>
@@ -1331,8 +1368,10 @@
               <td class="line" data-sort="-4.5">Colorado College&nbsp;-4.5</td>
               <td class="center"></td>
               <td data-sort="1170">7:30 PM</td>
-              <td></td>
-              <td>Colorado College +2.4 in</td>
+              <td class="wrap"></td>
+              <td class="wrap">
+                Colorado College <span class="nw">+2.4&nbsp;in</span>
+              </td>
             </tr>
             <tr>
               <td class="num">3</td>
@@ -1353,8 +1392,8 @@
               <td class="line" data-sort="-5">Guilford&nbsp;-5</td>
               <td class="center">N</td>
               <td data-sort="960">4:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">1</td>
@@ -1374,8 +1413,8 @@
               <td class="line" data-sort="-14.5">Wittenberg&nbsp;-14.5</td>
               <td class="center"></td>
               <td data-sort="960">4:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">0</td>
@@ -1395,8 +1434,8 @@
               <td class="line" data-sort="-6.5">Hanover&nbsp;-6.5</td>
               <td class="center">N</td>
               <td data-sort="1050">5:30 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">0</td>
@@ -1417,8 +1456,8 @@
               <td class="line" data-sort="-9">St. Elizabeth&nbsp;-9</td>
               <td class="center"></td>
               <td data-sort="1140">7:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">0</td>
@@ -1438,8 +1477,8 @@
               <td class="line" data-sort="-3.5">Beloit&nbsp;-3.5</td>
               <td class="center"></td>
               <td data-sort="900">3:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">0</td>
@@ -1459,8 +1498,8 @@
               <td class="line" data-sort="-23">North Park&nbsp;-23</td>
               <td class="center"></td>
               <td data-sort="840">2:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
             <tr>
               <td class="num">0</td>
@@ -1480,8 +1519,8 @@
               <td class="line" data-sort="-9.5">Stevenson&nbsp;-9.5</td>
               <td class="center"></td>
               <td data-sort="780">1:00 PM</td>
-              <td></td>
-              <td></td>
+              <td class="wrap"></td>
+              <td class="wrap"></td>
             </tr>
           </tbody>
         </table>
@@ -1489,7 +1528,7 @@
     </main>
 
     <footer class="footer">
-      Updated December 18, 2026, 12:09 PM ET<br />
+      Updated December 18, 2026, 12:13 PM ET<br />
       <a href="https://thed3statlab.com" target="_blank" rel="noopener"
         >The D3 Stat Lab</a
       >
