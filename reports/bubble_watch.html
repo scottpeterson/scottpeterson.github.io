@@ -14,9 +14,10 @@
     />
     <meta
       name="ste-allow"
-      content="AEC,ALWYNI,AQ,ARC,ASC,CC,CCIW,CNE,CT,ET,FDU,GNAC,HCAC,IL,IN,LA,LAND,LEC,LL,MA,MACC,MACF,MD,ME,MIAC,MIT,MN,MO,MWC,NAC,NACC,NC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PA,PAC,RIT,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,UC,USAC,UW,VA,VTSU,WI,WIAC,WPI"
+      content="NPI,AEC,ALWYNI,AQ,ARC,ASC,C2C,CC,CCIW,CNE,CT,E8,ET,FDU,GNAC,HCAC,IL,IN,LA,LAND,LEC,LL,MA,MACC,MACF,MD,ME,MIAC,MIT,MN,MO,MWC,NAC,NACC,NC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PA,PAC,RIT,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,UC,USAC,UW,VA,VTSU,WI,WIAC,WPI"
     />
-    <title>D3 WBB At-Large Bubble Watch - The D3 Stat Lab</title>
+    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>D3 Women's Basketball At-Large Bubble Watch</title>
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -44,6 +45,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -64,8 +66,8 @@
         --must-line: #e3a49f;
         --must-ink: #a3221b;
         --can-bg: #f0f1f3;
-        --can-line: #c9ccd2;
-        --can-ink: #555c66;
+        --can-line: #d8d5cb;
+        --can-ink: var(--muted);
         --today-line: #b45309;
         --lift:
           0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
@@ -76,6 +78,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -104,7 +107,7 @@
         --can-line: rgba(136, 146, 176, 0.3);
         --can-ink: #c3c9d8;
         --today-line: #fbbf24;
-        --lift: none;
+        --lift: 0 0 0 transparent;
       }
       @media (prefers-color-scheme: dark) {
         .report-bubble_watch :where(h1, h2, h3, h4, h5, h6) {
@@ -116,6 +119,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -144,7 +148,7 @@
           --can-line: rgba(136, 146, 176, 0.3);
           --can-ink: #c3c9d8;
           --today-line: #fbbf24;
-          --lift: none;
+          --lift: 0 0 0 transparent;
         }
       }
       .report-bubble_watch .theme-seg {
@@ -169,10 +173,13 @@
       .report-bubble_watch .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .report-bubble_watch .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .report-bubble_watch .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .report-bubble_watch .theme-ctl {
         display: flex;
@@ -182,9 +189,29 @@
       .report-bubble_watch .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      .report-bubble_watch :where(h1) {
+        line-height: 1.2;
+      }
+      .report-bubble_watch :where(h2) {
+        line-height: 1.2;
+      }
+      .report-bubble_watch :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-bubble_watch :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-bubble_watch *,
+        .report-bubble_watch *::before,
+        .report-bubble_watch *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         .report-bubble_watch :where(h1, h2, h3, h4, h5, h6) {
@@ -248,12 +275,12 @@
           0 0 0 1px var(--edge),
           var(--lift);
         margin-bottom: 25px;
+        overflow-x: auto;
       }
       .report-bubble_watch table {
         width: 100%;
         border-collapse: collapse;
         font-size: 0.875rem;
-        table-layout: fixed;
       }
       .report-bubble_watch th {
         background: var(--head-bg);
@@ -388,33 +415,12 @@
         width: 1.1em;
         text-align: center;
       }
-      .report-bubble_watch th:nth-child(1),
-      .report-bubble_watch td:nth-child(1) {
-        width: 70px;
-      }
       .report-bubble_watch th:nth-child(2),
       .report-bubble_watch td:nth-child(2) {
-        width: 180px;
+        min-width: 9rem;
       }
-      .report-bubble_watch th:nth-child(3),
-      .report-bubble_watch td:nth-child(3) {
-        width: 76px;
-      }
-      .report-bubble_watch th:nth-child(4),
-      .report-bubble_watch td:nth-child(4) {
-        width: 70px;
-      }
-      .report-bubble_watch th:nth-child(5),
-      .report-bubble_watch td:nth-child(5) {
-        width: 80px;
-      }
-      .report-bubble_watch th:nth-child(6),
-      .report-bubble_watch td:nth-child(6) {
-        width: 70px;
-      }
-      .report-bubble_watch th:nth-child(7),
-      .report-bubble_watch td:nth-child(7) {
-        width: auto;
+      .report-bubble_watch th:nth-child(6) {
+        min-width: 5rem;
       }
       .report-bubble_watch .key {
         max-width: 900px;
@@ -424,8 +430,12 @@
         line-height: 1.6;
         padding-left: 20px;
       }
-      .report-bubble_watch .key li + li {
+      .report-bubble_watch .key li + li,
+      .report-bubble_watch .key ul {
         margin-top: 4px;
+      }
+      .report-bubble_watch .key ul {
+        padding-left: 20px;
       }
       .report-bubble_watch .key .opp-chip {
         display: inline;
@@ -508,6 +518,17 @@
         th[data-sort-col].sort-num[aria-sort='descending']::before {
         content: '\25BE';
       }
+
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-bubble_watch {
+        border-radius: var(--r-md);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--elev-1);
+        outline: 1px solid transparent;
+      }
     </style>
 
     <!-- GoatCounter Analytics -->
@@ -570,7 +591,7 @@
               <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="/reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -589,11 +610,16 @@
                 >
               </li>
               <li>
+                <a href="/reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="/reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
@@ -605,11 +631,6 @@
               <li>
                 <a href="/reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="/reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -640,7 +661,7 @@
       <div class="nav-overlay" id="navOverlay"></div>
     </nav>
 
-    <div class="report-wrapper">
+    <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
       </div>
@@ -651,7 +672,7 @@
             <h1>At-Large Bubble Watch</h1>
             <p class="subtitle">
               D3 Women's Basketball 2026-27<br />At-large teams and fragile
-              automatic bid (AQ) teams<br />Updated December 17, 2026, 8:19 AM
+              automatic bid (AQ) teams<br />Updated December 17, 2026, 3:53 PM
               ET
             </p>
             <div class="theme-ctl">
@@ -4556,12 +4577,22 @@
             </li>
             <li>
               Reg-season losses left: the regular-season losses a team can still
-              take and keep an at-large chance of 55% or better. A team that
-              needs an at-large bid also loses once in its conference
-              tournament. The losses-left count already subtracts that loss. The
-              UAA has no conference tournament. A loss total counts only when at
-              least 50 simulations end with it. 0 means no losses to spare: the
-              team is at or past the 55% line, or under 55% at every loss total.
+              take and keep an at-large chance of 55% or better.
+              <ul>
+                <li>
+                  A team that needs an at-large bid also loses once in its
+                  conference tournament. The losses-left count already subtracts
+                  that loss. The UAA has no conference tournament.
+                </li>
+                <li>
+                  A loss total counts only when at least 50 simulations end with
+                  it.
+                </li>
+                <li>
+                  0 means no losses to spare: the team is at or past the 55%
+                  line, or under 55% at every loss total.
+                </li>
+              </ul>
             </li>
             <li>
               <span class="opp-chip must-win">Must-win</span>: a loss in this
@@ -4578,7 +4609,7 @@
           </ul>
 
           <p class="footer">
-            Updated December 17, 2026, 8:19 AM ET<br />
+            Updated December 17, 2026, 3:53 PM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >
@@ -4623,7 +4654,7 @@
           }
         </style>
       </div>
-    </div>
+    </main>
 
     <footer>
       <p>

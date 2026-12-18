@@ -2,7 +2,7 @@
 
 <!-- ste-allow: JS, SVG, NCAA -->
 
-> **Intent:** Treat this catalog as the single source of truth for the site's look and feel. It lists
+> **Intent:** Check this catalog first for the site's look and feel. It lists
 > the components and visual primitives, names the token system, and tracks what is merged and what
 > debt remains. When you add UI, use a token or component from this document before you invent a
 > new value. It started as an audit of the whole codebase. The audit covered `styles.css` (about 2,600
@@ -46,13 +46,13 @@ These tokens live in `styles.css` `:root`. They alias the values already in use,
 ```css
 :root {
   /* Brand / chrome */
-  --navy-900: #2c3e50;
-  --navy-700: #34495e;
-  --blue-500: #216a9c; /* white text on it 5.8:1; as link text on white 5.8:1 */
-  --blue-600: #1a5f8f;
-  --blue-300: #7fc4ff;
-  --orange-500: #ff4f00;
-  --orange-300: #ff9a6b;
+  --chrome: #2c3e50;
+  --chrome-mid: #34495e;
+  --brand: #216a9c; /* white text on it 5.8:1; as link text on white 5.8:1 */
+  --brand-strong: #1a5f8f;
+  --brand-light: #7fc4ff;
+  --accent: #ff4f00;
+  --accent-soft: #ff9a6b;
 
   /* Text ramp (replaces 15+ ad-hoc grays) */
   --text-1: #2c3e50; /* headings        */
@@ -72,18 +72,18 @@ These tokens live in `styles.css` `:root`. They alias the values already in use,
   --warning: #f0a500;
 
   /* Gradients (single definitions) */
-  --grad-brand: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+  --grad-brand: linear-gradient(135deg, var(--brand), var(--brand-strong));
   --grad-chrome: linear-gradient(
     135deg,
-    var(--navy-900),
-    var(--navy-700) 50%,
-    var(--navy-900)
+    var(--chrome),
+    var(--chrome-mid) 50%,
+    var(--chrome)
   );
   --grad-accent: linear-gradient(
     135deg,
-    var(--blue-500),
-    var(--blue-600),
-    var(--orange-500)
+    var(--brand),
+    var(--brand-strong),
+    var(--accent)
   );
 
   /* Shadow system — see §3 "Shadows" for the full set + reuse rules.
@@ -145,14 +145,14 @@ classes are **grouped into shared rules** instead.
 
 For any NEW button, use `.btn` plus a variant. Do not add a custom button class. The mapping:
 
-| Variant                    | Replaces                                                              | Look                                                 |
-| -------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
-| `.btn--primary`            | `.btn--primary`, `.button-primary`, `.premium-button`, `.form-submit` | `--grad-brand`, white text                           |
-| `.btn--secondary`          | `.cta-button`                                                         | white background, `--blue-600` text (for blue bands) |
-| `.btn--ghost`              | `.btn--ghost`                                                         | transparent with a white border (on dark)            |
-| `.btn--success`            | `.sample-button`                                                      | green, which has a meaning, so it stays distinct     |
-| `.btn--lg` / `.btn--block` | size and full-width one-offs                                          | modifiers instead of new classes                     |
-| `.btn--arrow`              | a typed `→` after the label                                           | CSS draws the arrow, and screen readers skip it      |
+| Variant                    | Replaces                                                              | Look                                                     |
+| -------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
+| `.btn--primary`            | `.btn--primary`, `.button-primary`, `.premium-button`, `.form-submit` | `--grad-brand`, white text                               |
+| `.btn--secondary`          | `.cta-button`                                                         | white background, `--brand-strong` text (for blue bands) |
+| `.btn--ghost`              | `.btn--ghost`                                                         | transparent with a white border (on dark)                |
+| `.btn--success`            | `.sample-button`                                                      | green, which has a meaning, so it stays distinct         |
+| `.btn--lg` / `.btn--block` | size and full-width one-offs                                          | modifiers instead of new classes                         |
+| `.btn--arrow`              | a typed `→` after the label                                           | CSS draws the arrow, and screen readers skip it          |
 
 Buttons have one padding scale and one hover: `translateY(-2px)` plus a deeper `--shadow-action`.
 The hover gradient that reversed direction is gone.
@@ -208,7 +208,7 @@ are context variants of one base. New markup should use `.eyebrow`.
   - the `.legend-section h2` border-bottom: a 2px blue _heading underline_, that is, typography
   - `.product-divider`: a 4px blue centered _section `<hr>`_
 
-  All three already use tokens (`--navy-700`, `--blue-500`). A shared `.divider` class would
+  All three already use tokens (`--chrome-mid`, `--brand`). A shared `.divider` class would
   couple unrelated components and remove no real duplication. Leave them as they are.
 
 - Left-border accents are fine where they have a meaning (`.urgency-note` amber,

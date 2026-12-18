@@ -12,12 +12,13 @@
       name="description"
       content="The projected 64-team NCAA Division III women&#x27;s basketball tournament field from The D3 Stat Lab season simulations, with the first 15 teams out."
     />
+    <meta name="contrast-allow" content=".team-name, .team-meta" />
     <meta
       name="ste-allow"
-      content="AEC,ALWYNI,AMCC,AQ,ARC,ASC,C2C,CC,CCIW,CCS,CNE,CUNYAC,E8,GNAC,HCAC,III,LAND,LEC,LINE,LL,MACC,MACF,MASCAC,MIAA,MIAC,MN,MWC,NAC,NACC,NCAA,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SLIAC,SUNY,SUNYAC,UAA,UEC,UMAC,USAC,UW,WIAC,WPI"
+      content="NPI,AEC,ALWYNI,AMCC,AQ,ARC,ASC,C2C,CC,CCIW,CCS,CNE,CUNYAC,E8,ET,GNAC,HCAC,III,LAND,LEC,LINE,LL,MACC,MACF,MASCAC,MIAA,MIAC,MN,MWC,NAC,NACC,NCAA,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SLIAC,SUNY,SUNYAC,TCNJ,UAA,UEC,UMAC,USAC,UW,WIAC,WPI"
     />
-    <meta name="contrast-allow" content=".team-name, .team-meta" />
-    <title>Tournament Field - The D3 Stat Lab</title>
+    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>Tournament Field</title>
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -45,6 +46,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -59,7 +61,6 @@
         --title-bg: linear-gradient(90deg, #1e2229, #1e2229);
         --col-bg: #e3f1ea;
         --col-ink: #046c4e;
-        --sub-bg: #ecebe5;
         --lift:
           0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
         --out1-bg: #f5dca0;
@@ -75,6 +76,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -93,7 +95,6 @@
           rgba(0, 212, 255, 0.1)
         );
         --col-ink: #10b981;
-        --sub-bg: rgba(0, 0, 0, 0.2);
         --lift: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
         --out1-bg: #4a3a14;
         --out1-ink: #fbbf24;
@@ -112,6 +113,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -130,7 +132,6 @@
             rgba(0, 212, 255, 0.1)
           );
           --col-ink: #10b981;
-          --sub-bg: rgba(0, 0, 0, 0.2);
           --lift: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
           --out1-bg: #4a3a14;
           --out1-ink: #fbbf24;
@@ -162,10 +163,13 @@
       .report-tournament_field_infographic .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .report-tournament_field_infographic .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .report-tournament_field_infographic .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .report-tournament_field_infographic .theme-ctl {
         display: flex;
@@ -175,9 +179,29 @@
       .report-tournament_field_infographic .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      .report-tournament_field_infographic :where(h1) {
+        line-height: 1.2;
+      }
+      .report-tournament_field_infographic :where(h2) {
+        line-height: 1.2;
+      }
+      .report-tournament_field_infographic :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-tournament_field_infographic :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-tournament_field_infographic *,
+        .report-tournament_field_infographic *::before,
+        .report-tournament_field_infographic *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         .report-tournament_field_infographic :where(h1, h2, h3, h4, h5, h6) {
@@ -257,7 +281,7 @@
         display: inline-block;
         width: 20px;
         height: 20px;
-        border-radius: 5px;
+        border-radius: 4px;
       }
       .report-tournament_field_infographic .legend-badge.auto,
       .report-tournament_field_infographic .seed-badge.auto-bid {
@@ -277,13 +301,13 @@
       }
       .report-tournament_field_infographic .seed-column,
       .report-tournament_field_infographic .bubble-section {
-        background: var(--surface);
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid transparent;
-        box-shadow:
-          0 0 0 1px var(--edge),
-          var(--lift);
+        min-width: 0;
+      }
+      .report-tournament_field_infographic .column-header,
+      .report-tournament_field_infographic .bubble-header {
+        border-radius: 8px 8px 0 0;
+        box-shadow: 0 0 0 1px var(--edge);
+        outline: 1px solid transparent;
       }
       .report-tournament_field_infographic .column-header,
       .report-tournament_field_infographic .bubble-header {
@@ -314,7 +338,7 @@
         display: flex;
         justify-content: space-between;
         padding: 4px 12px;
-        background: var(--sub-bg);
+        border-bottom: 1px solid var(--line);
         font-size: 0.75rem;
         letter-spacing: 0.027em;
         font-weight: 600;
@@ -334,8 +358,11 @@
         align-items: center;
         gap: 6px;
         padding: 4px 6px;
-        border-radius: 5px;
+        border-radius: 4px;
         margin-bottom: 3px;
+
+        border: 1px solid transparent;
+        box-shadow: 0 0 0 1px var(--edge);
       }
       .report-tournament_field_infographic .team-row:last-child,
       .report-tournament_field_infographic .bubble-card:last-child {
@@ -358,7 +385,7 @@
       .report-tournament_field_infographic .seed-badge {
         min-width: 24px;
         height: 24px;
-        border-radius: 5px;
+        border-radius: 4px;
       }
       .report-tournament_field_infographic .quadrant-badge,
       .report-tournament_field_infographic .alwyni-badge {
@@ -443,6 +470,17 @@
           font-size: 1.5rem;
         }
       }
+
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-tournament_field_infographic {
+        border-radius: var(--r-md);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--elev-1);
+        outline: 1px solid transparent;
+      }
     </style>
 
     <!-- GoatCounter Analytics -->
@@ -505,7 +543,7 @@
               <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="/reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -524,11 +562,16 @@
                 >
               </li>
               <li>
+                <a href="/reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="/reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
@@ -540,11 +583,6 @@
               <li>
                 <a href="/reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="/reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -575,13 +613,13 @@
       <div class="nav-overlay" id="navOverlay"></div>
     </nav>
 
-    <div class="report-wrapper">
+    <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
       </div>
 
       <div class="report-tournament_field_infographic">
-        <main class="container">
+        <div class="container">
           <div class="top">
             <h1>NCAA Division III Women's Basketball Tournament</h1>
             <p class="subtitle">
@@ -1612,14 +1650,14 @@
           </div>
 
           <p class="footer">
-            Updated December 17, 2026, 8:19 AM ET<br />
+            Updated December 17, 2026, 3:53 PM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >
           </p>
-        </main>
+        </div>
       </div>
-    </div>
+    </main>
 
     <footer>
       <p>

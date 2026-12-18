@@ -28,7 +28,7 @@
     />
     <meta
       name="ste-allow"
-      content="AEC,ALWYNI,AMCC,AQ,ARC,ASC,C2C,CC,CCIW,CCS,CNE,CUNYAC,E8,GNAC,HCAC,III,LAND,LEC,LINE,LL,MACC,MACF,MASCAC,MIAA,MIAC,MN,MWC,NAC,NACC,NCAA,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SLIAC,SUNY,SUNYAC,UAA,UEC,UMAC,USAC,UW,WIAC,WPI"
+      content="AEC,ALWYNI,AMCC,AQ,ARC,ASC,C2C,CC,CCIW,CCS,CNE,CUNYAC,E8,ET,GNAC,HCAC,III,LAND,LEC,LINE,LL,MACC,MACF,MASCAC,MIAA,MIAC,MN,MWC,NAC,NACC,NCAA,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SLIAC,SUNY,SUNYAC,TCNJ,UAA,UEC,UMAC,USAC,UW,WIAC,WPI"
     />
     <meta name="contrast-allow" content=".team-name, .team-meta" />
     <title>Tournament Field</title>
@@ -39,6 +39,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -53,7 +54,6 @@
         --title-bg: linear-gradient(90deg, #1e2229, #1e2229);
         --col-bg: #e3f1ea;
         --col-ink: #046c4e;
-        --sub-bg: #ecebe5;
         --lift:
           0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
         --out1-bg: #f5dca0;
@@ -69,6 +69,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -87,7 +88,6 @@
           rgba(0, 212, 255, 0.1)
         );
         --col-ink: #10b981;
-        --sub-bg: rgba(0, 0, 0, 0.2);
         --lift: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
         --out1-bg: #4a3a14;
         --out1-ink: #fbbf24;
@@ -103,6 +103,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -121,7 +122,6 @@
             rgba(0, 212, 255, 0.1)
           );
           --col-ink: #10b981;
-          --sub-bg: rgba(0, 0, 0, 0.2);
           --lift: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
           --out1-bg: #4a3a14;
           --out1-ink: #fbbf24;
@@ -153,10 +153,13 @@
       .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .theme-ctl {
         display: flex;
@@ -166,9 +169,26 @@
       .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      :where(h1) {
+        line-height: 1.2;
+      }
+      :where(h2) {
+        line-height: 1.2;
+      }
+      :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         button,
@@ -246,7 +266,7 @@
         display: inline-block;
         width: 20px;
         height: 20px;
-        border-radius: 5px;
+        border-radius: 4px;
       }
       .legend-badge.auto,
       .seed-badge.auto-bid {
@@ -264,15 +284,17 @@
         gap: 12px;
         margin-bottom: 32px;
       }
+      /* A column is its header band and its rows, with no card around it: the report box is the
+           one box outside the team rows (nested-surface). */
       .seed-column,
       .bubble-section {
-        background: var(--surface);
-        border-radius: 12px;
-        overflow: hidden;
-        border: 1px solid transparent;
-        box-shadow:
-          0 0 0 1px var(--edge),
-          var(--lift);
+        min-width: 0;
+      }
+      .column-header,
+      .bubble-header {
+        border-radius: 8px 8px 0 0;
+        box-shadow: 0 0 0 1px var(--edge);
+        outline: 1px solid transparent;
       }
       .column-header,
       .bubble-header {
@@ -303,7 +325,7 @@
         display: flex;
         justify-content: space-between;
         padding: 4px 12px;
-        background: var(--sub-bg);
+        border-bottom: 1px solid var(--line);
         font-size: 0.75rem;
         letter-spacing: 0.027em;
         font-weight: 600;
@@ -323,8 +345,11 @@
         align-items: center;
         gap: 6px;
         padding: 4px 6px;
-        border-radius: 5px;
+        border-radius: 4px;
         margin-bottom: 3px;
+        /* A team color can sit near the page color, so a ring draws each row's edge. */
+        border: 1px solid transparent;
+        box-shadow: 0 0 0 1px var(--edge);
       }
       .team-row:last-child,
       .bubble-card:last-child {
@@ -347,7 +372,7 @@
       .seed-badge {
         min-width: 24px;
         height: 24px;
-        border-radius: 5px;
+        border-radius: 4px;
       }
       .quadrant-badge,
       .alwyni-badge {
@@ -1263,7 +1288,7 @@
       </div>
 
       <p class="footer">
-        Updated December 17, 2026, 8:19 AM ET<br />
+        Updated December 17, 2026, 3:53 PM ET<br />
         <a href="https://thed3statlab.com" target="_blank" rel="noopener"
           >The D3 Stat Lab</a
         >

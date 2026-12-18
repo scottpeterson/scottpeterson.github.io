@@ -12,7 +12,12 @@
       name="description"
       content="D3 women&#x27;s basketball games on December 17, 2026 in order of an interest score. The score uses efficiency ranks, tournament chances, and expected margin."
     />
-    <title>Daily D3 WBB Schedule - The D3 Stat Lab</title>
+    <meta
+      name="ste-allow"
+      content="NPI,AEC,CC,CCS,ET,MACF,MO,MWC,NEWMAC,NJ,ODAC,PAC,SAA,SCIAC,SLIAC,UAA,UEC"
+    />
+    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>Daily D3 Women's Basketball Schedule</title>
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -40,6 +45,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -62,6 +68,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -93,6 +100,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -137,10 +145,13 @@
       .report-d3hoops_schedule_report .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .report-d3hoops_schedule_report .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .report-d3hoops_schedule_report .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .report-d3hoops_schedule_report .theme-ctl {
         display: flex;
@@ -150,9 +161,29 @@
       .report-d3hoops_schedule_report .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      .report-d3hoops_schedule_report :where(h1) {
+        line-height: 1.2;
+      }
+      .report-d3hoops_schedule_report :where(h2) {
+        line-height: 1.2;
+      }
+      .report-d3hoops_schedule_report :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-d3hoops_schedule_report :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-d3hoops_schedule_report *,
+        .report-d3hoops_schedule_report *::before,
+        .report-d3hoops_schedule_report *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         .report-d3hoops_schedule_report :where(h1, h2, h3, h4, h5, h6) {
@@ -205,6 +236,7 @@
       .report-d3hoops_schedule_report .date-header {
         color: var(--muted);
         font-size: 1.25em;
+        line-height: 1.2;
         margin-bottom: 10px;
       }
       .report-d3hoops_schedule_report .intro {
@@ -213,18 +245,20 @@
         text-align: center;
       }
       .report-d3hoops_schedule_report .table-wrap {
+        width: fit-content;
         max-width: 100%;
         overflow-x: auto;
+        background-color: var(--surface);
+        border: 1px solid transparent;
         border-radius: 8px;
-        box-shadow: var(--lift);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--lift);
       }
       .report-d3hoops_schedule_report table {
         border-collapse: separate;
         border-spacing: 0;
         width: auto;
-        background-color: var(--surface);
-        border-radius: 8px;
-        overflow: hidden;
       }
       .report-d3hoops_schedule_report td {
         white-space: nowrap;
@@ -291,11 +325,19 @@
         color: var(--neg);
         font-weight: 600;
       }
+      .report-d3hoops_schedule_report .ico {
+        width: 1.15em;
+        height: 1.15em;
+        vertical-align: -0.2em;
+        flex: none;
+      }
       .report-d3hoops_schedule_report .legend {
         margin: 15px 0;
         padding: 10px 15px;
         background-color: var(--surface);
-        border: 1px solid var(--line);
+        border: 1px solid transparent;
+        box-shadow: 0 0 0 1px var(--edge);
+        outline: 1px solid transparent;
         border-radius: 8px;
         display: flex;
         flex-wrap: wrap;
@@ -353,6 +395,17 @@
       .report-d3hoops_schedule_report
         th[data-sort-col].sort-num[aria-sort='descending']::before {
         content: '\25BE';
+      }
+
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-d3hoops_schedule_report {
+        border-radius: var(--r-md);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--elev-1);
+        outline: 1px solid transparent;
       }
     </style>
 
@@ -416,7 +469,7 @@
               <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="/reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -435,11 +488,16 @@
                 >
               </li>
               <li>
+                <a href="/reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="/reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
@@ -451,11 +509,6 @@
               <li>
                 <a href="/reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="/reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -486,7 +539,7 @@
       <div class="nav-overlay" id="navOverlay"></div>
     </nav>
 
-    <div class="report-wrapper">
+    <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
       </div>
@@ -515,7 +568,22 @@
         </p>
         <div class="legend">
           <span class="legend-item"
-            >🏀 = In Simulated NCAA Tournament field</span
+            ><svg
+              class="ico"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              role="img"
+              aria-label="In the simulated NCAA tournament field"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path
+                d="M12 3v18M3 12h18M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"
+              />
+            </svg>
+            = In Simulated NCAA Tournament field</span
           >
           <span class="legend-item"
             ><span class="legend-undefeated">■ Green</span> = Undefeated
@@ -560,7 +628,25 @@
                 <td class="num">0.0%</td>
                 <td class="num">0.0%</td>
                 <td class="team">
-                  <span class="nw">🏀 WashU</span> <span class="nw">(6-2)</span>
+                  <span class="nw"
+                    ><svg
+                      class="ico"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      role="img"
+                      aria-label="In the simulated NCAA tournament field"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path
+                        d="M12 3v18M3 12h18M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"
+                      />
+                    </svg>
+                    WashU</span
+                  >
+                  <span class="nw">(6-2)</span>
                 </td>
                 <td>UAA</td>
                 <td class="num">74.1%</td>
@@ -718,7 +804,7 @@
         </div>
 
         <p class="footer">
-          Updated December 17, 2026, 8:13 AM ET<br />
+          Updated December 17, 2026, 3:54 PM ET<br />
           <a href="https://thed3statlab.com" target="_blank" rel="noopener"
             >The D3 Stat Lab</a
           >
@@ -762,7 +848,7 @@
           }
         </style>
       </div>
-    </div>
+    </main>
 
     <footer>
       <p>

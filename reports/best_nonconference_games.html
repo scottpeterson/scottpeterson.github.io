@@ -12,8 +12,9 @@
       name="description"
       content="Every 2026-27 Division III women's basketball non-conference game still to be played, ranked by preseason efficiency, with dates and leverage."
     />
-    <meta name="ste-allow" content="III,NCAA,TBD,PM,EM,Leverage,ET,UC" />
-    <title>2026-27 Best Non-Conference Games - The D3 Stat Lab</title>
+    <meta name="ste-allow" content="NPI,III,NCAA,TBD,PM,EM,Leverage,ET,UC" />
+    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>2026-27 Best Non-Conference Games</title>
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -40,18 +41,18 @@
         --bg: #f4f3ef;
         --surface: #ffffff;
         --stripe: rgba(0, 0, 0, 0.025);
-        --band: rgba(0, 0, 0, 0.18);
+        --band: #d0cdc3;
         --ink: #1e2229;
-        --strong: #11151b;
+        --strong: #1e2229;
         --muted: #5b626d;
-        --faint: #646b74;
+        --faint: #5b626d;
         --accent: #00695c;
         --on-accent: #ffffff;
         --btn: #ffffff;
         --btn-line: #928c78;
         --shadow: rgba(0, 0, 0, 0.08);
         --mid-bg: #ecebe5;
-        --mid-ink: #4a505a;
+        --mid-ink: #5b626d;
         --mid-line: #d0cdc3;
       }
       :root[data-theme='dark'] .report-best_nonconference_games {
@@ -59,18 +60,18 @@
         --bg: #1a1a2e;
         --surface: #16213e;
         --stripe: rgba(255, 255, 255, 0.02);
-        --band: rgba(255, 255, 255, 0.3);
+        --band: rgba(255, 255, 255, 0.15);
         --ink: #eeeeee;
-        --strong: #ffffff;
+        --strong: #eeeeee;
         --muted: #aaaaaa;
-        --faint: #8f8f8f;
+        --faint: #aaaaaa;
         --accent: #64ffda;
         --on-accent: #0a2540;
         --btn: #16213e;
         --btn-line: rgba(255, 255, 255, 0.35);
         --shadow: rgba(0, 0, 0, 0.3);
         --mid-bg: rgba(255, 255, 255, 0.06);
-        --mid-ink: #bbbbbb;
+        --mid-ink: #aaaaaa;
         --mid-line: rgba(255, 255, 255, 0.15);
       }
       @media (prefers-color-scheme: dark) {
@@ -82,18 +83,18 @@
           --bg: #1a1a2e;
           --surface: #16213e;
           --stripe: rgba(255, 255, 255, 0.02);
-          --band: rgba(255, 255, 255, 0.3);
+          --band: rgba(255, 255, 255, 0.15);
           --ink: #eeeeee;
-          --strong: #ffffff;
+          --strong: #eeeeee;
           --muted: #aaaaaa;
-          --faint: #8f8f8f;
+          --faint: #aaaaaa;
           --accent: #64ffda;
           --on-accent: #0a2540;
           --btn: #16213e;
           --btn-line: rgba(255, 255, 255, 0.35);
           --shadow: rgba(0, 0, 0, 0.3);
           --mid-bg: rgba(255, 255, 255, 0.06);
-          --mid-ink: #bbbbbb;
+          --mid-ink: #aaaaaa;
           --mid-line: rgba(255, 255, 255, 0.15);
         }
       }
@@ -163,12 +164,15 @@
         background: var(--accent);
         color: var(--on-accent);
         border-color: var(--accent);
-        font-weight: 600;
+      }
+      .report-best_nonconference_games .buttons button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .report-best_nonconference_games
         .buttons
         button[aria-pressed='true']::before {
-        content: '\2713  ';
+        visibility: visible;
       }
       @media (max-width: 600px) {
         .report-best_nonconference_games :where(h1, h2, h3, h4, h5, h6) {
@@ -223,7 +227,7 @@
         margin: 0 auto;
         width: 100%;
         background: var(--surface);
-        border-radius: 10px;
+        border-radius: 12px;
         overflow: hidden;
         box-shadow: 0 4px 20px var(--shadow);
       }
@@ -368,7 +372,7 @@
         padding: 16px 20px;
         background: var(--surface);
         border: 1px solid var(--btn-line);
-        border-radius: 10px;
+        border-radius: 12px;
         font-size: 14px;
         line-height: 1.6;
       }
@@ -403,6 +407,17 @@
       .report-best_nonconference_games .footer a {
         color: var(--accent);
         text-decoration: underline;
+      }
+
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-best_nonconference_games {
+        border-radius: var(--r-md);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--elev-1);
+        outline: 1px solid transparent;
       }
     </style>
 
@@ -466,7 +481,7 @@
               <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="/reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -485,11 +500,16 @@
                 >
               </li>
               <li>
+                <a href="/reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="/reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
@@ -501,11 +521,6 @@
               <li>
                 <a href="/reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="/reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -536,7 +551,7 @@
       <div class="nav-overlay" id="navOverlay"></div>
     </nav>
 
-    <div class="report-wrapper">
+    <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
       </div>
@@ -716,7 +731,7 @@
           </p>
         </div>
         <p class="footer">
-          Updated December 17, 2026, 8:19 AM ET<br /><a
+          Updated December 17, 2026, 3:54 PM ET<br /><a
             href="https://thed3statlab.com"
             target="_blank"
             rel="noopener"
@@ -724,7 +739,7 @@
           >
         </p>
       </div>
-    </div>
+    </main>
 
     <footer>
       <p>

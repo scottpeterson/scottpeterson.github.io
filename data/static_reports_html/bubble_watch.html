@@ -28,9 +28,9 @@
     />
     <meta
       name="ste-allow"
-      content="AEC,ALWYNI,AQ,ARC,ASC,CC,CCIW,CNE,CT,ET,FDU,GNAC,HCAC,IL,IN,LA,LAND,LEC,LL,MA,MACC,MACF,MD,ME,MIAC,MIT,MN,MO,MWC,NAC,NACC,NC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PA,PAC,RIT,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,UC,USAC,UW,VA,VTSU,WI,WIAC,WPI"
+      content="AEC,ALWYNI,AQ,ARC,ASC,C2C,CC,CCIW,CNE,CT,E8,ET,FDU,GNAC,HCAC,IL,IN,LA,LAND,LEC,LL,MA,MACC,MACF,MD,ME,MIAC,MIT,MN,MO,MWC,NAC,NACC,NC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PA,PAC,RIT,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,UC,USAC,UW,VA,VTSU,WI,WIAC,WPI"
     />
-    <title>D3 WBB At-Large Bubble Watch</title>
+    <title>D3 Women's Basketball At-Large Bubble Watch</title>
     <style>
       :root {
         color-scheme: light;
@@ -38,6 +38,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -58,8 +59,8 @@
         --must-line: #e3a49f;
         --must-ink: #a3221b;
         --can-bg: #f0f1f3;
-        --can-line: #c9ccd2;
-        --can-ink: #555c66;
+        --can-line: #d8d5cb;
+        --can-ink: var(--muted);
         --today-line: #b45309;
         --lift:
           0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
@@ -70,6 +71,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -98,7 +100,7 @@
         --can-line: rgba(136, 146, 176, 0.3);
         --can-ink: #c3c9d8;
         --today-line: #fbbf24;
-        --lift: none;
+        --lift: 0 0 0 transparent;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme='light']) {
@@ -107,6 +109,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -135,7 +138,7 @@
           --can-line: rgba(136, 146, 176, 0.3);
           --can-ink: #c3c9d8;
           --today-line: #fbbf24;
-          --lift: none;
+          --lift: 0 0 0 transparent;
         }
       }
       .theme-seg {
@@ -160,10 +163,13 @@
       .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .theme-ctl {
         display: flex;
@@ -173,9 +179,26 @@
       .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      :where(h1) {
+        line-height: 1.2;
+      }
+      :where(h2) {
+        line-height: 1.2;
+      }
+      :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         button,
@@ -243,13 +266,13 @@
           0 0 0 1px var(--edge),
           var(--lift);
         margin-bottom: 25px;
+        overflow-x: auto;
       }
 
       table {
         width: 100%;
         border-collapse: collapse;
         font-size: 0.875rem;
-        table-layout: fixed;
       }
 
       th {
@@ -308,7 +331,6 @@
         text-align: left;
       }
 
-      /* A long name such as "Johnson & Wales Providence" wraps inside the fixed 180px column. */
       .team-cell {
         font-weight: 600;
       }
@@ -406,35 +428,15 @@
         text-align: center;
       }
 
-      /* Column widths for fixed table layout */
-      th:nth-child(1),
-      td:nth-child(1) {
-        width: 70px;
-      } /* Bid Type */
+      /* The columns size to their content, so a larger text size widens a column instead of
+           running its text into the next one. The team name may wrap; the opponents take the rest. */
       th:nth-child(2),
       td:nth-child(2) {
-        width: 180px;
-      } /* Team */
-      th:nth-child(3),
-      td:nth-child(3) {
-        width: 76px;
-      } /* Conf: fits a six-letter name such as NESCAC */
-      th:nth-child(4),
-      td:nth-child(4) {
-        width: 70px;
-      } /* Record */
-      th:nth-child(5),
-      td:nth-child(5) {
-        width: 80px;
-      } /* ALWYNI */
-      th:nth-child(6),
-      td:nth-child(6) {
-        width: 70px;
-      } /* Loss Buffer */
-      th:nth-child(7),
-      td:nth-child(7) {
-        width: auto;
-      } /* Upcoming Opponents */
+        min-width: 9rem;
+      }
+      th:nth-child(6) {
+        min-width: 5rem;
+      }
 
       .key {
         max-width: 900px;
@@ -444,8 +446,12 @@
         line-height: 1.6;
         padding-left: 20px;
       }
-      .key li + li {
+      .key li + li,
+      .key ul {
         margin-top: 4px;
+      }
+      .key ul {
+        padding-left: 20px;
       }
       .key .opp-chip {
         display: inline;
@@ -497,7 +503,7 @@
         <h1>At-Large Bubble Watch</h1>
         <p class="subtitle">
           D3 Women's Basketball 2026-27<br />At-large teams and fragile
-          automatic bid (AQ) teams<br />Updated December 17, 2026, 8:19 AM ET
+          automatic bid (AQ) teams<br />Updated December 17, 2026, 3:53 PM ET
         </p>
         <div class="theme-ctl">
           <span class="seglabel" id="lbl-theme">Theme</span>
@@ -4397,12 +4403,21 @@
         </li>
         <li>
           Reg-season losses left: the regular-season losses a team can still
-          take and keep an at-large chance of 55% or better. A team that needs
-          an at-large bid also loses once in its conference tournament. The
-          losses-left count already subtracts that loss. The UAA has no
-          conference tournament. A loss total counts only when at least 50
-          simulations end with it. 0 means no losses to spare: the team is at or
-          past the 55% line, or under 55% at every loss total.
+          take and keep an at-large chance of 55% or better.
+          <ul>
+            <li>
+              A team that needs an at-large bid also loses once in its
+              conference tournament. The losses-left count already subtracts
+              that loss. The UAA has no conference tournament.
+            </li>
+            <li>
+              A loss total counts only when at least 50 simulations end with it.
+            </li>
+            <li>
+              0 means no losses to spare: the team is at or past the 55% line,
+              or under 55% at every loss total.
+            </li>
+          </ul>
         </li>
         <li>
           <span class="opp-chip must-win">Must-win</span>: a loss in this game
@@ -4419,7 +4434,7 @@
       </ul>
 
       <p class="footer">
-        Updated December 17, 2026, 8:19 AM ET<br />
+        Updated December 17, 2026, 3:53 PM ET<br />
         <a href="https://thed3statlab.com" target="_blank" rel="noopener"
           >The D3 Stat Lab</a
         >

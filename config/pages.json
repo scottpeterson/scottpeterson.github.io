@@ -17,7 +17,7 @@
     "description": "D3 WBB teams publish their 2026-27 schedules and rosters at different times.",
     "sectionTitle": "Team Publishing Status",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "publishingTracker",
     "showProgress": true,
     "columns": ["Team", "Conf", "Schedule Published?", "Roster Published?"],
@@ -38,7 +38,7 @@
     "description": "These are way-too-early D3 WBB preseason rankings for the 2026-27 season.",
     "sectionTitle": "Preseason Team Rankings",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "preseasonRankings",
     "columns": [
       "Team",
@@ -84,7 +84,7 @@
     "description": "Returning minutes for each D3 WBB team with a published roster. The table also shows minutes lost to underclassmen who left, minutes added by D3 transfers, and minutes back from fifth-year players.",
     "sectionTitle": "Returning and Non-Returning",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "returners",
     "columns": [
       "Team",
@@ -121,7 +121,7 @@
     "description": "The D3 Stat Lab updates the NCAA Power Index (NPI) for each D3 WBB team every day.",
     "sectionTitle": "NPI",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "npi",
     "columns": [
       "Team",
@@ -165,7 +165,7 @@
       "NPI Value": "NPI Value is the team's current NPI.",
       "Value Old": "Value Old is the team's NPI at the previous update of this page.",
       "Value Diff": "Value Diff is NPI Value minus Value Old.",
-      "NPI Rank": "NPI Rank is the team's rank by NPI.",
+      "NPI Rank": "NPI Rank places the team with the highest NPI at 1.",
       "Rank Old": "Rank Old is the team's NPI rank at the previous update of this page.",
       "Rank Diff": "Rank Diff is the number of places the team moved since the previous update of this page. A positive number means it moved up.",
       "Bid Type": "Bid Type is AQ for a projected automatic bid. Otherwise it is AL with the team's place in the at-large order, for example AL-05.",
@@ -173,9 +173,9 @@
       "Qual Wins": "Qual Wins is the number of wins the NPI counts.",
       "QWB": "A win over a team with an NPI above 54.00 earns a Quality Win Bonus (QWB) on top of its Game NPI. The bonus is two thirds of the opponent's NPI above 54.00, so a win over a 60.00 team earns 4.00.",
       "Lowest Counting Win": "Lowest Counting Win is the Game NPI of the weakest win the NPI still counts.",
-      "Next Game Win NPI": "Next Game Win NPI is the Game NPI the team earns if it wins its next game.",
+      "Next Game Win NPI": "Next Game Win NPI is the Game NPI the team earns by beating its next opponent.",
       "Potential Increase": "Potential Increase is how much the team's NPI rises if it wins its next game.",
-      "Next Game Loss NPI": "Next Game Loss NPI is the Game NPI the team earns if it loses its next game.",
+      "Next Game Loss NPI": "Next Game Loss NPI is the Game NPI the team earns by losing to its next opponent.",
       "Rem Games < 50.00 NPI": "Rem Games < 50.00 NPI is the number of remaining games against teams with an NPI below 50.00."
     }
   },
@@ -185,7 +185,7 @@
     "description": "The simulations use efficiency ratings to project how often each D3 WBB team makes the NCAA Tournament.",
     "sectionTitle": "Season Simulations",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "seasonSimulations",
     "conferenceBids": true,
     "columns": [
@@ -250,14 +250,11 @@
   "current_season_rankings": {
     "title": "Current Season Rankings",
     "heading": "Current Season Rankings",
-    "steKeep": [
-      "signposted-conclusion Overall = Fixed name",
-      "undefined-abbreviation OF = Fixed name"
-    ],
+    "steKeep": ["undefined-abbreviation OF = Fixed name"],
     "description": "STAT ranks D3 WBB teams by this season's results.",
     "sectionTitle": "Current Season Rankings",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "currentSeasonRankings",
     "columns": [
       "Team",
@@ -300,7 +297,7 @@
     "description": "OVR_RANK orders D3 WBB teams by the median of their Massey, Eff, NPI, Curr Season Results, Strength of Record, and Wins Above Bubble ranks.",
     "sectionTitle": "Composite Rankings",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "compositeRankings",
     "columns": [
       "Team",
@@ -336,7 +333,7 @@
       "Region": "Region is the team's NCAA Division III region, numbered 1 to 10.",
       "Massey Rank": "Massey Rank is the team's rank in the Massey ratings.",
       "Eff Rank": "Eff Rank is the team's rank by adjusted efficiency margin (adjEM).",
-      "NPI Rank": "NPI Rank is the team's rank by NPI.",
+      "NPI Rank": "NPI Rank places the team with the highest NPI at 1.",
       "Curr Season Results Rank": "Curr Season Results Rank is the team's Rank on the Current Season Rankings page.",
       "Strength of Record": "Strength of Record is the team's rank by SOR, which measures how hard its record is to match against its schedule.",
       "Wins Above Bubble": "Wins Above Bubble is the team's rank by WAB: its wins minus the wins a bubble team would expect against its schedule.",
@@ -349,10 +346,11 @@
   "efficiency_margin": {
     "title": "Efficiency Margin",
     "heading": "Efficiency Margin",
+    "steKeep": ["undefined-abbreviation EM = Fixed name"],
     "description": "The D3 Stat Lab rates each D3 WBB team from its box scores every day. Until a team has 8 rated games, its ratings blend the preseason projection with this season's box scores.",
     "sectionTitle": "Efficiency Margin",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "efficiencyMargin",
     "topFilter": {
       "source": "seasonSimulations",
@@ -434,10 +432,11 @@
   "strength_of_schedule": {
     "title": "Strength of Schedule",
     "heading": "Strength of Schedule",
+    "steKeep": ["undefined-abbreviation NC = Fixed name"],
     "description": "Each SOS value is the average AdjEM of a team's opponents, from the Efficiency Margin page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.",
     "sectionTitle": "Strength of Schedule",
     "hasSearch": true,
-    "searchPlaceholder": "Search for team...",
+    "searchPlaceholder": "Search teams",
     "dataSource": "strengthOfSchedule",
     "topFilter": {
       "source": "seasonSimulations",
@@ -498,10 +497,10 @@
     },
     "legend": {
       "Record": "Record is the team's wins and losses against Division III opponents.",
-      "SOS": "SOS is the average AdjEM of the opponents the team has played. An opponent met twice counts twice.",
-      "Opp AdjO": "Opp AdjO is the average AdjO of the opponents the team has played.",
-      "Opp AdjD": "Opp AdjD is the average AdjD of the opponents the team has played. A lower Opp AdjD means the team faced better defenses.",
-      "NC SOS": "NC SOS is SOS for the non-conference games played.",
+      "SOS": "SOS is the average AdjEM of the opponents the team played. An opponent met twice counts twice.",
+      "Opp AdjO": "Opp AdjO is the average AdjO of the opponents the team played.",
+      "Opp AdjD": "Opp AdjD is the average AdjD of the opponents the team played. A lower Opp AdjD means the team faced better defenses.",
+      "NC SOS": "NC SOS is SOS for the non-conference (NC) games played.",
       "Conf SOS": "Conf SOS is SOS for the conference games played. It is blank until the team plays a conference game.",
       "Future SOS": "Future SOS is the average AdjEM of the opponents left on the team's schedule.",
       "Games Left": "Games Left is the number of games left on the team's schedule against Division III opponents.",
@@ -514,7 +513,7 @@
     "description": "STAT ranks D3 WBB conferences by their teams' non-conference results.",
     "sectionTitle": "Conference Rankings",
     "hasSearch": true,
-    "searchPlaceholder": "Search for conference...",
+    "searchPlaceholder": "Conference name",
     "dataSource": "conferenceRankings",
     "columns": [
       "Conf",
@@ -782,7 +781,6 @@
   },
   "odac": {
     "title": "ODAC",
-    "steKeep": ["undefined-abbreviation ODAC = Audience abbreviation"],
     "heading": "ODAC scheduling and NPI",
     "description": "",
     "sectionTitle": "ODAC scheduling and NPI",

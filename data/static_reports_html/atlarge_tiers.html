@@ -28,7 +28,7 @@
     />
     <meta
       name="ste-allow"
-      content="AEC,AL,AQ,ARC,ASC,CC,CCIW,CNE,CT,GNAC,HCAC,LAND,LEC,LL,MACC,MACF,MIAA,MIAC,MN,MWC,NAC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,USAC,UW,WIAC,WPI"
+      content="AEC,AL,AQ,ARC,ASC,C2C,CC,CCIW,CNE,CT,ET,GNAC,HCAC,LAND,LEC,LL,MACC,MACF,MIAA,MIAC,MN,MWC,NAC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,USAC,UW,WIAC,WPI"
     />
     <title>At-Large Tiers</title>
     <style>
@@ -38,6 +38,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -67,6 +68,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -96,6 +98,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -141,10 +144,13 @@
       .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .theme-ctl {
         display: flex;
@@ -154,9 +160,26 @@
       .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      :where(h1) {
+        line-height: 1.2;
+      }
+      :where(h2) {
+        line-height: 1.2;
+      }
+      :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         button,
@@ -209,10 +232,20 @@
         font-size: 0.875rem;
         max-width: 800px;
       }
+      /* Two cards per row, paired by size: Locks with Likely, Bubble In across the full row,
+           then Bubble Out with Long Shot (card-slack, card-height). */
       .tiers-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
+      }
+      .tier-bubble {
+        grid-column: 1 / -1;
+      }
+      @media (max-width: 700px) {
+        .tiers-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
       .tier-card {
         background: var(--surface);
@@ -384,10 +417,11 @@
         <p class="explainer">
           ALWYNI (At Large When You Need It) is a team's at-large chance in the
           simulations where it doesn't get the automatic bid. The AQ tag goes to
-          the team with the best automatic bid chance in its conference. 43
-          conferences have an AQ favorite, so 21 at-large bids remain. The last
-          at-large team in the field is Bethel (AL-21, 29%). Each card groups
-          teams by their ALWYNI in the season simulations.
+          the team with the best automatic bid chance in its conference.
+        </p>
+        <p class="explainer">
+          43 conferences have an AQ favorite, so 21 at-large bids remain. The
+          last at-large team in the field is Bethel (AL-21, 29%).
         </p>
         <div class="theme-ctl">
           <span class="seglabel" id="lbl-theme">Theme</span>
@@ -1387,7 +1421,7 @@
       </div>
 
       <p class="footer">
-        Updated December 17, 2026, 8:19 AM ET<br />
+        Updated December 17, 2026, 3:54 PM ET<br />
         <a href="https://thed3statlab.com" target="_blank" rel="noopener"
           >The D3 Stat Lab</a
         >

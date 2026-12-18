@@ -17,6 +17,10 @@
   comments included. A literal brace token in a comment would be substituted
   too, so never write one.
 
+  Each explore card is a div. Its "View" link stretches over the whole card
+  (.explore-card__cta::before in styles.css), so the card stays one click
+  target and the link is the only control.
+
   The four reference/link sections that used to live here now live on the
   combined Contact & About page (templates/contact-page.html). Do not re-add
   them here.
@@ -24,98 +28,114 @@
 <section class="home-explore" id="explore">
   <h2 class="home-section__title">Explore the data</h2>
   <div class="home-grid home-grid--explore">
-    <a href="npi.html" class="explore-card">
+    <div class="explore-card">
       <h3>NPI</h3>
       <p>The NCAA ranks Division III teams by the NCAA Power Index (NPI).</p>
-      <span class="explore-card__cta">View NPI</span>
-    </a>
-    <a href="season_simulations.html" class="explore-card">
+      <a href="npi.html" class="explore-card__cta">View NPI</a>
+    </div>
+    <div class="explore-card">
       <h3>Season Simulations</h3>
       <p>
         The site runs 10,000 or more simulations of the season to project each
         team's record, seed, and tournament chance.
       </p>
-      <span class="explore-card__cta">View simulations</span>
-    </a>
-    <a href="composite_rankings.html" class="explore-card">
+      <a href="season_simulations.html" class="explore-card__cta"
+        >View simulations</a
+      >
+    </div>
+    <div class="explore-card">
       <h3>Composite Rankings</h3>
       <p>
         The composite ranking combines several rating systems into one rank.
       </p>
-      <span class="explore-card__cta">View composite</span>
-    </a>
-    <a href="efficiency_margin.html" class="explore-card">
+      <a href="composite_rankings.html" class="explore-card__cta"
+        >View composite</a
+      >
+    </div>
+    <div class="explore-card">
       <h3>Efficiency Margin</h3>
       <p>
         The table ranks all 411 teams by adjusted efficiency margin, with
         offense, defense, tempo, and each team's preseason rating.
       </p>
-      <span class="explore-card__cta">View efficiency</span>
-    </a>
-    <a href="strength_of_schedule.html" class="explore-card">
+      <a href="efficiency_margin.html" class="explore-card__cta"
+        >View efficiency</a
+      >
+    </div>
+    <div class="explore-card">
       <h3>Strength of Schedule</h3>
       <p>
         Each schedule is rated by its opponents' efficiency margins, for played,
         non-conference, conference, and remaining games.
       </p>
-      <span class="explore-card__cta">View schedules</span>
-    </a>
-    <a href="current_season_rankings.html" class="explore-card">
+      <a href="strength_of_schedule.html" class="explore-card__cta"
+        >View schedules</a
+      >
+    </div>
+    <div class="explore-card">
       <h3>Current Season Rankings</h3>
       <p>The ranking scores each team on this season's results.</p>
-      <span class="explore-card__cta">View rankings</span>
-    </a>
-    <a href="conference_rankings.html" class="explore-card">
+      <a href="current_season_rankings.html" class="explore-card__cta"
+        >View rankings</a
+      >
+    </div>
+    <div class="explore-card">
       <h3>Conference Rankings</h3>
       <p>Conferences are ranked by their non-conference results.</p>
-      <span class="explore-card__cta">View conferences</span>
-    </a>
-    <a href="distances.html" class="explore-card">
+      <a href="conference_rankings.html" class="explore-card__cta"
+        >View conferences</a
+      >
+    </div>
+    <div class="explore-card">
       <h3>Distances</h3>
       <p>Pick two D3 schools to see the driving distance between them.</p>
-      <span class="explore-card__cta">Find a distance</span>
-    </a>
-    <a href="reports/" class="explore-card">
+      <a href="distances.html" class="explore-card__cta">Find a distance</a>
+    </div>
+    <div class="explore-card">
       <h3>Reports</h3>
       <p>
         The reports include the schedule builder, the transfer report, and the
         NPI calculator.
       </p>
-      <span class="explore-card__cta">View reports</span>
-    </a>
-    <a href="reference.html" class="explore-card">
+      <a href="reports/" class="explore-card__cta">View reports</a>
+    </div>
+    <div class="explore-card">
       <h3>Reference</h3>
       <p>
         The notes cover provisional members and how the site calculates the NPI.
       </p>
-      <span class="explore-card__cta">Read the reference</span>
-    </a>
+      <a href="reference.html" class="explore-card__cta">Read the reference</a>
+    </div>
   </div>
 </section>
 <section class="home-explore" id="hibernating">
   <h2 class="home-section__title">Hibernating</h2>
   <div class="home-grid home-grid--explore">
-    <a href="preseason_rankings.html" class="explore-card">
+    <div class="explore-card">
       <h3>26-27 Preseason Rankings</h3>
       <p>The projection ranks teams before the 2026&#8209;27 season starts.</p>
-      <span class="explore-card__cta">View preseason</span>
-    </a>
-    <a href="returners.html" class="explore-card">
+      <a href="preseason_rankings.html" class="explore-card__cta"
+        >View preseason</a
+      >
+    </div>
+    <div class="explore-card">
       <h3>Returning and Non-Returning</h3>
       <p>
         For each team with a published roster, the table gives returning
         minutes, minutes lost, and minutes added by transfers.
       </p>
-      <span class="explore-card__cta">View returners</span>
-    </a>
-    <a href="publishing_tracker.html" class="explore-card">
+      <a href="returners.html" class="explore-card__cta">View returners</a>
+    </div>
+    <div class="explore-card">
       <h3>Publishing Tracker</h3>
       <p>
         The tracker shows which schools published a 2026&#8209;27 schedule and
         roster.
       </p>
-      <span class="explore-card__cta">View tracker</span>
-    </a>
+      <a href="publishing_tracker.html" class="explore-card__cta"
+        >View tracker</a
+      >
+    </div>
   </div>
 </section>
 

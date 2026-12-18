@@ -14,9 +14,10 @@
     />
     <meta
       name="ste-allow"
-      content="AEC,AL,AQ,ARC,ASC,CC,CCIW,CNE,CT,GNAC,HCAC,LAND,LEC,LL,MACC,MACF,MIAA,MIAC,MN,MWC,NAC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,USAC,UW,WIAC,WPI"
+      content="NPI,AEC,AL,AQ,ARC,ASC,C2C,CC,CCIW,CNE,CT,ET,GNAC,HCAC,LAND,LEC,LL,MACC,MACF,MIAA,MIAC,MN,MWC,NAC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,USAC,UW,WIAC,WPI"
     />
-    <title>At-Large Tiers - The D3 Stat Lab</title>
+    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>At-Large Tiers</title>
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -44,6 +45,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -73,6 +75,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -105,6 +108,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -150,10 +154,13 @@
       .report-atlarge_tiers .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .report-atlarge_tiers .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .report-atlarge_tiers .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .report-atlarge_tiers .theme-ctl {
         display: flex;
@@ -163,9 +170,29 @@
       .report-atlarge_tiers .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      .report-atlarge_tiers :where(h1) {
+        line-height: 1.2;
+      }
+      .report-atlarge_tiers :where(h2) {
+        line-height: 1.2;
+      }
+      .report-atlarge_tiers :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-atlarge_tiers :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-atlarge_tiers *,
+        .report-atlarge_tiers *::before,
+        .report-atlarge_tiers *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         .report-atlarge_tiers :where(h1, h2, h3, h4, h5, h6) {
@@ -222,8 +249,19 @@
       }
       .report-atlarge_tiers .tiers-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
+      }
+      .report-atlarge_tiers .tier-bubble {
+        grid-column: 1 / -1;
+      }
+      @media (max-width: 700px) {
+        .report-atlarge_tiers :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-atlarge_tiers .tiers-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
       .report-atlarge_tiers .tier-card {
         background: var(--surface);
@@ -389,6 +427,17 @@
           font-size: 1.5rem;
         }
       }
+
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-atlarge_tiers {
+        border-radius: var(--r-md);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--elev-1);
+        outline: 1px solid transparent;
+      }
     </style>
 
     <!-- GoatCounter Analytics -->
@@ -451,7 +500,7 @@
               <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="/reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -470,11 +519,16 @@
                 >
               </li>
               <li>
+                <a href="/reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="/reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
@@ -486,11 +540,6 @@
               <li>
                 <a href="/reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="/reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -521,7 +570,7 @@
       <div class="nav-overlay" id="navOverlay"></div>
     </nav>
 
-    <div class="report-wrapper">
+    <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
       </div>
@@ -534,10 +583,11 @@
               ALWYNI (At Large When You Need It) is a team's at-large chance in
               the simulations where it doesn't get the automatic bid. The AQ tag
               goes to the team with the best automatic bid chance in its
-              conference. 43 conferences have an AQ favorite, so 21 at-large
-              bids remain. The last at-large team in the field is Bethel (AL-21,
-              29%). Each card groups teams by their ALWYNI in the season
-              simulations.
+              conference.
+            </p>
+            <p class="explainer">
+              43 conferences have an AQ favorite, so 21 at-large bids remain.
+              The last at-large team in the field is Bethel (AL-21, 29%).
             </p>
             <div class="theme-ctl">
               <span class="seglabel" id="lbl-theme">Theme</span>
@@ -1552,14 +1602,14 @@
           </div>
 
           <p class="footer">
-            Updated December 17, 2026, 8:19 AM ET<br />
+            Updated December 17, 2026, 3:54 PM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >
           </p>
         </div>
       </div>
-    </div>
+    </main>
 
     <footer>
       <p>

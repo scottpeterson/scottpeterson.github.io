@@ -26,7 +26,7 @@
       name="description"
       content="D3 women&#x27;s basketball games on December 17, 2026 in order of an interest score. The score uses efficiency ranks, tournament chances, and expected margin."
     />
-    <title>Daily D3 WBB Schedule</title>
+    <title>Daily D3 Women's Basketball Schedule</title>
     <style>
       :root {
         color-scheme: light;
@@ -34,6 +34,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -56,6 +57,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -84,6 +86,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -128,10 +131,13 @@
       .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .theme-ctl {
         display: flex;
@@ -141,9 +147,26 @@
       .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      :where(h1) {
+        line-height: 1.2;
+      }
+      :where(h2) {
+        line-height: 1.2;
+      }
+      :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         button,
@@ -196,6 +219,7 @@
       .date-header {
         color: var(--muted);
         font-size: 1.25em;
+        line-height: 1.2;
         margin-bottom: 10px;
       }
       .intro {
@@ -203,19 +227,22 @@
         margin: 8px 0;
         text-align: center;
       }
+      /* The scroll wrapper is the table's card, so the table adds no second box. */
       .table-wrap {
+        width: fit-content;
         max-width: 100%;
         overflow-x: auto;
+        background-color: var(--surface);
+        border: 1px solid transparent;
         border-radius: 8px;
-        box-shadow: var(--lift);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--lift);
       }
       table {
         border-collapse: separate;
         border-spacing: 0;
         width: auto;
-        background-color: var(--surface);
-        border-radius: 8px;
-        overflow: hidden;
       }
       /* Cells stay on one line, except the betting line, which repeats a team
            name, and the team cells, where the record can move under the name.
@@ -287,11 +314,19 @@
         color: var(--neg);
         font-weight: 600;
       }
+      .ico {
+        width: 1.15em;
+        height: 1.15em;
+        vertical-align: -0.2em;
+        flex: none;
+      }
       .legend {
         margin: 15px 0;
         padding: 10px 15px;
         background-color: var(--surface);
-        border: 1px solid var(--line);
+        border: 1px solid transparent;
+        box-shadow: 0 0 0 1px var(--edge);
+        outline: 1px solid transparent;
         border-radius: 8px;
         display: flex;
         flex-wrap: wrap;
@@ -312,6 +347,10 @@
         margin-bottom: 8px;
       }
     </style>
+    <meta
+      name="ste-allow"
+      content="AEC,CC,CCS,ET,MACF,MO,MWC,NEWMAC,NJ,ODAC,PAC,SAA,SCIAC,SLIAC,UAA,UEC"
+    />
   </head>
   <body>
     <div class="top">
@@ -336,7 +375,24 @@
       tipoff.
     </p>
     <div class="legend">
-      <span class="legend-item">🏀 = In Simulated NCAA Tournament field</span>
+      <span class="legend-item"
+        ><svg
+          class="ico"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          role="img"
+          aria-label="In the simulated NCAA tournament field"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path
+            d="M12 3v18M3 12h18M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"
+          />
+        </svg>
+        = In Simulated NCAA Tournament field</span
+      >
       <span class="legend-item"
         ><span class="legend-undefeated">■ Green</span> = Undefeated team</span
       >
@@ -379,7 +435,25 @@
             <td class="num">0.0%</td>
             <td class="num">0.0%</td>
             <td class="team">
-              <span class="nw">🏀 WashU</span> <span class="nw">(6-2)</span>
+              <span class="nw"
+                ><svg
+                  class="ico"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  role="img"
+                  aria-label="In the simulated NCAA tournament field"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path
+                    d="M12 3v18M3 12h18M5.6 5.6a9 9 0 0 1 0 12.8M18.4 5.6a9 9 0 0 0 0 12.8"
+                  />
+                </svg>
+                WashU</span
+              >
+              <span class="nw">(6-2)</span>
             </td>
             <td>UAA</td>
             <td class="num">74.1%</td>
@@ -532,7 +606,7 @@
     </div>
 
     <p class="footer">
-      Updated December 17, 2026, 8:13 AM ET<br />
+      Updated December 17, 2026, 3:54 PM ET<br />
       <a href="https://thed3statlab.com" target="_blank" rel="noopener"
         >The D3 Stat Lab</a
       >

@@ -28,7 +28,7 @@
     />
     <meta
       name="ste-allow"
-      content="AL,AQ,ARC,ASC,C2C,CC,CCIW,CNE,ET,GNAC,HCAC,LAND,LEC,LL,MACC,MIAA,MIAC,MN,MWC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,UW,WIAC,WPI"
+      content="AL,AMCC,AQ,ARC,ASC,C2C,CC,CCIW,CNE,E8,ET,GNAC,HCAC,LAND,LEC,LL,MACC,MIAA,MIAC,MN,MSOE,MWC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,UEC,UMAC,UW,WIAC,WPI"
     />
     <title>At Large When You Need It (ALWYNI) changes</title>
     <style>
@@ -38,6 +38,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -62,6 +63,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -86,6 +88,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -126,10 +129,13 @@
       .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .theme-ctl {
         display: flex;
@@ -139,9 +145,26 @@
       .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      :where(h1) {
+        line-height: 1.2;
+      }
+      :where(h2) {
+        line-height: 1.2;
+      }
+      :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         button,
@@ -347,7 +370,7 @@
         border-radius: 4px;
       }
       h2 {
-        font-size: 1.125rem;
+        font-size: 1.25rem;
         margin: 32px 0 8px;
       }
       .section-note {
@@ -1682,7 +1705,7 @@
         </table>
       </div>
       <p class="footer">
-        Updated December 17, 2026, 8:19 AM ET<br />
+        Updated December 17, 2026, 3:53 PM ET<br />
         <a href="https://thed3statlab.com" target="_blank" rel="noopener"
           >The D3 Stat Lab</a
         >

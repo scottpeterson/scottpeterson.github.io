@@ -14,9 +14,10 @@
     />
     <meta
       name="ste-allow"
-      content="MIN,PTS,REB,AST,GP,NAIA,NJCAA,NCCAA,USCAA,CC,D1,D2,D3"
+      content="NPI,MIN,PTS,REB,AST,GP,NAIA,NJCAA,NCCAA,USCAA,CC,D1,D2,D3,ET,LA,NJ,NY,NC,MO,PA,OH,GA,SUNY,TCNJ,UC,UMBC,NYU,WPI,VTSU,UHSP,RCSJ,SEARK,KCC,ACCAC,VUL,IMG,HS,DII,GS,MS,FG,FT,FR,SO"
     />
-    <title>D3 Women's Basketball Transfer Report - The D3 Stat Lab</title>
+    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>D3 Women's Basketball Transfer Report</title>
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -44,6 +45,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -58,8 +60,6 @@
         --head-hover: #2a4f7a;
         --head-ink: #ffffff;
         --tabbar: #e2e8f0;
-        --tab-ink: #475569;
-        --chip-line: #cbd5e1;
         --title: #1e40af;
         --stripe: #f8fafc;
         --row-hover: #eef2ff;
@@ -88,6 +88,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #9aa3c0;
@@ -102,8 +103,6 @@
         --head-hover: #2e5585;
         --head-ink: #ffffff;
         --tabbar: #1f2b4d;
-        --tab-ink: #c4c9d1;
-        --chip-line: #4a515c;
         --title: #8ab8e6;
         --stripe: #1a2647;
         --row-hover: #2d3a5c;
@@ -136,6 +135,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #9aa3c0;
@@ -150,8 +150,6 @@
           --head-hover: #2e5585;
           --head-ink: #ffffff;
           --tabbar: #1f2b4d;
-          --tab-ink: #c4c9d1;
-          --chip-line: #4a515c;
           --title: #8ab8e6;
           --stripe: #1a2647;
           --row-hover: #2d3a5c;
@@ -197,10 +195,13 @@
       .report-transfer_report .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .report-transfer_report .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .report-transfer_report .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .report-transfer_report .theme-ctl {
         display: flex;
@@ -210,9 +211,29 @@
       .report-transfer_report .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      .report-transfer_report :where(h1) {
+        line-height: 1.2;
+      }
+      .report-transfer_report :where(h2) {
+        line-height: 1.2;
+      }
+      .report-transfer_report :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-transfer_report :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-transfer_report *,
+        .report-transfer_report *::before,
+        .report-transfer_report *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         .report-transfer_report :where(h1, h2, h3, h4, h5, h6) {
@@ -273,6 +294,7 @@
       }
       .report-transfer_report .toggle-row {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 10px;
       }
@@ -286,7 +308,10 @@
       }
       .report-transfer_report .tab-group {
         display: flex;
+        flex-wrap: wrap;
+        max-width: 100%;
         background: var(--tabbar);
+        border: 1px solid var(--control-line);
         border-radius: 999px;
         padding: 4px;
       }
@@ -296,7 +321,7 @@
         padding: 7px 20px;
         border: none;
         background: transparent;
-        color: var(--tab-ink);
+        color: var(--muted);
         font-size: 0.875rem;
         font-weight: 600;
         cursor: pointer;
@@ -307,8 +332,8 @@
         color: var(--ink);
       }
       .report-transfer_report .tab.active {
-        background: var(--head-bg);
-        color: var(--head-ink);
+        background: var(--accent);
+        color: var(--on-accent);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
       }
       .report-transfer_report .toggle-row.chips-row {
@@ -327,9 +352,9 @@
         font-family: inherit;
         min-height: 32px;
         padding: 4px 12px;
-        border: 1px solid var(--chip-line);
+        border: 1px solid var(--control-line);
         background: var(--surface);
-        color: var(--tab-ink);
+        color: var(--muted);
         font-size: 0.875rem;
         font-weight: 600;
         cursor: pointer;
@@ -341,12 +366,11 @@
         color: var(--ink);
       }
       .report-transfer_report .chip.active {
-        background: var(--head-bg);
-        border-color: var(--head-bg);
-        color: var(--head-ink);
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
       }
       .report-transfer_report .chip .chip-count {
-        opacity: 0.85;
         font-weight: 400;
         margin-left: 3px;
       }
@@ -365,7 +389,7 @@
       }
       .report-transfer_report .overview-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
         gap: 20px;
       }
       .report-transfer_report .overview-grid h3 {
@@ -408,8 +432,9 @@
         color: var(--title);
         margin-bottom: 14px;
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
-        gap: 12px;
+        gap: 4px 12px;
       }
       .report-transfer_report .card h2 .tag {
         font-size: 0.75rem;
@@ -490,9 +515,7 @@
         margin-bottom: 16px;
       }
       .report-transfer_report .highlight {
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 10px 14px;
+        padding: 4px 0;
       }
       .report-transfer_report .highlight .label {
         font-size: 0.75rem;
@@ -502,13 +525,14 @@
       }
       .report-transfer_report .highlight .value {
         font-size: 1.5rem;
+        line-height: 1.2;
         font-weight: 600;
         color: var(--ink);
         margin: 2px 0;
       }
       .report-transfer_report .highlight .who {
         font-size: 0.875rem;
-        color: var(--tab-ink);
+        color: var(--muted);
       }
       .report-transfer_report .highlight .team {
         font-size: 0.75rem;
@@ -613,7 +637,7 @@
         color: var(--unmatched-ink);
       }
       .report-transfer_report table.players tr.unmatched td.left {
-        color: var(--tab-ink);
+        color: var(--muted);
       }
       .report-transfer_report.preseason table.players tr.unmatched {
         background: var(--surface) !important;
@@ -704,6 +728,7 @@
         font-size: 0.75rem;
         letter-spacing: 0.027em;
         margin-top: 30px;
+        overflow-wrap: break-word;
       }
       .report-transfer_report .footer {
         text-align: center;
@@ -713,6 +738,17 @@
       }
       .report-transfer_report .footer a {
         color: var(--link);
+      }
+
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-transfer_report {
+        border-radius: var(--r-md);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--elev-1);
+        outline: 1px solid transparent;
       }
     </style>
 
@@ -776,7 +812,7 @@
               <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="/reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -795,11 +831,16 @@
                 >
               </li>
               <li>
+                <a href="/reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="/reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
@@ -811,11 +852,6 @@
               <li>
                 <a href="/reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="/reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -846,7 +882,7 @@
       <div class="nav-overlay" id="navOverlay"></div>
     </nav>
 
-    <div class="report-wrapper">
+    <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
       </div>
@@ -945,7 +981,7 @@
 
           <p class="note" id="source-note"></p>
           <p class="footer">
-            Updated December 17, 2026, 8:19 AM ET<br /><a
+            Updated December 17, 2026, 3:53 PM ET<br /><a
               href="https://thed3statlab.com"
               target="_blank"
               rel="noopener"
@@ -954,7 +990,7 @@
           </p>
         </div>
       </div>
-    </div>
+    </main>
 
     <footer>
       <p>

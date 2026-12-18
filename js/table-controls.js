@@ -915,6 +915,14 @@ class TableController {
         header.appendChild(sortIndicator);
 
         header.addEventListener('click', () => this.sortTable(index, header));
+        // Keyboard access: Tab reaches each header, and Enter or Space sorts.
+        header.tabIndex = 0;
+        header.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            this.sortTable(index, header);
+          }
+        });
       });
     } catch (error) {
       console.error('Error in initTableSorting:', error);

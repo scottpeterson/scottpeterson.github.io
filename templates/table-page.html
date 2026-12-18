@@ -30,7 +30,7 @@
       <input
         type="text"
         id="teamSearch"
-        aria-label="Search teams"
+        aria-label="{{SEARCH_PLACEHOLDER}}"
         placeholder="{{SEARCH_PLACEHOLDER}}"
         class="search-input"
       />
@@ -61,7 +61,12 @@
   </div>
   {{/HAS_SEARCH}}
 
-  <div class="table-container">
+  <div
+    class="table-container"
+    tabindex="0"
+    role="region"
+    aria-label="{{SECTION_TITLE}} table"
+  >
     <!-- is-loading hides the table until JS populates it. The data loads and
          decodes client-side. The first visible paint then has content-sized
          columns, with no blip from narrow to wide. TableController.revealTable()

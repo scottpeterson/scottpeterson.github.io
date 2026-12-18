@@ -23,36 +23,60 @@
 }
 
 .report-card {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-2);
   background: var(--surface);
   backdrop-filter: blur(10px);
   border-radius: var(--r-md);
   padding: 20px 25px;
   text-decoration: none;
   color: var(--text-1);
-  box-shadow: var(--elev-1);
-  border: 1px solid var(--surface-line);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev-1);
+  border: 1px solid transparent;
   transition: all 0.3s ease;
 }
 
 .report-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--elev-3);
-  border-color: var(--blue-500);
+  border-color: var(--brand);
 }
 
-.report-card h3 {
+.report-card h2 {
   margin: 0;
   font-size: var(--fs-h3);
   font-weight: 600;
   color: var(--text-1);
 }
 
+.report-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretched link, as on .explore-card: the link's ::before covers the card,
+   so a click anywhere on the card follows the link. The card is a div, and
+   the link text names the control. */
+.report-card a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.report-card:has(a:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 .report-card-arrow {
   font-size: var(--fs-h3);
-  color: var(--blue-500);
+  color: var(--brand);
   transition: transform 0.2s ease;
 }
 
@@ -81,12 +105,13 @@
 
 .report-back-link a {
   display: inline-block;
-  color: var(--blue-500);
+  color: var(--brand);
   text-decoration: none;
   font-size: var(--fs-small);
   font-weight: 500;
   padding: 8px 16px;
   background: rgb(255 255 255 / 90%);
+  border: 1px solid var(--border-control);
   border-radius: var(--r-sm);
   box-shadow: var(--elev-0);
   transition: all 0.2s ease;
@@ -123,7 +148,7 @@
    report's scoped styles can take effect without conflicts.
    ========================================================================== */
 
-/* styles.css gives h1 and h2 the site navy (`--navy-900`). A themed report
+/* styles.css gives h1 and h2 the site navy (`--chrome`). A themed report
    usually lets its headings inherit the body color. Without this rule, it
    would show navy headings on its own dark background. Inherit from
    the report container instead. A report that sets its own heading color still
@@ -255,7 +280,7 @@
   /* Align to right edge of trigger to avoid overflowing viewport */
   left: auto;
   right: 0;
-  background: var(--navy-900);
+  background: var(--chrome);
   border-radius: var(--r-sm);
   box-shadow: var(--elev-menu);
   padding: 8px 0;
@@ -287,7 +312,7 @@
 }
 
 .dropdown-menu a:hover {
-  background: var(--navy-700);
+  background: var(--chrome-mid);
 }
 
 .dropdown-menu a.active {
@@ -297,7 +322,7 @@
 
 .dropdown-divider {
   height: 1px;
-  background: var(--navy-700);
+  background: var(--chrome-mid);
   margin: 8px 0;
 }
 
@@ -346,7 +371,7 @@
 
   .dropdown-menu a {
     padding: 12px 35px;
-    border-bottom: 1px solid var(--navy-900);
+    border-bottom: 1px solid var(--chrome);
   }
 
   .dropdown-arrow.open {

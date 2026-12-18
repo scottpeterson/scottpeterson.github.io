@@ -22,13 +22,13 @@
   /* Brand / chrome. The blues pass Web Content Accessibility Guidelines (WCAG)
      AA (4.5:1) with white text on them and as link text on white. The
      2026-11-07 contrast sweep measured the old #3498db at 3.2:1. */
-  --navy-900: #2c3e50;
-  --navy-700: #34495e;
-  --blue-500: #216a9c;
-  --blue-600: #1a5f8f;
-  --blue-300: #7fc4ff;
-  --orange-500: #ff4f00;
-  --orange-300: #ff9a6b;
+  --chrome: #2c3e50;
+  --chrome-mid: #34495e;
+  --brand: #216a9c;
+  --brand-strong: #1a5f8f;
+  --brand-light: #7fc4ff;
+  --accent: #ff4f00;
+  --accent-soft: #ff9a6b;
 
   /* Text ramp (replaces 15+ ad-hoc grays). `--text-3` passes 4.5:1 on the
      dark end of the body gradient. `--text-4` passes it on white. */
@@ -37,10 +37,16 @@
   --text-3: #555; /* secondary       */
   --text-4: #707070; /* tertiary / hint */
 
+  /* Text on the dark chrome (hero, premium band, footer): primary and
+     secondary. Two values keep a dark-surface section at three text colors
+     together with the body text. */
+  --text-on-dark: #fff;
+  --text-on-dark-2: #d6e0ea;
+
   /* Lines & surfaces. `--border` is a hairline for cards. A field edge needs
      3:1 against white (WCAG success criterion 1.4.11), and `--border-control` gives it. */
   --border: #e1e5e8;
-  --border-control: #8a9199;
+  --border-control: #707070;
   --surface: rgb(255 255 255 / 95%);
   --surface-line: rgb(255 255 255 / 20%);
 
@@ -53,7 +59,7 @@
   --warning-edge: #a87200;
 
   /* Gradients. Each is defined once, and the default stops match the literals in use. */
-  --grad-brand: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+  --grad-brand: linear-gradient(135deg, var(--brand), var(--brand-strong));
   --grad-success: linear-gradient(135deg, var(--success), #196f3d);
   /* Premium nav link text. Every stop clears 4.5:1 on the nav chrome. */
   --grad-fire: linear-gradient(
@@ -69,24 +75,24 @@
   );
   --grad-chrome: linear-gradient(
     135deg,
-    var(--navy-900),
-    var(--navy-700) 50%,
-    var(--navy-900)
+    var(--chrome),
+    var(--chrome-mid) 50%,
+    var(--chrome)
   );
   /* Navy scrim laid over the arena-photo strip in the nav (.main-nav). It is
      heavier on the left, behind the logo. It stays at least 75% navy on the
      right, so the light nav links stay legible over the bright arena windows. */
   --grad-chrome-scrim: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--navy-900) 90%, transparent) 0%,
-    color-mix(in srgb, var(--navy-900) 78%, transparent) 55%,
-    color-mix(in srgb, var(--navy-900) 75%, transparent) 100%
+    color-mix(in srgb, var(--chrome) 90%, transparent) 0%,
+    color-mix(in srgb, var(--chrome) 78%, transparent) 55%,
+    color-mix(in srgb, var(--chrome) 75%, transparent) 100%
   );
   --grad-accent: linear-gradient(
     135deg,
-    var(--blue-500),
-    var(--blue-600),
-    var(--orange-500)
+    var(--brand),
+    var(--brand-strong),
+    var(--accent)
   );
 
   /* Shadow system. Every box-shadow in the codebase resolves to one of these.
@@ -142,6 +148,7 @@
 
   /* Type scale in px. Every font-size uses one of these sizes. */
   --fs-caption: 0.75rem;
+  --tracking-caption: 0.027em;
   --fs-small: 0.875rem;
   --fs-body: 1rem;
   --fs-h3: 1.25rem;
@@ -193,7 +200,7 @@ body {
   background:
     var(--grad-chrome-scrim),
     url('images/arena-hero.jpg') center 35% / cover no-repeat,
-    var(--navy-900);
+    var(--chrome);
   box-shadow: var(--elev-bar);
   position: sticky;
   top: 0;
@@ -255,7 +262,7 @@ body {
 }
 
 .nav-links a:hover {
-  background: linear-gradient(135deg, var(--navy-700) 0%, var(--blue-500) 100%);
+  background: linear-gradient(135deg, var(--chrome-mid) 0%, var(--brand) 100%);
   box-shadow: var(--glow-blue);
   border-radius: var(--r-pill);
 }
@@ -286,7 +293,7 @@ body.home.nav-solid .main-nav {
   background:
     var(--grad-chrome-scrim),
     url('images/arena-hero.jpg') center 35% / cover no-repeat,
-    var(--navy-900);
+    var(--chrome);
   box-shadow: var(--elev-bar);
   backdrop-filter: blur(10px);
 }
@@ -344,7 +351,7 @@ body.home.nav-solid .home-hero::before {
   /* Align to right edge of trigger to avoid overflowing viewport */
   left: auto;
   right: 0;
-  background: var(--navy-900);
+  background: var(--chrome);
   border-radius: var(--r-sm);
   box-shadow: var(--elev-menu);
   padding: 8px 0;
@@ -376,7 +383,7 @@ body.home.nav-solid .home-hero::before {
 }
 
 .dropdown-menu a:hover {
-  background: var(--navy-700);
+  background: var(--chrome-mid);
 }
 
 .dropdown-menu a.active {
@@ -386,7 +393,7 @@ body.home.nav-solid .home-hero::before {
 
 .dropdown-divider {
   height: 1px;
-  background: var(--navy-700);
+  background: var(--chrome-mid);
   margin: 8px 0;
 }
 
@@ -445,14 +452,14 @@ header {
 
 h1 {
   font-size: var(--fs-h1);
-  color: var(--navy-900);
+  color: var(--chrome);
   margin-bottom: 10px;
   font-weight: 600;
 }
 
 h2 {
   font-size: var(--fs-h2);
-  color: var(--navy-900);
+  color: var(--chrome);
   margin-bottom: 15px;
   font-weight: 600;
 }
@@ -476,6 +483,12 @@ th {
 h1,
 h2 {
   letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
 }
 
 button,
@@ -513,7 +526,7 @@ pre {
    Below the hero, an "explore" hub of cards links to the main data pages. A premium teaser band follows. build.js builds it from
    the active product.
    The generic <header> is suppressed on the home page (SHOW_DEFAULT_HEADER).
-   Reuses brand tokens: var(--blue-500)->var(--blue-600) button gradient, var(--orange-500) orange accent.
+   Reuses brand tokens: var(--brand)->var(--brand-strong) button gradient, var(--accent) orange accent.
    =========================================================================== */
 
 /* ===========================================================================
@@ -562,7 +575,7 @@ pre {
 .premium-button:focus-visible,
 .sample-button:focus-visible,
 .form-submit:focus-visible {
-  outline: 3px solid var(--blue-500);
+  outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -573,11 +586,11 @@ pre {
 .main-nav .logo a:focus-visible,
 .nav-links a:focus-visible,
 .dropdown-menu a:focus-visible,
-.explore-card:focus-visible,
+.explore-card__cta:focus-visible,
 .home-card a:focus-visible,
 .contact-links a:focus-visible,
 .reference-section a:focus-visible {
-  outline: 3px solid var(--blue-500);
+  outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -602,7 +615,7 @@ pre {
 /* Secondary: white button for use on a colored or dark band */
 .cta-button {
   background: #fff;
-  color: var(--blue-600);
+  color: var(--brand-strong);
   box-shadow: var(--elev-1);
 }
 
@@ -652,13 +665,13 @@ pre {
 /* Outline: secondary action on a light surface */
 .btn--outline {
   background: #fff;
-  color: var(--blue-600);
+  color: var(--brand-strong);
   /* A control edge needs 3:1 against the white behind it. */
   border-color: var(--border-control);
 }
 
 .btn--outline:hover {
-  border-color: var(--blue-500);
+  border-color: var(--brand);
   box-shadow: var(--elev-0);
 }
 
@@ -740,13 +753,12 @@ pre {
   display: inline-block;
   font-size: var(--fs-caption);
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-caption);
 }
 
 .home-badge {
   margin-bottom: 18px;
-  color: var(--blue-300);
+  color: var(--brand-light);
 }
 
 .home-hero__title {
@@ -762,7 +774,7 @@ pre {
 .home-hero__sub {
   font-size: var(--fs-h3);
   line-height: 1.55;
-  color: #d6e0ea;
+  color: var(--text-on-dark-2);
   max-width: 52ch;
   margin: 0 0 32px;
 }
@@ -780,7 +792,7 @@ pre {
 
 .home-section__title {
   font-size: var(--fs-h2);
-  color: var(--navy-900);
+  color: var(--chrome);
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -825,7 +837,7 @@ pre {
 }
 
 .explore-card h3 {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-h3);
   font-weight: 600;
   margin-bottom: 8px;
@@ -837,14 +849,28 @@ pre {
   margin: 0 0 14px;
 }
 
+.explore-card {
+  position: relative;
+}
+
 .explore-card__cta {
   margin-top: auto;
-  color: var(--blue-600);
+  color: var(--brand-strong);
   font-weight: 600;
+  text-decoration: none;
+}
+
+/* Stretched link: the CTA's ::before covers the card, so a click anywhere on
+   the card follows the link. The card itself is a div, not a control. */
+.explore-card__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 
 .explore-card:hover .explore-card__cta {
-  color: var(--orange-500);
+  text-decoration: underline;
 }
 
 /* --- Premium teaser band -------------------------------------------------- */
@@ -879,7 +905,7 @@ pre {
 
 .home-premium__eyebrow {
   margin-bottom: 14px;
-  color: var(--orange-300);
+  color: var(--accent-soft);
 }
 
 .home-premium__title {
@@ -892,7 +918,7 @@ pre {
 .home-premium__tagline {
   font-size: var(--fs-body);
   line-height: 1.55;
-  color: #cfd8e2;
+  color: var(--text-on-dark-2);
   margin: 0 auto 22px;
   max-width: 56ch;
 }
@@ -909,7 +935,7 @@ pre {
   position: relative;
   padding-left: 28px;
   margin-bottom: 10px;
-  color: #eaf0f6;
+  color: var(--text-on-dark-2);
   font-size: var(--fs-body);
 }
 
@@ -943,7 +969,7 @@ pre {
 }
 
 .home-premium__price-period {
-  color: #aebac6;
+  color: var(--text-on-dark-2);
   font-size: var(--fs-small);
 }
 
@@ -967,7 +993,7 @@ pre {
 /* .home-card surface is defined alongside .explore-card above (shared box). */
 
 .home-card h3 {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-h3);
   margin-bottom: 14px;
   font-weight: 600;
@@ -984,7 +1010,7 @@ pre {
 }
 
 .home-card a {
-  color: var(--blue-500);
+  color: var(--brand);
   text-decoration: none;
   font-weight: 500;
   font-size: var(--fs-body);
@@ -1038,10 +1064,12 @@ pre {
   background: var(--surface);
   backdrop-filter: blur(10px);
   border-radius: var(--r-lg);
-  box-shadow: var(--elev-3);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev-3);
   padding: 25px;
   margin-bottom: 30px;
-  border: 1px solid var(--surface-line);
+  border: 1px solid transparent;
   transition: all 0.3s ease;
 
   /* Ensure no height constraints */
@@ -1094,7 +1122,7 @@ pre {
   font-weight: 600;
   text-align: center;
   padding: 12px 15px;
-  border: 1px solid var(--blue-600);
+  border: 1px solid var(--brand-strong);
   z-index: 100;
   box-shadow: var(--glow-blue);
   position: sticky;
@@ -1170,7 +1198,7 @@ pre {
 /* The site footer only: a report embedded in the page keeps its own footer.
    A bare footer selector put a navy bar behind gray report text (2026-11-23). */
 body > footer {
-  color: #ecf0f1;
+  color: var(--text-on-dark);
   text-align: center;
   padding: 25px;
   margin-top: 40px;
@@ -1200,7 +1228,7 @@ body > footer {
 
   .nav-links a {
     padding: 10px;
-    border-bottom: 1px solid var(--navy-700);
+    border-bottom: 1px solid var(--chrome-mid);
   }
 
   .main-nav .logo {
@@ -1270,7 +1298,7 @@ body > footer {
 
 .search-input:focus,
 .filter-select:focus {
-  border-color: var(--blue-500);
+  border-color: var(--brand);
   outline: 1px solid transparent;
   box-shadow: var(--shadow-focus), var(--elev-1);
   background: #fff;
@@ -1296,7 +1324,7 @@ body > footer {
 }
 
 .filter-select option:checked {
-  background-color: var(--blue-500);
+  background-color: var(--brand);
   color: #fff;
 }
 
@@ -1324,21 +1352,6 @@ body > footer {
 .loading::after {
   content: '...';
   display: inline-block;
-  animation: ellipsis 1.5s infinite;
-}
-
-@keyframes ellipsis {
-  0% {
-    content: '.';
-  }
-
-  33% {
-    content: '..';
-  }
-
-  66% {
-    content: '...';
-  }
 }
 
 /* Progress Indicators */
@@ -1351,8 +1364,10 @@ body > footer {
   background: var(--surface);
   backdrop-filter: blur(10px);
   border-radius: var(--r-lg);
-  border: 1px solid var(--surface-line);
-  box-shadow: var(--elev-2);
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev-2);
   transition: all 0.3s ease;
 }
 
@@ -1375,13 +1390,13 @@ body > footer {
 
 .progress-title {
   font-weight: 600;
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-small);
 }
 
 .progress-percentage {
   font-weight: 600;
-  color: var(--blue-500);
+  color: var(--brand);
   font-size: var(--fs-body);
 }
 
@@ -1392,19 +1407,19 @@ body > footer {
   border-radius: var(--r-md);
   overflow: hidden;
   box-shadow: var(--elev-inset);
-  border: 1px solid rgb(255 255 255 / 20%);
+  border: 1px solid var(--border);
 }
 
 .progress-fill {
   height: 100%;
   background: linear-gradient(
     90deg,
-    var(--blue-500) 0%,
-    var(--blue-600) 50%,
-    var(--orange-500) 100%
+    var(--brand) 0%,
+    var(--brand-strong) 50%,
+    var(--accent) 100%
   );
   border-radius: var(--r-md);
-  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   width: 0%;
   position: relative;
   box-shadow: var(--glow-blue);
@@ -1472,6 +1487,17 @@ body > footer {
   mask: var(--sort-icon-unsorted) center / contain no-repeat;
 }
 
+.stats-table th:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.table-container:focus-visible,
+.reference-table-wrap:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
 .stats-table th:hover .sort-indicator,
 .stats-table th:focus-within .sort-indicator {
   opacity: 0.9;
@@ -1508,8 +1534,10 @@ body > footer {
   backdrop-filter: blur(10px);
   border-radius: var(--r-lg);
   padding: 30px;
-  box-shadow: var(--elev-3);
-  border: 1px solid var(--surface-line);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev-3);
+  border: 1px solid transparent;
 }
 
 .form-group {
@@ -1520,7 +1548,7 @@ body > footer {
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-small);
 }
 
@@ -1540,7 +1568,7 @@ body > footer {
 
 .form-input:focus,
 .form-textarea:focus {
-  border-color: var(--blue-500);
+  border-color: var(--brand);
   outline: 1px solid transparent;
   box-shadow: var(--shadow-focus), var(--elev-1);
   background: #fff;
@@ -1558,12 +1586,14 @@ body > footer {
   backdrop-filter: blur(10px);
   border-radius: var(--r-lg);
   padding: 25px;
-  box-shadow: var(--elev-2);
-  border: 1px solid var(--surface-line);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev-2);
+  border: 1px solid transparent;
 }
 
 .contact-info h3 {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-weight: 600;
   margin-bottom: 15px;
   font-size: var(--fs-h3);
@@ -1584,7 +1614,7 @@ body > footer {
 }
 
 .contact-links a {
-  color: var(--blue-500);
+  color: var(--brand);
   text-decoration: none;
   font-weight: 500;
   transition: all 0.3s ease;
@@ -1592,7 +1622,7 @@ body > footer {
 }
 
 .contact-links a:hover {
-  color: var(--blue-600);
+  color: var(--brand-strong);
 }
 
 /* ===========================================================================
@@ -1629,19 +1659,19 @@ body > footer {
 }
 
 .reference-section strong {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-weight: 600;
 }
 
 .reference-section a {
-  color: var(--blue-500);
+  color: var(--brand);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
 }
 
 .reference-section a:hover {
-  color: var(--blue-600);
+  color: var(--brand-strong);
 }
 
 .reference-sources {
@@ -1659,7 +1689,7 @@ body > footer {
   /* The 5% tint alone is 1.09:1 on the card. The shadow shows its edge. */
   box-shadow: var(--elev-0);
   padding: 12px 16px;
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-small);
   overflow-x: auto;
 }
@@ -1688,10 +1718,27 @@ body > footer {
 }
 
 .reference-table thead th {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-weight: 600;
   white-space: nowrap;
-  border-bottom: 1px solid var(--navy-900);
+  border-bottom: 1px solid var(--chrome);
+}
+
+.reference-table thead th {
+  cursor: pointer;
+}
+
+.reference-table thead th:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.reference-table thead th[aria-sort='ascending']::after {
+  content: '\00a0\2191' / '';
+}
+
+.reference-table thead th[aria-sort='descending']::after {
+  content: '\00a0\2193' / '';
 }
 
 .reference-table tbody tr:last-child td {
@@ -1852,7 +1899,7 @@ body > footer {
     /* 100dvh, not 100vh: on iOS Safari 100vh includes the area under the
        browser toolbar, so the last items in a 100vh drawer sit behind it. */
     height: 100dvh;
-    background-color: var(--navy-900);
+    background-color: var(--chrome);
     flex-direction: column;
     align-items: flex-start;
     /* The desktop rule sets flex-wrap: wrap so the horizontal bar can break
@@ -1894,7 +1941,7 @@ body > footer {
     padding: 15px 25px;
     width: 100%;
     font-size: var(--fs-body);
-    border-bottom: 1px solid var(--navy-700);
+    border-bottom: 1px solid var(--chrome-mid);
   }
 
   /* Overlay when menu is open */
@@ -1943,7 +1990,7 @@ body > footer {
 
   .dropdown-menu a {
     padding: 12px 35px;
-    border-bottom: 1px solid var(--navy-900);
+    border-bottom: 1px solid var(--chrome);
   }
 
   .dropdown-arrow.open {
@@ -1952,15 +1999,11 @@ body > footer {
 }
 
 /* Legend Section */
+/* The legend sits in its own .table-section card (templates/base.html), so it
+   draws no second panel. The legend items are the only boxes inside the card. */
 .legend-section {
-  margin-top: 40px;
-  padding: 20px;
-  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
-  border-radius: var(--r-md);
-  box-shadow:
-    0 0 0 1px var(--edge),
-    var(--elev-bar);
-  border: 1px solid transparent;
+  margin: 0;
+  padding: 0;
 }
 
 .legend-section h2 {
@@ -1980,25 +2023,11 @@ body > footer {
 }
 
 .legend-item {
+  /* A plain term and definition in the legend card: no box, no hover. The
+     .table-section card around the legend is the one surface. */
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 12px;
-  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
-  border-radius: var(--r-sm);
-  border: 1px solid transparent;
-  /* The fill matches the legend panel behind it, so a resting shadow shows
-     each item's edge (surface contrast, 2026-11-07). */
-  box-shadow:
-    0 0 0 1px var(--edge),
-    var(--elev-0);
-  transition: all 0.2s ease;
-}
-
-.legend-item:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--elev-1);
-  border-color: var(--blue-500);
+  gap: 4px;
 }
 
 .legend-column {
@@ -2020,11 +2049,6 @@ body > footer {
 
 /* Mobile responsive adjustments for legend */
 @media (max-width: 768px) {
-  .legend-section {
-    margin-top: 30px;
-    padding: 15px;
-  }
-
   .legend-section h2 {
     font-size: var(--fs-h3);
     margin-bottom: 15px;
@@ -2033,10 +2057,6 @@ body > footer {
   .legend-grid {
     grid-template-columns: 1fr;
     gap: 10px;
-  }
-
-  .legend-item {
-    padding: 10px;
   }
 
   .legend-column {
@@ -2076,7 +2096,7 @@ body > footer {
 
 .distances-form .form-select:hover {
   outline: 1px solid transparent;
-  border-color: var(--blue-500);
+  border-color: var(--brand);
   box-shadow: var(--shadow-focus), var(--elev-1);
 }
 
@@ -2099,7 +2119,7 @@ body > footer {
 .distance-miles #distance-value {
   font-size: var(--fs-h1);
   font-weight: 600;
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .distance-miles .distance-unit {
@@ -2165,7 +2185,7 @@ body > footer {
 }
 
 .distances-about h3 {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-body);
   margin-bottom: 10px;
 }
@@ -2237,7 +2257,7 @@ body > footer {
 
 .ryan-form .form-select:hover {
   outline: 1px solid transparent;
-  border-color: var(--blue-500);
+  border-color: var(--brand);
   box-shadow: var(--shadow-focus), var(--elev-1);
 }
 
@@ -2246,7 +2266,7 @@ body > footer {
 }
 
 .ryan-results-heading {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-h3);
   margin-bottom: 15px;
 }
@@ -2335,7 +2355,7 @@ body > footer {
   text-align: center;
   font-size: var(--fs-h2);
   margin-bottom: 30px;
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .features-grid {
@@ -2364,7 +2384,7 @@ body > footer {
   margin-bottom: 15px;
   text-align: center;
   /* Line-icon SVGs (design system phase 5) inherit this through stroke=currentColor */
-  color: var(--blue-500);
+  color: var(--brand);
 }
 
 .feature-icon svg {
@@ -2375,7 +2395,7 @@ body > footer {
 .feature-card h3 {
   font-size: var(--fs-h3);
   margin-bottom: 12px;
-  color: var(--navy-900);
+  color: var(--chrome);
   text-align: center;
 }
 
@@ -2389,11 +2409,17 @@ body > footer {
   margin-bottom: 50px;
 }
 
+.premium-pricing h3 {
+  text-align: center;
+  margin-bottom: var(--space-2);
+  color: var(--chrome);
+}
+
 .premium-pricing h2 {
   text-align: center;
   font-size: var(--fs-h2);
   margin-bottom: 30px;
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .pricing-card {
@@ -2432,7 +2458,7 @@ body > footer {
 .price-amount {
   font-size: var(--fs-h1);
   font-weight: 600;
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .price-period {
@@ -2461,7 +2487,7 @@ body > footer {
   padding: 10px 0;
   color: var(--text-3);
   font-size: var(--fs-body);
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
 }
 
 .pricing-features li:last-child {
@@ -2566,7 +2592,7 @@ body > footer {
   text-align: center;
   font-size: var(--fs-h2);
   margin-bottom: 30px;
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .faq-item {
@@ -2580,7 +2606,7 @@ body > footer {
 .faq-item h3 {
   font-size: var(--fs-h3);
   margin-bottom: 10px;
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .faq-item p {
@@ -2634,7 +2660,7 @@ body > footer {
 }
 
 .honor-content p strong {
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .honor-thanks {
@@ -2658,7 +2684,7 @@ body > footer {
 .product-header h2 {
   display: inline;
   font-size: var(--fs-h2);
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .product-badge {
@@ -2701,7 +2727,7 @@ body > footer {
 
 .countdown-days {
   font-weight: 600;
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 /* Inactive/upcoming products: the dashed card edge and the badge show the
@@ -2713,7 +2739,7 @@ body > footer {
 
 .product-divider {
   border: none;
-  border-top: 1px solid var(--border-control);
+  border-top: 1px solid var(--border);
   margin: 30px 0 60px;
   max-width: 600px;
   margin-left: auto;
@@ -2727,7 +2753,7 @@ body > footer {
 .offseason-collapse {
   max-width: 900px;
   margin: var(--space-4) auto var(--space-5);
-  border-top: 1px solid var(--border-control);
+  border-top: 1px solid var(--border);
 }
 
 .offseason-collapse__summary {
@@ -2751,7 +2777,7 @@ body > footer {
 }
 
 .offseason-collapse__summary:focus-visible {
-  outline: 2px solid var(--blue-500);
+  outline: 2px solid var(--brand);
   outline-offset: var(--space-1);
 }
 
@@ -2760,7 +2786,7 @@ body > footer {
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  color: var(--blue-600);
+  color: var(--brand-strong);
   transform: rotate(-90deg);
   transition: transform 0.2s ease;
 }
@@ -2809,7 +2835,7 @@ body > footer {
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-small);
 }
 
@@ -2830,7 +2856,7 @@ body > footer {
 .form-input:focus,
 .form-select:focus {
   outline: 1px solid transparent;
-  border-color: var(--blue-500);
+  border-color: var(--brand);
   box-shadow: var(--shadow-focus);
 }
 
@@ -2850,12 +2876,12 @@ body > footer {
 .form-select optgroup {
   font-weight: 600;
   font-style: normal;
-  color: var(--blue-500);
+  color: var(--brand);
 }
 
 .form-select option {
   padding: 8px;
-  color: var(--navy-900);
+  color: var(--chrome);
 }
 
 .form-hint {
@@ -2882,11 +2908,11 @@ body > footer {
   height: 20px;
   margin-right: 12px;
   cursor: pointer;
-  accent-color: var(--blue-500);
+  accent-color: var(--brand);
 }
 
 .checkbox-text {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-size: var(--fs-body);
   user-select: none;
 }
@@ -2934,7 +2960,7 @@ body > footer {
 }
 
 .premium-cta-content p {
-  color: #ecf0f1;
+  color: var(--text-on-dark);
   font-size: var(--fs-body);
   margin-bottom: 20px;
 }
@@ -2942,17 +2968,6 @@ body > footer {
 /* The .cta-button styles are in the BUTTON SYSTEM block (secondary variant). */
 
 /* Fire/Flame Text Effect for Premium Nav Link */
-@keyframes fire-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
 
 .nav-links a[href='premium.html'],
 .nav-links a[href='/premium.html'] {
@@ -2961,7 +2976,6 @@ body > footer {
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  animation: fire-flow 5s ease-in-out infinite;
   font-weight: 600;
 }
 
@@ -2974,7 +2988,6 @@ body > footer {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: fire-flow 3s ease-in-out infinite;
   text-shadow: 0 0 10px rgba(255, 100, 0, 0.5);
   box-shadow: none;
 }
@@ -2999,7 +3012,6 @@ body > footer {
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
-  animation: fire-flow 5s ease-in-out infinite;
   box-shadow: none !important;
 }
 
@@ -3202,7 +3214,7 @@ body > footer {
 
 .bb-filter:focus {
   outline: 1px solid transparent;
-  border-color: var(--blue-500);
+  border-color: var(--brand);
   box-shadow: var(--shadow-focus);
 }
 
@@ -3221,9 +3233,9 @@ body > footer {
   align-items: center;
   gap: 6px;
   background: var(--surface);
-  border: 0;
+  /* A button edge clears 3:1 against the white panel behind it. */
+  border: 1px solid var(--border-control);
   border-radius: var(--r-sm);
-  box-shadow: var(--elev-0);
   color: var(--text-2);
   cursor: pointer;
   font: inherit;
@@ -3233,18 +3245,18 @@ body > footer {
 }
 
 .bb-chip:hover {
-  box-shadow: var(--elev-1);
+  border-color: var(--brand);
 }
 
 .bb-chip:focus-visible {
-  outline: 1px solid transparent;
-  box-shadow: var(--shadow-focus);
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
 .bb-chip[aria-pressed='true'] {
+  /* The fill shows the selection. The weight stays at 400 so no chip moves. */
   background: var(--grad-brand);
   color: #fff;
-  font-weight: 600;
 }
 
 .bb-chip-count {
@@ -3279,28 +3291,39 @@ body > footer {
   text-align: left;
 }
 
+/* The hover fill alone is 1.1:1 on the panel, so a 1px border marks the row.
+   The padding drops by 1px on each side, so the row keeps its size. */
+.bb-team-btn:hover,
+.bb-slot-team:hover,
+.bb-team.is-selected .bb-team-btn,
+.bb-slot-team.is-selected {
+  border: 1px solid var(--brand);
+  padding: 5px calc(var(--space-1) - 1px);
+}
+
 .bb-team-btn:hover,
 .bb-slot-team:hover {
-  background: color-mix(in srgb, var(--blue-500) 8%, transparent);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
 }
 
 .bb-team-btn:focus-visible,
 .bb-slot-team:focus-visible,
 .bb-host-btn:focus-visible,
 .bb-remove:focus-visible,
-.bb-tab:focus-visible {
-  outline: 1px solid transparent;
-  box-shadow: var(--shadow-focus);
+.bb-tab:focus-visible,
+.bb-slot:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
 }
 
 .bb-team.is-selected .bb-team-btn,
 .bb-slot-team.is-selected {
-  background: color-mix(in srgb, var(--blue-500) 16%, transparent);
-  box-shadow: inset 0 0 0 2px var(--blue-500);
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  box-shadow: inset 0 0 0 1px var(--brand);
 }
 
 .bb-team.is-used .bb-team-btn {
-  color: var(--text-4);
+  color: var(--text-3);
 }
 
 .bb-team.is-used .bb-seed {
@@ -3315,7 +3338,7 @@ body > footer {
 .bb-seed {
   flex: 0 0 auto;
   min-width: 2.2em;
-  background: var(--navy-900);
+  background: var(--chrome);
   border-radius: var(--r-pill);
   color: #fff;
   font-size: var(--fs-body);
@@ -3333,7 +3356,7 @@ body > footer {
 .bb-seed--empty {
   background: none;
   box-shadow: inset 0 0 0 1px var(--border);
-  color: var(--text-4);
+  color: var(--text-3);
 }
 
 .bb-team-info {
@@ -3345,9 +3368,9 @@ body > footer {
 .bb-team-name {
   font-size: var(--fs-small);
   font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* A long name wraps at a space instead of cutting off at large text sizes. */
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .bb-team-meta {
@@ -3372,9 +3395,9 @@ body > footer {
   align-items: center;
   gap: var(--space-1);
   background: var(--surface);
-  border: 0;
+  /* A button edge clears 3:1 against the white panel behind it. */
+  border: 1px solid var(--border-control);
   border-radius: var(--r-sm);
-  box-shadow: var(--elev-0);
   color: var(--text-2);
   cursor: pointer;
   font: inherit;
@@ -3424,12 +3447,12 @@ body > footer {
 /* A quadrant has a faint tint of its own color. The tab dot matches it. */
 .bb-quadrant--0,
 .bb-tab--0 {
-  --bb-quad: var(--blue-500);
+  --bb-quad: var(--brand);
 }
 
 .bb-quadrant--1,
 .bb-tab--1 {
-  --bb-quad: var(--orange-500);
+  --bb-quad: var(--accent);
 }
 
 .bb-quadrant--2,
@@ -3488,9 +3511,8 @@ body > footer {
 }
 
 .bb-pod {
-  background: color-mix(in srgb, var(--blue-500) 4%, transparent);
-  border-radius: var(--r-sm);
-  padding: var(--space-1);
+  /* No fill: the quadrant is the panel, and space groups the pods inside it. */
+  padding: var(--space-1) 0;
 }
 
 .bb-pod-head {
@@ -3522,16 +3544,16 @@ body > footer {
 }
 
 .bb-slot + .bb-slot {
-  box-shadow: inset 0 1px 0 var(--border);
+  border-top: 1px solid var(--border);
 }
 
 .bb-slot-empty {
-  color: var(--text-4);
+  color: var(--text-3);
   font-size: var(--fs-small);
 }
 
 .bb-slot.is-target {
-  background: color-mix(in srgb, var(--blue-500) 6%, transparent);
+  background: color-mix(in srgb, var(--brand) 6%, transparent);
 }
 
 .bb-slot.is-line-match {
@@ -3544,7 +3566,7 @@ body > footer {
 }
 
 .bb-slot.is-over {
-  box-shadow: inset 0 0 0 2px var(--blue-500);
+  box-shadow: inset 0 0 0 2px var(--brand);
 }
 
 .bb-slot-team {
@@ -3592,8 +3614,8 @@ body > footer {
 }
 
 .bb-host-btn.is-host {
-  background: var(--navy-900);
-  border-color: var(--navy-900);
+  background: var(--chrome);
+  border-color: var(--chrome);
   color: #fff;
   font-weight: 600;
 }
@@ -3680,6 +3702,67 @@ body > footer {
 /* The bracket needs more room than the site's 1200px column. */
 main:has(.bb) {
   max-width: 2400px;
+}
+
+/* The bracket section draws no card of its own. The quadrant panels and the
+   game boxes inside them are the two surface levels. */
+.table-section.bb {
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* An embedded document (bethany.html, odac.html) brings its own page surface,
+   so the site section around it draws no second card. The ring and shadow
+   give the embedded surface its edge against the page background. */
+.table-section--embed {
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-color: transparent;
+  padding: 0;
+}
+
+.table-section--embed > div {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev-2);
+}
+
+/* Inside the site, the embedded ODAC tool is already one surface, so its
+   section groups lose their own card and sit on the tool's background. */
+.table-section.table-section--embed details.group {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Phones: a 16px page margin and card padding leave room for the longest
+   select option and search placeholder at 200% text. */
+@media (max-width: 600px) {
+  main {
+    padding: var(--space-2);
+  }
+
+  .table-section {
+    padding: var(--space-2);
+  }
+}
+
+/* Phone tap size for the chips and the quadrant tabs. */
+@media (max-width: 600px) {
+  .bb-chip,
+  .bb-tab {
+    min-height: 44px;
+  }
 }
 
 .bb-bracket {
@@ -3812,7 +3895,7 @@ main:has(.bb) {
 }
 
 .conference-bids-table tbody th {
-  color: var(--navy-900);
+  color: var(--chrome);
   font-weight: 500;
 }
 
@@ -3852,8 +3935,8 @@ main:has(.bb) {
 
 .conference-bids-table tfoot th,
 .conference-bids-table tfoot td {
-  border-top: 1px solid var(--navy-900);
-  color: var(--navy-900);
+  border-top: 1px solid var(--chrome);
+  color: var(--chrome);
   font-weight: 600;
 }
 

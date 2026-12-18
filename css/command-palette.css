@@ -24,10 +24,10 @@
   z-index: 9998;
   opacity: 0;
   visibility: hidden;
-  /* Ultra-fast 30ms transition for snappy feel */
+  /* Fast 100ms transition for snappy feel */
   transition:
-    opacity 30ms ease-out,
-    visibility 30ms ease-out;
+    opacity 100ms ease-out,
+    visibility 100ms ease-out;
   /* Remove backdrop-filter for speed - it's expensive */
 }
 
@@ -53,10 +53,10 @@
   z-index: 9999;
   opacity: 0;
   visibility: hidden;
-  /* Ultra-fast 30ms transition - no scale transform for speed */
+  /* Fast 100ms transition - no scale transform for speed */
   transition:
-    opacity 30ms ease-out,
-    visibility 30ms ease-out;
+    opacity 100ms ease-out,
+    visibility 100ms ease-out;
   overflow: hidden;
   /* GPU acceleration hints */
   will-change: opacity, visibility;
@@ -173,8 +173,7 @@
   font-size: var(--fs-caption);
   font-weight: 600;
   color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--tracking-caption);
 }
 
 /* Individual result items */
@@ -369,9 +368,8 @@
 .team-summary-section-title {
   font-size: var(--fs-caption);
   font-weight: 600;
-  color: var(--blue-500);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: var(--brand);
+  letter-spacing: var(--tracking-caption);
   margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
@@ -400,8 +398,7 @@
   font-size: var(--fs-caption);
   color: #888;
   margin-bottom: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: var(--tracking-caption);
   text-align: center;
 }
 
@@ -415,12 +412,12 @@
 /* Bid highlight animations - 3 pulses then return to normal */
 /* Green: A or C-01 through C-21 (tournament bound) */
 .team-summary-stat.bid-highlight.bid-green {
-  animation: bid-pulse-green 0.8s ease-in-out 3;
+  animation: bid-pulse-green 0.3s ease-in-out 3;
 }
 
 .team-summary-stat.bid-highlight.bid-green .team-summary-stat-value {
   color: #2ecc71;
-  animation: bid-text-green 0.8s ease-in-out 3;
+  animation: bid-text-green 0.3s ease-in-out 3;
 }
 
 @keyframes bid-pulse-green {
@@ -449,12 +446,12 @@
 
 /* Orange: C-22 through C-36 (bubble) */
 .team-summary-stat.bid-highlight.bid-orange {
-  animation: bid-pulse-orange 0.8s ease-in-out 3;
+  animation: bid-pulse-orange 0.3s ease-in-out 3;
 }
 
 .team-summary-stat.bid-highlight.bid-orange .team-summary-stat-value {
   color: #f39c12;
-  animation: bid-text-orange 0.8s ease-in-out 3;
+  animation: bid-text-orange 0.3s ease-in-out 3;
 }
 
 @keyframes bid-pulse-orange {
@@ -483,12 +480,12 @@
 
 /* Red: All other values (outside looking in) */
 .team-summary-stat.bid-highlight.bid-red {
-  animation: bid-pulse-red 0.8s ease-in-out 3;
+  animation: bid-pulse-red 0.3s ease-in-out 3;
 }
 
 .team-summary-stat.bid-highlight.bid-red .team-summary-stat-value {
   color: #e74c3c;
-  animation: bid-text-red 0.8s ease-in-out 3;
+  animation: bid-text-red 0.3s ease-in-out 3;
 }
 
 @keyframes bid-pulse-red {
@@ -529,7 +526,7 @@
   width: 32px;
   height: 32px;
   border: 3px solid rgb(255 255 255 / 10%);
-  border-top-color: var(--blue-500);
+  border-top-color: var(--brand);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 16px;
@@ -610,7 +607,7 @@
 }
 
 .command-palette-item:focus-visible {
-  outline: 2px solid var(--blue-500);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 

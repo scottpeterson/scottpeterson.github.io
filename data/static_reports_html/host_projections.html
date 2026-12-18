@@ -26,7 +26,10 @@
       name="description"
       content="Opening weekend host projections for the NCAA Division III women&#x27;s basketball tournament, by geographic region, from the season simulations."
     />
-    <meta name="ste-allow" content="MBB,NPI,NCAA,CMS,NE,MA,GL,MW,NYU,ET" />
+    <meta
+      name="ste-allow"
+      content="ARC,ASC,C2C,CC,CMS,CNE,ET,GL,LAND,MA,MACC,MBB,MIAA,MIAC,MW,NCAA,NCAC,NE,NESCAC,NEWMAC,NPI,NWC,NYU,OAC,ODAC,SAA,SCAC,SCIAC,SKY,UAA,UW,WIAC"
+    />
     <title>D3 Women's Basketball Host Projections</title>
     <style>
       :root {
@@ -35,6 +38,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -57,29 +61,24 @@
         --mbb-gray-ink: #1e2229;
         --strike: #b91c1c;
         --method-fill: #616873;
-        --method-head: #ecebe5;
+        --method-ink: #ffffff;
         --lift:
           0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
         --ne-fill: #5b21b6;
         --ne-text: #5b21b6;
         --ne-ink: #ffffff;
-        --ne-head: #ebe4f6;
         --ma-fill: #075985;
         --ma-text: #075985;
         --ma-ink: #ffffff;
-        --ma-head: #e1ebf0;
         --gl-fill: #065f46;
         --gl-text: #065f46;
         --gl-ink: #ffffff;
-        --gl-head: #e1ece9;
         --mw-fill: #92400e;
         --mw-text: #92400e;
         --mw-ink: #ffffff;
-        --mw-head: #f2e8e2;
         --w-fill: #9d174d;
         --w-text: #9d174d;
         --w-ink: #ffffff;
-        --w-head: #f3e3ea;
       }
       :root[data-theme='dark'] {
         color-scheme: dark;
@@ -87,6 +86,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -108,33 +108,24 @@
         --mbb-gray-bg: linear-gradient(135deg, #f59e0b, #d97706);
         --mbb-gray-ink: #000000;
         --strike: #dc2626;
-        --method-fill: #8892b0;
-        --method-head: linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.1),
-          transparent
-        );
+        --method-fill: #616873;
+        --method-ink: #ffffff;
         --lift: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         --ne-fill: #7c3aed;
         --ne-text: #ab81f3;
         --ne-ink: #ffffff;
-        --ne-head: linear-gradient(90deg, #7c3aed40, transparent);
         --ma-fill: #00d4ff;
         --ma-text: #00d4ff;
         --ma-ink: #0f172a;
-        --ma-head: linear-gradient(90deg, #00d4ff40, transparent);
         --gl-fill: #10b981;
         --gl-text: #10b981;
         --gl-ink: #0f172a;
-        --gl-head: linear-gradient(90deg, #10b98140, transparent);
         --mw-fill: #f59e0b;
         --mw-text: #f59e0b;
         --mw-ink: #0f172a;
-        --mw-head: linear-gradient(90deg, #f59e0b40, transparent);
-        --w-fill: #ec4899;
+        --w-fill: #db2777;
         --w-text: #f072b0;
-        --w-ink: #0f172a;
-        --w-head: linear-gradient(90deg, #ec489940, transparent);
+        --w-ink: #ffffff;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme='light']) {
@@ -143,6 +134,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -164,33 +156,24 @@
           --mbb-gray-bg: linear-gradient(135deg, #f59e0b, #d97706);
           --mbb-gray-ink: #000000;
           --strike: #dc2626;
-          --method-fill: #8892b0;
-          --method-head: linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.1),
-            transparent
-          );
+          --method-fill: #616873;
+          --method-ink: #ffffff;
           --lift: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
           --ne-fill: #7c3aed;
           --ne-text: #ab81f3;
           --ne-ink: #ffffff;
-          --ne-head: linear-gradient(90deg, #7c3aed40, transparent);
           --ma-fill: #00d4ff;
           --ma-text: #00d4ff;
           --ma-ink: #0f172a;
-          --ma-head: linear-gradient(90deg, #00d4ff40, transparent);
           --gl-fill: #10b981;
           --gl-text: #10b981;
           --gl-ink: #0f172a;
-          --gl-head: linear-gradient(90deg, #10b98140, transparent);
           --mw-fill: #f59e0b;
           --mw-text: #f59e0b;
           --mw-ink: #0f172a;
-          --mw-head: linear-gradient(90deg, #f59e0b40, transparent);
-          --w-fill: #ec4899;
+          --w-fill: #db2777;
           --w-text: #f072b0;
-          --w-ink: #0f172a;
-          --w-head: linear-gradient(90deg, #ec489940, transparent);
+          --w-ink: #ffffff;
         }
       }
       .theme-seg {
@@ -215,10 +198,13 @@
       .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .theme-ctl {
         display: flex;
@@ -228,9 +214,26 @@
       .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      :where(h1) {
+        line-height: 1.2;
+      }
+      :where(h2) {
+        line-height: 1.2;
+      }
+      :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         button,
@@ -302,13 +305,18 @@
           var(--lift);
       }
 
+      /* width 0 and min-width 100%: the table sets the card width. On a card narrower than
+           the header, the team count and expected hosts move to a second line. */
       .region-header {
+        width: 0;
+        min-width: 100%;
         padding: 14px 20px;
         font-size: 1rem;
         font-weight: 600;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
+        gap: 4px 10px;
       }
 
       .region-icon {
@@ -555,24 +563,15 @@
         line-height: 1.5;
         margin-bottom: 12px;
       }
-      .methodology .region-header {
-        background: var(--method-head);
-      }
       .methodology .region-icon {
         background: var(--method-fill);
-        color: var(--on-accent);
+        color: var(--method-ink);
       }
       .methodology .region-title {
         color: var(--ink);
       }
-      .region-header {
-        border-radius: 15px 15px 0 0;
-      }
       .methodology td:first-child {
         font-weight: 600;
-      }
-      .rg-ne .region-header {
-        background: var(--ne-head);
       }
       .rg-ne .region-icon {
         background: var(--ne-fill);
@@ -582,9 +581,6 @@
       .rgname-ne {
         color: var(--ne-text);
       }
-      .rg-ma .region-header {
-        background: var(--ma-head);
-      }
       .rg-ma .region-icon {
         background: var(--ma-fill);
         color: var(--ma-ink);
@@ -592,9 +588,6 @@
       .rg-ma .region-title,
       .rgname-ma {
         color: var(--ma-text);
-      }
-      .rg-gl .region-header {
-        background: var(--gl-head);
       }
       .rg-gl .region-icon {
         background: var(--gl-fill);
@@ -604,9 +597,6 @@
       .rgname-gl {
         color: var(--gl-text);
       }
-      .rg-mw .region-header {
-        background: var(--mw-head);
-      }
       .rg-mw .region-icon {
         background: var(--mw-fill);
         color: var(--mw-ink);
@@ -614,9 +604,6 @@
       .rg-mw .region-title,
       .rgname-mw {
         color: var(--mw-text);
-      }
-      .rg-w .region-header {
-        background: var(--w-head);
       }
       .rg-w .region-icon {
         background: var(--w-fill);
@@ -1134,7 +1121,7 @@
         </div>
       </div>
       <p class="footer">
-        Updated December 17, 2026, 8:19 AM ET<br />
+        Updated December 17, 2026, 3:54 PM ET<br />
         <a href="https://thed3statlab.com" target="_blank" rel="noopener"
           >The D3 Stat Lab</a
         >

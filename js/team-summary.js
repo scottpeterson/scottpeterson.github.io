@@ -27,125 +27,125 @@
    */
   const DATA_SOURCES = {
     npi: {
-      title: 'NPI Rankings',
+      title: 'NPI rankings',
       fields: [
-        { key: 'NPI Rank', label: 'NPI Rank', format: 'rank' },
-        { key: 'NPI Value', label: 'NPI Value', decimals: 3 },
-        { key: 'Bid Type', label: 'Bid Type' },
-        { key: 'Qual Wins', label: 'Qualifying Wins' },
+        { key: 'NPI Rank', label: 'NPI rank', format: 'rank' },
+        { key: 'NPI Value', label: 'NPI value', decimals: 3 },
+        { key: 'Bid Type', label: 'Bid type' },
+        { key: 'Qual Wins', label: 'Qualifying wins' },
         {
           key: 'Qual Losses',
-          label: 'Qualifying Losses',
+          label: 'Qualifying losses',
           computed: row => (row['Qual Games'] ?? 0) - (row['Qual Wins'] ?? 0),
         },
         { key: 'QWB', label: 'QWB', decimals: 2 },
         {
           key: 'Lowest Counting Win',
-          label: 'Lowest Counting Win',
+          label: 'Lowest counting win',
           decimals: 3,
         },
-        { key: 'Rem Games < 50.00 NPI', label: 'Rem Games < 50 NPI' },
+        { key: 'Rem Games < 50.00 NPI', label: 'Remaining games < 50 NPI' },
       ],
     },
     seasonSimulations: {
-      title: 'Season Simulations',
+      title: 'Season simulations',
       fields: [
         { key: 'Tourn%', label: 'Tournament %', format: 'chance' },
-        { key: 'AQ%', label: 'Auto Bid %', format: 'chance' },
+        { key: 'AQ%', label: 'Auto bid %', format: 'chance' },
         { key: 'ALWYNI%', label: 'ALWYNI', format: 'chance' },
-        { key: 'MedW', label: 'Median Wins' },
-        { key: 'MedL', label: 'Median Losses' },
+        { key: 'MedW', label: 'Median wins' },
+        { key: 'MedL', label: 'Median losses' },
         { key: 'Med-NPI', label: 'Median NPI', decimals: 3 },
       ],
     },
     currentSeasonRankings: {
-      title: 'Current Season Results Model',
+      title: 'Current season results model',
       fields: [
-        { key: 'Rank', label: 'Current Rank', format: 'rank' },
+        { key: 'Rank', label: 'Current rank', format: 'rank' },
         {
           key: 'Value of Results',
-          label: 'Results Value',
+          label: 'Results value',
           decimals: 2,
           format: 'signed',
         },
-        { key: 'TOP 50 W', label: 'Top 50 Wins' },
-        { key: 'OUT OF TOP 30 L', label: 'Out of Top 30 L' },
+        { key: 'TOP 50 W', label: 'Top 50 wins' },
+        { key: 'OUT OF TOP 30 L', label: 'Losses outside top 30' },
         {
           key: 'Overall Wins Massey',
-          label: 'Overall Wins Massey',
+          label: 'Overall wins (Massey)',
           decimals: 2,
         },
       ],
     },
     compositeRankings: {
-      title: 'Composite Rankings',
+      title: 'Composite rankings',
       fields: [
-        { key: 'OVR_RANK', label: 'Overall Rank', format: 'rank' },
-        { key: 'MEDIAN', label: 'Median Rank', format: 'rank' },
+        { key: 'OVR_RANK', label: 'Overall rank', format: 'rank' },
+        { key: 'MEDIAN', label: 'Median rank', format: 'rank' },
         { key: 'Massey Rank', label: 'Massey', format: 'rank' },
-        { key: 'Eff Rank', label: 'Efficiency Rank', format: 'rank' },
+        { key: 'Eff Rank', label: 'Efficiency rank', format: 'rank' },
         {
           key: 'Strength of Record',
-          label: 'Strength of Record',
+          label: 'Strength of record',
           format: 'rank',
         },
         {
           key: 'Wins Above Bubble',
-          label: 'Wins Above Bubble',
+          label: 'Wins above bubble',
           format: 'rank',
         },
       ],
     },
     efficiencyMargin: {
-      title: 'Efficiency Margin',
+      title: 'Efficiency margin',
       fields: [
-        { key: 'AdjEM Rank', label: 'AdjEM Rank', format: 'rank' },
+        { key: 'AdjEM Rank', label: 'AdjEM rank', format: 'rank' },
         { key: 'AdjEM', label: 'AdjEM', decimals: 1, format: 'signed' },
         { key: 'AdjO', label: 'AdjO', decimals: 1 },
         { key: 'AdjD', label: 'AdjD', decimals: 1 },
-        { key: 'Pre Rank', label: 'Preseason Rank', format: 'rank' },
+        { key: 'Pre Rank', label: 'Preseason rank', format: 'rank' },
       ],
     },
     strengthOfSchedule: {
-      title: 'Strength of Schedule',
+      title: 'Strength of schedule',
       fields: [
-        { key: 'SOS Rank', label: 'SOS Rank', format: 'rank' },
+        { key: 'SOS Rank', label: 'SOS rank', format: 'rank' },
         {
           key: 'NC SOS Rank',
-          label: 'Non-Conference SOS Rank',
+          label: 'Non-conference SOS rank',
           format: 'rank',
         },
-        { key: 'Future SOS Rank', label: 'Future SOS Rank', format: 'rank' },
+        { key: 'Future SOS Rank', label: 'Future SOS rank', format: 'rank' },
       ],
     },
     preseasonRankings: {
-      title: 'Preseason Rankings',
+      title: 'Preseason rankings',
       fields: [
         {
           key: 'Projected Preseason Rank',
-          label: 'Preseason Rank',
+          label: 'Preseason rank',
           format: 'rank',
         },
-        { key: 'Returning', label: 'Returning Scoring', format: 'percent' },
+        { key: 'Returning', label: 'Returning scoring', format: 'percent' },
         {
           key: 'Safe Loss Threshold',
-          label: 'Safe Losses',
+          label: 'Safe losses',
           decimals: 2,
           format: 'signed',
         },
       ],
     },
     returners: {
-      title: 'Returning Minutes',
+      title: 'Returning minutes',
       fields: [
-        { key: 'Surp Gone', label: 'Surprise Gone' },
-        { key: 'Exp Gone', label: 'Expected Gone' },
-        { key: 'Transfers In', label: 'Transfers In' },
-        { key: '5th', label: '5th Year' },
+        { key: 'Surp Gone', label: 'Surprise gone' },
+        { key: 'Exp Gone', label: 'Expected gone' },
+        { key: 'Transfers In', label: 'Transfers in' },
+        { key: '5th', label: '5th year' },
       ],
     },
     publishingTracker: {
-      title: 'Publishing Status',
+      title: 'Publishing status',
       compact: true, // Use compact grid layout (2 columns, centered)
       fields: [
         { key: 'Schedule Published?', label: 'Schedule' },
@@ -155,7 +155,7 @@
     // Conference rankings: loaded for the conference rank lookup. The entry has no fields, so
     // it renders no section, but the data is cached.
     conferenceRankings: {
-      title: 'Conference Rankings',
+      title: 'Conference rankings',
       fields: [],
     },
   };
@@ -530,7 +530,7 @@
               .map(stat => {
                 // Check if this is a Bid Type cell - apply tier-based highlighting
                 let statClass = 'team-summary-stat';
-                if (stat.label === 'Bid Type') {
+                if (stat.label === 'Bid type') {
                   const tier = getBidTier(stat.value);
                   statClass = `team-summary-stat bid-highlight bid-${tier}`;
                 }

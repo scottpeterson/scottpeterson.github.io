@@ -570,10 +570,10 @@ ${dropdownItems}
     // Generate report cards
     const cards = reports
       .map(
-        r => `        <a href="${r.slug}.html" class="report-card">
-          <h3>${this.escapeHtml(r.title)}</h3>
+        r => `        <div class="report-card">
+          <h2><a href="${r.slug}.html">${this.escapeHtml(r.title)}</a></h2>
           <span class="report-card-arrow" aria-hidden="true"></span>
-        </a>`
+        </div>`
       )
       .join('\n');
 
@@ -664,8 +664,16 @@ ${cards}
 
     const html = await fs.readFile(pageConfig.embedHtml, 'utf8');
     const scopeClass = `.embed-${pageKey}`;
-    const styles = scopeCSS(extractStyles(html), scopeClass);
-    const body = extractBody(html);
+    // The site shell already has the page's <main>. An embedded document's own
+    // <main> becomes a div, so the page keeps one main landmark. Its scoped
+    // CSS follows it to the .embed-main class.
+    const styles = scopeCSS(extractStyles(html), scopeClass).replace(
+      new RegExp(`(\\${scopeClass} )main\\b`, 'g'),
+      '$1.embed-main'
+    );
+    const body = extractBody(html)
+      .replace(/<main\b([^>]*)>/g, '<div class="embed-main"$1>')
+      .replace(/<\/main>/g, '</div>');
     const externalScriptTags = extractExternalScripts(html)
       .map(src => `<script src="${this.escapeHtml(src)}"></script>`)
       .join('\n');
@@ -675,7 +683,7 @@ ${cards}
 
     return [
       `<style>\n${styles}\n</style>`,
-      '<section class="table-section">',
+      '<section class="table-section table-section--embed">',
       `<div class="${scopeClass.slice(1)}">\n${body}\n</div>`,
       '</section>',
       externalScriptTags,
@@ -683,6 +691,24 @@ ${cards}
     ]
       .filter(Boolean)
       .join('\n');
+  }
+
+  // The ste-allow meta and ste-keep comments of an embedded document, as
+  // comments for the site page's <head>.
+  async embeddedSteDirectives(embedPath) {
+    const html = await fs.readFile(embedPath, 'utf8');
+    const head = (html.match(/<head[^>]*>([\s\S]*?)<\/head>/i) || [])[1] || '';
+    const directives = [];
+    const allow = head.match(
+      /<meta\s+name=["']ste-allow["']\s+content=["']([^"']*)["'][^>]*>/i
+    );
+    if (allow) {
+      directives.push(`<!-- ste-allow: ${allow[1]} -->`);
+    }
+    for (const m of head.matchAll(/<!--\s*(ste-keep:[\s\S]*?)-->/g)) {
+      directives.push(`<!-- ${m[1].trim()} -->`);
+    }
+    return directives;
   }
 
   renderTemplate(template, data) {
@@ -1524,7 +1550,9 @@ ${cards.join('\n')}
         description: pageConfig.description,
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above
         // <main>) instead of the generic header.
-        showDefaultHeader: pageKey !== 'index',
+        // An embedded document (bethany, odac) has its own h1 and intro, so
+        // the site header would repeat the title.
+        showDefaultHeader: pageKey !== 'index' && !pageConfig.embedHtml,
         // The home page body has the class home, for the transparent-over-hero
         // nav. Other pages have no body class and use the default solid sticky
         // nav.
@@ -1549,9 +1577,16 @@ ${cards.join('\n')}
         headPreload: headPreload,
         // Keep entries for the prose style checker (check_page.py), from the
         // page's steKeep list in config/pages.json.
-        steDirectives: (pageConfig.steKeep || [])
-          .map(entry => `<!-- ste-keep: ${entry} -->`)
-          .join('\n    '),
+        // An embedded document's own allow list and keep entries sit in its
+        // <head>, which the build drops, so they are carried over here.
+        steDirectives: [
+          ...(pageConfig.steKeep || []).map(
+            entry => `<!-- ste-keep: ${entry} -->`
+          ),
+          ...(pageConfig.embedHtml
+            ? await this.embeddedSteDirectives(pageConfig.embedHtml)
+            : []),
+        ].join('\n    '),
       });
 
       // Determine output filename

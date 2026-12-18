@@ -21,6 +21,7 @@
       name="ste-allow"
       content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
     />
+    <!-- ste-keep: undefined-abbreviation EM = Fixed name -->
 
     <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
          client does not fetch config/pages.json on every navigation. The data
@@ -174,7 +175,7 @@
               <li><a href="reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -193,11 +194,16 @@
                 >
               </li>
               <li>
+                <a href="reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="reports/npi_calculator.html">NPI Calculator</a></li>
@@ -209,11 +215,6 @@
               <li>
                 <a href="reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -267,7 +268,7 @@
               type="text"
               id="teamSearch"
               aria-label="Search teams"
-              placeholder="Search for team..."
+              placeholder="Search teams"
               class="search-input"
             />
           </div>
@@ -301,7 +302,12 @@
           </div>
         </div>
 
-        <div class="table-container">
+        <div
+          class="table-container"
+          tabindex="0"
+          role="region"
+          aria-label="Efficiency Margin table"
+        >
           <!-- is-loading hides the table until JS populates it. The data loads and
          decodes client-side. The first visible paint then has content-sized
          columns, with no blip from narrow to wide. TableController.revealTable()
@@ -425,7 +431,7 @@
     </main>
 
     <!-- Premium Buy Button (Feature Flagged) -->
-    <div class="premium-cta-banner">
+    <aside class="premium-cta-banner" aria-label="Single Team Report">
       <div class="premium-cta-content">
         <h3>Single Team Report</h3>
         <p>
@@ -437,7 +443,7 @@
           >Get Premium Access</a
         >
       </div>
-    </div>
+    </aside>
 
     <footer>
       <p>

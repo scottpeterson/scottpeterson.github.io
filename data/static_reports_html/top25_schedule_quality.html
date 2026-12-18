@@ -34,6 +34,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -44,12 +45,10 @@
         --neg: #b3261e;
         --warn: #9a5b00;
         --link: #1f4e79;
-        --table-lift:
-          0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
         --head-bg: linear-gradient(180deg, #e3e9f3 0%, #d6dfee 100%);
         --head-rule: #b3263f;
         --head-rank: #a3213a;
-        --head-sub: #464c55;
+        --head-sub: var(--ink);
         --win-bg: #dcefd9;
         --win-ink: #1d5a19;
         --win-border: #3d7a37;
@@ -58,13 +57,13 @@
         --loss-border: #a33040;
         --drop-bg: #e2e0da;
         --drop-border: #7d7d7d;
-        --drop-ink: #4a4f57;
+        --drop-ink: var(--ink);
         --strike: #b3261e;
         --star: #7a5200;
         --helpful: #0b6b63;
         --glyph-shadow: none;
         --row-alt: rgba(30, 34, 41, 0.025);
-        --divider: rgba(30, 34, 41, 0.3);
+        --divider: var(--line);
         --tier-elite: none;
         --tier-great: none;
         --tier-good: none;
@@ -77,6 +76,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -87,11 +87,10 @@
         --neg: #f87171;
         --warn: #f59e0b;
         --link: #64ffda;
-        --table-lift: 0 4px 20px rgba(0, 0, 0, 0.3);
         --head-bg: linear-gradient(180deg, #0f3460 0%, #0a2540 100%);
         --head-rule: #e94560;
         --head-rank: #f7798b;
-        --head-sub: #aaaaaa;
+        --head-sub: var(--ink);
         --win-bg: linear-gradient(135deg, #2d5a27 0%, #1e3d1a 100%);
         --win-ink: #8fff8f;
         --win-border: #3d7a37;
@@ -100,13 +99,13 @@
         --loss-border: #a33040;
         --drop-bg: #3a3a3a;
         --drop-border: #555555;
-        --drop-ink: #d0d0d0;
+        --drop-ink: var(--ink);
         --strike: #ff6b6b;
         --star: #ffd700;
         --helpful: #64ffda;
         --glyph-shadow: 0 0 2px #000;
         --row-alt: rgba(255, 255, 255, 0.02);
-        --divider: rgba(255, 255, 255, 0.3);
+        --divider: var(--line);
         --tier-elite: brightness(1.3);
         --tier-great: brightness(1.15);
         --tier-good: brightness(1);
@@ -120,6 +119,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -130,11 +130,10 @@
           --neg: #f87171;
           --warn: #f59e0b;
           --link: #64ffda;
-          --table-lift: 0 4px 20px rgba(0, 0, 0, 0.3);
           --head-bg: linear-gradient(180deg, #0f3460 0%, #0a2540 100%);
           --head-rule: #e94560;
           --head-rank: #f7798b;
-          --head-sub: #aaaaaa;
+          --head-sub: var(--ink);
           --win-bg: linear-gradient(135deg, #2d5a27 0%, #1e3d1a 100%);
           --win-ink: #8fff8f;
           --win-border: #3d7a37;
@@ -143,13 +142,13 @@
           --loss-border: #a33040;
           --drop-bg: #3a3a3a;
           --drop-border: #555555;
-          --drop-ink: #d0d0d0;
+          --drop-ink: var(--ink);
           --strike: #ff6b6b;
           --star: #ffd700;
           --helpful: #64ffda;
           --glyph-shadow: 0 0 2px #000;
           --row-alt: rgba(255, 255, 255, 0.02);
-          --divider: rgba(255, 255, 255, 0.3);
+          --divider: var(--line);
           --tier-elite: brightness(1.3);
           --tier-great: brightness(1.15);
           --tier-good: brightness(1);
@@ -179,10 +178,13 @@
       .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .theme-ctl {
         display: flex;
@@ -192,9 +194,26 @@
       .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      :where(h1) {
+        line-height: 1.2;
+      }
+      :where(h2) {
+        line-height: 1.2;
+      }
+      :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         button,
@@ -280,8 +299,12 @@
       .legend-dropped,
       .dropped {
         background: var(--drop-bg) !important;
-        border: 1px dashed var(--drop-border) !important;
+        /* 2px: the dashed edge is the mark of a dropped game, so it is heavier than a divider. */
+        border: 2px dashed var(--drop-border) !important;
         color: var(--drop-ink) !important;
+      }
+      .game-cell.dropped {
+        padding: 2px 5px;
       }
       .legend-dropped {
         display: flex;
@@ -304,13 +327,11 @@
         overflow-x: auto;
         max-width: 100%;
       }
+      /* The table sits on the report surface with no card of its own, so the report box is the one
+           box around the game cells (nested-surface). */
       table {
         border-collapse: collapse;
         margin: 0 auto;
-        background: var(--surface);
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: var(--table-lift);
       }
       th {
         background: var(--head-bg);
@@ -507,6 +528,10 @@
         border-top: none;
       }
     </style>
+    <meta
+      name="ste-allow"
+      content="CCNY,CT,ET,FDU,IL,IN,LA,MA,MCLA,MD,ME,MIT,MN,MO,MSOE,MUW,NC,NJ,NY,NYU,PA,RIT,SUNY,TCNJ,TX,UC,UW,VA,VTSU,WI,WPI"
+    />
   </head>
   <body>
     <div class="top">
@@ -626,9 +651,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -1620,9 +1645,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -2588,9 +2613,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -3527,9 +3552,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -4348,9 +4373,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -5248,9 +5273,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -6110,9 +6135,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -7028,9 +7053,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -8002,9 +8027,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -8799,9 +8824,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -9566,9 +9591,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -10453,9 +10478,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -11266,9 +11291,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -12132,9 +12157,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -12955,9 +12980,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -13725,9 +13750,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -14567,9 +14592,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -15352,9 +15377,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -16198,9 +16223,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -17008,9 +17033,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -17843,9 +17868,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -18687,9 +18712,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -19353,9 +19378,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -20133,9 +20158,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -21003,9 +21028,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -21851,9 +21876,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -22700,9 +22725,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -23449,9 +23474,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -24295,9 +24320,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -25142,9 +25167,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -25895,9 +25920,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -26794,9 +26819,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -27627,9 +27652,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -28507,9 +28532,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -29322,9 +29347,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -30133,9 +30158,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -30956,9 +30981,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -31804,9 +31829,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -32626,9 +32651,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -33445,9 +33470,9 @@
           <tr class="section">
             <td colspan="11">
               <span
-                ><b>Wins.</b> The 15 with the highest game NPI count. Another
-                win counts only when its game NPI is at or above the team
-                NPI.</span
+                ><b>Wins.</b> The 15 wins with the highest game NPI always
+                count. Another win counts only when its game NPI is at or above
+                the team NPI.</span
               >
             </td>
           </tr>
@@ -35307,7 +35332,7 @@
     </div>
 
     <div class="footer">
-      <p>Updated December 17, 2026, 8:19 AM ET</p>
+      <p>Updated December 17, 2026, 3:53 PM ET</p>
       <p>
         <a href="https://thed3statlab.com" target="_blank" rel="noopener"
           >The D3 Stat Lab</a
@@ -35362,6 +35387,141 @@
           paint
         );
         paint();
+      })();
+    </script>
+    <style>
+      th[data-sort-col] {
+        cursor: pointer;
+        user-select: none;
+      }
+      th[data-sort-col]::after {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        text-align: center;
+      }
+      th[data-sort-col][aria-sort='ascending']::after {
+        content: '\25B4';
+      }
+      th[data-sort-col][aria-sort='descending']::after {
+        content: '\25BE';
+      }
+      th[data-sort-col]:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+      th[data-sort-col].sort-num::after {
+        content: none;
+      }
+      th[data-sort-col].sort-num::before {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        text-align: center;
+      }
+      th[data-sort-col].sort-num[aria-sort='ascending']::before {
+        content: '\25B4';
+      }
+      th[data-sort-col].sort-num[aria-sort='descending']::before {
+        content: '\25BE';
+      }
+    </style>
+    <script id="table-sort">
+      (function () {
+        function key(td) {
+          if (!td) return null;
+          var raw = (
+            td.dataset.sort !== undefined ? td.dataset.sort : td.textContent
+          ).trim();
+          if (
+            raw === '' ||
+            raw === '-' ||
+            raw === '–' ||
+            raw === '—' ||
+            raw === 'N/A'
+          )
+            return null;
+          var m = raw
+            .replace(/[,$#%]/g, '')
+            .replace(/^[+▲▼]/, '')
+            .match(/^[-−]?\d*\.?\d+/);
+          return m ? parseFloat(m[0].replace('−', '-')) : raw.toLowerCase();
+        }
+        function isGroup(r) {
+          return r.cells.length === 1 && r.cells[0].colSpan > 1;
+        }
+        function bind(t) {
+          var head = t.tHead,
+            body = t.tBodies[0];
+          if (
+            !head ||
+            !head.rows.length ||
+            !body ||
+            t.hasAttribute('data-own-sort')
+          )
+            return;
+          if (head.querySelector('th[aria-sort],th[onclick]')) return;
+          if (
+            [].filter.call(body.rows, function (r) {
+              return !isGroup(r);
+            }).length <= 3
+          )
+            return;
+          var ths = [].slice.call(head.rows[head.rows.length - 1].cells);
+          ths.forEach(function (th, i) {
+            if (!th.textContent.trim()) return;
+            th.setAttribute('data-sort-col', '');
+            th.setAttribute('aria-sort', 'none');
+            th.tabIndex = 0;
+            if (/^(right|end)$/.test(getComputedStyle(th).textAlign))
+              th.classList.add('sort-num');
+            function go() {
+              var dir =
+                th.getAttribute('aria-sort') === 'ascending'
+                  ? 'descending'
+                  : 'ascending';
+              ths.forEach(function (h) {
+                if (h.hasAttribute('data-sort-col'))
+                  h.setAttribute('aria-sort', 'none');
+              });
+              th.setAttribute('aria-sort', dir);
+              var groups = [[null, []]];
+              [].slice.call(body.rows).forEach(function (r) {
+                if (isGroup(r)) groups.push([r, []]);
+                else groups[groups.length - 1][1].push(r);
+              });
+              function cmp(a, b) {
+                var x = key(a.cells[i]),
+                  y = key(b.cells[i]);
+                if (x === null || y === null)
+                  return x === y ? 0 : x === null ? 1 : -1;
+                var r =
+                  typeof x === 'number' && typeof y === 'number'
+                    ? x - y
+                    : typeof x === 'number'
+                      ? -1
+                      : typeof y === 'number'
+                        ? 1
+                        : String(x).localeCompare(String(y));
+                return dir === 'ascending' ? r : -r;
+              }
+              groups.forEach(function (g) {
+                if (g[0]) body.appendChild(g[0]);
+                g[1].sort(cmp).forEach(function (r) {
+                  body.appendChild(r);
+                });
+              });
+            }
+            th.addEventListener('click', go);
+            th.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                go();
+              }
+            });
+          });
+        }
+        [].forEach.call(document.querySelectorAll('table'), bind);
       })();
     </script>
   </body>

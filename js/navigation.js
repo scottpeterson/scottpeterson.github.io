@@ -12,7 +12,15 @@ function initEmailProtection() {
       const user = el.dataset.user;
       const domain = el.dataset.domain;
       if (user && domain) {
-        el.textContent = user + '@' + domain;
+        // A <wbr> after "@" and each "." lets a long address wrap at those
+        // points on a narrow phone or at large text, never inside a word.
+        el.replaceChildren();
+        (user + '@' + domain).split(/(?<=[@.])/).forEach(function (part, i) {
+          if (i > 0) {
+            el.appendChild(document.createElement('wbr'));
+          }
+          el.appendChild(document.createTextNode(part));
+        });
       }
     });
   } catch (error) {

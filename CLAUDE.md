@@ -58,7 +58,7 @@ components and the design-token reference. The look & feel is intentional. Keep 
 Rules (these override convenience):
 
 - **Use the design tokens** defined in `:root` at the top of `styles.css`:
-  - colors: `--navy-900`, `--blue-500`, `--orange-500`, and the text ramp `--text-1..4`
+  - colors: `--chrome`, `--brand`, `--accent`, and the text ramp `--text-1..4`
   - gradients: `--grad-brand`, `--grad-chrome`, `--grad-accent`
   - elevation: `--elev-1..3`
   - radius: `--r-sm/md/lg/pill`
@@ -102,7 +102,7 @@ This is a static site. Test changes by:
 - **Styling**: Edit `styles.css` for visual changes
 - **JavaScript**: Edit the files in `js/` for interactive functionality
 - **Page Configuration**: Edit `config/pages.json` for page-specific content, columns, legends, and metadata
-- **Content**: NEVER directly edit generated HTML files (index.html, preseason_rankings.html, and the others). The build overwrites them.
+- **Content**: The build overwrites the generated HTML files (index.html, preseason_rankings.html, and the others). Edit `config/pages.json` or `templates/` instead.
 - **Navigation**: Edit `navConfig()` in `build.js`. The header nav, the `reports/index.html` nav, and the Command+K palette all use that list.
 
 **IMPORTANT**: The build regenerates the HTML files and overwrites any direct edit. So change page content, table columns, legends, and metadata in `config/pages.json`.
@@ -159,15 +159,18 @@ A report that passes them on its own file can fail them inside the site. Drop `-
 every report page (about 10 minutes).
 
 A report can look right on its own and break inside the site's content column. The check opens
-each page in `reports/` at 1280px and 390px, in light and dark. It fails a page when a table
-scrolls sideways at 1280px, when the report box has under 16px of space above or below its
-content, when the dark background is gray instead of navy, or when a short value such as a date
-wraps onto two lines. Fix a failure in the report's
-generator in `d3-bball-npi`, not in the wrapped HTML.
+each page in `reports/` at 1280px and 390px, in light and dark. It fails a page in these cases:
+
+- A table scrolls sideways at 1280px.
+- The report box has under 16px of space above or below its content.
+- The dark background is gray instead of navy.
+- A short value, such as a date, wraps onto two lines.
+
+Fix a failure in the report's generator in `d3-bball-npi`, not in the wrapped HTML.
 
 ---
 
-## Code Documentation Best Practices
+## Code comments
 
 ### Add Comments on Tricky Parts
 

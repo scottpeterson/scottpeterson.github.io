@@ -50,6 +50,9 @@ const {
 
 const SOURCE_DIR = 'data/static_reports_html';
 const OUTPUT_DIR = 'reports';
+// Abbreviations in the site's own nav and footer, added to each report's
+// ste-allow list.
+const SITE_STE_ALLOW = ['NPI'];
 
 /**
  * Convert filename to URL slug
@@ -128,7 +131,8 @@ function generateWrappedReport(report, nav) {
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
-${carriedMetaTags}    <title>${title} - The D3 Stat Lab</title>
+${carriedMetaTags}    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>${title}</title>
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -148,6 +152,14 @@ ${carriedMetaTags}    <title>${title} - The D3 Stat Lab</title>
     <!-- Scoped report styles -->
     <style>
 ${styles}
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-${slug} {
+        border-radius: var(--r-md);
+        box-shadow: 0 0 0 1px var(--edge), var(--elev-1);
+        outline: 1px solid transparent;
+      }
     </style>
 
     <!-- GoatCounter Analytics -->
@@ -160,7 +172,7 @@ ${styles}
   <body>
     ${nav}
 
-    <div class="report-wrapper">
+    <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
       </div>
@@ -168,7 +180,7 @@ ${styles}
       <div class="report-${slug}">
 ${body}
       </div>
-    </div>
+    </main>
 
     <footer>
       <p>&copy; <span id="currentYear">2026</span> D3 Stat Lab. All rights reserved.</p>
@@ -200,10 +212,14 @@ async function processReport(filename) {
   const title = extractedTitle || slugToTitle(slug);
   const rawStyles = extractStyles(html);
   const styles = scopeCSS(rawStyles, `.report-${slug}`);
-  const body = extractBody(html);
+  // The wrapper is the page's one <main> landmark, so a report's own <main>
+  // becomes a <div> with the same class (axe: one main landmark).
+  const body = extractBody(html)
+    .replace(/<main\b/gi, '<div')
+    .replace(/<\/main>/gi, '</div>');
   const externalScripts = extractExternalScripts(html);
   const inlineScripts = extractInlineScripts(html);
-  const carriedMetas = ['description', 'ste-allow', 'contrast-allow']
+  const carriedMetas = ['description', 'contrast-allow']
     .map(name =>
       html.match(
         new RegExp(
@@ -214,6 +230,22 @@ async function processReport(filename) {
     )
     .filter(Boolean)
     .map(m => m[0]);
+  // The style linter reads the site's nav too. Its "NPI" link is an
+  // abbreviation every reader of the site knows, so it joins the report's list.
+  const reportAllow = html.match(
+    /<meta\s+name=["']ste-allow["']\s+content=["']([^"']*)["'][^>]*>/i
+  );
+  const steAllow = new Set(SITE_STE_ALLOW);
+  if (reportAllow) {
+    reportAllow[1]
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .forEach(s => steAllow.add(s));
+  }
+  carriedMetas.push(
+    `<meta name="ste-allow" content="${[...steAllow].join(',')}" />`
+  );
 
   return {
     slug,

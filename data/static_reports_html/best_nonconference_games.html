@@ -41,18 +41,18 @@
         --bg: #f4f3ef;
         --surface: #ffffff;
         --stripe: rgba(0, 0, 0, 0.025);
-        --band: rgba(0, 0, 0, 0.18);
+        --band: #d0cdc3;
         --ink: #1e2229;
-        --strong: #11151b;
+        --strong: #1e2229;
         --muted: #5b626d;
-        --faint: #646b74;
+        --faint: #5b626d;
         --accent: #00695c;
         --on-accent: #ffffff;
         --btn: #ffffff;
         --btn-line: #928c78;
         --shadow: rgba(0, 0, 0, 0.08);
         --mid-bg: #ecebe5;
-        --mid-ink: #4a505a;
+        --mid-ink: #5b626d;
         --mid-line: #d0cdc3;
       }
       :root[data-theme='dark'] {
@@ -60,18 +60,18 @@
         --bg: #1a1a2e;
         --surface: #16213e;
         --stripe: rgba(255, 255, 255, 0.02);
-        --band: rgba(255, 255, 255, 0.3);
+        --band: rgba(255, 255, 255, 0.15);
         --ink: #eeeeee;
-        --strong: #ffffff;
+        --strong: #eeeeee;
         --muted: #aaaaaa;
-        --faint: #8f8f8f;
+        --faint: #aaaaaa;
         --accent: #64ffda;
         --on-accent: #0a2540;
         --btn: #16213e;
         --btn-line: rgba(255, 255, 255, 0.35);
         --shadow: rgba(0, 0, 0, 0.3);
         --mid-bg: rgba(255, 255, 255, 0.06);
-        --mid-ink: #bbbbbb;
+        --mid-ink: #aaaaaa;
         --mid-line: rgba(255, 255, 255, 0.15);
       }
       @media (prefers-color-scheme: dark) {
@@ -80,18 +80,18 @@
           --bg: #1a1a2e;
           --surface: #16213e;
           --stripe: rgba(255, 255, 255, 0.02);
-          --band: rgba(255, 255, 255, 0.3);
+          --band: rgba(255, 255, 255, 0.15);
           --ink: #eeeeee;
-          --strong: #ffffff;
+          --strong: #eeeeee;
           --muted: #aaaaaa;
-          --faint: #8f8f8f;
+          --faint: #aaaaaa;
           --accent: #64ffda;
           --on-accent: #0a2540;
           --btn: #16213e;
           --btn-line: rgba(255, 255, 255, 0.35);
           --shadow: rgba(0, 0, 0, 0.3);
           --mid-bg: rgba(255, 255, 255, 0.06);
-          --mid-ink: #bbbbbb;
+          --mid-ink: #aaaaaa;
           --mid-line: rgba(255, 255, 255, 0.15);
         }
       }
@@ -161,10 +161,14 @@
         background: var(--accent);
         color: var(--on-accent);
         border-color: var(--accent);
-        font-weight: 600;
+      }
+      /* The check mark's space is always there, so a button keeps its width when pressed. */
+      .buttons button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .buttons button[aria-pressed='true']::before {
-        content: '\2713  ';
+        visibility: visible;
       }
       @media (max-width: 600px) {
         button,
@@ -216,7 +220,7 @@
         margin: 0 auto;
         width: 100%;
         background: var(--surface);
-        border-radius: 10px;
+        border-radius: 12px;
         overflow: hidden;
         box-shadow: 0 4px 20px var(--shadow);
       }
@@ -362,7 +366,7 @@
         padding: 16px 20px;
         background: var(--surface);
         border: 1px solid var(--btn-line);
-        border-radius: 10px;
+        border-radius: 12px;
         font-size: 14px;
         line-height: 1.6;
       }
@@ -562,7 +566,7 @@
       <p>TBD means that no source lists a date for the scheduled game yet.</p>
     </div>
     <p class="footer">
-      Updated December 17, 2026, 8:19 AM ET<br /><a
+      Updated December 17, 2026, 3:54 PM ET<br /><a
         href="https://thed3statlab.com"
         target="_blank"
         rel="noopener"

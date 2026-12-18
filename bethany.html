@@ -21,6 +21,8 @@
       name="ste-allow"
       content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
     />
+    <!-- ste-allow: NPI,QWB,SUNY,UC -->
+    <!-- ste-keep: long-sentence At-large swaps = Linter defect -->
 
     <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
          client does not fetch config/pages.json on every navigation. The data
@@ -135,7 +137,7 @@
               <li><a href="reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -154,11 +156,16 @@
                 >
               </li>
               <li>
+                <a href="reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="reports/npi_calculator.html">NPI Calculator</a></li>
@@ -170,11 +177,6 @@
               <li>
                 <a href="reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -206,14 +208,6 @@
     </nav>
 
     <main>
-      <header>
-        <h1>NPI Proposal Comparison</h1>
-        <p>
-          Compare the real NCAA Power Index at-large field and seeds with
-          alternate quality win bonus settings and a top-8 re-seed for 2025 and
-          2026.
-        </p>
-      </header>
       <style>
         .embed-bethany :where(h1, h2, h3, h4, h5, h6) {
           color: inherit;
@@ -224,6 +218,7 @@
           --surface: #ffffff;
           --surface2: #ecebe5;
           --line: #d8d5cb;
+          --control-line: #7d8796;
           --edge: rgba(37, 39, 59, 0.1);
           --ink: #1e2229;
           --muted: #616873;
@@ -236,7 +231,7 @@
           --link: #1f4e79;
           --head-bg: #1e3a5f;
           --head-ink: #ffffff;
-          --tabs-bg: #e2e8f0;
+          --tabs-bg: #ccd3dc;
           --tab-ink: #475569;
           --tab-on-bg: #1e3a5f;
           --tab-on-ink: #ffffff;
@@ -257,6 +252,7 @@
           --surface: #1d2128;
           --surface2: #252a32;
           --line: #363c46;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #e7e9ec;
           --muted: #a7adb7;
@@ -269,7 +265,7 @@
           --link: #8ab8e6;
           --head-bg: #253a5c;
           --head-ink: #e7e9ec;
-          --tabs-bg: #252a32;
+          --tabs-bg: #2c313a;
           --tab-ink: #a7adb7;
           --tab-on-bg: #7fb0ff;
           --tab-on-ink: #15181d;
@@ -294,6 +290,7 @@
             --surface: #1d2128;
             --surface2: #252a32;
             --line: #363c46;
+            --control-line: #7a8499;
             --edge: rgba(255, 255, 255, 0.1);
             --ink: #e7e9ec;
             --muted: #a7adb7;
@@ -306,7 +303,7 @@
             --link: #8ab8e6;
             --head-bg: #253a5c;
             --head-ink: #e7e9ec;
-            --tabs-bg: #252a32;
+            --tabs-bg: #2c313a;
             --tab-ink: #a7adb7;
             --tab-on-bg: #7fb0ff;
             --tab-on-ink: #15181d;
@@ -344,10 +341,13 @@
         .embed-bethany .theme-seg button.active {
           background: var(--accent);
           color: var(--on-accent);
-          font-weight: 600;
+        }
+        .embed-bethany .theme-seg button::before {
+          content: '\2713\00a0';
+          visibility: hidden;
         }
         .embed-bethany .theme-seg button.active::before {
-          content: '\2713\00a0';
+          visibility: visible;
         }
         .embed-bethany .theme-ctl {
           display: flex;
@@ -356,9 +356,30 @@
         }
         .embed-bethany .theme-ctl .seglabel {
           font-size: 0.75rem;
-          font-weight: 600;
+          letter-spacing: 0.027em;
+          font-weight: 500;
           color: var(--muted);
           padding-left: 2px;
+        }
+        .embed-bethany :where(h1) {
+          line-height: 1.2;
+        }
+        .embed-bethany :where(h2) {
+          line-height: 1.2;
+        }
+        .embed-bethany :where(h3) {
+          line-height: 1.2;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .embed-bethany :where(h1, h2, h3, h4, h5, h6) {
+            color: inherit;
+          }
+          .embed-bethany *,
+          .embed-bethany *::before,
+          .embed-bethany *::after {
+            animation: none !important;
+            transition: none !important;
+          }
         }
         @media (max-width: 600px) {
           .embed-bethany :where(h1, h2, h3, h4, h5, h6) {
@@ -425,7 +446,10 @@
         }
         .embed-bethany .method {
           background: var(--surface);
-          border: 1px solid var(--line);
+          border: 1px solid transparent;
+          box-shadow:
+            0 0 0 1px var(--edge),
+            var(--lift);
           padding: 12px 16px;
           margin: 16px 0;
         }
@@ -440,7 +464,7 @@
           margin: 0 auto 18px;
         }
         .embed-bethany code {
-          overflow-wrap: anywhere;
+          overflow-wrap: break-word;
         }
         .embed-bethany .toggle-row {
           display: flex;
@@ -516,6 +540,7 @@
         }
         .embed-bethany .stat .l {
           font-size: 12px;
+          letter-spacing: 0.027em;
           color: var(--muted);
         }
         .embed-bethany table {
@@ -568,6 +593,7 @@
           padding: 1px 8px;
           border-radius: 999px;
           font-size: 12px;
+          letter-spacing: 0.027em;
           font-weight: 600;
         }
         .embed-bethany .badge.al {
@@ -589,12 +615,16 @@
         .embed-bethany .wrap {
           overflow-x: auto;
         }
+        .embed-bethany .wrap:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 2px;
+        }
         .embed-bethany .empty {
           color: var(--muted);
           font-style: italic;
         }
       </style>
-      <section class="table-section">
+      <section class="table-section table-section--embed">
         <div class="embed-bethany">
           <div class="container">
             <div class="top">
@@ -71350,7 +71380,7 @@
           if (!changed.length)
             return '<p class="empty">No at-large changes. This scenario selects the same field.</p>';
           let h =
-            '<div class="wrap"><table><tr><th>Team</th><th>Conf</th><th class="num">W-L</th>' +
+            '<div class="wrap" tabindex="0" role="region" aria-label="Proposal 1 at-large changes table"><table><tr><th>Team</th><th>Conf</th><th class="num">W-L</th>' +
             '<th>Real bid</th><th class="num">Real rank</th><th>Scenario bid</th><th class="num">Scenario rank</th>' +
             '<th class="num">Real NPI</th><th class="num">Scenario NPI</th>' +
             '<th class="num">Real QWB</th><th class="num">Scenario QWB</th></tr>';
@@ -71385,7 +71415,7 @@
             .sort((a, b) => a.p1Rank - b.p1Rank);
           let h =
             `<p class="sub">Last at-large in: real rank ${cutReal}, scenario rank ${cutSc} (${slots} slots).</p>` +
-            '<div class="wrap"><table><tr><th>Scenario rank</th><th class="num">Real rank</th><th class="num">&Delta;</th>' +
+            '<div class="wrap" tabindex="0" role="region" aria-label="Proposal 1 at-large bubble table"><table><tr><th>Scenario rank</th><th class="num">Real rank</th><th class="num">&Delta;</th>' +
             '<th>Team</th><th>Conf</th><th class="num">W-L</th><th class="num">Real NPI</th><th class="num">Scenario NPI</th>' +
             '<th class="num">Real QWB</th><th class="num">Scenario QWB</th><th>Real bid</th><th>Scenario bid</th></tr>';
           for (const r of near) {
@@ -71410,7 +71440,7 @@
             .filter(r => r.p1Rank <= limit || r.realRank <= limit)
             .sort((a, b) => a.p1Rank - b.p1Rank);
           let h =
-            '<div class="wrap"><table><tr><th>Scenario rank</th><th class="num">Real rank</th><th class="num">&Delta;</th>' +
+            '<div class="wrap" tabindex="0" role="region" aria-label="Proposal 1 top 20 seeding table"><table><tr><th>Scenario rank</th><th class="num">Real rank</th><th class="num">&Delta;</th>' +
             '<th>Team</th><th>Conf</th><th class="num">W-L</th><th class="num">Real NPI</th><th class="num">Scenario NPI</th>' +
             '<th class="num">NPI &Delta;</th><th class="num">Real QWB</th><th class="num">Scenario QWB</th><th>Bid (scenario)</th></tr>';
           for (const r of shown) {
@@ -71433,7 +71463,7 @@
             .filter(r => r.p1Rank <= POOL)
             .sort((a, b) => a.seed - b.seed);
           let h =
-            '<div class="wrap"><table><tr><th>Final seed</th><th class="num">Scenario rank</th><th class="num">&Delta; vs scenario</th>' +
+            '<div class="wrap" tabindex="0" role="region" aria-label="Proposal 2 top 8 re-seed table"><table><tr><th>Final seed</th><th class="num">Scenario rank</th><th class="num">&Delta; vs scenario</th>' +
             '<th class="num">Real rank</th><th class="num">&Delta; vs real</th><th>Team</th><th>Conf</th><th class="num">W-L</th>' +
             '<th class="num">Scenario NPI</th><th class="num">Scenario QWB</th><th class="num">Re-seed NPI (10 wins)</th>' +
             '<th class="num">Re-seed QWB (10 wins)</th><th class="num">Qualifying W-L (10 wins)</th></tr>';
@@ -71528,7 +71558,7 @@ ${p2SeedTable(rs)}`;
     </main>
 
     <!-- Premium Buy Button (Feature Flagged) -->
-    <div class="premium-cta-banner">
+    <aside class="premium-cta-banner" aria-label="Single Team Report">
       <div class="premium-cta-content">
         <h3>Single Team Report</h3>
         <p>
@@ -71540,7 +71570,7 @@ ${p2SeedTable(rs)}`;
           >Get Premium Access</a
         >
       </div>
-    </div>
+    </aside>
 
     <footer>
       <p>

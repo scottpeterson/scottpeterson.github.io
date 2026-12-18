@@ -14,9 +14,10 @@
     />
     <meta
       name="ste-allow"
-      content="CT,ET,IL,MD,MN,MO,MSOE,NYU,RIT,SUNY,TCNJ,TX,UC,UM,UW,VA,VTSU,WI,WPI"
+      content="NPI,CT,ET,IL,MD,MN,MO,MSOE,NYU,RIT,SOS,SUNY,TBD,TCNJ,TX,UC,UM,UW,VA,VTSU,WI,WPI"
     />
-    <title>16th Win Countdown - The D3 Stat Lab</title>
+    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>16th Win Countdown</title>
 
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
@@ -44,6 +45,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -75,6 +77,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -109,6 +112,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -156,10 +160,13 @@
       .report-16th_win_countdown .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .report-16th_win_countdown .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .report-16th_win_countdown .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .report-16th_win_countdown .theme-ctl {
         display: flex;
@@ -169,9 +176,29 @@
       .report-16th_win_countdown .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      .report-16th_win_countdown :where(h1) {
+        line-height: 1.2;
+      }
+      .report-16th_win_countdown :where(h2) {
+        line-height: 1.2;
+      }
+      .report-16th_win_countdown :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-16th_win_countdown :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-16th_win_countdown *,
+        .report-16th_win_countdown *::before,
+        .report-16th_win_countdown *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         .report-16th_win_countdown :where(h1, h2, h3, h4, h5, h6) {
@@ -249,7 +276,7 @@
       }
       .report-16th_win_countdown .table-container {
         background: var(--surface);
-        border-radius: 16px;
+        border-radius: 12px;
         overflow-x: auto;
         width: fit-content;
         max-width: 100%;
@@ -308,14 +335,14 @@
       }
       .report-16th_win_countdown .chip {
         padding: 6px 14px;
-        border-radius: 15px;
+        border-radius: 999px;
         font: inherit;
         font-size: 0.875rem;
         font-weight: 600;
         cursor: pointer;
         background: var(--surface);
         color: var(--muted);
-        border: 1px solid var(--line);
+        border: 1px solid var(--control-line);
       }
       .report-16th_win_countdown .chip.active {
         color: var(--ink);
@@ -328,8 +355,7 @@
         font-weight: 600;
         text-align: left;
         padding: 10px 4px 10px 12px;
-        width: 140px;
-        max-width: 140px;
+        min-width: 140px;
         white-space: normal;
       }
       .report-16th_win_countdown .wins {
@@ -442,7 +468,12 @@
         letter-spacing: 0.027em;
         padding: 2px 6px;
         border-radius: 4px;
-        margin-left: 4px;
+      }
+      .report-16th_win_countdown .opp-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px;
       }
       .report-16th_win_countdown .location-tag.home {
         background: var(--tag-home-bg);
@@ -516,6 +547,17 @@
         th[data-sort-col].sort-num[aria-sort='descending']::before {
         content: '\25BE';
       }
+
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-16th_win_countdown {
+        border-radius: var(--r-md);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--elev-1);
+        outline: 1px solid transparent;
+      }
     </style>
 
     <!-- GoatCounter Analytics -->
@@ -578,7 +620,7 @@
               <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
               <li>
                 <a href="/reports/bubble_watch.html"
-                  >D3 WBB At-Large Bubble Watch</a
+                  >D3 Women's Basketball At-Large Bubble Watch</a
                 >
               </li>
               <li>
@@ -597,11 +639,16 @@
                 >
               </li>
               <li>
+                <a href="/reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
                 <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
               </li>
               <li>
                 <a href="/reports/d3hoops_schedule_report.html"
-                  >Daily D3 WBB Schedule</a
+                  >Daily D3 Women's Basketball Schedule</a
                 >
               </li>
               <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
@@ -613,11 +660,6 @@
               <li>
                 <a href="/reports/tournament_field_infographic.html"
                   >Tournament Field</a
-                >
-              </li>
-              <li>
-                <a href="/reports/undefeated_watch.html"
-                  >Undefeated Teams Watch - D3 WBB</a
                 >
               </li>
             </ul>
@@ -648,7 +690,7 @@
       <div class="nav-overlay" id="navOverlay"></div>
     </nav>
 
-    <div class="report-wrapper">
+    <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
       </div>
@@ -658,7 +700,7 @@
           <div class="top">
             <h1>16th Win Countdown</h1>
             <p class="subtitle">D3 women's basketball 2026-27</p>
-            <p class="subtitle">Updated December 17, 2026, 8:19 AM ET</p>
+            <p class="subtitle">Updated December 17, 2026, 3:53 PM ET</p>
             <div class="theme-ctl">
               <span class="seglabel" id="lbl-theme">Theme</span>
               <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
@@ -733,19 +775,17 @@
                   <td class="lowest-win medium">52.58</td>
                   <td class="num">47.96</td>
                   <td class="game-cell">
-                    <span class="game-opp">Manchester</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Manchester</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Baldwin Wallace</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Baldwin Wallace</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-med">69%</span>
                   </td>
                   <td class="projection likely">Jan 16</td>
@@ -766,19 +806,17 @@
                   <td class="lowest-win medium">52.36</td>
                   <td class="num">52.47</td>
                   <td class="game-cell">
-                    <span class="game-opp">Widener</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Widener</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">96%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Bates</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bates</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">71%</span>
                   </td>
                   <td class="projection likely">Jan 16</td>
@@ -799,19 +837,17 @@
                   <td class="lowest-win medium">53.10</td>
                   <td class="num">54.53</td>
                   <td class="game-cell">
-                    <span class="game-opp">LaGrange</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 28</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">LaGrange</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 28</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Randolph-Macon</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Randolph-Macon</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">75%</span>
                   </td>
                   <td class="projection likely">Jan 20</td>
@@ -832,19 +868,17 @@
                   <td class="lowest-win">56.74</td>
                   <td class="num">52.33</td>
                   <td class="game-cell">
-                    <span class="game-opp">Ripon</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Ripon</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">90%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">North Central (IL)</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">North Central (IL)</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">98%</span>
                   </td>
                   <td class="projection likely">Jan 23</td>
@@ -865,19 +899,17 @@
                   <td class="lowest-win low">49.54</td>
                   <td class="num">50.19</td>
                   <td class="game-cell">
-                    <span class="game-opp">Bethel</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bethel</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-high">94%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Emory</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Emory</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-high">83%</span>
                   </td>
                   <td class="projection likely">Jan 23</td>
@@ -898,19 +930,17 @@
                   <td class="lowest-win low">51.17</td>
                   <td class="num">50.24</td>
                   <td class="game-cell">
-                    <span class="game-opp">Otterbein</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Otterbein</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">81%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Christopher Newport</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Christopher Newport</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-med">61%</span>
                   </td>
                   <td class="projection likely">Jan 23</td>
@@ -931,19 +961,17 @@
                   <td class="lowest-win medium">53.20</td>
                   <td class="num">48.10</td>
                   <td class="game-cell">
-                    <span class="game-opp">Concordia (WI)</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Concordia (WI)</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">95%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">SUNY Cortland</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">SUNY Cortland</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-high">71%</span>
                   </td>
                   <td class="projection likely">Jan 23</td>
@@ -964,19 +992,17 @@
                   <td class="lowest-win very-low">41.68</td>
                   <td class="num">46.36</td>
                   <td class="game-cell">
-                    <span class="game-opp">Mt. St. Mary</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Mt. St. Mary</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-med">70%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Joseph's Brooklyn</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Joseph's Brooklyn</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="projection likely">Jan 23</td>
@@ -997,19 +1023,17 @@
                   <td class="lowest-win very-low">47.61</td>
                   <td class="num">49.84</td>
                   <td class="game-cell">
-                    <span class="game-opp">Rhodes</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Rhodes</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Millsaps</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Millsaps</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-high">85%</span>
                   </td>
                   <td class="projection likely">Jan 24</td>
@@ -1030,19 +1054,17 @@
                   <td class="lowest-win medium">54.89</td>
                   <td class="num">55.03</td>
                   <td class="game-cell">
-                    <span class="game-opp">Pomona-Pitzer</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Pomona-Pitzer</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">96%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Claremont-Mudd-Scripps</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Claremont-Mudd-Scripps</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">96%</span>
                   </td>
                   <td class="projection likely">Jan 26</td>
@@ -1063,19 +1085,17 @@
                   <td class="lowest-win">57.35</td>
                   <td class="num">50.18</td>
                   <td class="game-cell">
-                    <span class="game-opp">Carroll</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Carroll</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-high">92%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">MSOE</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">MSOE</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">95%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1096,19 +1116,17 @@
                   <td class="lowest-win">55.42</td>
                   <td class="num">51.44</td>
                   <td class="game-cell">
-                    <span class="game-opp">Amherst</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Amherst</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-low">25%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Rhode Island College</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Rhode Island College</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">87%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1129,19 +1147,17 @@
                   <td class="lowest-win">55.31</td>
                   <td class="num">52.88</td>
                   <td class="game-cell">
-                    <span class="game-opp">Whitworth</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Whitworth</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Lewis & Clark</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Lewis & Clark</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1162,19 +1178,17 @@
                   <td class="lowest-win low">50.62</td>
                   <td class="num">51.41</td>
                   <td class="game-cell">
-                    <span class="game-opp">Southern Virginia</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Southern Virginia</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Guilford</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Guilford</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1195,19 +1209,17 @@
                   <td class="lowest-win low">51.17</td>
                   <td class="num">48.64</td>
                   <td class="game-cell">
-                    <span class="game-opp">Denison</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Denison</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-low">19%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Oberlin</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Oberlin</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1228,19 +1240,17 @@
                   <td class="lowest-win">57.60</td>
                   <td class="num">54.75</td>
                   <td class="game-cell">
-                    <span class="game-opp">Concordia (MN)</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 28</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Concordia (MN)</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 28</span>
                     <span class="game-prob prob-high">97%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Ripon</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Ripon</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">93%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1261,19 +1271,17 @@
                   <td class="lowest-win low">48.75</td>
                   <td class="num">50.50</td>
                   <td class="game-cell">
-                    <span class="game-opp">Wesleyan (CT)</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Wesleyan (CT)</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">97%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">SUNY Cortland</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 31</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">SUNY Cortland</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 31</span>
                     <span class="game-prob prob-high">91%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1294,19 +1302,17 @@
                   <td class="lowest-win low">49.26</td>
                   <td class="num">51.03</td>
                   <td class="game-cell">
-                    <span class="game-opp">Ohio Wesleyan</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Ohio Wesleyan</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">81%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Millikin</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Millikin</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1327,19 +1333,17 @@
                   <td class="lowest-win low">51.43</td>
                   <td class="num">41.94</td>
                   <td class="game-cell">
-                    <span class="game-opp">Rose-Hulman</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Rose-Hulman</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">86%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Knox</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Knox</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1360,19 +1364,17 @@
                   <td class="lowest-win very-low">41.68</td>
                   <td class="num">45.02</td>
                   <td class="game-cell">
-                    <span class="game-opp">SUNY Geneseo</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">SUNY Geneseo</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">95%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Mt. Holyoke</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Mt. Holyoke</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1393,19 +1395,17 @@
                   <td class="lowest-win very-low">41.68</td>
                   <td class="num">45.45</td>
                   <td class="game-cell">
-                    <span class="game-opp">SUNY Geneseo</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 28</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">SUNY Geneseo</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 28</span>
                     <span class="game-prob prob-high">94%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Vassar</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Vassar</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">77%</span>
                   </td>
                   <td class="projection likely">Jan 27</td>
@@ -1426,19 +1426,17 @@
                   <td class="lowest-win medium">52.23</td>
                   <td class="num">46.55</td>
                   <td class="game-cell">
-                    <span class="game-opp">Belhaven</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Belhaven</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">98%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Willamette</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Willamette</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">96%</span>
                   </td>
                   <td class="projection likely">Jan 28</td>
@@ -1459,19 +1457,17 @@
                   <td class="lowest-win low">50.00</td>
                   <td class="num">54.77</td>
                   <td class="game-cell">
-                    <span class="game-opp">Hartford</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Hartford</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Clark</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Clark</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">94%</span>
                   </td>
                   <td class="projection likely">Jan 29</td>
@@ -1492,19 +1488,17 @@
                   <td class="lowest-win medium">54.83</td>
                   <td class="num">49.58</td>
                   <td class="game-cell">
-                    <span class="game-opp">Brooklyn</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Brooklyn</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">83%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">NYU</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">NYU</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-low">6%</span>
                   </td>
                   <td class="projection likely">Jan 30</td>
@@ -1525,19 +1519,17 @@
                   <td class="lowest-win low">51.66</td>
                   <td class="num">50.59</td>
                   <td class="game-cell">
-                    <span class="game-opp">Salem St.</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Salem St.</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Roger Williams</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 5</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Roger Williams</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 5</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="projection likely">Jan 30</td>
@@ -1558,19 +1550,17 @@
                   <td class="lowest-win">55.42</td>
                   <td class="num">50.05</td>
                   <td class="game-cell">
-                    <span class="game-opp">Mary Hardin-Baylor</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Mary Hardin-Baylor</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">East Texas Baptist</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">East Texas Baptist</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-low">37%</span>
                   </td>
                   <td class="projection likely">Jan 30</td>
@@ -1591,19 +1581,17 @@
                   <td class="lowest-win low">50.93</td>
                   <td class="num">46.06</td>
                   <td class="game-cell">
-                    <span class="game-opp">Gettysburg</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Gettysburg</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-low">10%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">UMass Boston</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">UMass Boston</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-med">59%</span>
                   </td>
                   <td class="projection likely">Jan 30</td>
@@ -1624,19 +1612,17 @@
                   <td class="lowest-win low">51.21</td>
                   <td class="num">46.90</td>
                   <td class="game-cell">
-                    <span class="game-opp">Asbury</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Asbury</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Mt. St. Joseph</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Mt. St. Joseph</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-high">96%</span>
                   </td>
                   <td class="projection likely">Jan 30</td>
@@ -1657,19 +1643,17 @@
                   <td class="lowest-win medium">54.03</td>
                   <td class="num">46.52</td>
                   <td class="game-cell">
-                    <span class="game-opp">Lake Forest</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Lake Forest</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-high">84%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Whitman</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 22</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Whitman</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 22</span>
                     <span class="game-prob prob-low">31%</span>
                   </td>
                   <td class="projection likely">Feb 2</td>
@@ -1690,19 +1674,17 @@
                   <td class="lowest-win medium">52.38</td>
                   <td class="num">48.88</td>
                   <td class="game-cell">
-                    <span class="game-opp">Southern Maine</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Southern Maine</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-med">62%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Plymouth St.</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 5</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Plymouth St.</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 5</span>
                     <span class="game-prob prob-high">97%</span>
                   </td>
                   <td class="projection likely">Feb 3</td>
@@ -1723,19 +1705,17 @@
                   <td class="lowest-win low">49.43</td>
                   <td class="num">46.55</td>
                   <td class="game-cell">
-                    <span class="game-opp">Alma</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Alma</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">84%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Wittenberg</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Wittenberg</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="projection likely">Feb 3</td>
@@ -1756,19 +1736,17 @@
                   <td class="lowest-win very-low">44.72</td>
                   <td class="num">49.38</td>
                   <td class="game-cell">
-                    <span class="game-opp">Heidelberg</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Heidelberg</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">90%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Earlham</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Earlham</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">98%</span>
                   </td>
                   <td class="projection likely">Feb 3</td>
@@ -1789,19 +1767,17 @@
                   <td class="lowest-win very-low">41.68</td>
                   <td class="num">47.81</td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Elizabeth</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Elizabeth</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Baruch</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Baruch</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="projection likely">Feb 3</td>
@@ -1822,19 +1798,17 @@
                   <td class="lowest-win low">49.54</td>
                   <td class="num">45.90</td>
                   <td class="game-cell">
-                    <span class="game-opp">Moravian</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Moravian</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">86%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Immaculata</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Immaculata</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-med">63%</span>
                   </td>
                   <td class="projection likely">Feb 3</td>
@@ -1855,19 +1829,17 @@
                   <td class="lowest-win low">49.99</td>
                   <td class="num">49.79</td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Vincent</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Vincent</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">94%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Marian</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Marian</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="projection likely">Feb 3</td>
@@ -1888,19 +1860,17 @@
                   <td class="lowest-win medium">52.23</td>
                   <td class="num">45.02</td>
                   <td class="game-cell">
-                    <span class="game-opp">Concordia (TX)</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Concordia (TX)</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">77%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Texas Lutheran</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Texas Lutheran</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-low">43%</span>
                   </td>
                   <td class="projection likely">Feb 5</td>
@@ -1921,19 +1891,17 @@
                   <td class="lowest-win low">48.03</td>
                   <td class="num">45.26</td>
                   <td class="game-cell">
-                    <span class="game-opp">VTSU Castleton</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">VTSU Castleton</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">97%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Oswego St.</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 8</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Oswego St.</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 8</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="projection likely">Feb 5</td>
@@ -1954,19 +1922,17 @@
                   <td class="lowest-win very-low">47.32</td>
                   <td class="num">44.18</td>
                   <td class="game-cell">
-                    <span class="game-opp">Emerson</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Emerson</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-high">81%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Emmanuel</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 22</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Emmanuel</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 22</span>
                     <span class="game-prob prob-med">69%</span>
                   </td>
                   <td class="projection likely">Feb 5</td>
@@ -1987,19 +1953,17 @@
                   <td class="lowest-win low">51.94</td>
                   <td class="num">44.67</td>
                   <td class="game-cell">
-                    <span class="game-opp">SUNY Potsdam</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">SUNY Potsdam</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">SUNY Canton</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">SUNY Canton</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="projection likely">Feb 5</td>
@@ -2020,19 +1984,17 @@
                   <td class="lowest-win">57.46</td>
                   <td class="num">55.16</td>
                   <td class="game-cell">
-                    <span class="game-opp">Puget Sound</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Puget Sound</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">UC Santa Cruz</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">UC Santa Cruz</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">91%</span>
                   </td>
                   <td class="projection likely">Feb 6</td>
@@ -2053,19 +2015,17 @@
                   <td class="lowest-win low">48.34</td>
                   <td class="num">49.42</td>
                   <td class="game-cell">
-                    <span class="game-opp">Schreiner</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Schreiner</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">98%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Lawrence</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Lawrence</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">81%</span>
                   </td>
                   <td class="projection likely">Feb 6</td>
@@ -2086,19 +2046,17 @@
                   <td class="lowest-win low">51.81</td>
                   <td class="num">46.01</td>
                   <td class="game-cell">
-                    <span class="game-opp">Millikin</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 28</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Millikin</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 28</span>
                     <span class="game-prob prob-high">93%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">DePauw</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">DePauw</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-low">37%</span>
                   </td>
                   <td class="projection likely">Feb 6</td>
@@ -2119,19 +2077,17 @@
                   <td class="lowest-win very-low">45.79</td>
                   <td class="num">44.88</td>
                   <td class="game-cell">
-                    <span class="game-opp">Ithaca</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Ithaca</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">85%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">William Paterson</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">William Paterson</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-low">37%</span>
                   </td>
                   <td class="projection likely">Feb 6</td>
@@ -2152,19 +2108,17 @@
                   <td class="lowest-win medium">53.25</td>
                   <td class="num">54.24</td>
                   <td class="game-cell">
-                    <span class="game-opp">UW-Stout</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">UW-Stout</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-med">62%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Bethel</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bethel</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-med">61%</span>
                   </td>
                   <td class="projection likely">Feb 6</td>
@@ -2185,19 +2139,17 @@
                   <td class="lowest-win low">50.00</td>
                   <td class="num">46.28</td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Joseph's Long Island</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Joseph's Long Island</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-low">30%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Farmingdale St.</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Farmingdale St.</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="projection likely">Feb 6</td>
@@ -2218,19 +2170,17 @@
                   <td class="lowest-win medium">53.73</td>
                   <td class="num">53.84</td>
                   <td class="game-cell">
-                    <span class="game-opp">Gustavus Adolphus</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Gustavus Adolphus</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-low">38%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Simpson</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Simpson</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-high">94%</span>
                   </td>
                   <td class="projection likely">Feb 10</td>
@@ -2251,19 +2201,17 @@
                   <td class="lowest-win medium">54.07</td>
                   <td class="num">51.52</td>
                   <td class="game-cell">
-                    <span class="game-opp">Curry</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Curry</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">89%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Nichols</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Nichols</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-high">91%</span>
                   </td>
                   <td class="projection likely">Feb 10</td>
@@ -2284,19 +2232,17 @@
                   <td class="lowest-win medium">53.73</td>
                   <td class="num">49.14</td>
                   <td class="game-cell">
-                    <span class="game-opp">Covenant</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Covenant</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">97%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Agnes Scott</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Agnes Scott</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="projection likely">Feb 10</td>
@@ -2317,19 +2263,17 @@
                   <td class="lowest-win">56.57</td>
                   <td class="num">53.23</td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Olaf</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Olaf</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">90%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Macalester</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 31</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Macalester</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 31</span>
                     <span class="game-prob prob-high">96%</span>
                   </td>
                   <td class="projection likely">Feb 12</td>
@@ -2350,19 +2294,17 @@
                   <td class="lowest-win low">48.03</td>
                   <td class="num">48.03</td>
                   <td class="game-cell">
-                    <span class="game-opp">Hamilton</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Hamilton</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-low">28%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Clarkson</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 5</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Clarkson</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 5</span>
                     <span class="game-prob prob-high">94%</span>
                   </td>
                   <td class="projection likely">Feb 12</td>
@@ -2383,19 +2325,17 @@
                   <td class="lowest-win very-low">46.38</td>
                   <td class="num">56.10</td>
                   <td class="game-cell">
-                    <span class="game-opp">Westfield St.</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Westfield St.</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">97%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Berry</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Berry</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-med">55%</span>
                   </td>
                   <td class="projection likely">Feb 12</td>
@@ -2416,19 +2356,17 @@
                   <td class="lowest-win medium">54.07</td>
                   <td class="num">42.98</td>
                   <td class="game-cell">
-                    <span class="game-opp">Southern Maine</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Southern Maine</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-low">44%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Husson</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 9</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Husson</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 9</span>
                     <span class="game-prob prob-med">66%</span>
                   </td>
                   <td class="projection likely">Feb 12</td>
@@ -2449,19 +2387,17 @@
                   <td class="lowest-win">61.09</td>
                   <td class="num">51.08</td>
                   <td class="game-cell">
-                    <span class="game-opp">Bridgewater St.</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bridgewater St.</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">91%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Susquehanna</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 31</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Susquehanna</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 31</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="projection likely">Feb 13</td>
@@ -2482,19 +2418,17 @@
                   <td class="lowest-win">57.11</td>
                   <td class="num">45.03</td>
                   <td class="game-cell">
-                    <span class="game-opp">Texas Lutheran</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Texas Lutheran</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-low">40%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Concordia (TX)</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Concordia (TX)</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">75%</span>
                   </td>
                   <td class="projection likely">Feb 13</td>
@@ -2515,19 +2449,17 @@
                   <td class="lowest-win medium">52.58</td>
                   <td class="num">52.80</td>
                   <td class="game-cell">
-                    <span class="game-opp">Rockford</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Rockford</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Chapman</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 28</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Chapman</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 28</span>
                     <span class="game-prob prob-med">65%</span>
                   </td>
                   <td class="projection likely">Feb 13</td>
@@ -2548,19 +2480,17 @@
                   <td class="lowest-win medium">53.84</td>
                   <td class="num">52.16</td>
                   <td class="game-cell">
-                    <span class="game-opp">Stevenson</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Stevenson</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">97%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Washington & Lee</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Washington & Lee</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-low">26%</span>
                   </td>
                   <td class="projection likely">Feb 13</td>
@@ -2581,19 +2511,17 @@
                   <td class="lowest-win">55.31</td>
                   <td class="num">48.98</td>
                   <td class="game-cell">
-                    <span class="game-opp">Dubuque</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Dubuque</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">91%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Knox</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 22</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Knox</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 22</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="projection likely">Feb 13</td>
@@ -2614,19 +2542,17 @@
                   <td class="lowest-win medium">54.98</td>
                   <td class="num">41.54</td>
                   <td class="game-cell">
-                    <span class="game-opp">UW-La Crosse</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">UW-La Crosse</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-low">47%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Rutgers-Camden</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Rutgers-Camden</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-med">67%</span>
                   </td>
                   <td class="projection likely">Feb 13</td>
@@ -2647,19 +2573,17 @@
                   <td class="lowest-win low">48.14</td>
                   <td class="num">50.80</td>
                   <td class="game-cell">
-                    <span class="game-opp">Norwich</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Norwich</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">72%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Suffolk</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Suffolk</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">79%</span>
                   </td>
                   <td class="projection likely">Feb 16</td>
@@ -2680,19 +2604,17 @@
                   <td class="lowest-win">55.20</td>
                   <td class="num">52.03</td>
                   <td class="game-cell">
-                    <span class="game-opp">Roger Williams</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Roger Williams</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">82%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Endicott</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 5</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Endicott</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 5</span>
                     <span class="game-prob prob-low">43%</span>
                   </td>
                   <td class="projection likely">Feb 16</td>
@@ -2713,19 +2635,17 @@
                   <td class="lowest-win medium">52.93</td>
                   <td class="num">46.46</td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Joseph's Brooklyn</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Joseph's Brooklyn</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">87%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Rowan</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 4</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Rowan</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 4</span>
                     <span class="game-prob prob-low">11%</span>
                   </td>
                   <td class="projection likely">Feb 16</td>
@@ -2746,19 +2666,17 @@
                   <td class="lowest-win">58.15</td>
                   <td class="num">53.04</td>
                   <td class="game-cell">
-                    <span class="game-opp">Scranton</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Scranton</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-low">6%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">DePauw</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">DePauw</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-med">61%</span>
                   </td>
                   <td class="projection likely">Feb 17</td>
@@ -2779,19 +2697,17 @@
                   <td class="lowest-win">55.50</td>
                   <td class="num">53.33</td>
                   <td class="game-cell">
-                    <span class="game-opp">Simpson</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Simpson</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Wartburg</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Wartburg</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-low">11%</span>
                   </td>
                   <td class="projection likely">Feb 17</td>
@@ -2812,19 +2728,17 @@
                   <td class="lowest-win medium">54.36</td>
                   <td class="num">49.19</td>
                   <td class="game-cell">
-                    <span class="game-opp">Schreiner</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Schreiner</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">95%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Lawrence</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Lawrence</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-high">74%</span>
                   </td>
                   <td class="projection likely">Feb 17</td>
@@ -2845,19 +2759,17 @@
                   <td class="lowest-win low">50.51</td>
                   <td class="num">53.51</td>
                   <td class="game-cell">
-                    <span class="game-opp">Guilford</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Guilford</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">84%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Southern Virginia</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Southern Virginia</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="projection likely">Feb 17</td>
@@ -2878,19 +2790,17 @@
                   <td class="lowest-win low">51.17</td>
                   <td class="num">50.29</td>
                   <td class="game-cell">
-                    <span class="game-opp">Trine</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Trine</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-low">19%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Hanover</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Hanover</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">92%</span>
                   </td>
                   <td class="projection likely">Feb 17</td>
@@ -2911,19 +2821,17 @@
                   <td class="lowest-win medium">54.92</td>
                   <td class="num">52.90</td>
                   <td class="game-cell">
-                    <span class="game-opp">Bethany Lutheran</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bethany Lutheran</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">79%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Gustavus Adolphus</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Gustavus Adolphus</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-low">33%</span>
                   </td>
                   <td class="projection likely">Feb 17</td>
@@ -2944,19 +2852,17 @@
                   <td class="lowest-win medium">53.74</td>
                   <td class="num">49.32</td>
                   <td class="game-cell">
-                    <span class="game-opp">Plattsburgh St.</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Plattsburgh St.</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">86%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Waynesburg</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Waynesburg</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">79%</span>
                   </td>
                   <td class="projection likely">Feb 17</td>
@@ -2977,19 +2883,17 @@
                   <td class="lowest-win low">48.14</td>
                   <td class="num">51.98</td>
                   <td class="game-cell">
-                    <span class="game-opp">Connecticut College</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Connecticut College</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">70%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Rensselaer</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Rensselaer</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">86%</span>
                   </td>
                   <td class="projection likely">Feb 17</td>
@@ -3010,19 +2914,17 @@
                   <td class="lowest-win">55.85</td>
                   <td class="num">52.63</td>
                   <td class="game-cell">
-                    <span class="game-opp">UW-Oshkosh</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 28</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">UW-Oshkosh</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 28</span>
                     <span class="game-prob prob-low">3%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">UW-Platteville</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">UW-Platteville</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">76%</span>
                   </td>
                   <td class="projection likely">Feb 20</td>
@@ -3043,19 +2945,17 @@
                   <td class="lowest-win medium">53.73</td>
                   <td class="num">53.09</td>
                   <td class="game-cell">
-                    <span class="game-opp">Bethel</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bethel</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-low">47%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Benedict</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Benedict</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-med">63%</span>
                   </td>
                   <td class="projection likely">Feb 20</td>
@@ -3076,19 +2976,17 @@
                   <td class="lowest-win medium">53.48</td>
                   <td class="num">51.06</td>
                   <td class="game-cell">
-                    <span class="game-opp">Allegheny</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Allegheny</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">84%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Marietta</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Marietta</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-low">43%</span>
                   </td>
                   <td class="projection likely">Feb 20</td>
@@ -3109,19 +3007,17 @@
                   <td class="lowest-win low">50.62</td>
                   <td class="num">50.65</td>
                   <td class="game-cell">
-                    <span class="game-opp">Alvernia</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Alvernia</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">93%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Moravian</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Moravian</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">73%</span>
                   </td>
                   <td class="projection likely">Feb 20</td>
@@ -3142,19 +3038,17 @@
                   <td class="lowest-win low">50.90</td>
                   <td class="num">52.58</td>
                   <td class="game-cell">
-                    <span class="game-opp">Mt. Aloysius</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Mt. Aloysius</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">88%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Salisbury</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Salisbury</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-med">64%</span>
                   </td>
                   <td class="projection likely">Feb 20</td>
@@ -3175,19 +3069,17 @@
                   <td class="lowest-win very-low">47.32</td>
                   <td class="num">50.69</td>
                   <td class="game-cell">
-                    <span class="game-opp">Centre</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Centre</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-med">54%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Maryville</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Maryville</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-med">60%</span>
                   </td>
                   <td class="projection likely">Feb 20</td>
@@ -3208,19 +3100,17 @@
                   <td class="lowest-win medium">53.81</td>
                   <td class="num">46.31</td>
                   <td class="game-cell">
-                    <span class="game-opp">Mt. Union</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Mt. Union</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-low">44%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Ohio Northern</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Ohio Northern</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-med">62%</span>
                   </td>
                   <td class="projection likely">Feb 20</td>
@@ -3241,19 +3131,17 @@
                   <td class="lowest-win low">50.90</td>
                   <td class="num">47.69</td>
                   <td class="game-cell">
-                    <span class="game-opp">RIT</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 5</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">RIT</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 5</span>
                     <span class="game-prob prob-med">70%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Rensselaer</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 8</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Rensselaer</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 8</span>
                     <span class="game-prob prob-low">37%</span>
                   </td>
                   <td class="projection likely">Feb 20</td>
@@ -3274,19 +3162,17 @@
                   <td class="lowest-win medium">52.23</td>
                   <td class="num">50.66</td>
                   <td class="game-cell">
-                    <span class="game-opp">Sewanee</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Sewanee</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-low">34%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Berry</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Berry</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-low">15%</span>
                   </td>
                   <td class="projection likely">Feb 21</td>
@@ -3307,19 +3193,17 @@
                   <td class="lowest-win low">51.86</td>
                   <td class="num">52.94</td>
                   <td class="game-cell">
-                    <span class="game-opp">Westminster (MO)</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 17</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Westminster (MO)</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 17</span>
                     <span class="game-prob prob-high">100%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Redlands</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Redlands</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-med">69%</span>
                   </td>
                   <td class="projection likely">Feb 27</td>
@@ -3340,19 +3224,17 @@
                   <td class="lowest-win very-low">47.61</td>
                   <td class="num">54.75</td>
                   <td class="game-cell">
-                    <span class="game-opp">DePauw</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">DePauw</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Scranton</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Scranton</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-low">17%</span>
                   </td>
                   <td class="projection likely">Feb 27</td>
@@ -3373,19 +3255,17 @@
                   <td class="lowest-win">57.28</td>
                   <td class="num">56.72</td>
                   <td class="game-cell">
-                    <span class="game-opp">Bridgewater (VA)</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bridgewater (VA)</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-high">83%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Christopher Newport</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Christopher Newport</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-low">29%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3406,19 +3286,17 @@
                   <td class="lowest-win medium">54.95</td>
                   <td class="num">54.87</td>
                   <td class="game-cell">
-                    <span class="game-opp">Berry</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Berry</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-low">40%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Westfield St.</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Westfield St.</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">92%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3439,19 +3317,17 @@
                   <td class="lowest-win medium">53.94</td>
                   <td class="num">55.87</td>
                   <td class="game-cell">
-                    <span class="game-opp">WPI</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">WPI</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-low">30%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Salve Regina</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Salve Regina</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">99%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3472,19 +3348,17 @@
                   <td class="lowest-win low">51.17</td>
                   <td class="num">54.07</td>
                   <td class="game-cell">
-                    <span class="game-opp">Dickinson</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Dickinson</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-high">79%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Ithaca</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 3</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Ithaca</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 3</span>
                     <span class="game-prob prob-high">97%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3505,19 +3379,17 @@
                   <td class="lowest-win low">51.94</td>
                   <td class="num">54.64</td>
                   <td class="game-cell">
-                    <span class="game-opp">SUNY Cortland</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 5</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">SUNY Cortland</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 5</span>
                     <span class="game-prob prob-med">52%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Emory</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 9</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Emory</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 9</span>
                     <span class="game-prob prob-low">25%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3538,19 +3410,17 @@
                   <td class="lowest-win low">49.54</td>
                   <td class="num">55.51</td>
                   <td class="game-cell">
-                    <span class="game-opp">Shenandoah</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Shenandoah</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-med">58%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Lawrence</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Lawrence</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">72%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3571,19 +3441,17 @@
                   <td class="lowest-win">59.30</td>
                   <td class="num">51.30</td>
                   <td class="game-cell">
-                    <span class="game-opp">Grove City</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Grove City</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-high">76%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Hamilton</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Hamilton</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-low">42%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3604,19 +3472,17 @@
                   <td class="lowest-win low">50.90</td>
                   <td class="num">51.35</td>
                   <td class="game-cell">
-                    <span class="game-opp">Notre Dame (MD)</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Notre Dame (MD)</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">79%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Averett</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Averett</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">81%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3637,19 +3503,17 @@
                   <td class="lowest-win medium">53.73</td>
                   <td class="num">53.30</td>
                   <td class="game-cell">
-                    <span class="game-opp">Wooster</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Wooster</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">88%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Penn College</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Penn College</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-high">72%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3670,19 +3534,17 @@
                   <td class="lowest-win">59.38</td>
                   <td class="num">51.21</td>
                   <td class="game-cell">
-                    <span class="game-opp">Emory</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 20</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Emory</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 20</span>
                     <span class="game-prob prob-low">20%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Bethel</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bethel</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-low">39%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3703,19 +3565,17 @@
                   <td class="lowest-win low">48.14</td>
                   <td class="num">55.45</td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Mary's (MD)</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Mary's (MD)</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-high">90%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">St. Vincent</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">St. Vincent</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-med">69%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3736,19 +3596,17 @@
                   <td class="lowest-win">55.31</td>
                   <td class="num">52.13</td>
                   <td class="game-cell">
-                    <span class="game-opp">Wartburg</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 21</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Wartburg</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 21</span>
                     <span class="game-prob prob-low">8%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">North Park</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">North Park</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-high">82%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3769,19 +3627,17 @@
                   <td class="lowest-win medium">54.07</td>
                   <td class="num">54.93</td>
                   <td class="game-cell">
-                    <span class="game-opp">UMass Dartmouth</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 31</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">UMass Dartmouth</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 31</span>
                     <span class="game-prob prob-high">80%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Springfield</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 1</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Springfield</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 1</span>
                     <span class="game-prob prob-low">40%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3802,19 +3658,17 @@
                   <td class="lowest-win">57.00</td>
                   <td class="num">49.99</td>
                   <td class="game-cell">
-                    <span class="game-opp">UW-Whitewater</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">UW-Whitewater</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-low">5%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Hope</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Hope</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-low">21%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3835,19 +3689,17 @@
                   <td class="lowest-win low">49.99</td>
                   <td class="num">50.28</td>
                   <td class="game-cell">
-                    <span class="game-opp">Roger Williams</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Roger Williams</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-med">59%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Smith</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 31</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Smith</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 31</span>
                     <span class="game-prob prob-low">20%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3868,19 +3720,17 @@
                   <td class="lowest-win low">51.97</td>
                   <td class="num">48.88</td>
                   <td class="game-cell">
-                    <span class="game-opp">Washington & Jefferson</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Washington & Jefferson</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-low">16%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Anderson</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 19</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Anderson</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 19</span>
                     <span class="game-prob prob-high">87%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3901,19 +3751,17 @@
                   <td class="lowest-win medium">54.03</td>
                   <td class="num">53.10</td>
                   <td class="game-cell">
-                    <span class="game-opp">Babson</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Dec 30</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Babson</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Dec 30</span>
                     <span class="game-prob prob-low">3%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Framingham St.</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 31</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Framingham St.</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 31</span>
                     <span class="game-prob prob-med">59%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3934,19 +3782,17 @@
                   <td class="lowest-win medium">54.66</td>
                   <td class="num">49.59</td>
                   <td class="game-cell">
-                    <span class="game-opp">Occidental</span
-                    ><span class="location-tag away">A</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Occidental</span
+                      ><span class="location-tag away">A</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-high">73%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">La Verne</span
-                    ><span class="location-tag home">H</span><br /><span
-                      class="game-date"
-                      >Jan 6</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">La Verne</span
+                      ><span class="location-tag home">H</span></span
+                    ><span class="game-date">Jan 6</span>
                     <span class="game-prob prob-high">87%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -3967,19 +3813,17 @@
                   <td class="lowest-win medium">52.01</td>
                   <td class="num">53.96</td>
                   <td class="game-cell">
-                    <span class="game-opp">Bates</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 18</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Bates</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 18</span>
                     <span class="game-prob prob-low">17%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Mary Washington</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Jan 2</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Mary Washington</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Jan 2</span>
                     <span class="game-prob prob-low">28%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -4000,19 +3844,17 @@
                   <td class="lowest-win low">49.26</td>
                   <td class="num">54.58</td>
                   <td class="game-cell">
-                    <span class="game-opp">SUNY Oneonta</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 28</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">SUNY Oneonta</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 28</span>
                     <span class="game-prob prob-med">54%</span>
                   </td>
                   <td class="game-cell">
-                    <span class="game-opp">Husson</span
-                    ><span class="location-tag neutral">N</span><br /><span
-                      class="game-date"
-                      >Dec 29</span
-                    >
+                    <span class="opp-line"
+                      ><span class="game-opp">Husson</span
+                      ><span class="location-tag neutral">N</span></span
+                    ><span class="game-date">Dec 29</span>
                     <span class="game-prob prob-med">53%</span>
                   </td>
                   <td class="projection far">TBD</td>
@@ -4049,7 +3891,7 @@
               Remaining SOS (strength of schedule) is the average NPI of the
               opponents left on the schedule.
             </p>
-            <p>Updated December 17, 2026, 8:19 AM ET</p>
+            <p>Updated December 17, 2026, 3:53 PM ET</p>
             <p>
               <a href="https://thed3statlab.com" target="_blank" rel="noopener"
                 >The D3 Stat Lab</a
@@ -4096,7 +3938,7 @@
           }
         </style>
       </div>
-    </div>
+    </main>
 
     <footer>
       <p>

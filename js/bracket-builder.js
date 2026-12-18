@@ -17,12 +17,7 @@
   // and the two right quadrants.
   const QUADRANTS = ['Top left', 'Bottom left', 'Top right', 'Bottom right'];
   // Tint per quadrant. Matches `.bb-quadrant--N` in styles.css.
-  const QUADRANT_COLORS = [
-    '--blue-500',
-    '--orange-500',
-    '--success',
-    '--warning',
-  ];
+  const QUADRANT_COLORS = ['--brand', '--accent', '--success', '--warning'];
 
   // A pod has two first-round games, listed as the seed lines the committee
   // pattern expects. Pods A and B are on one side of the quadrant. Pods C and
@@ -698,6 +693,21 @@
         place(selected.team, id);
       }
     });
+    // Keyboard access: Tab reaches the slot, and Enter or Space places the
+    // selected team, the same as a click. Keys on the buttons inside the slot
+    // keep their own behavior.
+    slot.tabIndex = 0;
+    slot.addEventListener('keydown', e => {
+      if (e.target !== slot) {
+        return;
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (selected) {
+          place(selected.team, id);
+        }
+      }
+    });
     slot.addEventListener('dragover', e => {
       e.preventDefault();
       slot.classList.add('is-over');
@@ -932,12 +942,12 @@
     const ctx = canvas.getContext('2d');
     ctx.scale(scale, scale);
 
-    const navy = cssVar('--navy-900');
+    const navy = cssVar('--chrome');
     const text2 = cssVar('--text-2');
     const text3 = cssVar('--text-3');
     const text4 = cssVar('--text-4');
     const danger = cssVar('--danger');
-    const blue = cssVar('--blue-500');
+    const blue = cssVar('--brand');
     const font = getComputedStyle(document.body).fontFamily;
 
     ctx.fillStyle = '#ffffff';

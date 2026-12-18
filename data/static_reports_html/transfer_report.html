@@ -27,11 +27,7 @@
     />
     <meta
       name="ste-allow"
-      content="MIN,PTS,REB,AST,GP,NAIA,NJCAA,NCCAA,USCAA,CC,D1,D2,D3"
-    />
-    <meta
-      name="ste-allow"
-      content="ET,LA,NJ,NY,NC,MO,PA,OH,GA,SUNY,TCNJ,UC,UMBC,NYU,WPI,VTSU,UHSP,RCSJ,SEARK,KCC,ACCAC,VUL,IMG,HS,DII,GP,GS,MS,FG,FT,FR,SO"
+      content="MIN,PTS,REB,AST,GP,NAIA,NJCAA,NCCAA,USCAA,CC,D1,D2,D3,ET,LA,NJ,NY,NC,MO,PA,OH,GA,SUNY,TCNJ,UC,UMBC,NYU,WPI,VTSU,UHSP,RCSJ,SEARK,KCC,ACCAC,VUL,IMG,HS,DII,GS,MS,FG,FT,FR,SO"
     />
     <title>D3 Women's Basketball Transfer Report</title>
     <style>
@@ -41,6 +37,7 @@
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -55,8 +52,6 @@
         --head-hover: #2a4f7a;
         --head-ink: #ffffff;
         --tabbar: #e2e8f0;
-        --tab-ink: #475569;
-        --chip-line: #cbd5e1;
         --title: #1e40af;
         --stripe: #f8fafc;
         --row-hover: #eef2ff;
@@ -85,6 +80,7 @@
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #9aa3c0;
@@ -99,8 +95,6 @@
         --head-hover: #2e5585;
         --head-ink: #ffffff;
         --tabbar: #1f2b4d;
-        --tab-ink: #c4c9d1;
-        --chip-line: #4a515c;
         --title: #8ab8e6;
         --stripe: #1a2647;
         --row-hover: #2d3a5c;
@@ -130,6 +124,7 @@
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #9aa3c0;
@@ -144,8 +139,6 @@
           --head-hover: #2e5585;
           --head-ink: #ffffff;
           --tabbar: #1f2b4d;
-          --tab-ink: #c4c9d1;
-          --chip-line: #4a515c;
           --title: #8ab8e6;
           --stripe: #1a2647;
           --row-hover: #2d3a5c;
@@ -191,10 +184,13 @@
       .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
+      }
+      .theme-seg button::before {
+        content: '\2713\00a0';
+        visibility: hidden;
       }
       .theme-seg button.active::before {
-        content: '\2713\00a0';
+        visibility: visible;
       }
       .theme-ctl {
         display: flex;
@@ -204,9 +200,26 @@
       .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
+      }
+      :where(h1) {
+        line-height: 1.2;
+      }
+      :where(h2) {
+        line-height: 1.2;
+      }
+      :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       @media (max-width: 600px) {
         button,
@@ -267,6 +280,7 @@
       }
       .toggle-row {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 10px;
       }
@@ -280,7 +294,10 @@
       }
       .tab-group {
         display: flex;
+        flex-wrap: wrap;
+        max-width: 100%;
         background: var(--tabbar);
+        border: 1px solid var(--control-line);
         border-radius: 999px;
         padding: 4px;
       }
@@ -290,7 +307,7 @@
         padding: 7px 20px;
         border: none;
         background: transparent;
-        color: var(--tab-ink);
+        color: var(--muted);
         font-size: 0.875rem;
         font-weight: 600;
         cursor: pointer;
@@ -301,8 +318,8 @@
         color: var(--ink);
       }
       .tab.active {
-        background: var(--head-bg);
-        color: var(--head-ink);
+        background: var(--accent);
+        color: var(--on-accent);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
       }
       .toggle-row.chips-row {
@@ -321,9 +338,9 @@
         font-family: inherit;
         min-height: 32px;
         padding: 4px 12px;
-        border: 1px solid var(--chip-line);
+        border: 1px solid var(--control-line);
         background: var(--surface);
-        color: var(--tab-ink);
+        color: var(--muted);
         font-size: 0.875rem;
         font-weight: 600;
         cursor: pointer;
@@ -335,12 +352,11 @@
         color: var(--ink);
       }
       .chip.active {
-        background: var(--head-bg);
-        border-color: var(--head-bg);
-        color: var(--head-ink);
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
       }
       .chip .chip-count {
-        opacity: 0.85;
         font-weight: 400;
         margin-left: 3px;
       }
@@ -357,7 +373,7 @@
 
       .overview-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
         gap: 20px;
       }
       .overview-grid h3 {
@@ -402,8 +418,9 @@
         color: var(--title);
         margin-bottom: 14px;
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
-        gap: 12px;
+        gap: 4px 12px;
       }
       .card h2 .tag {
         font-size: 0.75rem;
@@ -486,9 +503,7 @@
         margin-bottom: 16px;
       }
       .highlight {
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 10px 14px;
+        padding: 4px 0;
       }
       .highlight .label {
         font-size: 0.75rem;
@@ -498,13 +513,14 @@
       }
       .highlight .value {
         font-size: 1.5rem;
+        line-height: 1.2;
         font-weight: 600;
         color: var(--ink);
         margin: 2px 0;
       }
       .highlight .who {
         font-size: 0.875rem;
-        color: var(--tab-ink);
+        color: var(--muted);
       }
       .highlight .team {
         font-size: 0.75rem;
@@ -611,7 +627,7 @@
         color: var(--unmatched-ink);
       }
       table.players tr.unmatched td.left {
-        color: var(--tab-ink);
+        color: var(--muted);
       }
 
       body.preseason table.players tr.unmatched {
@@ -702,6 +718,7 @@
         font-size: 0.75rem;
         letter-spacing: 0.027em;
         margin-top: 30px;
+        overflow-wrap: break-word;
       }
       .footer {
         text-align: center;
@@ -805,7 +822,7 @@
 
       <p class="note" id="source-note"></p>
       <p class="footer">
-        Updated December 17, 2026, 8:19 AM ET<br /><a
+        Updated December 17, 2026, 3:53 PM ET<br /><a
           href="https://thed3statlab.com"
           target="_blank"
           rel="noopener"

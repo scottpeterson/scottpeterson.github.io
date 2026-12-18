@@ -1,40 +1,51 @@
 <!doctype html>
-<!-- Generator: uv run python create_host_projections.py -->
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- One light theme. These stop Firefox for iOS "Website Dark Mode" (Dark
+         Reader) and similar overlays from recoloring the page. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#2c3e50" />
+    <meta name="darkreader-lock" />
+    <meta
+      name="description"
+      content="Opening weekend host projections for the NCAA Division III women&#x27;s basketball tournament, by geographic region, from the season simulations."
+    />
+    <meta
+      name="ste-allow"
+      content="NPI,ARC,ASC,C2C,CC,CMS,CNE,ET,GL,LAND,MA,MACC,MBB,MIAA,MIAC,MW,NCAA,NCAC,NE,NESCAC,NEWMAC,NWC,NYU,OAC,ODAC,SAA,SCAC,SCIAC,SKY,UAA,UW,WIAC"
+    />
+    <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
+    <title>D3 Women's Basketball Host Projections</title>
+
+    <!-- Block AI/LLM crawlers from using content for training -->
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="googlebot" content="noai, noimageai" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- IBM Plex Sans and Mono, the site's type (styles.css --font-sans). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="darkreader-lock" />
-    <meta
-      name="theme-color"
-      content="#f4f3ef"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#1a1a2e"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta
-      name="description"
-      content="Opening weekend host projections for the NCAA Division III women&#x27;s basketball tournament, by geographic region, from the season simulations."
-    />
-    <meta name="ste-allow" content="MBB,NPI,NCAA,CMS,NE,MA,GL,MW,NYU,ET" />
-    <title>D3 Women's Basketball Host Projections</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/css/reports.css" />
+
+    <!-- Scoped report styles -->
     <style>
-      :root {
+      .report-host_projections :where(h1, h2, h3, h4, h5, h6) {
+        color: inherit;
+      }
+      .report-host_projections {
         color-scheme: light;
         --bg: #f4f3ef;
         --surface: #ffffff;
         --surface2: #ecebe5;
         --line: #d8d5cb;
+        --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
         --ink: #1e2229;
         --muted: #616873;
@@ -58,36 +69,31 @@
         --strike: #b91c1c;
         --method-fill: #616873;
         --method-ink: #ffffff;
-        --method-head: #ecebe5;
         --lift:
           0 1px 2px rgba(30, 34, 41, 0.1), 0 3px 8px rgba(30, 34, 41, 0.08);
         --ne-fill: #5b21b6;
         --ne-text: #5b21b6;
         --ne-ink: #ffffff;
-        --ne-head: #ebe4f6;
         --ma-fill: #075985;
         --ma-text: #075985;
         --ma-ink: #ffffff;
-        --ma-head: #e1ebf0;
         --gl-fill: #065f46;
         --gl-text: #065f46;
         --gl-ink: #ffffff;
-        --gl-head: #e1ece9;
         --mw-fill: #92400e;
         --mw-text: #92400e;
         --mw-ink: #ffffff;
-        --mw-head: #f2e8e2;
         --w-fill: #9d174d;
         --w-text: #9d174d;
         --w-ink: #ffffff;
-        --w-head: #f3e3ea;
       }
-      :root[data-theme='dark'] {
+      :root[data-theme='dark'] .report-host_projections {
         color-scheme: dark;
         --bg: #1a1a2e;
         --surface: #16213e;
         --surface2: #1f2b4d;
         --line: #2d3a5c;
+        --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
         --ink: #ffffff;
         --muted: #8892b0;
@@ -111,40 +117,34 @@
         --strike: #dc2626;
         --method-fill: #616873;
         --method-ink: #ffffff;
-        --method-head: linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.1),
-          transparent
-        );
         --lift: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         --ne-fill: #7c3aed;
         --ne-text: #ab81f3;
         --ne-ink: #ffffff;
-        --ne-head: linear-gradient(90deg, #7c3aed40, transparent);
         --ma-fill: #00d4ff;
         --ma-text: #00d4ff;
         --ma-ink: #0f172a;
-        --ma-head: linear-gradient(90deg, #00d4ff40, transparent);
         --gl-fill: #10b981;
         --gl-text: #10b981;
         --gl-ink: #0f172a;
-        --gl-head: linear-gradient(90deg, #10b98140, transparent);
         --mw-fill: #f59e0b;
         --mw-text: #f59e0b;
         --mw-ink: #0f172a;
-        --mw-head: linear-gradient(90deg, #f59e0b40, transparent);
         --w-fill: #db2777;
         --w-text: #f072b0;
         --w-ink: #ffffff;
-        --w-head: linear-gradient(90deg, #db277740, transparent);
       }
       @media (prefers-color-scheme: dark) {
-        :root:not([data-theme='light']) {
+        .report-host_projections :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        :root:not([data-theme='light']) .report-host_projections {
           color-scheme: dark;
           --bg: #1a1a2e;
           --surface: #16213e;
           --surface2: #1f2b4d;
           --line: #2d3a5c;
+          --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
           --ink: #ffffff;
           --muted: #8892b0;
@@ -168,42 +168,32 @@
           --strike: #dc2626;
           --method-fill: #616873;
           --method-ink: #ffffff;
-          --method-head: linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.1),
-            transparent
-          );
           --lift: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
           --ne-fill: #7c3aed;
           --ne-text: #ab81f3;
           --ne-ink: #ffffff;
-          --ne-head: linear-gradient(90deg, #7c3aed40, transparent);
           --ma-fill: #00d4ff;
           --ma-text: #00d4ff;
           --ma-ink: #0f172a;
-          --ma-head: linear-gradient(90deg, #00d4ff40, transparent);
           --gl-fill: #10b981;
           --gl-text: #10b981;
           --gl-ink: #0f172a;
-          --gl-head: linear-gradient(90deg, #10b98140, transparent);
           --mw-fill: #f59e0b;
           --mw-text: #f59e0b;
           --mw-ink: #0f172a;
-          --mw-head: linear-gradient(90deg, #f59e0b40, transparent);
           --w-fill: #db2777;
           --w-text: #f072b0;
           --w-ink: #ffffff;
-          --w-head: linear-gradient(90deg, #db277740, transparent);
         }
       }
-      .theme-seg {
+      .report-host_projections .theme-seg {
         display: inline-flex;
         border: 1px solid var(--line);
         border-radius: 999px;
         overflow: hidden;
         background: var(--surface);
       }
-      .theme-seg button {
+      .report-host_projections .theme-seg button {
         border: 0;
         background: transparent;
         color: var(--muted);
@@ -212,45 +202,69 @@
         cursor: pointer;
         min-width: 44px;
       }
-      .theme-seg button + button {
+      .report-host_projections .theme-seg button + button {
         border-left: 1px solid var(--line);
       }
-      .theme-seg button.active {
+      .report-host_projections .theme-seg button.active {
         background: var(--accent);
         color: var(--on-accent);
-        font-weight: 600;
       }
-      .theme-seg button.active::before {
+      .report-host_projections .theme-seg button::before {
         content: '\2713\00a0';
+        visibility: hidden;
       }
-      .theme-ctl {
+      .report-host_projections .theme-seg button.active::before {
+        visibility: visible;
+      }
+      .report-host_projections .theme-ctl {
         display: flex;
         flex-direction: column;
         gap: 4px;
       }
-      .theme-ctl .seglabel {
+      .report-host_projections .theme-ctl .seglabel {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--muted);
         padding-left: 2px;
       }
+      .report-host_projections :where(h1) {
+        line-height: 1.2;
+      }
+      .report-host_projections :where(h2) {
+        line-height: 1.2;
+      }
+      .report-host_projections :where(h3) {
+        line-height: 1.2;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-host_projections :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-host_projections *,
+        .report-host_projections *::before,
+        .report-host_projections *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
       @media (max-width: 600px) {
-        button,
-        select,
-        .theme-seg button,
-        .seg button {
+        .report-host_projections :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-host_projections button,
+        .report-host_projections select,
+        .report-host_projections .theme-seg button,
+        .report-host_projections .seg button {
           min-height: 44px;
         }
       }
-
-      * {
+      .report-host_projections * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
-
-      body {
+      .report-host_projections {
         font-family:
           IBM Plex Sans,
           system-ui,
@@ -263,13 +277,11 @@
         padding: 40px 16px;
         color: var(--ink);
       }
-
-      .container {
+      .report-host_projections .container {
         max-width: 1400px;
         margin: 0 auto;
       }
-
-      h1 {
+      .report-host_projections h1 {
         text-align: center;
         font-size: 2rem;
         background: var(--title-bg);
@@ -277,23 +289,20 @@
         -webkit-text-fill-color: transparent;
         background-clip: text;
       }
-
-      .subtitle {
+      .report-host_projections .subtitle {
         text-align: center;
         color: var(--muted);
         max-width: 64ch;
         font-size: 1rem;
       }
-
-      .regions-grid {
+      .report-host_projections .regions-grid {
         display: flex;
         flex-wrap: wrap;
         gap: 20px;
         margin-bottom: 30px;
         justify-content: center;
       }
-
-      .region-card {
+      .report-host_projections .region-card {
         flex: 0 1 auto;
         background: var(--surface);
         border-radius: 16px;
@@ -304,17 +313,18 @@
           0 0 0 1px var(--edge),
           var(--lift);
       }
-
-      .region-header {
+      .report-host_projections .region-header {
+        width: 0;
+        min-width: 100%;
         padding: 14px 20px;
         font-size: 1rem;
         font-weight: 600;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
+        gap: 4px 10px;
       }
-
-      .region-icon {
+      .report-host_projections .region-icon {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -328,21 +338,18 @@
         letter-spacing: 0.027em;
         font-weight: 600;
       }
-
-      .region-expected {
+      .report-host_projections .region-expected {
         margin-left: auto;
         font-size: 0.75rem;
         letter-spacing: 0.027em;
         font-weight: 400;
         color: var(--muted);
       }
-
-      table {
+      .report-host_projections table {
         width: 100%;
         border-collapse: collapse;
       }
-
-      th {
+      .report-host_projections th {
         padding: 10px 6px;
         text-align: left;
         font-weight: 600;
@@ -351,60 +358,49 @@
         color: var(--muted);
         background: var(--head-bg);
       }
-
-      td {
+      .report-host_projections td {
         padding: 8px 6px;
         border-bottom: 1px solid var(--line);
         font-size: 0.875rem;
         text-align: right;
       }
-
-      th:nth-child(-n + 3),
-      td:nth-child(-n + 3) {
+      .report-host_projections th:nth-child(-n + 3),
+      .report-host_projections td:nth-child(-n + 3) {
         text-align: left;
       }
-      th {
+      .report-host_projections th {
         text-align: right;
       }
-      th:nth-child(-n + 3) {
+      .report-host_projections th:nth-child(-n + 3) {
         text-align: left;
       }
-
-      tr:hover {
+      .report-host_projections tr:hover {
         background: var(--surface2);
       }
-
-      tr:last-child td {
+      .report-host_projections tr:last-child td {
         border-bottom: none;
       }
-
-      tr.divider td {
+      .report-host_projections tr.divider td {
         border-bottom: 2px dashed var(--divider);
       }
-
-      .team-name {
+      .report-host_projections .team-name {
         font-weight: 600;
       }
-
-      .conf-name {
+      .report-host_projections .conf-name {
         color: var(--muted);
         font-size: 0.75rem;
         letter-spacing: 0.027em;
       }
-
-      .stat-col {
+      .report-host_projections .stat-col {
         font-weight: 600;
       }
-
-      .npi-value {
+      .report-host_projections .npi-value {
         color: var(--npi);
       }
-
-      .top16-value {
+      .report-host_projections .top16-value {
         color: var(--pos);
       }
-
-      .region-num {
+      .report-host_projections .region-num {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -417,12 +413,10 @@
         background: var(--chip-bg);
         color: var(--ink);
       }
-
-      .team-green {
+      .report-host_projections .team-green {
         color: var(--pos) !important;
       }
-
-      .mbb-lock {
+      .report-host_projections .mbb-lock {
         display: inline-block;
         background: var(--mbb-lock-bg);
         color: var(--mbb-lock-ink);
@@ -434,14 +428,12 @@
         margin-left: 8px;
         vertical-align: middle;
       }
-
-      .team-name-strikethrough {
+      .report-host_projections .team-name-strikethrough {
         text-decoration: line-through;
         text-decoration-color: var(--strike);
         text-decoration-thickness: 1px;
       }
-
-      .mbb-gray {
+      .report-host_projections .mbb-gray {
         display: inline-block;
         background: var(--mbb-gray-bg);
         color: var(--mbb-gray-ink);
@@ -453,8 +445,7 @@
         margin-left: 8px;
         vertical-align: middle;
       }
-
-      .mbb-priority {
+      .report-host_projections .mbb-priority {
         flex-basis: 100%;
         max-width: 70ch;
         margin: 0 auto;
@@ -462,12 +453,12 @@
         color: var(--muted);
         font-size: 0.875rem;
       }
-      .top .subtitle {
+      .report-host_projections .top .subtitle {
         max-width: 70ch;
         margin-left: auto;
         margin-right: auto;
       }
-      .mbb-legend {
+      .report-host_projections .mbb-legend {
         display: flex;
         justify-content: center;
         gap: 24px;
@@ -475,54 +466,48 @@
         flex-wrap: wrap;
         padding: 0 16px;
       }
-
-      .mbb-legend-item {
+      .report-host_projections .mbb-legend-item {
         display: flex;
         align-items: center;
         gap: 8px;
         font-size: 0.875rem;
         color: var(--ink);
       }
-
-      .region-note {
+      .report-host_projections .region-note {
         padding: 10px 20px;
         font-size: 0.875rem;
         color: var(--muted);
         font-style: italic;
         border-top: 1px solid var(--line);
       }
-
-      .footer {
+      .report-host_projections .footer {
         text-align: center;
         color: var(--muted);
         margin-top: 30px;
         font-size: 0.875rem;
       }
-      .footer a {
+      .report-host_projections .footer a {
         color: var(--link);
         text-decoration: underline;
       }
-
-      .methodology table {
+      .report-host_projections .methodology table {
         width: auto;
         font-size: 0.875rem;
       }
-
-      .methodology th {
+      .report-host_projections .methodology th {
         background: var(--head-bg);
         padding: 6px 8px;
         text-align: right;
       }
-
-      .methodology td {
+      .report-host_projections .methodology td {
         padding: 6px 8px;
         text-align: right;
       }
-      .methodology th:first-child,
-      .methodology td:first-child {
+      .report-host_projections .methodology th:first-child,
+      .report-host_projections .methodology td:first-child {
         text-align: left;
       }
-      .top {
+      .report-host_projections .top {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -530,13 +515,13 @@
         margin-bottom: 30px;
         text-align: center;
       }
-      .subtitle.small {
+      .report-host_projections .subtitle.small {
         font-size: 0.875rem;
       }
-      .method-body {
+      .report-host_projections .method-body {
         padding: 12px 16px;
       }
-      .card-note {
+      .report-host_projections .card-note {
         padding: 8px 16px 12px;
         color: var(--muted);
         font-size: 0.75rem;
@@ -544,7 +529,7 @@
         width: 0;
         min-width: 100%;
       }
-      .card-note.callout {
+      .report-host_projections .card-note.callout {
         margin: 0 16px 12px;
         padding: 8px 12px;
         border-radius: 8px;
@@ -552,597 +537,827 @@
         color: var(--ink);
         min-width: calc(100% - 32px);
       }
-      .method-body p {
+      .report-host_projections .method-body p {
         color: var(--muted);
         font-size: 0.875rem;
         line-height: 1.5;
         margin-bottom: 12px;
       }
-      .methodology .region-header {
-        background: var(--method-head);
-      }
-      .methodology .region-icon {
+      .report-host_projections .methodology .region-icon {
         background: var(--method-fill);
         color: var(--method-ink);
       }
-      .methodology .region-title {
+      .report-host_projections .methodology .region-title {
         color: var(--ink);
       }
-      .region-header {
-        border-radius: 15px 15px 0 0;
-      }
-      .methodology td:first-child {
+      .report-host_projections .methodology td:first-child {
         font-weight: 600;
       }
-      .rg-ne .region-header {
-        background: var(--ne-head);
-      }
-      .rg-ne .region-icon {
+      .report-host_projections .rg-ne .region-icon {
         background: var(--ne-fill);
         color: var(--ne-ink);
       }
-      .rg-ne .region-title,
-      .rgname-ne {
+      .report-host_projections .rg-ne .region-title,
+      .report-host_projections .rgname-ne {
         color: var(--ne-text);
       }
-      .rg-ma .region-header {
-        background: var(--ma-head);
-      }
-      .rg-ma .region-icon {
+      .report-host_projections .rg-ma .region-icon {
         background: var(--ma-fill);
         color: var(--ma-ink);
       }
-      .rg-ma .region-title,
-      .rgname-ma {
+      .report-host_projections .rg-ma .region-title,
+      .report-host_projections .rgname-ma {
         color: var(--ma-text);
       }
-      .rg-gl .region-header {
-        background: var(--gl-head);
-      }
-      .rg-gl .region-icon {
+      .report-host_projections .rg-gl .region-icon {
         background: var(--gl-fill);
         color: var(--gl-ink);
       }
-      .rg-gl .region-title,
-      .rgname-gl {
+      .report-host_projections .rg-gl .region-title,
+      .report-host_projections .rgname-gl {
         color: var(--gl-text);
       }
-      .rg-mw .region-header {
-        background: var(--mw-head);
-      }
-      .rg-mw .region-icon {
+      .report-host_projections .rg-mw .region-icon {
         background: var(--mw-fill);
         color: var(--mw-ink);
       }
-      .rg-mw .region-title,
-      .rgname-mw {
+      .report-host_projections .rg-mw .region-title,
+      .report-host_projections .rgname-mw {
         color: var(--mw-text);
       }
-      .rg-w .region-header {
-        background: var(--w-head);
-      }
-      .rg-w .region-icon {
+      .report-host_projections .rg-w .region-icon {
         background: var(--w-fill);
         color: var(--w-ink);
       }
-      .rg-w .region-title,
-      .rgname-w {
+      .report-host_projections .rg-w .region-title,
+      .report-host_projections .rgname-w {
         color: var(--w-text);
       }
+      .report-host_projections th[data-sort-col] {
+        cursor: pointer;
+        user-select: none;
+      }
+      .report-host_projections th[data-sort-col]::after {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        text-align: center;
+      }
+      .report-host_projections th[data-sort-col][aria-sort='ascending']::after {
+        content: '\25B4';
+      }
+      .report-host_projections
+        th[data-sort-col][aria-sort='descending']::after {
+        content: '\25BE';
+      }
+      .report-host_projections th[data-sort-col]:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+      .report-host_projections th[data-sort-col].sort-num::after {
+        content: none;
+      }
+      .report-host_projections th[data-sort-col].sort-num::before {
+        content: '';
+        display: inline-block;
+        width: 0.9em;
+        text-align: center;
+      }
+      .report-host_projections
+        th[data-sort-col].sort-num[aria-sort='ascending']::before {
+        content: '\25B4';
+      }
+      .report-host_projections
+        th[data-sort-col].sort-num[aria-sort='descending']::before {
+        content: '\25BE';
+      }
+
+      /* The report's page color sits about 1.0:1 on the site's background,
+         so the report box draws its edge as a translucent ring with a soft
+         shadow (design skill: a card with a shadow takes a ring as its edge). */
+      .report-wrapper > .report-host_projections {
+        border-radius: var(--r-md);
+        box-shadow:
+          0 0 0 1px var(--edge),
+          var(--elev-1);
+        outline: 1px solid transparent;
+      }
     </style>
+
+    <!-- GoatCounter Analytics -->
+    <script
+      data-goatcounter="https://thed3statlab.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
   </head>
   <body>
-    <main class="container">
-      <div class="top">
-        <h1>Opening Weekend Host Projections</h1>
-        <p class="subtitle">
-          Projected host sites for the NCAA D3 Women's Basketball Tournament
-        </p>
-        <p class="subtitle">
-          The simulations include results through December 16, 2026.
-        </p>
-        <p class="subtitle small">
-          <span data-ste="quote"
-            >"The deadline to submit all materials for hosting preliminary
-            rounds is Feb. 20 at 5 p.m. Eastern time."</span
-          >
-          (NCAA D3 Women's Basketball Pre-Championship Handbook)
-        </p>
-        <p class="subtitle small" data-ste="quote">
-          Without a Region 10 host, the area that receives the most flown-in Reg
-          10 teams will likely get an "extra" host.
-        </p>
-        <div class="theme-ctl">
-          <span class="seglabel" id="lbl-theme">Theme</span>
-          <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
-            <button type="button" class="th" data-theme="light">Light</button
-            ><button type="button" class="th" data-theme="dark">Dark</button>
-          </div>
+    <nav class="main-nav">
+      <div class="nav-container">
+        <div class="logo"><a href="/">The D3 Stat Lab</a></div>
+
+        <!-- Hamburger Menu Toggle (only appears on mobile) -->
+        <div class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navMenu">
+          <!-- Close button placed separately at the top of the menu -->
+          <div class="menu-close" id="menuClose"></div>
+
+          <li><a href="/">Home</a></li>
+          <li><a href="/npi.html">NPI</a></li>
+          <li><a href="/season_simulations.html">Season Simulations</a></li>
+          <li>
+            <a href="/current_season_rankings.html">Current Season Rankings</a>
+          </li>
+          <li><a href="/conference_rankings.html">Conference Rankings</a></li>
+          <li><a href="/composite_rankings.html">Composite Rankings</a></li>
+          <li><a href="/efficiency_margin.html">Efficiency Margin</a></li>
+          <li><a href="/strength_of_schedule.html">Strength of Schedule</a></li>
+          <li><a href="/distances.html">Distances</a></li>
+          <li class="nav-dropdown">
+            <a href="/reports/" class="dropdown-trigger"
+              >Reports <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu">
+              <li><a href="/reports/">All Reports</a></li>
+              <li class="dropdown-divider"></li>
+              <li>
+                <a href="/reports/16th_win_countdown.html"
+                  >16th Win Countdown</a
+                >
+              </li>
+              <li>
+                <a href="/reports/best_nonconference_games.html"
+                  >2026-27 Best Non-Conference Games</a
+                >
+              </li>
+              <li>
+                <a href="/reports/alwyni_comparison.html"
+                  >At Large When You Need It (ALWYNI) changes</a
+                >
+              </li>
+              <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
+              <li>
+                <a href="/reports/bubble_watch.html"
+                  >D3 Women's Basketball At-Large Bubble Watch</a
+                >
+              </li>
+              <li>
+                <a href="/reports/host_projections.html"
+                  >D3 Women's Basketball Host Projections</a
+                >
+              </li>
+              <li>
+                <a href="/reports/schedule_builder.html"
+                  >D3 Women's Basketball Schedule Builder: 2026-27</a
+                >
+              </li>
+              <li>
+                <a href="/reports/transfer_report.html"
+                  >D3 Women's Basketball Transfer Report</a
+                >
+              </li>
+              <li>
+                <a href="/reports/undefeated_watch.html"
+                  >D3 Women's Basketball Undefeated Teams Watch</a
+                >
+              </li>
+              <li>
+                <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
+              </li>
+              <li>
+                <a href="/reports/d3hoops_schedule_report.html"
+                  >Daily D3 Women's Basketball Schedule</a
+                >
+              </li>
+              <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
+              <li>
+                <a href="/reports/top25_schedule_quality.html"
+                  >Schedule Quality by Team</a
+                >
+              </li>
+              <li>
+                <a href="/reports/tournament_field_infographic.html"
+                  >Tournament Field</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <a
+              href="#"
+              class="dropdown-trigger"
+              data-folder
+              aria-haspopup="true"
+              >Hibernating <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu dropdown-menu--single">
+              <li>
+                <a href="/preseason_rankings.html">26-27 Preseason Rankings</a>
+              </li>
+              <li><a href="/returners.html">Returning and Non-Returning</a></li>
+              <li><a href="/publishing_tracker.html">Publishing Tracker</a></li>
+            </ul>
+          </li>
+          <li><a href="/premium.html">Premium</a></li>
+          <li><a href="/contact.html">Contact &amp; About</a></li>
+          <li><a href="/reference.html">Reference</a></li>
+        </ul>
       </div>
 
-      <div class="mbb-legend">
-        <p class="mbb-priority">
-          Women's basketball has hosting priority in the opening rounds this
-          season. If both teams at a school are in hosting position, the women's
-          team hosts.
-        </p>
-        <div class="mbb-legend-item">
-          <span class="mbb-lock">MBB</span>
-          <span
-            >The men's basketball (MBB) team's projected NPI puts it in hosting
-            position in 60% or more of D3 Datacast's simulations.</span
-          >
-        </div>
-        <div class="mbb-legend-item">
-          <span class="mbb-gray">MBB</span>
-          <span
-            >The MBB team is in hosting position in 30% to 60% of those
-            simulations.</span
-          >
-        </div>
+      <!-- Overlay for mobile -->
+      <div class="nav-overlay" id="navOverlay"></div>
+    </nav>
+
+    <main class="report-wrapper">
+      <div class="report-back-link">
+        <a href="/reports/">← Back to Reports</a>
       </div>
 
-      <div class="regions-grid">
-        <div class="region-card rg-ne">
-          <div class="region-header">
-            <span class="region-icon">NE</span>
-            <span class="region-title">Reg 1 to 4: Northeast</span>
-            <span class="region-expected"
-              >26 field teams, 5.38 expected hosts</span
-            >
+      <div class="report-host_projections">
+        <div class="container">
+          <div class="top">
+            <h1>Opening Weekend Host Projections</h1>
+            <p class="subtitle">
+              Projected host sites for the NCAA D3 Women's Basketball Tournament
+            </p>
+            <p class="subtitle">
+              The simulations include results through December 16, 2026.
+            </p>
+            <p class="subtitle small">
+              <span data-ste="quote"
+                >"The deadline to submit all materials for hosting preliminary
+                rounds is Feb. 20 at 5 p.m. Eastern time."</span
+              >
+              (NCAA D3 Women's Basketball Pre-Championship Handbook)
+            </p>
+            <p class="subtitle small" data-ste="quote">
+              Without a Region 10 host, the area that receives the most flown-in
+              Reg 10 teams will likely get an "extra" host.
+            </p>
+            <div class="theme-ctl">
+              <span class="seglabel" id="lbl-theme">Theme</span>
+              <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
+                <button type="button" class="th" data-theme="light">
+                  Light</button
+                ><button type="button" class="th" data-theme="dark">
+                  Dark
+                </button>
+              </div>
+            </div>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Reg</th>
-                <th>Team</th>
-                <th>Conf</th>
-                <th>NPI</th>
-                <th>Host%</th>
-                <th>Top16%</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="region-num">1</span></td>
-                <td class="team-name">Amherst</td>
-                <td class="conf-name">NESCAC</td>
-                <td class="stat-col npi-value">69.730</td>
-                <td class="stat-col top16-value">92%</td>
-                <td class="stat-col">>99%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">4</span></td>
-                <td class="team-name">
-                  NYU <span class="mbb-gray" title="MBB 45% to host">MBB</span>
-                </td>
-                <td class="conf-name">UAA</td>
-                <td class="stat-col npi-value">68.865</td>
-                <td class="stat-col top16-value">91%</td>
-                <td class="stat-col">>99%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">1</span></td>
-                <td class="team-name">Bowdoin</td>
-                <td class="conf-name">NESCAC</td>
-                <td class="stat-col npi-value">68.487</td>
-                <td class="stat-col top16-value">88%</td>
-                <td class="stat-col">>99%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">2</span></td>
-                <td class="team-name">Babson</td>
-                <td class="conf-name">NEWMAC</td>
-                <td class="stat-col npi-value">62.516</td>
-                <td class="stat-col top16-value">51%</td>
-                <td class="stat-col">56%</td>
-              </tr>
-              <tr class="divider">
-                <td><span class="region-num">2</span></td>
-                <td class="team-name">Johnson & Wales Providence</td>
-                <td class="conf-name">CNE</td>
-                <td class="stat-col npi-value">61.709</td>
-                <td class="stat-col top16-value">39%</td>
-                <td class="stat-col">39%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">1</span></td>
-                <td class="team-name">Williams</td>
-                <td class="conf-name">NESCAC</td>
-                <td class="stat-col npi-value">61.363</td>
-                <td class="stat-col top16-value">30%</td>
-                <td class="stat-col">31%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">3</span></td>
-                <td class="team-name">St. Joseph's Long Island</td>
-                <td class="conf-name">SKY</td>
-                <td class="stat-col npi-value">60.946</td>
-                <td class="stat-col top16-value">27%</td>
-                <td class="stat-col">18%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">2</span></td>
-                <td class="team-name">Clark</td>
-                <td class="conf-name">NEWMAC</td>
-                <td class="stat-col npi-value">60.794</td>
-                <td class="stat-col top16-value">25%</td>
-                <td class="stat-col">21%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="region-card rg-ma">
-          <div class="region-header">
-            <span class="region-icon">MA</span>
-            <span class="region-title">Reg 5 to 6: Mid-Atlantic</span>
-            <span class="region-expected"
-              >12 field teams, 4.63 expected hosts</span
-            >
+
+          <div class="mbb-legend">
+            <p class="mbb-priority">
+              Women's basketball has hosting priority in the opening rounds this
+              season. If both teams at a school are in hosting position, the
+              women's team hosts.
+            </p>
+            <div class="mbb-legend-item">
+              <span class="mbb-lock">MBB</span>
+              <span
+                >The men's basketball (MBB) team's projected NPI puts it in
+                hosting position in 60% or more of D3 Datacast's
+                simulations.</span
+              >
+            </div>
+            <div class="mbb-legend-item">
+              <span class="mbb-gray">MBB</span>
+              <span
+                >The MBB team is in hosting position in 30% to 60% of those
+                simulations.</span
+              >
+            </div>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Reg</th>
-                <th>Team</th>
-                <th>Conf</th>
-                <th>NPI</th>
-                <th>Host%</th>
-                <th>Top16%</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="region-num">5</span></td>
-                <td class="team-name">Gettysburg</td>
-                <td class="conf-name">CC</td>
-                <td class="stat-col npi-value">65.695</td>
-                <td class="stat-col top16-value">86%</td>
-                <td class="stat-col">98%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">5</span></td>
-                <td class="team-name">Scranton</td>
-                <td class="conf-name">LAND</td>
-                <td class="stat-col npi-value">65.511</td>
-                <td class="stat-col top16-value">86%</td>
-                <td class="stat-col">97%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">5</span></td>
-                <td class="team-name">Johns Hopkins</td>
-                <td class="conf-name">CC</td>
-                <td class="stat-col npi-value">65.634</td>
-                <td class="stat-col top16-value">85%</td>
-                <td class="stat-col">98%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">6</span></td>
-                <td class="team-name">
-                  Randolph-Macon
-                  <span class="mbb-gray" title="MBB 39% to host">MBB</span>
-                </td>
-                <td class="conf-name">ODAC</td>
-                <td class="stat-col npi-value">65.193</td>
-                <td class="stat-col top16-value">75%</td>
-                <td class="stat-col">94%</td>
-              </tr>
-              <tr class="divider">
-                <td><span class="region-num">6</span></td>
-                <td class="team-name">Christopher Newport</td>
-                <td class="conf-name">C2C</td>
-                <td class="stat-col npi-value">63.823</td>
-                <td class="stat-col top16-value">60%</td>
-                <td class="stat-col">82%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">6</span></td>
-                <td class="team-name">Washington & Lee</td>
-                <td class="conf-name">ODAC</td>
-                <td class="stat-col npi-value">61.425</td>
-                <td class="stat-col top16-value">36%</td>
-                <td class="stat-col">33%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">5</span></td>
-                <td class="team-name">Messiah</td>
-                <td class="conf-name">MACC</td>
-                <td class="stat-col npi-value">60.267</td>
-                <td class="stat-col top16-value">16%</td>
-                <td class="stat-col">4%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="region-card rg-mw">
-          <div class="region-header">
-            <span class="region-icon">MW</span>
-            <span class="region-title">Reg 8 to 9: Midwest</span>
-            <span class="region-expected"
-              >15 field teams, 3.10 expected hosts</span
-            >
+
+          <div class="regions-grid">
+            <div class="region-card rg-ne">
+              <div class="region-header">
+                <span class="region-icon">NE</span>
+                <span class="region-title">Reg 1 to 4: Northeast</span>
+                <span class="region-expected"
+                  >26 field teams, 5.38 expected hosts</span
+                >
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reg</th>
+                    <th>Team</th>
+                    <th>Conf</th>
+                    <th>NPI</th>
+                    <th>Host%</th>
+                    <th>Top16%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="region-num">1</span></td>
+                    <td class="team-name">Amherst</td>
+                    <td class="conf-name">NESCAC</td>
+                    <td class="stat-col npi-value">69.730</td>
+                    <td class="stat-col top16-value">92%</td>
+                    <td class="stat-col">>99%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">4</span></td>
+                    <td class="team-name">
+                      NYU
+                      <span class="mbb-gray" title="MBB 45% to host">MBB</span>
+                    </td>
+                    <td class="conf-name">UAA</td>
+                    <td class="stat-col npi-value">68.865</td>
+                    <td class="stat-col top16-value">91%</td>
+                    <td class="stat-col">>99%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">1</span></td>
+                    <td class="team-name">Bowdoin</td>
+                    <td class="conf-name">NESCAC</td>
+                    <td class="stat-col npi-value">68.487</td>
+                    <td class="stat-col top16-value">88%</td>
+                    <td class="stat-col">>99%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">2</span></td>
+                    <td class="team-name">Babson</td>
+                    <td class="conf-name">NEWMAC</td>
+                    <td class="stat-col npi-value">62.516</td>
+                    <td class="stat-col top16-value">51%</td>
+                    <td class="stat-col">56%</td>
+                  </tr>
+                  <tr class="divider">
+                    <td><span class="region-num">2</span></td>
+                    <td class="team-name">Johnson & Wales Providence</td>
+                    <td class="conf-name">CNE</td>
+                    <td class="stat-col npi-value">61.709</td>
+                    <td class="stat-col top16-value">39%</td>
+                    <td class="stat-col">39%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">1</span></td>
+                    <td class="team-name">Williams</td>
+                    <td class="conf-name">NESCAC</td>
+                    <td class="stat-col npi-value">61.363</td>
+                    <td class="stat-col top16-value">30%</td>
+                    <td class="stat-col">31%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">3</span></td>
+                    <td class="team-name">St. Joseph's Long Island</td>
+                    <td class="conf-name">SKY</td>
+                    <td class="stat-col npi-value">60.946</td>
+                    <td class="stat-col top16-value">27%</td>
+                    <td class="stat-col">18%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">2</span></td>
+                    <td class="team-name">Clark</td>
+                    <td class="conf-name">NEWMAC</td>
+                    <td class="stat-col npi-value">60.794</td>
+                    <td class="stat-col top16-value">25%</td>
+                    <td class="stat-col">21%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="region-card rg-ma">
+              <div class="region-header">
+                <span class="region-icon">MA</span>
+                <span class="region-title">Reg 5 to 6: Mid-Atlantic</span>
+                <span class="region-expected"
+                  >12 field teams, 4.63 expected hosts</span
+                >
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reg</th>
+                    <th>Team</th>
+                    <th>Conf</th>
+                    <th>NPI</th>
+                    <th>Host%</th>
+                    <th>Top16%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="region-num">5</span></td>
+                    <td class="team-name">Gettysburg</td>
+                    <td class="conf-name">CC</td>
+                    <td class="stat-col npi-value">65.695</td>
+                    <td class="stat-col top16-value">86%</td>
+                    <td class="stat-col">98%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">5</span></td>
+                    <td class="team-name">Scranton</td>
+                    <td class="conf-name">LAND</td>
+                    <td class="stat-col npi-value">65.511</td>
+                    <td class="stat-col top16-value">86%</td>
+                    <td class="stat-col">97%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">5</span></td>
+                    <td class="team-name">Johns Hopkins</td>
+                    <td class="conf-name">CC</td>
+                    <td class="stat-col npi-value">65.634</td>
+                    <td class="stat-col top16-value">85%</td>
+                    <td class="stat-col">98%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">6</span></td>
+                    <td class="team-name">
+                      Randolph-Macon
+                      <span class="mbb-gray" title="MBB 39% to host">MBB</span>
+                    </td>
+                    <td class="conf-name">ODAC</td>
+                    <td class="stat-col npi-value">65.193</td>
+                    <td class="stat-col top16-value">75%</td>
+                    <td class="stat-col">94%</td>
+                  </tr>
+                  <tr class="divider">
+                    <td><span class="region-num">6</span></td>
+                    <td class="team-name">Christopher Newport</td>
+                    <td class="conf-name">C2C</td>
+                    <td class="stat-col npi-value">63.823</td>
+                    <td class="stat-col top16-value">60%</td>
+                    <td class="stat-col">82%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">6</span></td>
+                    <td class="team-name">Washington & Lee</td>
+                    <td class="conf-name">ODAC</td>
+                    <td class="stat-col npi-value">61.425</td>
+                    <td class="stat-col top16-value">36%</td>
+                    <td class="stat-col">33%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">5</span></td>
+                    <td class="team-name">Messiah</td>
+                    <td class="conf-name">MACC</td>
+                    <td class="stat-col npi-value">60.267</td>
+                    <td class="stat-col top16-value">16%</td>
+                    <td class="stat-col">4%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="region-card rg-mw">
+              <div class="region-header">
+                <span class="region-icon">MW</span>
+                <span class="region-title">Reg 8 to 9: Midwest</span>
+                <span class="region-expected"
+                  >15 field teams, 3.10 expected hosts</span
+                >
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reg</th>
+                    <th>Team</th>
+                    <th>Conf</th>
+                    <th>NPI</th>
+                    <th>Host%</th>
+                    <th>Top16%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="region-num">9</span></td>
+                    <td class="team-name">UW-Oshkosh</td>
+                    <td class="conf-name">WIAC</td>
+                    <td class="stat-col npi-value">64.824</td>
+                    <td class="stat-col top16-value">75%</td>
+                    <td class="stat-col">91%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">9</span></td>
+                    <td class="team-name">UW-Whitewater</td>
+                    <td class="conf-name">WIAC</td>
+                    <td class="stat-col npi-value">63.704</td>
+                    <td class="stat-col top16-value">65%</td>
+                    <td class="stat-col">77%</td>
+                  </tr>
+                  <tr class="divider">
+                    <td><span class="region-num">9</span></td>
+                    <td class="team-name">Wartburg</td>
+                    <td class="conf-name">ARC</td>
+                    <td class="stat-col npi-value">63.443</td>
+                    <td class="stat-col top16-value">60%</td>
+                    <td class="stat-col">84%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">8</span></td>
+                    <td class="team-name">Chicago</td>
+                    <td class="conf-name">UAA</td>
+                    <td class="stat-col npi-value">61.241</td>
+                    <td class="stat-col top16-value">34%</td>
+                    <td class="stat-col">31%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">9</span></td>
+                    <td class="team-name">
+                      Gustavus Adolphus
+                      <span class="mbb-lock" title="MBB 70% to host">MBB</span>
+                    </td>
+                    <td class="conf-name">MIAC</td>
+                    <td class="stat-col npi-value">60.956</td>
+                    <td class="stat-col top16-value">24%</td>
+                    <td class="stat-col">23%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">9</span></td>
+                    <td class="team-name">UW-Stout</td>
+                    <td class="conf-name">WIAC</td>
+                    <td class="stat-col npi-value">60.331</td>
+                    <td class="stat-col top16-value">18%</td>
+                    <td class="stat-col">17%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="region-card rg-gl">
+              <div class="region-header">
+                <span class="region-icon">GL</span>
+                <span class="region-title">Reg 7: Great Lakes</span>
+                <span class="region-expected"
+                  >6 field teams, 1.71 expected hosts</span
+                >
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reg</th>
+                    <th>Team</th>
+                    <th>Conf</th>
+                    <th>NPI</th>
+                    <th>Host%</th>
+                    <th>Top16%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="region-num">7</span></td>
+                    <td class="team-name">Hope</td>
+                    <td class="conf-name">MIAA</td>
+                    <td class="stat-col npi-value">62.756</td>
+                    <td class="stat-col top16-value">53%</td>
+                    <td class="stat-col">63%</td>
+                  </tr>
+                  <tr class="divider">
+                    <td><span class="region-num">7</span></td>
+                    <td class="team-name">Denison</td>
+                    <td class="conf-name">NCAC</td>
+                    <td class="stat-col npi-value">62.488</td>
+                    <td class="stat-col top16-value">49%</td>
+                    <td class="stat-col">57%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">7</span></td>
+                    <td class="team-name">Trine</td>
+                    <td class="conf-name">MIAA</td>
+                    <td class="stat-col npi-value">61.782</td>
+                    <td class="stat-col top16-value">34%</td>
+                    <td class="stat-col">38%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">7</span></td>
+                    <td class="team-name">Otterbein</td>
+                    <td class="conf-name">OAC</td>
+                    <td class="stat-col npi-value">61.441</td>
+                    <td class="stat-col top16-value">32%</td>
+                    <td class="stat-col">31%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="region-card rg-w">
+              <div class="region-header">
+                <span class="region-icon">W</span>
+                <span class="region-title">Reg 10: West/Southwest</span>
+                <span class="region-expected"
+                  >5 field teams, 1.19 expected hosts</span
+                >
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Reg</th>
+                    <th>Team</th>
+                    <th>Conf</th>
+                    <th>NPI</th>
+                    <th>Host%</th>
+                    <th>Top16%</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="divider">
+                    <td><span class="region-num">10</span></td>
+                    <td class="team-name">East Texas Baptist</td>
+                    <td class="conf-name">ASC</td>
+                    <td class="stat-col npi-value">59.685</td>
+                    <td class="stat-col top16-value">59%</td>
+                    <td class="stat-col">6%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">6</span></td>
+                    <td class="team-name">Berry</td>
+                    <td class="conf-name">SAA</td>
+                    <td class="stat-col npi-value">60.164</td>
+                    <td class="stat-col top16-value">23%</td>
+                    <td class="stat-col">17%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">10</span></td>
+                    <td class="team-name">
+                      Redlands
+                      <span class="mbb-gray" title="MBB 32% to host">MBB</span>
+                    </td>
+                    <td class="conf-name">SCIAC</td>
+                    <td class="stat-col npi-value">59.188</td>
+                    <td class="stat-col top16-value">14%</td>
+                    <td class="stat-col">5%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">10</span></td>
+                    <td class="team-name">Hardin-Simmons</td>
+                    <td class="conf-name">ASC</td>
+                    <td class="stat-col npi-value">56.992</td>
+                    <td class="stat-col top16-value">7%</td>
+                    <td class="stat-col"><1%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">10</span></td>
+                    <td class="team-name">Whitman</td>
+                    <td class="conf-name">NWC</td>
+                    <td class="stat-col npi-value">59.910</td>
+                    <td class="stat-col top16-value">4%</td>
+                    <td class="stat-col">2%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">10</span></td>
+                    <td class="team-name">Ozarks</td>
+                    <td class="conf-name">SCAC</td>
+                    <td class="stat-col npi-value">56.868</td>
+                    <td class="stat-col top16-value">4%</td>
+                    <td class="stat-col"><1%</td>
+                  </tr>
+                  <tr>
+                    <td><span class="region-num">10</span></td>
+                    <td class="team-name">Chapman</td>
+                    <td class="conf-name">SCIAC</td>
+                    <td class="stat-col npi-value">56.816</td>
+                    <td class="stat-col top16-value">3%</td>
+                    <td class="stat-col">1%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="card-note">Rows 5 to 7 are the next teams by Tourn%.</p>
+              <p class="card-note callout">
+                The SAA teams are in Region 6. Their rows show 6, and this card
+                counts them as West field teams.
+              </p>
+            </div>
+            <div class="region-card methodology">
+              <div class="region-header">
+                <span class="region-icon">M</span>
+                <span class="region-title">Methodology</span>
+              </div>
+              <div class="method-body">
+                <p>
+                  Host% is the share of 1,000 simulated seasons in which the
+                  team hosts a pod. For each season, the field of 64 is seeded
+                  by that season's NPI. A bracket builder then places the pods
+                  so that most teams ride a bus less than 500 miles. A host must
+                  be seed 24 or better. Top16% is the share of seasons in which
+                  the team is a top 16 seed.
+                </p>
+                <p>
+                  If two Region 10 or SAA field teams are within 500 miles of
+                  each other, the better seed hosts a pod. The seed 24 limit
+                  does not apply to that host. A card's expected hosts are the
+                  sum of its teams' Host%.
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Region</th>
+                      <th>Regions</th>
+                      <th>Field teams</th>
+                      <th>Expected hosts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="rgname-ne">Northeast</td>
+                      <td>1 to 4</td>
+                      <td>26</td>
+                      <td>5.38</td>
+                    </tr>
+                    <tr>
+                      <td class="rgname-ma">Mid-Atlantic</td>
+                      <td>5 to 6</td>
+                      <td>12</td>
+                      <td>4.63</td>
+                    </tr>
+                    <tr>
+                      <td class="rgname-mw">Midwest</td>
+                      <td>8 to 9</td>
+                      <td>15</td>
+                      <td>3.10</td>
+                    </tr>
+                    <tr>
+                      <td class="rgname-gl">Great Lakes</td>
+                      <td>7</td>
+                      <td>6</td>
+                      <td>1.71</td>
+                    </tr>
+                    <tr>
+                      <td class="rgname-w">West/Southwest</td>
+                      <td>10</td>
+                      <td>5</td>
+                      <td>1.19</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Reg</th>
-                <th>Team</th>
-                <th>Conf</th>
-                <th>NPI</th>
-                <th>Host%</th>
-                <th>Top16%</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="region-num">9</span></td>
-                <td class="team-name">UW-Oshkosh</td>
-                <td class="conf-name">WIAC</td>
-                <td class="stat-col npi-value">64.824</td>
-                <td class="stat-col top16-value">75%</td>
-                <td class="stat-col">91%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">9</span></td>
-                <td class="team-name">UW-Whitewater</td>
-                <td class="conf-name">WIAC</td>
-                <td class="stat-col npi-value">63.704</td>
-                <td class="stat-col top16-value">65%</td>
-                <td class="stat-col">77%</td>
-              </tr>
-              <tr class="divider">
-                <td><span class="region-num">9</span></td>
-                <td class="team-name">Wartburg</td>
-                <td class="conf-name">ARC</td>
-                <td class="stat-col npi-value">63.443</td>
-                <td class="stat-col top16-value">60%</td>
-                <td class="stat-col">84%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">8</span></td>
-                <td class="team-name">Chicago</td>
-                <td class="conf-name">UAA</td>
-                <td class="stat-col npi-value">61.241</td>
-                <td class="stat-col top16-value">34%</td>
-                <td class="stat-col">31%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">9</span></td>
-                <td class="team-name">
-                  Gustavus Adolphus
-                  <span class="mbb-lock" title="MBB 70% to host">MBB</span>
-                </td>
-                <td class="conf-name">MIAC</td>
-                <td class="stat-col npi-value">60.956</td>
-                <td class="stat-col top16-value">24%</td>
-                <td class="stat-col">23%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">9</span></td>
-                <td class="team-name">UW-Stout</td>
-                <td class="conf-name">WIAC</td>
-                <td class="stat-col npi-value">60.331</td>
-                <td class="stat-col top16-value">18%</td>
-                <td class="stat-col">17%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="region-card rg-gl">
-          <div class="region-header">
-            <span class="region-icon">GL</span>
-            <span class="region-title">Reg 7: Great Lakes</span>
-            <span class="region-expected"
-              >6 field teams, 1.71 expected hosts</span
+          <p class="footer">
+            Updated December 17, 2026, 3:54 PM ET<br />
+            <a href="https://thed3statlab.com" target="_blank" rel="noopener"
+              >The D3 Stat Lab</a
             >
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Reg</th>
-                <th>Team</th>
-                <th>Conf</th>
-                <th>NPI</th>
-                <th>Host%</th>
-                <th>Top16%</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="region-num">7</span></td>
-                <td class="team-name">Hope</td>
-                <td class="conf-name">MIAA</td>
-                <td class="stat-col npi-value">62.756</td>
-                <td class="stat-col top16-value">53%</td>
-                <td class="stat-col">63%</td>
-              </tr>
-              <tr class="divider">
-                <td><span class="region-num">7</span></td>
-                <td class="team-name">Denison</td>
-                <td class="conf-name">NCAC</td>
-                <td class="stat-col npi-value">62.488</td>
-                <td class="stat-col top16-value">49%</td>
-                <td class="stat-col">57%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">7</span></td>
-                <td class="team-name">Trine</td>
-                <td class="conf-name">MIAA</td>
-                <td class="stat-col npi-value">61.782</td>
-                <td class="stat-col top16-value">34%</td>
-                <td class="stat-col">38%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">7</span></td>
-                <td class="team-name">Otterbein</td>
-                <td class="conf-name">OAC</td>
-                <td class="stat-col npi-value">61.441</td>
-                <td class="stat-col top16-value">32%</td>
-                <td class="stat-col">31%</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="region-card rg-w">
-          <div class="region-header">
-            <span class="region-icon">W</span>
-            <span class="region-title">Reg 10: West/Southwest</span>
-            <span class="region-expected"
-              >5 field teams, 1.19 expected hosts</span
-            >
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Reg</th>
-                <th>Team</th>
-                <th>Conf</th>
-                <th>NPI</th>
-                <th>Host%</th>
-                <th>Top16%</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="divider">
-                <td><span class="region-num">10</span></td>
-                <td class="team-name">East Texas Baptist</td>
-                <td class="conf-name">ASC</td>
-                <td class="stat-col npi-value">59.685</td>
-                <td class="stat-col top16-value">59%</td>
-                <td class="stat-col">6%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">6</span></td>
-                <td class="team-name">Berry</td>
-                <td class="conf-name">SAA</td>
-                <td class="stat-col npi-value">60.164</td>
-                <td class="stat-col top16-value">23%</td>
-                <td class="stat-col">17%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">10</span></td>
-                <td class="team-name">
-                  Redlands
-                  <span class="mbb-gray" title="MBB 32% to host">MBB</span>
-                </td>
-                <td class="conf-name">SCIAC</td>
-                <td class="stat-col npi-value">59.188</td>
-                <td class="stat-col top16-value">14%</td>
-                <td class="stat-col">5%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">10</span></td>
-                <td class="team-name">Hardin-Simmons</td>
-                <td class="conf-name">ASC</td>
-                <td class="stat-col npi-value">56.992</td>
-                <td class="stat-col top16-value">7%</td>
-                <td class="stat-col"><1%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">10</span></td>
-                <td class="team-name">Whitman</td>
-                <td class="conf-name">NWC</td>
-                <td class="stat-col npi-value">59.910</td>
-                <td class="stat-col top16-value">4%</td>
-                <td class="stat-col">2%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">10</span></td>
-                <td class="team-name">Ozarks</td>
-                <td class="conf-name">SCAC</td>
-                <td class="stat-col npi-value">56.868</td>
-                <td class="stat-col top16-value">4%</td>
-                <td class="stat-col"><1%</td>
-              </tr>
-              <tr>
-                <td><span class="region-num">10</span></td>
-                <td class="team-name">Chapman</td>
-                <td class="conf-name">SCIAC</td>
-                <td class="stat-col npi-value">56.816</td>
-                <td class="stat-col top16-value">3%</td>
-                <td class="stat-col">1%</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="card-note">Rows 5 to 7 are the next teams by Tourn%.</p>
-          <p class="card-note callout">
-            The SAA teams are in Region 6. Their rows show 6, and this card
-            counts them as West field teams.
           </p>
         </div>
-        <div class="region-card methodology">
-          <div class="region-header">
-            <span class="region-icon">M</span>
-            <span class="region-title">Methodology</span>
-          </div>
-          <div class="method-body">
-            <p>
-              Host% is the share of 1,000 simulated seasons in which the team
-              hosts a pod. For each season, the field of 64 is seeded by that
-              season's NPI. A bracket builder then places the pods so that most
-              teams ride a bus less than 500 miles. A host must be seed 24 or
-              better. Top16% is the share of seasons in which the team is a top
-              16 seed.
-            </p>
-            <p>
-              If two Region 10 or SAA field teams are within 500 miles of each
-              other, the better seed hosts a pod. The seed 24 limit does not
-              apply to that host. A card's expected hosts are the sum of its
-              teams' Host%.
-            </p>
-            <table>
-              <thead>
-                <tr>
-                  <th>Region</th>
-                  <th>Regions</th>
-                  <th>Field teams</th>
-                  <th>Expected hosts</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="rgname-ne">Northeast</td>
-                  <td>1 to 4</td>
-                  <td>26</td>
-                  <td>5.38</td>
-                </tr>
-                <tr>
-                  <td class="rgname-ma">Mid-Atlantic</td>
-                  <td>5 to 6</td>
-                  <td>12</td>
-                  <td>4.63</td>
-                </tr>
-                <tr>
-                  <td class="rgname-mw">Midwest</td>
-                  <td>8 to 9</td>
-                  <td>15</td>
-                  <td>3.10</td>
-                </tr>
-                <tr>
-                  <td class="rgname-gl">Great Lakes</td>
-                  <td>7</td>
-                  <td>6</td>
-                  <td>1.71</td>
-                </tr>
-                <tr>
-                  <td class="rgname-w">West/Southwest</td>
-                  <td>10</td>
-                  <td>5</td>
-                  <td>1.19</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+
+        <style>
+          th[data-sort-col] {
+            cursor: pointer;
+            user-select: none;
+          }
+          th[data-sort-col]::after {
+            content: '';
+            display: inline-block;
+            width: 0.9em;
+            text-align: center;
+          }
+          th[data-sort-col][aria-sort='ascending']::after {
+            content: '\25B4';
+          }
+          th[data-sort-col][aria-sort='descending']::after {
+            content: '\25BE';
+          }
+          th[data-sort-col]:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -2px;
+          }
+          th[data-sort-col].sort-num::after {
+            content: none;
+          }
+          th[data-sort-col].sort-num::before {
+            content: '';
+            display: inline-block;
+            width: 0.9em;
+            text-align: center;
+          }
+          th[data-sort-col].sort-num[aria-sort='ascending']::before {
+            content: '\25B4';
+          }
+          th[data-sort-col].sort-num[aria-sort='descending']::before {
+            content: '\25BE';
+          }
+        </style>
       </div>
-      <p class="footer">
-        Updated December 17, 2026, 2:07 PM ET<br />
-        <a href="https://thed3statlab.com" target="_blank" rel="noopener"
-          >The D3 Stat Lab</a
-        >
-      </p>
     </main>
+
+    <footer>
+      <p>
+        &copy; <span id="currentYear">2026</span> D3 Stat Lab. All rights
+        reserved.
+      </p>
+    </footer>
+    <script>
+      document.getElementById('currentYear').textContent =
+        new Date().getFullYear();
+    </script>
+
+    <!-- JavaScript for navigation -->
+    <script src="/js/navigation.js"></script>
+    <script src="/js/reports-nav.js"></script>
+    <!-- These pages do not load main.js, which starts the mobile menu on the
+         other pages. Without this call the menu icon does nothing (iOS Safari
+         report, 2026-12-14). -->
+    <script>
+      initMobileNav();
+    </script>
+
     <script>
       (function () {
         const root = document.documentElement,
@@ -1193,43 +1408,6 @@
         paint();
       })();
     </script>
-    <style>
-      th[data-sort-col] {
-        cursor: pointer;
-        user-select: none;
-      }
-      th[data-sort-col]::after {
-        content: '';
-        display: inline-block;
-        width: 0.9em;
-        text-align: center;
-      }
-      th[data-sort-col][aria-sort='ascending']::after {
-        content: '\25B4';
-      }
-      th[data-sort-col][aria-sort='descending']::after {
-        content: '\25BE';
-      }
-      th[data-sort-col]:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: -2px;
-      }
-      th[data-sort-col].sort-num::after {
-        content: none;
-      }
-      th[data-sort-col].sort-num::before {
-        content: '';
-        display: inline-block;
-        width: 0.9em;
-        text-align: center;
-      }
-      th[data-sort-col].sort-num[aria-sort='ascending']::before {
-        content: '\25B4';
-      }
-      th[data-sort-col].sort-num[aria-sort='descending']::before {
-        content: '\25BE';
-      }
-    </style>
     <script id="table-sort">
       (function () {
         function key(td) {
