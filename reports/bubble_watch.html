@@ -271,6 +271,15 @@
         font-size: 1rem;
         line-height: 1.5;
       }
+      .report-bubble_watch .filter-ctl {
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .report-bubble_watch .no-match td {
+        color: var(--muted);
+        text-align: center;
+        padding: 20px;
+      }
       .report-bubble_watch .table-container {
         background: var(--surface);
         border-radius: 12px;
@@ -676,7 +685,7 @@
             <h1>At-Large Bubble Watch</h1>
             <p class="subtitle">
               D3 Women's Basketball 2026-27<br />At-large teams and fragile
-              automatic bid (AQ) teams<br />Updated December 19, 2026, 10:57 AM
+              automatic bid (AQ) teams<br />Updated December 19, 2026, 10:58 AM
               ET
             </p>
             <div class="theme-ctl">
@@ -688,6 +697,36 @@
                   Dark
                 </button>
               </div>
+            </div>
+          </div>
+
+          <div class="theme-ctl filter-ctl">
+            <span class="seglabel" id="lbl-filter">Games today</span>
+            <div class="theme-seg" role="group" aria-labelledby="lbl-filter">
+              <button
+                type="button"
+                class="fl active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All teams
+              </button>
+              <button
+                type="button"
+                class="fl"
+                data-filter="must"
+                aria-pressed="false"
+              >
+                Must-win
+              </button>
+              <button
+                type="button"
+                class="fl"
+                data-filter="can"
+                aria-pressed="false"
+              >
+                Can lose
+              </button>
             </div>
           </div>
 
@@ -705,7 +744,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-in">AL-04</td>
                   <td class="team-cell">Trine</td>
                   <td class="conf-cell">MIAA</td>
@@ -747,7 +786,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Babson</td>
                   <td class="conf-cell">NEWMAC</td>
@@ -789,7 +828,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-05</td>
                   <td class="team-cell">Williams</td>
                   <td class="conf-cell">NESCAC</td>
@@ -831,7 +870,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="can">
                   <td class="rank-cell rank-in">AL-06</td>
                   <td class="team-cell">Bates</td>
                   <td class="conf-cell">NESCAC</td>
@@ -873,7 +912,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-07</td>
                   <td class="team-cell">Washington & Lee</td>
                   <td class="conf-cell">ODAC</td>
@@ -915,7 +954,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-08</td>
                   <td class="team-cell">Chicago</td>
                   <td class="conf-cell">UAA</td>
@@ -957,7 +996,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Johnson & Wales Providence</td>
                   <td class="conf-cell">CNE</td>
@@ -999,7 +1038,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="can">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Ripon</td>
                   <td class="conf-cell">MWC</td>
@@ -1041,7 +1080,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Otterbein</td>
                   <td class="conf-cell">OAC</td>
@@ -1083,7 +1122,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-09</td>
                   <td class="team-cell">Clark</td>
                   <td class="conf-cell">NEWMAC</td>
@@ -1125,7 +1164,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-10</td>
                   <td class="team-cell">WashU</td>
                   <td class="conf-cell">UAA</td>
@@ -1167,7 +1206,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">St. Joseph's Long Island</td>
                   <td class="conf-cell">SKY</td>
@@ -1209,7 +1248,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="can">
                   <td class="rank-cell rank-in">AL-11</td>
                   <td class="team-cell">UW-Stout</td>
                   <td class="conf-cell">WIAC</td>
@@ -1251,7 +1290,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="can">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Gustavus Adolphus</td>
                   <td class="conf-cell">MIAC</td>
@@ -1293,7 +1332,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-12</td>
                   <td class="team-cell">Smith</td>
                   <td class="conf-cell">NEWMAC</td>
@@ -1335,7 +1374,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-13</td>
                   <td class="team-cell">Western New England</td>
                   <td class="conf-cell">CNE</td>
@@ -1377,7 +1416,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-14</td>
                   <td class="team-cell">Catholic</td>
                   <td class="conf-cell">LAND</td>
@@ -1419,7 +1458,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-15</td>
                   <td class="team-cell">Emory</td>
                   <td class="conf-cell">UAA</td>
@@ -1461,7 +1500,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-16</td>
                   <td class="team-cell">Middlebury</td>
                   <td class="conf-cell">NESCAC</td>
@@ -1503,7 +1542,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Messiah</td>
                   <td class="conf-cell">MACC</td>
@@ -1545,7 +1584,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Whitman</td>
                   <td class="conf-cell">NWC</td>
@@ -1587,7 +1626,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-17</td>
                   <td class="team-cell">WPI</td>
                   <td class="conf-cell">NEWMAC</td>
@@ -1629,7 +1668,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">East Texas Baptist</td>
                   <td class="conf-cell">ASC</td>
@@ -1671,7 +1710,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Redlands</td>
                   <td class="conf-cell">SCIAC</td>
@@ -1713,7 +1752,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Berry</td>
                   <td class="conf-cell">SAA</td>
@@ -1755,7 +1794,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Washington & Jefferson</td>
                   <td class="conf-cell">PAC</td>
@@ -1797,7 +1836,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-18</td>
                   <td class="team-cell">University of New England</td>
                   <td class="conf-cell">CNE</td>
@@ -1839,7 +1878,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Illinois Wesleyan</td>
                   <td class="conf-cell">CCIW</td>
@@ -1881,7 +1920,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-19</td>
                   <td class="team-cell">St. Mary's (MN)</td>
                   <td class="conf-cell">MIAC</td>
@@ -1923,7 +1962,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-in">AL-20</td>
                   <td class="team-cell">Hardin-Simmons</td>
                   <td class="conf-cell">ASC</td>
@@ -1965,7 +2004,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-in">AL-21</td>
                   <td class="team-cell">Colby</td>
                   <td class="conf-cell">NESCAC</td>
@@ -2007,7 +2046,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-22</td>
                   <td class="team-cell">Bethel</td>
                   <td class="conf-cell">MIAC</td>
@@ -2049,7 +2088,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-23</td>
                   <td class="team-cell">Rochester</td>
                   <td class="conf-cell">UAA</td>
@@ -2091,7 +2130,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-24</td>
                   <td class="team-cell">Hollins</td>
                   <td class="conf-cell">ODAC</td>
@@ -2133,7 +2172,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-25</td>
                   <td class="team-cell">Connecticut College</td>
                   <td class="conf-cell">NESCAC</td>
@@ -2175,7 +2214,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-26</td>
                   <td class="team-cell">Carnegie Mellon</td>
                   <td class="conf-cell">UAA</td>
@@ -2217,7 +2256,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Transylvania</td>
                   <td class="conf-cell">HCAC</td>
@@ -2259,7 +2298,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-27</td>
                   <td class="team-cell">Hamilton</td>
                   <td class="conf-cell">NESCAC</td>
@@ -2301,7 +2340,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-28</td>
                   <td class="team-cell">UW-Stevens Point</td>
                   <td class="conf-cell">WIAC</td>
@@ -2343,7 +2382,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-29</td>
                   <td class="team-cell">Tufts</td>
                   <td class="conf-cell">NESCAC</td>
@@ -2385,7 +2424,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-30</td>
                   <td class="team-cell">Drew</td>
                   <td class="conf-cell">LAND</td>
@@ -2427,7 +2466,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-31</td>
                   <td class="team-cell">TCNJ</td>
                   <td class="conf-cell">NJAC</td>
@@ -2469,7 +2508,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-32</td>
                   <td class="team-cell">SUNY Cobleskill</td>
                   <td class="conf-cell">SUNYAC</td>
@@ -2511,7 +2550,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-33</td>
                   <td class="team-cell">William Paterson</td>
                   <td class="conf-cell">NJAC</td>
@@ -2553,7 +2592,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-34</td>
                   <td class="team-cell">Batten</td>
                   <td class="conf-cell">ODAC</td>
@@ -2595,7 +2634,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-35</td>
                   <td class="team-cell">McDaniel</td>
                   <td class="conf-cell">CC</td>
@@ -2637,7 +2676,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-36</td>
                   <td class="team-cell">Montclair St.</td>
                   <td class="conf-cell">NJAC</td>
@@ -2679,7 +2718,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-37</td>
                   <td class="team-cell">Endicott</td>
                   <td class="conf-cell">CNE</td>
@@ -2721,7 +2760,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-38</td>
                   <td class="team-cell">Trinity (TX)</td>
                   <td class="conf-cell">SAA</td>
@@ -2763,7 +2802,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-39</td>
                   <td class="team-cell">Chapman</td>
                   <td class="conf-cell">SCIAC</td>
@@ -2805,7 +2844,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-40</td>
                   <td class="team-cell">Ohio Wesleyan</td>
                   <td class="conf-cell">NCAC</td>
@@ -2847,7 +2886,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Emmanuel</td>
                   <td class="conf-cell">GNAC</td>
@@ -2889,7 +2928,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-41</td>
                   <td class="team-cell">Ursinus</td>
                   <td class="conf-cell">CC</td>
@@ -2931,7 +2970,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">UMass Boston</td>
                   <td class="conf-cell">LEC</td>
@@ -2973,7 +3012,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-42</td>
                   <td class="team-cell">Concordia (MN)</td>
                   <td class="conf-cell">MIAC</td>
@@ -3015,7 +3054,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-43</td>
                   <td class="team-cell">Keene St.</td>
                   <td class="conf-cell">LEC</td>
@@ -3057,7 +3096,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Rowan</td>
                   <td class="conf-cell">NJAC</td>
@@ -3099,7 +3138,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Wisconsin Lutheran</td>
                   <td class="conf-cell">NACC</td>
@@ -3141,7 +3180,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-44</td>
                   <td class="team-cell">Hamline</td>
                   <td class="conf-cell">MIAC</td>
@@ -3183,7 +3222,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-45</td>
                   <td class="team-cell">UW-Eau Claire</td>
                   <td class="conf-cell">WIAC</td>
@@ -3225,7 +3264,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">St. Lawrence</td>
                   <td class="conf-cell">LL</td>
@@ -3267,7 +3306,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-46</td>
                   <td class="team-cell">Muhlenberg</td>
                   <td class="conf-cell">CC</td>
@@ -3309,7 +3348,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-47</td>
                   <td class="team-cell">Millsaps</td>
                   <td class="conf-cell">SAA</td>
@@ -3351,7 +3390,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">SUNY Cortland</td>
                   <td class="conf-cell">SUNYAC</td>
@@ -3393,7 +3432,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-48</td>
                   <td class="team-cell">Manhattanville</td>
                   <td class="conf-cell">SKY</td>
@@ -3435,7 +3474,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-49</td>
                   <td class="team-cell">St. Benedict</td>
                   <td class="conf-cell">MIAC</td>
@@ -3477,7 +3516,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-50</td>
                   <td class="team-cell">Lawrence</td>
                   <td class="conf-cell">MWC</td>
@@ -3519,7 +3558,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-51</td>
                   <td class="team-cell">Carleton</td>
                   <td class="conf-cell">MIAC</td>
@@ -3561,7 +3600,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-52</td>
                   <td class="team-cell">Muskingum</td>
                   <td class="conf-cell">OAC</td>
@@ -3603,7 +3642,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-53</td>
                   <td class="team-cell">Shenandoah</td>
                   <td class="conf-cell">ODAC</td>
@@ -3645,7 +3684,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-54</td>
                   <td class="team-cell">Trinity (CT)</td>
                   <td class="conf-cell">NESCAC</td>
@@ -3687,7 +3726,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Pfeiffer</td>
                   <td class="conf-cell">USAC</td>
@@ -3729,7 +3768,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-55</td>
                   <td class="team-cell">Carthage</td>
                   <td class="conf-cell">CCIW</td>
@@ -3771,7 +3810,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-56</td>
                   <td class="team-cell">Mt. St. Mary</td>
                   <td class="conf-cell">SKY</td>
@@ -3813,7 +3852,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-57</td>
                   <td class="team-cell">Union</td>
                   <td class="conf-cell">LL</td>
@@ -3855,7 +3894,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Immaculata</td>
                   <td class="conf-cell">AEC</td>
@@ -3897,7 +3936,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-58</td>
                   <td class="team-cell">DePauw</td>
                   <td class="conf-cell">NCAC</td>
@@ -3939,7 +3978,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-59</td>
                   <td class="team-cell">Eastern Mennonite</td>
                   <td class="conf-cell">ODAC</td>
@@ -3981,7 +4020,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-60</td>
                   <td class="team-cell">Carroll</td>
                   <td class="conf-cell">CCIW</td>
@@ -4023,7 +4062,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-61</td>
                   <td class="team-cell">Wellesley</td>
                   <td class="conf-cell">NEWMAC</td>
@@ -4065,7 +4104,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-62</td>
                   <td class="team-cell">Coe</td>
                   <td class="conf-cell">ARC</td>
@@ -4107,7 +4146,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-63</td>
                   <td class="team-cell">Merchant Marine</td>
                   <td class="conf-cell">SKY</td>
@@ -4149,7 +4188,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-64</td>
                   <td class="team-cell">Stevens</td>
                   <td class="conf-cell">MACF</td>
@@ -4191,7 +4230,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-aq">AQ</td>
                   <td class="team-cell">Maine Maritime</td>
                   <td class="conf-cell">NAC</td>
@@ -4233,7 +4272,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-65</td>
                   <td class="team-cell">Augustana</td>
                   <td class="conf-cell">CCIW</td>
@@ -4275,7 +4314,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-66</td>
                   <td class="team-cell">Baldwin Wallace</td>
                   <td class="conf-cell">OAC</td>
@@ -4317,7 +4356,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-67</td>
                   <td class="team-cell">Cal Lutheran</td>
                   <td class="conf-cell">SCIAC</td>
@@ -4359,7 +4398,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-68</td>
                   <td class="team-cell">Hartford</td>
                   <td class="conf-cell">CNE</td>
@@ -4401,7 +4440,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-69</td>
                   <td class="team-cell">Marymount</td>
                   <td class="conf-cell">AEC</td>
@@ -4443,7 +4482,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="must">
                   <td class="rank-cell rank-out">AL-70</td>
                   <td class="team-cell">Ozarks</td>
                   <td class="conf-cell">SCAC</td>
@@ -4485,7 +4524,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-71</td>
                   <td class="team-cell">Sewanee</td>
                   <td class="conf-cell">SAA</td>
@@ -4527,7 +4566,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-72</td>
                   <td class="team-cell">Susquehanna</td>
                   <td class="conf-cell">LAND</td>
@@ -4569,7 +4608,7 @@
                     </ul>
                   </td>
                 </tr>
-                <tr class="">
+                <tr class="" data-today="none">
                   <td class="rank-cell rank-out">AL-73</td>
                   <td class="team-cell">Wesleyan (CT)</td>
                   <td class="conf-cell">NESCAC</td>
@@ -4610,6 +4649,9 @@
                       </li>
                     </ul>
                   </td>
+                </tr>
+                <tr class="no-match" hidden>
+                  <td colspan="7"></td>
                 </tr>
               </tbody>
             </table>
@@ -4655,7 +4697,7 @@
           </ul>
 
           <p class="footer">
-            Updated December 19, 2026, 10:57 AM ET<br />
+            Updated December 19, 2026, 10:58 AM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >
@@ -4771,6 +4813,33 @@
           paint
         );
         paint();
+      })();
+      (function () {
+        const btns = document.querySelectorAll('.fl'),
+          rows = document.querySelectorAll('tbody tr[data-today]'),
+          none = document.querySelector('tr.no-match');
+        const empty = {
+          must: 'No team on this list has a must-win game today.',
+          can: 'No team on this list has a game today that it can lose.',
+        };
+        btns.forEach(b =>
+          b.addEventListener('click', () => {
+            const f = b.dataset.filter;
+            let shown = 0;
+            btns.forEach(x => {
+              const on = x === b;
+              x.classList.toggle('active', on);
+              x.setAttribute('aria-pressed', on);
+            });
+            rows.forEach(r => {
+              const show = f === 'all' || r.dataset.today === f;
+              r.hidden = !show;
+              if (show) shown++;
+            });
+            none.hidden = shown > 0;
+            none.firstElementChild.textContent = shown ? '' : empty[f];
+          })
+        );
       })();
     </script>
     <script id="table-sort">
