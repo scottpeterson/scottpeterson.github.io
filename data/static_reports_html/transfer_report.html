@@ -375,13 +375,29 @@
         }
       }
 
-      .overview-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-        gap: 20px;
+      /* Incoming and outgoing share one table, one column group each, so a division's two counts sit on one row. */
+      #overviewCard {
+        width: fit-content;
+        max-width: 100%;
       }
-      .overview-grid h3 {
-        margin-top: 0;
+      table.overview th.group {
+        text-align: center;
+        cursor: default;
+        border-bottom: 1px solid var(--line);
+      }
+      table.overview th.group:hover,
+      table.overview th.blank:hover {
+        background: var(--head-bg);
+      }
+      table.overview th.blank {
+        cursor: default;
+      }
+      @media (max-width: 480px) {
+        table.divtable.overview th,
+        table.divtable.overview td {
+          padding-left: 5px;
+          padding-right: 5px;
+        }
       }
       table.overview th {
         cursor: pointer;
@@ -780,19 +796,8 @@
 
       <div class="card" id="overviewCard">
         <h2 id="overviewTitle">Transfers by division</h2>
-        <div class="overview-grid">
-          <div>
-            <h3>Incoming, by origin division</h3>
-            <div class="table-wrap">
-              <table class="divtable overview" id="overviewIn"></table>
-            </div>
-          </div>
-          <div>
-            <h3>Outgoing, by destination division</h3>
-            <div class="table-wrap">
-              <table class="divtable overview" id="overviewOut"></table>
-            </div>
-          </div>
+        <div class="table-wrap">
+          <table class="divtable overview" id="overviewTable"></table>
         </div>
       </div>
 
@@ -826,7 +831,7 @@
 
       <p class="note" id="source-note"></p>
       <p class="footer">
-        Updated December 19, 2026, 8:18 AM ET<br /><a
+        Updated December 19, 2026, 10:07 AM ET<br /><a
           href="https://thed3statlab.com"
           target="_blank"
           rel="noopener"
@@ -19122,50 +19127,61 @@
         'Unknown',
       ];
 
-      function renderOverviewTable(id, direction, divisionLabel) {
+      function divisionCounts(direction) {
         const counts = new Map();
         SEASONS[CURRENT_LABEL][direction].buckets.forEach(b =>
           b.players.forEach(p => {
             counts.set(p.level, (counts.get(p.level) || 0) + 1);
           })
         );
+        return counts;
+      }
+
+      // One row per division, with the incoming count (origin division) and the outgoing count (destination division).
+      function renderOverview() {
+        document.getElementById('overviewTitle').textContent =
+          `${CURRENT_LABEL} transfers by division`;
+        const sides = ['incoming', 'outgoing'].map(divisionCounts);
+        const totals = sides.map(c =>
+          Array.from(c.values()).reduce((s, n) => s + n, 0)
+        );
         const rank = lvl => {
           const i = LEVEL_ORDER.indexOf(lvl);
           return i === -1 ? LEVEL_ORDER.length - 1 : i;
         };
-        const levels = Array.from(counts.keys()).sort(
-          (a, b) => rank(a) - rank(b) || a.localeCompare(b)
-        );
-        const total = levels.reduce((s, l) => s + counts.get(l), 0);
-        const share = n => {
+        const levels = Array.from(
+          new Set([...sides[0].keys(), ...sides[1].keys()])
+        ).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+        const share = (n, total) => {
+          if (!total) return '';
           const pct = Math.round((100 * n) / total);
           return pct === 0 && n > 0 ? '&lt;1%' : `${pct}%`;
         };
-        const table = document.getElementById(id);
-        if (total === 0) {
-          table.innerHTML = `<tbody><tr><td class="left">No ${direction} transfers tracked for ${CURRENT_LABEL} yet.</td></tr></tbody>`;
+        const table = document.getElementById('overviewTable');
+        if (!levels.length) {
+          table.innerHTML = `<tbody><tr><td class="left">No transfers tracked for ${CURRENT_LABEL} yet.</td></tr></tbody>`;
           return;
         }
+        const cells = l =>
+          sides
+            .map(
+              (c, i) =>
+                `<td>${c.get(l) || 0}</td><td>${share(c.get(l) || 0, totals[i])}</td>`
+            )
+            .join('');
         table.innerHTML = `
-    <thead><tr>
-      <th class="left" data-type="rank">${divisionLabel} <span class="sort-arrow"></span></th>
-      <th data-type="num">Transfers <span class="sort-arrow"></span></th>
-      <th data-type="num">Share <span class="sort-arrow"></span></th>
-    </tr></thead>
-    <tbody>${levels
-      .map(
-        l => `<tr data-rank="${rank(l)}">
-      <td class="left">${l}</td><td>${counts.get(l)}</td><td>${share(counts.get(l))}</td></tr>`
-      )
-      .join('')}</tbody>
-    <tfoot><tr><td class="left">Total</td><td>${total}</td><td>100%</td></tr></tfoot>`;
-      }
-
-      function renderOverview() {
-        document.getElementById('overviewTitle').textContent =
-          `${CURRENT_LABEL} transfers by division`;
-        renderOverviewTable('overviewIn', 'incoming', 'Origin');
-        renderOverviewTable('overviewOut', 'outgoing', 'Destination');
+    <thead>
+      <tr><th class="blank"></th><th class="group" colspan="2">Incoming</th><th class="group" colspan="2">Outgoing</th></tr>
+      <tr>
+        <th class="left" data-type="rank">Division <span class="sort-arrow"></span></th>
+        <th data-type="num">Players <span class="sort-arrow"></span></th>
+        <th data-type="num">Share <span class="sort-arrow"></span></th>
+        <th data-type="num">Players <span class="sort-arrow"></span></th>
+        <th data-type="num">Share <span class="sort-arrow"></span></th>
+      </tr>
+    </thead>
+    <tbody>${levels.map(l => `<tr data-rank="${rank(l)}"><td class="left">${l}</td>${cells(l)}</tr>`).join('')}</tbody>
+    <tfoot><tr><td class="left">Total</td>${totals.map(t => `<td>${t}</td><td>${t ? '100%' : ''}</td>`).join('')}</tr></tfoot>`;
       }
 
       function renderHighlight(label, rec, unit, digits) {
@@ -19321,7 +19337,8 @@
         document
           .querySelectorAll('table.players, table.overview, table.divtable')
           .forEach(table => {
-            const headers = table.querySelectorAll('thead th');
+            // A group header row (Incoming, Outgoing) sits above the sortable row, so only the last header row sorts.
+            const headers = table.querySelectorAll('thead tr:last-child th');
             headers.forEach(th => {
               th.tabIndex = 0;
               th.setAttribute('aria-sort', 'none');
