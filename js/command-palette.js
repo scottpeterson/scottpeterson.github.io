@@ -374,6 +374,7 @@
           <input
             type="text"
             class="team-search-input"
+            aria-label="Team name"
             placeholder="Enter team name..."
             autocomplete="off"
             spellcheck="false"

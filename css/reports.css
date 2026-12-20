@@ -109,17 +109,27 @@
   text-decoration: none;
   font-size: var(--fs-small);
   font-weight: 500;
-  padding: 8px 16px;
+  /* 1px more than before on each side: the ring below replaces a 1px border
+     and takes no space, so the link keeps its size. */
+  padding: 9px 17px;
   background: rgb(255 255 255 / 90%);
-  border: 1px solid var(--border-control);
   border-radius: var(--r-sm);
-  box-shadow: var(--elev-0);
+  /* The edge is a ring in the same box-shadow as the drop shadow (design skill,
+     card-edge). It stays --border-control for 3:1 contrast on the control. */
+  box-shadow:
+    0 0 0 1px var(--border-control),
+    var(--elev-0);
+  /* Forced colors mode drops box-shadow. This outline draws the edge there. */
+  outline: 1px solid transparent;
   transition: all 0.2s ease;
 }
 
 .report-back-link a:hover {
   background: #fff;
-  box-shadow: var(--elev-1);
+  box-shadow:
+    0 0 0 1px var(--border-control),
+    var(--elev-1);
+  outline: 1px solid transparent;
   transform: translateX(-2px);
 }
 

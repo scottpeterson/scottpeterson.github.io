@@ -128,7 +128,7 @@ class TableController {
     if (tbody) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="100%" style="text-align: center; padding: 20px; color: var(--text-3);">
+          <td colspan="100%" class="table-load-error">
             Unable to load data for ${dataSource}. Please ensure you're viewing this page through a web server.
             <br><small>Try running: <code>npm start</code> or <code>python -m http.server</code></small>
           </td>
