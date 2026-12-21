@@ -14,7 +14,7 @@
     />
     <meta
       name="ste-allow"
-      content="NPI,ARC,ASC,C2C,CC,CMS,CNE,ET,GL,LAND,MA,MACC,MBB,MIAA,MIAC,MW,MWC,NCAA,NCAC,NE,NESCAC,NEWMAC,NWC,NYU,OAC,ODAC,SAA,SCAC,SCIAC,SKY,UAA,UW,WIAC"
+      content="NPI,ARC,ASC,C2C,CC,CMS,CNE,CT,ET,FDU,GL,IL,LAND,MA,MACC,MBB,MD,MIAA,MIAC,MN,MW,MWC,NCAA,NCAC,NE,NESCAC,NEWMAC,NWC,NY,NYU,OAC,ODAC,PA,SAA,SCAC,SCIAC,SKY,SUNY,TCNJ,TX,UAA,UC,UT,UW,VA,WIAC"
     />
     <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
     <title>D3 Women's Basketball Host Projections</title>
@@ -463,6 +463,34 @@
         margin-left: auto;
         margin-right: auto;
       }
+      .report-host_projections .host-recent {
+        color: var(--pos);
+        font-weight: 600;
+      }
+      .report-host_projections .host-stale {
+        color: var(--neg);
+        font-weight: 600;
+      }
+      .report-host_projections .host-history {
+        margin: 0 auto 30px;
+        max-width: 1100px;
+      }
+      .report-host_projections .host-history th:nth-child(-n + 3),
+      .report-host_projections .host-history td:nth-child(-n + 3) {
+        text-align: left;
+      }
+      .report-host_projections .host-history td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+        vertical-align: top;
+      }
+      .report-host_projections .hosts-list {
+        vertical-align: top;
+        line-height: 1.5;
+      }
+      .report-host_projections .host-history td:nth-child(2) {
+        width: 64%;
+      }
       .report-host_projections .mbb-legend {
         display: flex;
         justify-content: center;
@@ -885,8 +913,8 @@
                     <td class="stat-col npi-value">68.739</td>
                     <td class="stat-col top16-value">92%</td>
                     <td class="stat-col">>99%</td>
-                    <td>2026</td>
-                    <td>2026</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-recent">2026</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">1</span></td>
@@ -895,8 +923,8 @@
                     <td class="stat-col npi-value">68.198</td>
                     <td class="stat-col top16-value">90%</td>
                     <td class="stat-col">>99%</td>
-                    <td>2026</td>
-                    <td>2025</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-recent">2025</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">2</span></td>
@@ -915,8 +943,8 @@
                     <td class="stat-col npi-value">61.528</td>
                     <td class="stat-col top16-value">38%</td>
                     <td class="stat-col">34%</td>
-                    <td>None</td>
-                    <td>None</td>
+                    <td><span class="host-stale">None</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">1</span></td>
@@ -925,7 +953,7 @@
                     <td class="stat-col npi-value">61.224</td>
                     <td class="stat-col top16-value">34%</td>
                     <td class="stat-col">28%</td>
-                    <td>1999</td>
+                    <td><span class="host-stale">1999</span></td>
                     <td>2013</td>
                   </tr>
                   <tr>
@@ -935,8 +963,8 @@
                     <td class="stat-col npi-value">60.570</td>
                     <td class="stat-col top16-value">26%</td>
                     <td class="stat-col">17%</td>
-                    <td>1997</td>
-                    <td>None</td>
+                    <td><span class="host-stale">1997</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">3</span></td>
@@ -945,8 +973,8 @@
                     <td class="stat-col npi-value">60.895</td>
                     <td class="stat-col top16-value">25%</td>
                     <td class="stat-col">15%</td>
-                    <td>None</td>
-                    <td>None</td>
+                    <td><span class="host-stale">None</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -980,8 +1008,8 @@
                     <td class="stat-col npi-value">65.667</td>
                     <td class="stat-col top16-value">88%</td>
                     <td class="stat-col">99%</td>
-                    <td>2026</td>
-                    <td>2026</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-recent">2026</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">5</span></td>
@@ -990,8 +1018,8 @@
                     <td class="stat-col npi-value">64.690</td>
                     <td class="stat-col top16-value">77%</td>
                     <td class="stat-col">93%</td>
-                    <td>2026</td>
-                    <td>None</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">6</span></td>
@@ -1000,8 +1028,8 @@
                     <td class="stat-col npi-value">65.435</td>
                     <td class="stat-col top16-value">76%</td>
                     <td class="stat-col">98%</td>
-                    <td>2024</td>
-                    <td>None</td>
+                    <td><span class="host-recent">2024</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">6</span></td>
@@ -1013,8 +1041,8 @@
                     <td class="stat-col npi-value">64.803</td>
                     <td class="stat-col top16-value">75%</td>
                     <td class="stat-col">91%</td>
-                    <td>2025</td>
-                    <td>2005</td>
+                    <td><span class="host-recent">2025</span></td>
+                    <td><span class="host-stale">2005</span></td>
                   </tr>
                   <tr class="divider">
                     <td><span class="region-num">5</span></td>
@@ -1023,8 +1051,8 @@
                     <td class="stat-col npi-value">63.544</td>
                     <td class="stat-col top16-value">66%</td>
                     <td class="stat-col">82%</td>
-                    <td>2025</td>
-                    <td>2025</td>
+                    <td><span class="host-recent">2025</span></td>
+                    <td><span class="host-recent">2025</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">6</span></td>
@@ -1033,8 +1061,8 @@
                     <td class="stat-col npi-value">61.303</td>
                     <td class="stat-col top16-value">33%</td>
                     <td class="stat-col">30%</td>
-                    <td>2026</td>
-                    <td>2026</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-recent">2026</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">5</span></td>
@@ -1078,8 +1106,8 @@
                     <td class="stat-col npi-value">65.199</td>
                     <td class="stat-col top16-value">76%</td>
                     <td class="stat-col">93%</td>
-                    <td>2026</td>
-                    <td>2026</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-recent">2026</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">9</span></td>
@@ -1088,7 +1116,7 @@
                     <td class="stat-col npi-value">63.487</td>
                     <td class="stat-col top16-value">59%</td>
                     <td class="stat-col">84%</td>
-                    <td>2024</td>
+                    <td><span class="host-recent">2024</span></td>
                     <td>2018</td>
                   </tr>
                   <tr class="divider">
@@ -1098,8 +1126,8 @@
                     <td class="stat-col npi-value">62.725</td>
                     <td class="stat-col top16-value">52%</td>
                     <td class="stat-col">59%</td>
-                    <td>2026</td>
-                    <td>2024</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-recent">2024</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">9</span></td>
@@ -1108,8 +1136,8 @@
                     <td class="stat-col npi-value">61.892</td>
                     <td class="stat-col top16-value">40%</td>
                     <td class="stat-col">27%</td>
-                    <td>2005</td>
-                    <td>None</td>
+                    <td><span class="host-stale">2005</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">9</span></td>
@@ -1121,8 +1149,8 @@
                     <td class="stat-col npi-value">61.776</td>
                     <td class="stat-col top16-value">34%</td>
                     <td class="stat-col">37%</td>
-                    <td>2025</td>
-                    <td>None</td>
+                    <td><span class="host-recent">2025</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">8</span></td>
@@ -1169,7 +1197,7 @@
                     <td class="stat-col npi-value">63.584</td>
                     <td class="stat-col top16-value">61%</td>
                     <td class="stat-col">77%</td>
-                    <td>2026</td>
+                    <td><span class="host-recent">2026</span></td>
                     <td>2022</td>
                   </tr>
                   <tr class="divider">
@@ -1179,8 +1207,8 @@
                     <td class="stat-col npi-value">63.058</td>
                     <td class="stat-col top16-value">61%</td>
                     <td class="stat-col">73%</td>
-                    <td>2026</td>
-                    <td>None</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">7</span></td>
@@ -1189,8 +1217,8 @@
                     <td class="stat-col npi-value">61.834</td>
                     <td class="stat-col top16-value">37%</td>
                     <td class="stat-col">37%</td>
-                    <td>None</td>
-                    <td>None</td>
+                    <td><span class="host-stale">None</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">7</span></td>
@@ -1200,7 +1228,7 @@
                     <td class="stat-col top16-value">36%</td>
                     <td class="stat-col">39%</td>
                     <td>2022</td>
-                    <td>None</td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -1234,8 +1262,8 @@
                     <td class="stat-col npi-value">59.372</td>
                     <td class="stat-col top16-value">42%</td>
                     <td class="stat-col">7%</td>
-                    <td>2026</td>
-                    <td>2003</td>
+                    <td><span class="host-recent">2026</span></td>
+                    <td><span class="host-stale">2003</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">10</span></td>
@@ -1247,8 +1275,8 @@
                     <td class="stat-col npi-value">60.186</td>
                     <td class="stat-col top16-value">22%</td>
                     <td class="stat-col">10%</td>
-                    <td>None</td>
-                    <td>None</td>
+                    <td><span class="host-stale">None</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">6</span></td>
@@ -1257,8 +1285,8 @@
                     <td class="stat-col npi-value">59.826</td>
                     <td class="stat-col top16-value">15%</td>
                     <td class="stat-col">11%</td>
-                    <td>None</td>
-                    <td>None</td>
+                    <td><span class="host-stale">None</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">10</span></td>
@@ -1267,8 +1295,8 @@
                     <td class="stat-col npi-value">57.575</td>
                     <td class="stat-col top16-value">15%</td>
                     <td class="stat-col"><1%</td>
-                    <td>2025</td>
-                    <td>None</td>
+                    <td><span class="host-recent">2025</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">10</span></td>
@@ -1287,8 +1315,8 @@
                     <td class="stat-col npi-value">56.345</td>
                     <td class="stat-col top16-value">1%</td>
                     <td class="stat-col"><1%</td>
-                    <td>None</td>
-                    <td>None</td>
+                    <td><span class="host-stale">None</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                   <tr>
                     <td><span class="region-num">10</span></td>
@@ -1297,8 +1325,8 @@
                     <td class="stat-col npi-value">55.153</td>
                     <td class="stat-col top16-value">1%</td>
                     <td class="stat-col"><1%</td>
-                    <td>1997</td>
-                    <td>None</td>
+                    <td><span class="host-stale">1997</span></td>
+                    <td><span class="host-stale">None</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -1327,6 +1355,11 @@
                   first and second round games. Before 1991 it counts a
                   regional. Last sect. is the last tournament in which the team
                   hosted a sectional (an Elite Eight game before 1991).
+                </p>
+                <p>
+                  A year in green is one of the last 3 tournaments. A year or
+                  None in red means the team did not host that round in the last
+                  20 years.
                 </p>
                 <p>
                   The host lists start in 1983. They have no hosts for 1982 or
@@ -1385,8 +1418,529 @@
               </div>
             </div>
           </div>
+          <section class="region-card host-history">
+            <div class="region-header">
+              <span class="region-title">Tournament hosts by year</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Pod hosts</th>
+                  <th>Sectional hosts</th>
+                </tr>
+              </thead>
+              <tbody data-ste="quote">
+                <tr>
+                  <td>2026</td>
+                  <td class="hosts-list">
+                    Bates, Bethel, Bowdoin, Carroll, Concordia (MN), Denison,
+                    Hardin-Simmons, Hope, John Carroll, Johns Hopkins, NYU, Ohio
+                    Wesleyan, Scranton, UW-Oshkosh, UW-Whitewater, Washington &
+                    Lee
+                  </td>
+                  <td class="hosts-list">
+                    NYU, Scranton, UW-Oshkosh, Washington & Lee
+                  </td>
+                </tr>
+                <tr>
+                  <td>2025</td>
+                  <td class="hosts-list">
+                    Baldwin Wallace, Bowdoin, Catholic, East Texas Baptist,
+                    Gettysburg, Gustavus Adolphus, Illinois Wesleyan, Johns
+                    Hopkins, NYU, Ohio Wesleyan, Randolph-Macon, Scranton,
+                    Smith, UW-Oshkosh, UW-Stout, UW-Whitewater
+                  </td>
+                  <td class="hosts-list">
+                    Bowdoin, Gettysburg, Illinois Wesleyan, Scranton
+                  </td>
+                </tr>
+                <tr>
+                  <td>2024</td>
+                  <td class="hosts-list">
+                    Bates, Bowdoin, Carroll, Christopher Newport, DePauw,
+                    DeSales, Hardin-Simmons, Rhode Island College, Scranton,
+                    Smith, SUNY New Paltz, Transylvania, UW-Oshkosh,
+                    UW-Whitewater, Wartburg, Washington & Lee
+                  </td>
+                  <td class="hosts-list">
+                    Bowdoin, NYU, Rhode Island College, UW-Whitewater
+                  </td>
+                </tr>
+                <tr>
+                  <td>2023</td>
+                  <td class="hosts-list">
+                    Babson, Chicago, Christopher Newport, DeSales, Hope, Ithaca,
+                    Loras, Messiah, Ohio Northern, Scranton, Smith,
+                    Transylvania, Trinity (CT), Trinity (TX), Tufts,
+                    UW-Whitewater
+                  </td>
+                  <td class="hosts-list">Babson, Smith, Transylvania, Tufts</td>
+                </tr>
+                <tr>
+                  <td>2022</td>
+                  <td class="hosts-list">
+                    Amherst, Gettysburg, Hardin-Simmons, Hope, Ithaca, Johns
+                    Hopkins, NYU, Rhodes, Scranton, Simpson, Smith,
+                    Transylvania, Trine, Tufts, UW-Eau Claire, UW-Whitewater
+                  </td>
+                  <td class="hosts-list">
+                    Amherst, Hope, Transylvania, UW-Whitewater
+                  </td>
+                </tr>
+                <tr>
+                  <td>2021</td>
+                  <td class="hosts-list">No tournament</td>
+                  <td class="hosts-list">No tournament</td>
+                </tr>
+                <tr>
+                  <td>2020</td>
+                  <td class="hosts-list">
+                    Amherst, Baldwin Wallace, Bethel, Bowdoin, DePauw, Hope,
+                    Ithaca, Marymount, Messiah, Scranton, SUNY New Paltz,
+                    Transylvania, Trinity (TX), UW-Whitewater, Wartburg, Western
+                    New England
+                  </td>
+                  <td class="hosts-list">Not played</td>
+                </tr>
+                <tr>
+                  <td>2019</td>
+                  <td class="hosts-list">
+                    Amherst, Bowdoin, DeSales, Gettysburg, Ithaca, Messiah,
+                    Scranton, St. Thomas (MN), SUNY New Paltz, Thomas More,
+                    Transylvania, Tufts, UT Dallas, UW-Oshkosh, Wartburg, WashU
+                  </td>
+                  <td class="hosts-list">
+                    Bowdoin, Scranton, St. Thomas (MN), Thomas More
+                  </td>
+                </tr>
+                <tr>
+                  <td>2018</td>
+                  <td class="hosts-list">
+                    Amherst, Bowdoin, Hope, Illinois Wesleyan, Messiah,
+                    Montclair St., Randolph-Macon, Rochester, Scranton, St.
+                    Thomas (MN), TCNJ, Thomas More, Tufts, UT Dallas,
+                    UW-Whitewater, Wartburg
+                  </td>
+                  <td class="hosts-list">Amherst, Hope, Scranton, Wartburg</td>
+                </tr>
+                <tr>
+                  <td>2017</td>
+                  <td class="hosts-list">
+                    Amherst, Christopher Newport, FDU-Florham, Guilford, Ithaca,
+                    Montclair St., Ohio Northern, Puget Sound, Scranton, St.
+                    Thomas (MN), SUNY Geneseo, Thomas More, Tufts, UT Dallas,
+                    UW-Oshkosh, WashU
+                  </td>
+                  <td class="hosts-list">
+                    Amherst, Ohio Northern, St. Thomas (MN), WashU
+                  </td>
+                </tr>
+                <tr>
+                  <td>2016</td>
+                  <td class="hosts-list">
+                    Bowdoin, Hope, Maryville, Montclair St., Muhlenberg,
+                    Rochester, Rowan, Scranton, Stevens, Texas-Tyler, Thomas
+                    More, University of New England, UW-Oshkosh, UW-River Falls,
+                    UW-Stevens Point, WashU
+                  </td>
+                  <td class="hosts-list">
+                    Amherst, Scranton, St. Thomas (MN), Thomas More
+                  </td>
+                </tr>
+                <tr>
+                  <td>2015</td>
+                  <td class="hosts-list">
+                    Bowdoin, Calvin, DePauw, FDU-Florham, George Fox, Montclair
+                    St., NYU, Salisbury, Scranton, St. Thomas (MN), SUNY
+                    Geneseo, Thomas More, Tufts, UT Dallas, WashU, Wheaton (IL)
+                  </td>
+                  <td class="hosts-list">
+                    Calvin, Montclair St., Thomas More, Tufts
+                  </td>
+                </tr>
+                <tr>
+                  <td>2014</td>
+                  <td class="hosts-list">
+                    Bowdoin, Carthage, DePauw, FDU-Florham, Ferrum, Hartwick,
+                    Ithaca, Montclair St., Rhodes, Scranton, St. Thomas (MN),
+                    Thomas More, Tufts, UW-Oshkosh, Whitman, York (PA)
+                  </td>
+                  <td class="hosts-list">
+                    DePauw, FDU-Florham, Tufts, Whitman
+                  </td>
+                </tr>
+                <tr>
+                  <td>2013</td>
+                  <td class="hosts-list">
+                    Amherst, Catholic, Christopher Newport, Cornell, DePauw,
+                    Emory, Hope, Lebanon Valley, Lewis & Clark, Messiah, Rhodes,
+                    Rochester, Simpson, Southern Maine, Tufts, UW-Whitewater
+                  </td>
+                  <td class="hosts-list">
+                    Amherst, DePauw, UW-Whitewater, Williams
+                  </td>
+                </tr>
+                <tr>
+                  <td>2012</td>
+                  <td class="hosts-list">
+                    Amherst, Calvin, Centre, Chicago, DePauw, George Fox,
+                    Ithaca, Juniata, King's, Lebanon Valley, Mary Washington,
+                    Mt. Union, Rhode Island College, St. Thomas (MN), Thomas
+                    More, Tufts
+                  </td>
+                  <td class="hosts-list">
+                    Amherst, Chicago, Mary Washington, Mt. Union
+                  </td>
+                </tr>
+                <tr>
+                  <td>2011</td>
+                  <td class="hosts-list">
+                    Amherst, Bowdoin, Calvin, Chapman, Christopher Newport, Coe,
+                    Hope, Illinois Wesleyan, Juniata, Kean, Lebanon Valley,
+                    Rochester, SUNY Geneseo, Thomas More, UW-Stevens Point,
+                    William Paterson
+                  </td>
+                  <td class="hosts-list">
+                    Amherst, Lebanon Valley, Thomas More, UW-Stevens Point
+                  </td>
+                </tr>
+                <tr>
+                  <td>2010</td>
+                  <td class="hosts-list">
+                    Amherst, Bowdoin, Christopher Newport, Colby, George Fox,
+                    Hope, Illinois Wesleyan, Ithaca, Kean, Marymount, Messiah,
+                    Moravian, Rochester, St. Norbert, UW-Whitewater, WashU
+                  </td>
+                  <td class="hosts-list">
+                    Amherst, Illinois Wesleyan, Kean, WashU
+                  </td>
+                </tr>
+                <tr>
+                  <td>2009</td>
+                  <td class="hosts-list">
+                    Amherst, Bowdoin, Brandeis, Chapman, George Fox, Hope,
+                    Illinois Wesleyan, Messiah, Moravian, NYU, Oglethorpe,
+                    Rochester, Scranton, St. Benedict, UW-Stevens Point, WashU,
+                    York (PA)
+                  </td>
+                  <td class="hosts-list">
+                    Amherst, Illinois Wesleyan, Rochester, Thomas More
+                  </td>
+                </tr>
+                <tr>
+                  <td>2008</td>
+                  <td class="hosts-list">
+                    Baldwin Wallace, Bridgewater St., DePauw, Howard Payne,
+                    Illinois Wesleyan, Kean, Mary Washington, McMurry, Messiah,
+                    Mt. St. Mary, Muhlenberg, Puget Sound, Scranton, Simpson,
+                    Thomas More, UW-Stevens Point, William Smith
+                  </td>
+                  <td class="hosts-list">
+                    Howard Payne, Kean, Messiah, UW-Whitewater
+                  </td>
+                </tr>
+                <tr>
+                  <td>2007</td>
+                  <td class="hosts-list">
+                    Bowdoin, Chapman, DePauw, Emmanuel, George Fox, Howard
+                    Payne, Lake Forest, Luther, Mary Washington, Messiah, NYU,
+                    Randolph-Macon, Scranton, Southern Maine, SUNY Cortland,
+                    UW-Stout, Wilmington
+                  </td>
+                  <td class="hosts-list">Emmanuel, Luther, NYU, Scranton</td>
+                </tr>
+                <tr>
+                  <td>2006</td>
+                  <td class="hosts-list">
+                    Baldwin Wallace, Bowdoin, Capital, DePauw, Mary Washington,
+                    Maryville, McMurry, Messiah, Mt. St. Mary, Pacific Lutheran,
+                    Randolph-Macon, Rochester, Scranton, Simpson, Southern
+                    Maine, WashU, Wheaton (IL)
+                  </td>
+                  <td class="hosts-list">
+                    DePauw, Pacific Lutheran, Scranton, Southern Maine
+                  </td>
+                </tr>
+                <tr>
+                  <td>2005</td>
+                  <td class="hosts-list">
+                    Albion, Alvernia, Baldwin Wallace, Bates, Bowdoin, Buena
+                    Vista, Calvin, Chapman, DePauw, Dickinson, George Fox,
+                    Howard Payne, Ithaca, Maryville, McDaniel, Millikin, Mt. St.
+                    Mary, Oswego St., Randolph-Macon, Ripon, Scranton, Southern
+                    Maine, Springfield, St. Benedict, Staten Island, Trinity
+                    (TX), UW-Stout, WashU, Wesleyan (CT), William Smith
+                  </td>
+                  <td class="hosts-list">
+                    Calvin, Randolph-Macon, Scranton, Southern Maine
+                  </td>
+                </tr>
+                <tr>
+                  <td>2004</td>
+                  <td class="hosts-list">
+                    Bethany, Bowdoin, Buena Vista, Carleton, Chapman, DePauw,
+                    Eastern Mennonite, Franklin, Gwynedd Mercy, Hardin-Simmons,
+                    Ithaca, Johns Hopkins, Marymount, Maryville, McDaniel,
+                    Messiah, Millikin, NYU, Puget Sound, Ripon, Rochester, Salem
+                    St., Salve Regina, Scranton, Southern Maine, TCNJ, Thomas
+                    More, Union, UW-Stevens Point, WashU, Wilmington, Wittenberg
+                  </td>
+                  <td class="hosts-list">
+                    Bowdoin, Marymount, Thomas More, UW-Stevens Point
+                  </td>
+                </tr>
+                <tr>
+                  <td>2003</td>
+                  <td class="hosts-list">
+                    Baldwin Wallace, Bowdoin, Carleton, Chapman, DeSales,
+                    Eastern Connecticut St., Emmanuel, Fontbonne, Gustavus
+                    Adolphus, Gwynedd Mercy, Hardin-Simmons, Hope, Ithaca, Johns
+                    Hopkins, Marymount, Maryville, Messiah, Mt. St. Mary,
+                    Pacific Lutheran, Randolph-Macon, Rochester, Salem St.,
+                    Scranton, Southern Maine, St. John Fisher, St. Norbert,
+                    Trinity (TX), UW-Eau Claire, Washington & Jefferson, WashU,
+                    Wilmington
+                  </td>
+                  <td class="hosts-list">
+                    Hardin-Simmons, King's, Rochester, UW-Eau Claire
+                  </td>
+                </tr>
+                <tr>
+                  <td>2002</td>
+                  <td class="hosts-list">
+                    Alvernia, Anderson, Bethany, Bowdoin, Buffalo St., Carleton,
+                    Chapman, Christopher Newport, DePauw, Eastern Connecticut
+                    St., Guilford, Hardin-Simmons, Hope, Ithaca, King's,
+                    Lakeland, Marymount, Maryville, Messiah, Mt. St. Mary,
+                    Pacific Lutheran, Salisbury, Salve Regina, Scranton,
+                    Southern Maine, Springfield, St. Benedict, St. Lawrence,
+                    UW-Stevens Point, WashU, Webster, Wilmington
+                  </td>
+                  <td class="hosts-list">
+                    Salisbury, Springfield, UW-Stevens Point, Wilmington
+                  </td>
+                </tr>
+                <tr>
+                  <td>2001</td>
+                  <td class="hosts-list">
+                    Baldwin Wallace, Centre, Defiance, Eastern Connecticut St.,
+                    Elizabethtown, Emmanuel, Fontbonne, George Fox, Guilford,
+                    Hardin-Simmons, Hope, Ithaca, King's, Lake Forest,
+                    Marymount, Maryville, Messiah, Millikin, Nebraska Wesleyan,
+                    NYU, Rensselaer, Salem St., Salisbury, Springfield, St.
+                    Lawrence, St. Thomas (MN), SUNY Oneonta, Swarthmore, TCNJ,
+                    UW-Eau Claire, Wartburg, WashU
+                  </td>
+                  <td class="hosts-list">
+                    Baldwin Wallace, NYU, St. Thomas (MN), TCNJ
+                  </td>
+                </tr>
+                <tr>
+                  <td>2000</td>
+                  <td class="hosts-list">None listed</td>
+                  <td class="hosts-list">
+                    Hardin-Simmons, Rowan, Scranton, WashU
+                  </td>
+                </tr>
+                <tr>
+                  <td>1999</td>
+                  <td class="hosts-list">
+                    Baldwin Wallace, Bowdoin, Bridgewater (VA), Calvin, Capital,
+                    Colby-Sawyer, Defiance, DePauw, Elizabethtown, Elmira,
+                    Hardin-Simmons, Johns Hopkins, Lakeland, NYU, Pacific
+                    Lutheran, Randolph-Macon, Rowan, Salem St., Scranton,
+                    Simpson, Southern Maine, St. Benedict, St. Mary's (MD), SUNY
+                    Cortland, Susquehanna, TCNJ, UW-Eau Claire, UW-Oshkosh,
+                    Wartburg, WashU, William Smith, Williams
+                  </td>
+                  <td class="hosts-list">
+                    Calvin, Scranton, St. Benedict, Williams
+                  </td>
+                </tr>
+                <tr>
+                  <td>1998</td>
+                  <td class="hosts-list">
+                    Alvernia, Austin, Baldwin Wallace, Bates, Binghamton,
+                    Bridgewater (VA), Calvin, Christopher Newport, DePauw,
+                    DeSales, Johns Hopkins, Luther, Millikin, Mt. Union, NYU,
+                    Randolph-Macon, Rowan, Salem St., Scranton, Southern Maine,
+                    St. Benedict, St. Mary's (MD), St. Thomas (MN), SUNY
+                    Oneonta, TCNJ, UC San Diego, UW-Eau Claire, UW-Oshkosh,
+                    WashU, Western Connecticut St., William Paterson, William
+                    Smith
+                  </td>
+                  <td class="hosts-list">
+                    Bridgewater (VA), Rowan, Southern Maine, St. Thomas (MN)
+                  </td>
+                </tr>
+                <tr>
+                  <td>1997</td>
+                  <td class="hosts-list">
+                    Alma, Alvernia, Baldwin Wallace, Binghamton, Bridgewater
+                    (VA), Buena Vista, Capital, Clark, Colby-Sawyer, Defiance,
+                    Elizabethtown, Emory, Hartwick, Hendrix, Johns Hopkins,
+                    Marymount, Millikin, NYU, Roanoke, Rowan, Salem St.,
+                    Scranton, Southern Maine, St. Benedict, St. Thomas (MN), UC
+                    San Diego, UW-Eau Claire, UW-Oshkosh, UW-Stout, Western
+                    Connecticut St., William Paterson, William Smith
+                  </td>
+                  <td class="hosts-list">Defiance, Millikin, NYU, Scranton</td>
+                </tr>
+                <tr>
+                  <td>1996</td>
+                  <td class="hosts-list">
+                    Alma, Bethel, Buena Vista, Calvin, Capital,
+                    Claremont-Mudd-Scripps, Defiance, DeSales, Goucher, Johns
+                    Hopkins, Marymount, Maryville, Middlebury, Millikin,
+                    Millsaps, Mt. Union, Nazareth, NYU, Randolph-Macon, Rowan,
+                    Salem St., Scranton, Southern Maine, St. Thomas (MN), SUNY
+                    Geneseo, UC San Diego, UW-Eau Claire, UW-Oshkosh, WashU,
+                    Westfield St., Wheaton (IL), William Smith
+                  </td>
+                  <td class="hosts-list">
+                    Defiance, Millikin, NYU, Randolph-Macon
+                  </td>
+                </tr>
+                <tr>
+                  <td>1995</td>
+                  <td class="hosts-list">
+                    Buena Vista, Capital, Claremont-Mudd-Scripps, Clark,
+                    Concordia (MN), Elizabethtown, Emory, Ferrum, Franklin,
+                    Johns Hopkins, Luther, Marymount, Maryville, Millikin, Mt.
+                    Union, NYU, Ohio Wesleyan, Salem St., Salisbury, Scranton,
+                    Southern Maine, St. Benedict, St. John Fisher, St. Thomas
+                    (MN), SUNY Geneseo, UW-Eau Claire, UW-Oshkosh,
+                    UW-Whitewater, WashU, Wheaton (MA), William Paterson,
+                    William Smith, Wittenberg
+                  </td>
+                  <td class="hosts-list">
+                    Capital, Maryville, Mt. Union, Salem St., St. Thomas (MN)
+                  </td>
+                </tr>
+                <tr>
+                  <td>1994</td>
+                  <td class="hosts-list">
+                    Aurora, Bethel, Capital, Central, Elizabethtown, Franklin,
+                    Marymount, Maryville, Millikin, NYU, Penn St. Behrend,
+                    Roanoke, Rowan, Scranton, St. Benedict, St. John Fisher, St.
+                    Thomas (MN), SUNY Geneseo, UW-Oshkosh, UW-Stout, WashU,
+                    Western Connecticut St., Wheaton (MA), Wittenberg
+                  </td>
+                  <td class="hosts-list">
+                    Capital, Marymount, Scranton, UW-Oshkosh
+                  </td>
+                </tr>
+                <tr>
+                  <td>1993</td>
+                  <td class="hosts-list">
+                    Calvin, Capital, Central, Concordia (MN), Marymount,
+                    Maryville, Moravian, NYU, Rowan, Scranton, Southern Maine,
+                    St. Benedict, SUNY Geneseo, UW-Eau Claire, WashU, Western
+                    Connecticut St.
+                  </td>
+                  <td class="hosts-list">
+                    Babson, Central, St. Benedict, SUNY Geneseo
+                  </td>
+                </tr>
+                <tr>
+                  <td>1992</td>
+                  <td class="hosts-list">
+                    Adrian, Albany (NY), Capital, Christopher Newport, Eastern
+                    Connecticut St., Maryville, Moravian, Ohio Wesleyan,
+                    Southern Maine, St. Benedict, St. Thomas (MN), SUNY
+                    Cortland, Susquehanna, UW-Eau Claire, Wartburg, WashU
+                  </td>
+                  <td class="hosts-list">
+                    Albany (NY), Moravian, UW-Eau Claire, Wartburg
+                  </td>
+                </tr>
+                <tr>
+                  <td>1991</td>
+                  <td class="hosts-list">
+                    Adrian, Capital, Concordia (MN), Frostburg State, Luther,
+                    Maryville, Moravian, NYU, Roanoke, Salem St., St. John
+                    Fisher, St. Thomas (MN), Susquehanna, UW-Oshkosh, WashU,
+                    Western Connecticut St.
+                  </td>
+                  <td class="hosts-list">
+                    Eastern Connecticut St., Muskingum, Roanoke, St. Thomas (MN)
+                  </td>
+                </tr>
+                <tr>
+                  <td>1990</td>
+                  <td class="hosts-list">
+                    Centre, Concordia (MN), Hartwick, Heidelberg, Hope,
+                    Scranton, WashU, Western Connecticut St.
+                  </td>
+                  <td class="hosts-list">None listed</td>
+                </tr>
+                <tr>
+                  <td>1989</td>
+                  <td class="hosts-list">
+                    Augustana, Clark, Concordia (MN), Elizabethtown, Maryville,
+                    Muskingum, Stony Brook, UW-River Falls
+                  </td>
+                  <td class="hosts-list">
+                    Centre, Clarkson, Muskingum, Stanislaus St.
+                  </td>
+                </tr>
+                <tr>
+                  <td>1988</td>
+                  <td class="hosts-list">
+                    Centre, Concordia (MN), Elizabethtown, Kean, Southern Maine,
+                    St. John Fisher, UW-River Falls, William Penn
+                  </td>
+                  <td class="hosts-list">
+                    Concordia (MN), Luther, Southern Maine, St. John Fisher
+                  </td>
+                </tr>
+                <tr>
+                  <td>1987</td>
+                  <td class="hosts-list">
+                    Capital, NYU, Rockford, Rust, Scranton, Southern Maine,
+                    Stanislaus St., UW-Stevens Point
+                  </td>
+                  <td class="hosts-list">None listed</td>
+                </tr>
+                <tr>
+                  <td>1986</td>
+                  <td class="hosts-list">
+                    Batten, Capital, Elmhurst, NYU, Salem St., Scranton, St.
+                    Mary's (MN), St. Norbert
+                  </td>
+                  <td class="hosts-list">None listed</td>
+                </tr>
+                <tr>
+                  <td>1985</td>
+                  <td class="hosts-list">
+                    Buffalo St., Capital, Millikin, Pomona-Pitzer, Rust,
+                    Scranton
+                  </td>
+                  <td class="hosts-list">
+                    Millikin, Muskingum, Scranton, St. Norbert
+                  </td>
+                </tr>
+                <tr>
+                  <td>1984</td>
+                  <td class="hosts-list">
+                    Carroll, Elizabethtown, Kean, Millikin, Rust
+                  </td>
+                  <td class="hosts-list">None listed</td>
+                </tr>
+                <tr>
+                  <td>1983</td>
+                  <td class="hosts-list">
+                    Concordia (MN), North Central (IL), Pitt.-Johnstown, St.
+                    Norbert, Susquehanna, Wooster
+                  </td>
+                  <td class="hosts-list">None listed</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
           <p class="footer">
-            Updated December 21, 2026, 12:31 PM ET<br />
+            Updated December 21, 2026, 12:34 PM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >
