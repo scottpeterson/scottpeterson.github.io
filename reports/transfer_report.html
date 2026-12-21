@@ -178,7 +178,7 @@
       }
       .report-transfer_report .theme-seg {
         display: inline-flex;
-        border: 1px solid var(--line);
+        border: 1px solid var(--control-line);
         border-radius: 999px;
         overflow: hidden;
         background: var(--surface);
@@ -401,12 +401,13 @@
         cursor: default;
         border-bottom: 1px solid var(--line);
       }
-      .report-transfer_report table.overview th.group:hover,
-      .report-transfer_report table.overview th.blank:hover {
+      .report-transfer_report table.overview th.group:hover {
         background: var(--head-bg);
       }
-      .report-transfer_report table.overview th.blank {
-        cursor: default;
+      .report-transfer_report table.overview thead td.blank {
+        background: var(--head-bg);
+        padding: 10px 8px;
+        border: 0;
       }
       @media (max-width: 480px) {
         .report-transfer_report :where(h1, h2, h3, h4, h5, h6) {
@@ -440,10 +441,15 @@
         font-size: 0.875rem;
         margin-bottom: 20px;
       }
+      .report-transfer_report .key-note p {
+        max-width: 60ch;
+        margin-inline: auto;
+      }
       .report-transfer_report .card {
         background: var(--surface);
         border: 1px solid transparent;
         border-radius: 10px;
+        corner-shape: squircle;
         box-shadow:
           0 0 0 1px var(--edge),
           0 1px 4px rgba(0, 0, 0, 0.08);
@@ -683,6 +689,7 @@
         font-size: 0.875rem;
         color: var(--muted);
         margin: 4px 0 12px;
+        max-width: 60ch;
       }
       .report-transfer_report .no-stats-badge {
         display: inline-block;
@@ -993,7 +1000,7 @@
 
           <p class="note" id="source-note"></p>
           <p class="footer">
-            Updated December 20, 2026, 8:15 AM ET<br /><a
+            Updated December 20, 2026, 7:48 PM ET<br /><a
               href="https://thed3statlab.com"
               target="_blank"
               rel="noopener"
@@ -8061,8 +8068,8 @@
                     reb_per30: 5.04,
                     ast_per30: 3.28,
                     matched: true,
-                    team_games: 9,
-                    min_share: 0.331,
+                    team_games: 10,
+                    min_share: 0.297,
                     qualifying: true,
                     elite_team: false,
                     other_gp: 30,
@@ -8131,8 +8138,8 @@
                     reb_per30: 4.74,
                     ast_per30: 0.99,
                     matched: true,
-                    team_games: 7,
-                    min_share: 0.543,
+                    team_games: 8,
+                    min_share: 0.475,
                     qualifying: true,
                     elite_team: false,
                     other_gp: 8,
@@ -8270,8 +8277,8 @@
                     reb_per30: 3.39,
                     ast_per30: 2.42,
                     matched: true,
-                    team_games: 10,
-                    min_share: 0.155,
+                    team_games: 11,
+                    min_share: 0.141,
                     qualifying: false,
                     elite_team: false,
                     other_gp: 0,
@@ -8647,8 +8654,8 @@
                     reb_per30: 4.14,
                     ast_per30: 1.03,
                     matched: true,
-                    team_games: 9,
-                    min_share: 0.081,
+                    team_games: 10,
+                    min_share: 0.072,
                     qualifying: false,
                     elite_team: false,
                     other_gp: 19,
@@ -8742,8 +8749,8 @@
                     reb_per30: 30.0,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 10,
-                    min_share: 0.003,
+                    team_games: 11,
+                    min_share: 0.002,
                     qualifying: false,
                     elite_team: false,
                     other_gp: 18,
@@ -9200,8 +9207,8 @@
                     reb_per30: 3.74,
                     ast_per30: 4.99,
                     matched: true,
-                    team_games: 6,
-                    min_share: 1.404,
+                    team_games: 7,
+                    min_share: 1.204,
                     qualifying: true,
                     elite_team: false,
                     other_gp: null,
@@ -9987,8 +9994,8 @@
                     reb_per30: 8.08,
                     ast_per30: 2.14,
                     matched: true,
-                    team_games: 10,
-                    min_share: 0.455,
+                    team_games: 11,
+                    min_share: 0.414,
                     qualifying: true,
                     elite_team: false,
                     other_gp: null,
@@ -10149,8 +10156,8 @@
                     reb_per30: 4.38,
                     ast_per30: 1.95,
                     matched: true,
-                    team_games: 9,
-                    min_share: 0.514,
+                    team_games: 10,
+                    min_share: 0.463,
                     qualifying: true,
                     elite_team: false,
                     other_gp: null,
@@ -10589,8 +10596,8 @@
                     reb_per30: 6.7,
                     ast_per30: 1.83,
                     matched: true,
-                    team_games: 10,
-                    min_share: 0.492,
+                    team_games: 11,
+                    min_share: 0.448,
                     qualifying: true,
                     elite_team: false,
                     other_gp: null,
@@ -10661,8 +10668,8 @@
                     reb_per30: 3.25,
                     ast_per30: 1.45,
                     matched: true,
-                    team_games: 10,
-                    min_share: 0.415,
+                    team_games: 11,
+                    min_share: 0.377,
                     qualifying: true,
                     elite_team: false,
                     other_gp: null,
@@ -11653,8 +11660,8 @@
                     reb_per30: 1.3,
                     ast_per30: 3.91,
                     matched: true,
-                    team_games: 8,
-                    min_share: 0.072,
+                    team_games: 9,
+                    min_share: 0.064,
                     qualifying: false,
                     elite_team: false,
                     other_gp: null,
@@ -12390,8 +12397,8 @@
                     reb_per30: 2.22,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 10,
-                    min_share: 0.068,
+                    team_games: 11,
+                    min_share: 0.061,
                     qualifying: false,
                     elite_team: false,
                     other_gp: null,
@@ -13103,8 +13110,8 @@
                     reb_per30: 4.21,
                     ast_per30: 1.98,
                     matched: true,
-                    team_games: 8,
-                    min_share: 0.378,
+                    team_games: 9,
+                    min_share: 0.336,
                     qualifying: true,
                     elite_team: false,
                     other_gp: 17,
@@ -13198,8 +13205,8 @@
                     reb_per30: 3.5,
                     ast_per30: 1.0,
                     matched: true,
-                    team_games: 11,
-                    min_share: 0.136,
+                    team_games: 12,
+                    min_share: 0.125,
                     qualifying: false,
                     elite_team: false,
                     other_gp: 25,
@@ -13994,8 +14001,8 @@
                     reb_per30: 7.89,
                     ast_per30: 1.58,
                     matched: true,
-                    team_games: 5,
-                    min_share: 1.425,
+                    team_games: 6,
+                    min_share: 1.188,
                     qualifying: true,
                     elite_team: false,
                     other_gp: null,
@@ -14137,8 +14144,8 @@
                     reb_per30: 2.4,
                     ast_per30: 0.62,
                     matched: true,
-                    team_games: 6,
-                    min_share: 1.2,
+                    team_games: 7,
+                    min_share: 1.029,
                     qualifying: true,
                     elite_team: false,
                     other_gp: 16,
@@ -14468,8 +14475,8 @@
                     reb_per30: 4.14,
                     ast_per30: 3.95,
                     matched: true,
-                    team_games: 11,
-                    min_share: 0.345,
+                    team_games: 12,
+                    min_share: 0.317,
                     qualifying: true,
                     elite_team: false,
                     other_gp: 19,
@@ -14872,8 +14879,8 @@
                     reb_per30: 5.38,
                     ast_per30: 2.41,
                     matched: true,
-                    team_games: 10,
-                    min_share: 0.53,
+                    team_games: 11,
+                    min_share: 0.482,
                     qualifying: true,
                     elite_team: false,
                     other_gp: 8,
@@ -14989,8 +14996,8 @@
                     reb_per30: 4.12,
                     ast_per30: 3.92,
                     matched: true,
-                    team_games: 9,
-                    min_share: 0.425,
+                    team_games: 10,
+                    min_share: 0.383,
                     qualifying: true,
                     elite_team: false,
                     other_gp: 27,
@@ -15108,8 +15115,8 @@
                     reb_per30: 3.51,
                     ast_per30: 0.97,
                     matched: true,
-                    team_games: 6,
-                    min_share: 0.642,
+                    team_games: 7,
+                    min_share: 0.55,
                     qualifying: true,
                     elite_team: false,
                     other_gp: 27,
@@ -15155,8 +15162,8 @@
                     reb_per30: 2.46,
                     ast_per30: 4.03,
                     matched: true,
-                    team_games: 8,
-                    min_share: 0.419,
+                    team_games: 9,
+                    min_share: 0.372,
                     qualifying: true,
                     elite_team: false,
                     other_gp: null,
@@ -15179,8 +15186,8 @@
                     reb_per30: 2.95,
                     ast_per30: 0.98,
                     matched: true,
-                    team_games: 8,
-                    min_share: 0.191,
+                    team_games: 9,
+                    min_share: 0.169,
                     qualifying: false,
                     elite_team: false,
                     other_gp: 12,
@@ -15582,8 +15589,8 @@
                     reb_per30: 5.33,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 11,
-                    min_share: 0.102,
+                    team_games: 12,
+                    min_share: 0.094,
                     qualifying: false,
                     elite_team: false,
                     other_gp: 29,
@@ -15892,8 +15899,8 @@
                     reb_per30: 5.87,
                     ast_per30: 0.98,
                     matched: true,
-                    team_games: 6,
-                    min_share: 0.383,
+                    team_games: 7,
+                    min_share: 0.329,
                     qualifying: true,
                     elite_team: false,
                     other_gp: null,
@@ -15940,8 +15947,8 @@
                     reb_per30: 13.75,
                     ast_per30: 0.62,
                     matched: true,
-                    team_games: 10,
-                    min_share: 0.12,
+                    team_games: 11,
+                    min_share: 0.109,
                     qualifying: false,
                     elite_team: false,
                     other_gp: null,
@@ -16656,8 +16663,8 @@
                     reb_per30: 5.45,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 8,
-                    min_share: 0.069,
+                    team_games: 9,
+                    min_share: 0.061,
                     qualifying: false,
                     elite_team: false,
                     other_gp: null,
@@ -16680,8 +16687,8 @@
                     reb_per30: 3.16,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 6,
-                    min_share: 0.079,
+                    team_games: 7,
+                    min_share: 0.068,
                     qualifying: false,
                     elite_team: false,
                     other_gp: null,
@@ -17083,7 +17090,7 @@
                     reb_per30: 0.0,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 10,
+                    team_games: 11,
                     min_share: 0.0,
                     qualifying: false,
                     elite_team: false,
@@ -17107,7 +17114,7 @@
                     reb_per30: 0.0,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 11,
+                    team_games: 12,
                     min_share: 0.0,
                     qualifying: false,
                     elite_team: false,
@@ -17274,7 +17281,7 @@
                     reb_per30: 0.0,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 10,
+                    team_games: 11,
                     min_share: 0.0,
                     qualifying: false,
                     elite_team: false,
@@ -17298,7 +17305,7 @@
                     reb_per30: 0.0,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 8,
+                    team_games: 9,
                     min_share: 0.0,
                     qualifying: false,
                     elite_team: false,
@@ -17322,7 +17329,7 @@
                     reb_per30: 0.0,
                     ast_per30: 0.0,
                     matched: true,
-                    team_games: 8,
+                    team_games: 9,
                     min_share: 0.0,
                     qualifying: false,
                     elite_team: false,
@@ -19356,7 +19363,7 @@
             .join('');
         table.innerHTML = `
     <thead>
-      <tr><th class="blank"></th><th class="group" colspan="2">Incoming</th><th class="group" colspan="2">Outgoing</th></tr>
+      <tr><td class="blank" role="cell"></td><th class="group" colspan="2">Incoming</th><th class="group" colspan="2">Outgoing</th></tr>
       <tr>
         <th class="left" data-type="rank">Division <span class="sort-arrow"></span></th>
         <th data-type="num">Players <span class="sort-arrow"></span></th>

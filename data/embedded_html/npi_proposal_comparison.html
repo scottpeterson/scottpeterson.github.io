@@ -38,6 +38,7 @@
         --line: #d8d5cb;
         --control-line: #7d8796;
         --edge: rgba(37, 39, 59, 0.1);
+        --shadow: 0 0 0 1px var(--edge), 0 1px 3px rgba(37, 39, 59, 0.08);
         --ink: #1e2229;
         --muted: #616873;
         --faint: #7f868f;
@@ -72,6 +73,7 @@
         --line: #363c46;
         --control-line: #7a8499;
         --edge: rgba(255, 255, 255, 0.1);
+        --shadow: 0 0 0 1px var(--edge), 0 1px 3px rgba(0, 0, 0, 0.4);
         --ink: #e7e9ec;
         --muted: #a7adb7;
         --faint: #7d848f;
@@ -107,6 +109,7 @@
           --line: #363c46;
           --control-line: #7a8499;
           --edge: rgba(255, 255, 255, 0.1);
+          --shadow: 0 0 0 1px var(--edge), 0 1px 3px rgba(0, 0, 0, 0.4);
           --ink: #e7e9ec;
           --muted: #a7adb7;
           --faint: #7d848f;
@@ -136,7 +139,7 @@
       }
       .theme-seg {
         display: inline-flex;
-        border: 1px solid var(--line);
+        border: 1px solid var(--control-line);
         border-radius: 999px;
         overflow: hidden;
         background: var(--surface);
@@ -167,6 +170,7 @@
       .theme-ctl {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         gap: 4px;
       }
       .theme-ctl .seglabel {
@@ -265,6 +269,7 @@
       }
       .method p {
         margin: 6px 0;
+        max-width: 56ch;
       }
       .toggles {
         display: flex;
@@ -338,6 +343,7 @@
         background: var(--surface);
         border: 1px solid transparent;
         border-radius: 6px;
+        corner-shape: squircle;
         padding: 10px 16px;
         min-width: 150px;
         box-shadow:

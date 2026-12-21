@@ -14,7 +14,7 @@
     />
     <meta
       name="ste-allow"
-      content="NPI,AEC,AL,AQ,ARC,ASC,C2C,CC,CCIW,CNE,CT,ET,GNAC,HCAC,LAND,LEC,LL,MACC,MACF,MIAA,MIAC,MN,MWC,NAC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,USAC,UW,WIAC,WPI"
+      content="NPI,AEC,AL,AQ,ARC,ASC,C2C,CC,CCIW,CNE,CT,ET,GNAC,HCAC,LAND,LEC,LL,MACC,MACF,ME,MIAA,MIAC,MN,MWC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,USAC,UW,WIAC,WPI"
     />
     <!-- No site-name suffix: the nav logo already shows "The D3 Stat Lab". -->
     <title>At-Large Tiers</title>
@@ -137,7 +137,7 @@
       }
       .report-atlarge_tiers .theme-seg {
         display: inline-flex;
-        border: 1px solid var(--line);
+        border: 1px solid var(--control-line);
         border-radius: 999px;
         overflow: hidden;
         background: var(--surface);
@@ -270,6 +270,7 @@
       .report-atlarge_tiers .tier-card {
         background: var(--surface);
         border-radius: 16px;
+        corner-shape: squircle;
         overflow: hidden;
         border: 1px solid transparent;
         box-shadow:
@@ -311,6 +312,7 @@
         border: 1px solid var(--line);
         padding: 4px 8px;
         border-radius: 12px;
+        corner-shape: round;
       }
       .report-atlarge_tiers .tier-description {
         padding: 8px 16px;
@@ -592,7 +594,7 @@
             <p class="explainer">
               43 conferences have an AQ favorite, so 21 at-large bids remain.
               The last at-large team in the field is University of New England
-              (AL-21, 33%).
+              (AL-21, 35%).
             </p>
             <div class="theme-ctl">
               <span class="seglabel" id="lbl-theme">Theme</span>
@@ -616,9 +618,7 @@
               <div class="teams-list">
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name"
-                      >Amherst <span class="bid">AQ</span></span
-                    >
+                    <span class="team-name">Bowdoin</span>
                     <span class="team-conf">NESCAC</span>
                   </div>
                   <div class="team-stats">
@@ -630,7 +630,9 @@
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Bowdoin</span>
+                    <span class="team-name"
+                      >Amherst <span class="bid">AQ</span></span
+                    >
                     <span class="team-conf">NESCAC</span>
                   </div>
                   <div class="team-stats">
@@ -725,13 +727,13 @@
                 <div class="team-row">
                   <div class="team-info">
                     <span class="team-name"
-                      >UW-Oshkosh <span class="bid">AQ</span></span
+                      >Wartburg <span class="bid">AQ</span></span
                     >
-                    <span class="team-conf">WIAC</span>
+                    <span class="team-conf">ARC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 99.8%"></div>
+                      <div class="alwyni-bar" style="width: 99.9%"></div>
                     </div>
                     <span class="alwyni-value alwyni-lock">>99%</span>
                   </div>
@@ -739,13 +741,13 @@
                 <div class="team-row">
                   <div class="team-info">
                     <span class="team-name"
-                      >Wartburg <span class="bid">AQ</span></span
+                      >UW-Oshkosh <span class="bid">AQ</span></span
                     >
-                    <span class="team-conf">ARC</span>
+                    <span class="team-conf">WIAC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 99.6%"></div>
+                      <div class="alwyni-bar" style="width: 99.7%"></div>
                     </div>
                     <span class="alwyni-value alwyni-lock">>99%</span>
                   </div>
@@ -759,7 +761,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 99.5%"></div>
+                      <div class="alwyni-bar" style="width: 99.6%"></div>
                     </div>
                     <span class="alwyni-value alwyni-lock">>99%</span>
                   </div>
@@ -769,7 +771,7 @@
             <div class="tier-card tier-likely">
               <div class="tier-header">
                 <h2 class="tier-name">Likely</h2>
-                <span class="tier-count">9 teams</span>
+                <span class="tier-count">10 teams</span>
               </div>
               <div class="tier-description">90-99.4% ALWYNI</div>
               <div class="teams-list">
@@ -780,7 +782,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 99.4%"></div>
+                      <div class="alwyni-bar" style="width: 99.3%"></div>
                     </div>
                     <span class="alwyni-value alwyni-likely">99%</span>
                   </div>
@@ -794,9 +796,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 98.2%"></div>
+                      <div class="alwyni-bar" style="width: 98.5%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-likely">98%</span>
+                    <span class="alwyni-value alwyni-likely">99%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -808,7 +810,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 97.5%"></div>
+                      <div class="alwyni-bar" style="width: 98.1%"></div>
                     </div>
                     <span class="alwyni-value alwyni-likely">98%</span>
                   </div>
@@ -834,7 +836,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 95.9%"></div>
+                      <div class="alwyni-bar" style="width: 95.7%"></div>
                     </div>
                     <span class="alwyni-value alwyni-likely">96%</span>
                   </div>
@@ -846,21 +848,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 92.8%"></div>
+                      <div class="alwyni-bar" style="width: 92.7%"></div>
                     </div>
                     <span class="alwyni-value alwyni-likely">93%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Washington & Lee</span>
-                    <span class="team-conf">ODAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 91.2%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-likely">91%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -870,9 +860,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 91.1%"></div>
+                      <div class="alwyni-bar" style="width: 92%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-likely">91%</span>
+                    <span class="alwyni-value alwyni-likely">92%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -884,22 +874,11 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 90.6%"></div>
+                      <div class="alwyni-bar" style="width: 91.9%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-likely">91%</span>
+                    <span class="alwyni-value alwyni-likely">92%</span>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div class="tier-card tier-bubble">
-              <div class="tier-header">
-                <h2 class="tier-name">Bubble In</h2>
-                <span class="tier-count">23 teams</span>
-              </div>
-              <div class="tier-description">
-                At or above the last at-large team in (AL-21)
-              </div>
-              <div class="teams-list">
                 <div class="team-row">
                   <div class="team-info">
                     <span class="team-name"
@@ -909,11 +888,34 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 89.9%"></div>
+                      <div class="alwyni-bar" style="width: 91.8%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">90%</span>
+                    <span class="alwyni-value alwyni-likely">92%</span>
                   </div>
                 </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Washington & Lee</span>
+                    <span class="team-conf">ODAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 91.3%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-likely">91%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tier-card tier-bubble">
+              <div class="tier-header">
+                <h2 class="tier-name">Bubble In</h2>
+                <span class="tier-count">22 teams</span>
+              </div>
+              <div class="tier-description">
+                At or above the last at-large team in (AL-21)
+              </div>
+              <div class="teams-list">
                 <div class="team-row">
                   <div class="team-info">
                     <span class="team-name"
@@ -924,9 +926,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 86.9%"></div>
+                      <div class="alwyni-bar" style="width: 87.7%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">87%</span>
+                    <span class="alwyni-value alwyni-bubble">88%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -936,7 +938,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 84.7%"></div>
+                      <div class="alwyni-bar" style="width: 84.8%"></div>
                     </div>
                     <span class="alwyni-value alwyni-bubble">85%</span>
                   </div>
@@ -951,7 +953,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 83.3%"></div>
+                      <div class="alwyni-bar" style="width: 83.2%"></div>
                     </div>
                     <span class="alwyni-value alwyni-bubble">83%</span>
                   </div>
@@ -963,9 +965,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 80.6%"></div>
+                      <div class="alwyni-bar" style="width: 82%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">81%</span>
+                    <span class="alwyni-value alwyni-bubble">82%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -975,7 +977,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 78.8%"></div>
+                      <div class="alwyni-bar" style="width: 78.6%"></div>
                     </div>
                     <span class="alwyni-value alwyni-bubble">79%</span>
                   </div>
@@ -989,57 +991,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 71.8%"></div>
+                      <div class="alwyni-bar" style="width: 73.1%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">72%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Smith</span>
-                    <span class="team-conf">NEWMAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 66.6%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-bubble">67%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Catholic</span>
-                    <span class="team-conf">LAND</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 65.2%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-bubble">65%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Western New England</span>
-                    <span class="team-conf">CNE</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 64.1%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-bubble">64%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">UW-Stout</span>
-                    <span class="team-conf">WIAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 63.8%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-bubble">64%</span>
+                    <span class="alwyni-value alwyni-bubble">73%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1051,21 +1005,59 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 59.1%"></div>
+                      <div class="alwyni-bar" style="width: 67.9%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">59%</span>
+                    <span class="alwyni-value alwyni-bubble">68%</span>
                   </div>
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Emory</span>
-                    <span class="team-conf">UAA</span>
+                    <span class="team-name">Smith</span>
+                    <span class="team-conf">NEWMAC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 58.6%"></div>
+                      <div class="alwyni-bar" style="width: 67.1%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">59%</span>
+                    <span class="alwyni-value alwyni-bubble">67%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Western New England</span>
+                    <span class="team-conf">CNE</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 66.7%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-bubble">67%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Catholic</span>
+                    <span class="team-conf">LAND</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 64.5%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-bubble">65%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name"
+                      >Berry <span class="bid">AQ</span></span
+                    >
+                    <span class="team-conf">SAA</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 60.8%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-bubble">61%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1075,7 +1067,19 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 57.6%"></div>
+                      <div class="alwyni-bar" style="width: 59.5%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-bubble">60%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">UW-Stout</span>
+                    <span class="team-conf">WIAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 58%"></div>
                     </div>
                     <span class="alwyni-value alwyni-bubble">58%</span>
                   </div>
@@ -1089,9 +1093,21 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 54%"></div>
+                      <div class="alwyni-bar" style="width: 56%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">54%</span>
+                    <span class="alwyni-value alwyni-bubble">56%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Hardin-Simmons</span>
+                    <span class="team-conf">ASC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 55.8%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-bubble">56%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1103,59 +1119,21 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 46.9%"></div>
+                      <div class="alwyni-bar" style="width: 53.5%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">47%</span>
+                    <span class="alwyni-value alwyni-bubble">54%</span>
                   </div>
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Hardin-Simmons</span>
-                    <span class="team-conf">ASC</span>
+                    <span class="team-name">Emory</span>
+                    <span class="team-conf">UAA</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 46.2%"></div>
+                      <div class="alwyni-bar" style="width: 50.5%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">46%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name"
-                      >Berry <span class="bid">AQ</span></span
-                    >
-                    <span class="team-conf">SAA</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 44.8%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-bubble">45%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">St. Mary's (MN)</span>
-                    <span class="team-conf">MIAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 39%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-bubble">39%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">WPI</span>
-                    <span class="team-conf">NEWMAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 37.3%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-bubble">37%</span>
+                    <span class="alwyni-value alwyni-bubble">51%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1167,21 +1145,45 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 37.2%"></div>
+                      <div class="alwyni-bar" style="width: 42.3%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">37%</span>
+                    <span class="alwyni-value alwyni-bubble">42%</span>
                   </div>
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Bethel</span>
+                    <span class="team-name">WPI</span>
+                    <span class="team-conf">NEWMAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 39.1%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-bubble">39%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">St. Mary's (MN)</span>
                     <span class="team-conf">MIAC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 36.8%"></div>
+                      <div class="alwyni-bar" style="width: 36.2%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">37%</span>
+                    <span class="alwyni-value alwyni-bubble">36%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Rochester</span>
+                    <span class="team-conf">UAA</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 35.1%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-bubble">35%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1191,9 +1193,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 33%"></div>
+                      <div class="alwyni-bar" style="width: 34.9%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-bubble">33%</span>
+                    <span class="alwyni-value alwyni-bubble">35%</span>
                   </div>
                 </div>
               </div>
@@ -1201,24 +1203,12 @@
             <div class="tier-card tier-out">
               <div class="tier-header">
                 <h2 class="tier-name">Bubble Out</h2>
-                <span class="tier-count">Top 15 of 66</span>
+                <span class="tier-count">Top 15 of 67</span>
               </div>
               <div class="tier-description">
                 Below the last at-large team in (AL-21)
               </div>
               <div class="teams-list">
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Rochester</span>
-                    <span class="team-conf">UAA</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 29.8%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-out">30%</span>
-                  </div>
-                </div>
                 <div class="team-row">
                   <div class="team-info">
                     <span class="team-name"
@@ -1228,21 +1218,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 29.8%"></div>
+                      <div class="alwyni-bar" style="width: 33.7%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-out">30%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Colby</span>
-                    <span class="team-conf">NESCAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 26%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-out">26%</span>
+                    <span class="alwyni-value alwyni-out">34%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1252,7 +1230,19 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 25.5%"></div>
+                      <div class="alwyni-bar" style="width: 31.5%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-out">32%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Colby</span>
+                    <span class="team-conf">NESCAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 25.9%"></div>
                     </div>
                     <span class="alwyni-value alwyni-out">26%</span>
                   </div>
@@ -1264,19 +1254,19 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 24.3%"></div>
+                      <div class="alwyni-bar" style="width: 25.6%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-out">24%</span>
+                    <span class="alwyni-value alwyni-out">26%</span>
                   </div>
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Hollins</span>
-                    <span class="team-conf">ODAC</span>
+                    <span class="team-name">Connecticut College</span>
+                    <span class="team-conf">NESCAC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 23.9%"></div>
+                      <div class="alwyni-bar" style="width: 23.5%"></div>
                     </div>
                     <span class="alwyni-value alwyni-out">24%</span>
                   </div>
@@ -1288,19 +1278,19 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 23.1%"></div>
+                      <div class="alwyni-bar" style="width: 23.5%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-out">23%</span>
+                    <span class="alwyni-value alwyni-out">24%</span>
                   </div>
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Connecticut College</span>
-                    <span class="team-conf">NESCAC</span>
+                    <span class="team-name">Hollins</span>
+                    <span class="team-conf">ODAC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 23%"></div>
+                      <div class="alwyni-bar" style="width: 23.1%"></div>
                     </div>
                     <span class="alwyni-value alwyni-out">23%</span>
                   </div>
@@ -1312,21 +1302,9 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 21.8%"></div>
+                      <div class="alwyni-bar" style="width: 22.1%"></div>
                     </div>
                     <span class="alwyni-value alwyni-out">22%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Batten</span>
-                    <span class="team-conf">ODAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 19.5%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-out">20%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1336,33 +1314,21 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 18.8%"></div>
+                      <div class="alwyni-bar" style="width: 19.7%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-out">20%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Batten</span>
+                    <span class="team-conf">ODAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 19.4%"></div>
                     </div>
                     <span class="alwyni-value alwyni-out">19%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Drew</span>
-                    <span class="team-conf">LAND</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 17.3%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-out">17%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">William Paterson</span>
-                    <span class="team-conf">NJAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 17%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-out">17%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1374,9 +1340,45 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 16.1%"></div>
+                      <div class="alwyni-bar" style="width: 17.9%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-out">16%</span>
+                    <span class="alwyni-value alwyni-out">18%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">William Paterson</span>
+                    <span class="team-conf">NJAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 17.6%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-out">18%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Drew</span>
+                    <span class="team-conf">LAND</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 17.4%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-out">17%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">SUNY Cobleskill</span>
+                    <span class="team-conf">SUNYAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 16.9%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-out">17%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1386,7 +1388,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 15.9%"></div>
+                      <div class="alwyni-bar" style="width: 15.8%"></div>
                     </div>
                     <span class="alwyni-value alwyni-out">16%</span>
                   </div>
@@ -1396,32 +1398,20 @@
             <div class="tier-card tier-longshot">
               <div class="tier-header">
                 <h2 class="tier-name">Long Shot</h2>
-                <span class="tier-count">Top 15 of 66</span>
+                <span class="tier-count">Top 15 of 67</span>
               </div>
               <div class="tier-description">The next 15 teams</div>
               <div class="teams-list">
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">SUNY Cobleskill</span>
-                    <span class="team-conf">SUNYAC</span>
+                    <span class="team-name">Bethel</span>
+                    <span class="team-conf">MIAC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 15%"></div>
+                      <div class="alwyni-bar" style="width: 12.7%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-longshot">15%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Ohio Wesleyan</span>
-                    <span class="team-conf">NCAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 11.1%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-longshot">11%</span>
+                    <span class="alwyni-value alwyni-longshot">13%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1431,21 +1421,21 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 11.1%"></div>
+                      <div class="alwyni-bar" style="width: 11.8%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-longshot">11%</span>
+                    <span class="alwyni-value alwyni-longshot">12%</span>
                   </div>
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Trinity (TX)</span>
-                    <span class="team-conf">SAA</span>
+                    <span class="team-name">Ohio Wesleyan</span>
+                    <span class="team-conf">NCAC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 9.3%"></div>
+                      <div class="alwyni-bar" style="width: 11.6%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-longshot">9%</span>
+                    <span class="alwyni-value alwyni-longshot">12%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1455,7 +1445,19 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 9.3%"></div>
+                      <div class="alwyni-bar" style="width: 9.7%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-longshot">10%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Concordia (MN)</span>
+                    <span class="team-conf">MIAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 8.7%"></div>
                     </div>
                     <span class="alwyni-value alwyni-longshot">9%</span>
                   </div>
@@ -1469,21 +1471,21 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 7.3%"></div>
+                      <div class="alwyni-bar" style="width: 7.9%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-longshot">7%</span>
+                    <span class="alwyni-value alwyni-longshot">8%</span>
                   </div>
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Concordia (MN)</span>
+                    <span class="team-name">Hamline</span>
                     <span class="team-conf">MIAC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 6.5%"></div>
+                      <div class="alwyni-bar" style="width: 6.4%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-longshot">7%</span>
+                    <span class="alwyni-value alwyni-longshot">6%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1502,12 +1504,14 @@
                 </div>
                 <div class="team-row">
                   <div class="team-info">
-                    <span class="team-name">Hamline</span>
-                    <span class="team-conf">MIAC</span>
+                    <span class="team-name"
+                      >Keene St. <span class="bid">AQ</span></span
+                    >
+                    <span class="team-conf">LEC</span>
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 5.3%"></div>
+                      <div class="alwyni-bar" style="width: 5.1%"></div>
                     </div>
                     <span class="alwyni-value alwyni-longshot">5%</span>
                   </div>
@@ -1519,7 +1523,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 4.9%"></div>
+                      <div class="alwyni-bar" style="width: 5%"></div>
                     </div>
                     <span class="alwyni-value alwyni-longshot">5%</span>
                   </div>
@@ -1531,9 +1535,21 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 4.3%"></div>
+                      <div class="alwyni-bar" style="width: 5%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-longshot">4%</span>
+                    <span class="alwyni-value alwyni-longshot">5%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Chapman</span>
+                    <span class="team-conf">SCIAC</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 4.8%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-longshot">5%</span>
                   </div>
                 </div>
                 <div class="team-row">
@@ -1545,33 +1561,7 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 4%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-longshot">4%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name">Chapman</span>
-                    <span class="team-conf">SCIAC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 3.8%"></div>
-                    </div>
-                    <span class="alwyni-value alwyni-longshot">4%</span>
-                  </div>
-                </div>
-                <div class="team-row">
-                  <div class="team-info">
-                    <span class="team-name"
-                      >Keene St. <span class="bid">AQ</span></span
-                    >
-                    <span class="team-conf">LEC</span>
-                  </div>
-                  <div class="team-stats">
-                    <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 3.7%"></div>
+                      <div class="alwyni-bar" style="width: 4.4%"></div>
                     </div>
                     <span class="alwyni-value alwyni-longshot">4%</span>
                   </div>
@@ -1585,9 +1575,21 @@
                   </div>
                   <div class="team-stats">
                     <div class="alwyni-bar-container">
-                      <div class="alwyni-bar" style="width: 2.4%"></div>
+                      <div class="alwyni-bar" style="width: 3.1%"></div>
                     </div>
-                    <span class="alwyni-value alwyni-longshot">2%</span>
+                    <span class="alwyni-value alwyni-longshot">3%</span>
+                  </div>
+                </div>
+                <div class="team-row">
+                  <div class="team-info">
+                    <span class="team-name">Trinity (TX)</span>
+                    <span class="team-conf">SAA</span>
+                  </div>
+                  <div class="team-stats">
+                    <div class="alwyni-bar-container">
+                      <div class="alwyni-bar" style="width: 3%"></div>
+                    </div>
+                    <span class="alwyni-value alwyni-longshot">3%</span>
                   </div>
                 </div>
               </div>
@@ -1595,7 +1597,7 @@
           </div>
 
           <p class="footer">
-            Updated December 20, 2026, 8:15 AM ET<br />
+            Updated December 20, 2026, 7:44 PM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >

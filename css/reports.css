@@ -31,6 +31,7 @@
   background: var(--surface);
   backdrop-filter: blur(10px);
   border-radius: var(--r-md);
+  corner-shape: squircle;
   padding: 20px 25px;
   text-decoration: none;
   color: var(--text-1);
@@ -114,6 +115,7 @@
   padding: 9px 17px;
   background: rgb(255 255 255 / 90%);
   border-radius: var(--r-sm);
+  corner-shape: squircle;
   /* The edge is a ring in the same box-shadow as the drop shadow (design skill,
      card-edge). It stays --border-control for 3:1 contrast on the control. */
   box-shadow:
@@ -292,6 +294,7 @@
   right: 0;
   background: var(--chrome);
   border-radius: var(--r-sm);
+  corner-shape: squircle;
   box-shadow: var(--elev-menu);
   padding: 8px 0;
   z-index: 200;

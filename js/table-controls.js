@@ -1,5 +1,10 @@
 // table-controls.js - Search, filter, and sorting functionality
 
+// The strongest red in the gradient is rgb(255, 100, 100). Pure red is a
+// mid-tone fill: white text fails 4.5:1 on it and black text stays under 7:1.
+// At rgb(255, 100, 100), black text is 7.3:1.
+const RED_FLOOR = 100;
+
 class TableController {
   constructor() {
     this.table = null;
@@ -664,8 +669,8 @@ class TableController {
         // Lower half: red to white
         const subRatio = ratio * 2; // 0 to 1 within this half
         r = 255; // stays 255
-        g = Math.round(subRatio * 255); // 0 -> 255
-        b = Math.round(subRatio * 255); // 0 -> 255
+        g = Math.round(RED_FLOOR + (255 - RED_FLOOR) * subRatio); // RED_FLOOR -> 255
+        b = Math.round(RED_FLOOR + (255 - RED_FLOOR) * subRatio); // RED_FLOOR -> 255
       } else {
         // Upper half: white to green
         const subRatio = (ratio - 0.5) * 2; // 0 to 1 within this half
@@ -688,8 +693,8 @@ class TableController {
         // Upper half: white to red
         const subRatio = (ratio - 0.5) * 2; // 0 to 1 within this half
         r = 255; // stays 255
-        g = Math.round(255 - 255 * subRatio); // 255 -> 0
-        b = Math.round(255 - 255 * subRatio); // 255 -> 0
+        g = Math.round(255 - (255 - RED_FLOOR) * subRatio); // 255 -> RED_FLOOR
+        b = Math.round(255 - (255 - RED_FLOOR) * subRatio); // 255 -> RED_FLOOR
       }
     } else {
       // Standard: handle positive/negative values
@@ -705,8 +710,8 @@ class TableController {
         // Normalize to 0-1 range (0 = white, 1 = red)
         const ratio = min < 0 ? value / min : 0;
         r = 255; // stays at 255
-        g = Math.round(255 - 255 * ratio); // 255 -> 0
-        b = Math.round(255 - 255 * ratio); // 255 -> 0
+        g = Math.round(255 - (255 - RED_FLOOR) * ratio); // 255 -> RED_FLOOR
+        b = Math.round(255 - (255 - RED_FLOOR) * ratio); // 255 -> RED_FLOOR
       }
     }
 

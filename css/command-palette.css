@@ -47,6 +47,7 @@
   max-width: 560px;
   background: #1a1a1a;
   border-radius: var(--r-md);
+  corner-shape: squircle;
   box-shadow:
     var(--elev-modal),
     0 0 0 1px rgb(255 255 255 / 10%);
@@ -279,6 +280,7 @@
   max-height: 80vh;
   background: #1a1a1a;
   border-radius: var(--r-md);
+  corner-shape: squircle;
   box-shadow:
     var(--elev-modal),
     0 0 0 1px rgb(255 255 255 / 10%);
@@ -321,6 +323,7 @@
   background: rgb(255 255 255 / 8%);
   border: none;
   border-radius: var(--r-sm);
+  corner-shape: squircle;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -390,6 +393,7 @@
 .team-summary-stat {
   background: rgb(255 255 255 / 5%);
   border-radius: var(--r-sm);
+  corner-shape: squircle;
   padding: 12px;
   text-align: center;
 }
