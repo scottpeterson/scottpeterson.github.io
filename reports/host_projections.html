@@ -473,23 +473,17 @@
       }
       .report-host_projections .host-history {
         margin: 0 auto 30px;
-        max-width: 1100px;
+        width: fit-content;
+        max-width: 100%;
       }
-      .report-host_projections .host-history th:nth-child(-n + 3),
-      .report-host_projections .host-history td:nth-child(-n + 3) {
-        text-align: left;
+      .report-host_projections .host-history table {
+        width: auto;
       }
-      .report-host_projections .host-history td:first-child {
-        font-weight: 600;
-        white-space: nowrap;
-        vertical-align: top;
-      }
-      .report-host_projections .hosts-list {
-        vertical-align: top;
-        line-height: 1.5;
-      }
-      .report-host_projections .host-history td:nth-child(2) {
-        width: 64%;
+      .report-host_projections .host-history th:nth-child(2),
+      .report-host_projections .host-history td:nth-child(2),
+      .report-host_projections .host-history th:nth-child(3),
+      .report-host_projections .host-history td:nth-child(3) {
+        text-align: right;
       }
       .report-host_projections .mbb-legend {
         display: flex;
@@ -1420,527 +1414,1513 @@
           </div>
           <section class="region-card host-history">
             <div class="region-header">
-              <span class="region-title">Tournament hosts by year</span>
+              <span class="region-title">Tournament hosts since 1983</span>
             </div>
             <table>
               <thead>
                 <tr>
-                  <th>Year</th>
-                  <th>Pod hosts</th>
-                  <th>Sectional hosts</th>
+                  <th>Team</th>
+                  <th>Total</th>
+                  <th>Pods</th>
+                  <th>Sectionals</th>
+                  <th>Last pod</th>
+                  <th>Last sect.</th>
                 </tr>
               </thead>
-              <tbody data-ste="quote">
+              <tbody>
                 <tr>
-                  <td>2026</td>
-                  <td class="hosts-list">
-                    Bates, Bethel, Bowdoin, Carroll, Concordia (MN), Denison,
-                    Hardin-Simmons, Hope, John Carroll, Johns Hopkins, NYU, Ohio
-                    Wesleyan, Scranton, UW-Oshkosh, UW-Whitewater, Washington &
-                    Lee
-                  </td>
-                  <td class="hosts-list">
-                    NYU, Scranton, UW-Oshkosh, Washington & Lee
-                  </td>
+                  <td class="team-name">Scranton</td>
+                  <td class="stat-col">44</td>
+                  <td>31</td>
+                  <td>13</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-recent">2026</span></td>
                 </tr>
                 <tr>
-                  <td>2025</td>
-                  <td class="hosts-list">
-                    Baldwin Wallace, Bowdoin, Catholic, East Texas Baptist,
-                    Gettysburg, Gustavus Adolphus, Illinois Wesleyan, Johns
-                    Hopkins, NYU, Ohio Wesleyan, Randolph-Macon, Scranton,
-                    Smith, UW-Oshkosh, UW-Stout, UW-Whitewater
-                  </td>
-                  <td class="hosts-list">
-                    Bowdoin, Gettysburg, Illinois Wesleyan, Scranton
-                  </td>
+                  <td class="team-name">NYU</td>
+                  <td class="stat-col">24</td>
+                  <td>18</td>
+                  <td>6</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-recent">2026</span></td>
                 </tr>
                 <tr>
-                  <td>2024</td>
-                  <td class="hosts-list">
-                    Bates, Bowdoin, Carroll, Christopher Newport, DePauw,
-                    DeSales, Hardin-Simmons, Rhode Island College, Scranton,
-                    Smith, SUNY New Paltz, Transylvania, UW-Oshkosh,
-                    UW-Whitewater, Wartburg, Washington & Lee
-                  </td>
-                  <td class="hosts-list">
-                    Bowdoin, NYU, Rhode Island College, UW-Whitewater
-                  </td>
-                </tr>
-                <tr>
-                  <td>2023</td>
-                  <td class="hosts-list">
-                    Babson, Chicago, Christopher Newport, DeSales, Hope, Ithaca,
-                    Loras, Messiah, Ohio Northern, Scranton, Smith,
-                    Transylvania, Trinity (CT), Trinity (TX), Tufts,
-                    UW-Whitewater
-                  </td>
-                  <td class="hosts-list">Babson, Smith, Transylvania, Tufts</td>
-                </tr>
-                <tr>
-                  <td>2022</td>
-                  <td class="hosts-list">
-                    Amherst, Gettysburg, Hardin-Simmons, Hope, Ithaca, Johns
-                    Hopkins, NYU, Rhodes, Scranton, Simpson, Smith,
-                    Transylvania, Trine, Tufts, UW-Eau Claire, UW-Whitewater
-                  </td>
-                  <td class="hosts-list">
-                    Amherst, Hope, Transylvania, UW-Whitewater
-                  </td>
-                </tr>
-                <tr>
-                  <td>2021</td>
-                  <td class="hosts-list">No tournament</td>
-                  <td class="hosts-list">No tournament</td>
-                </tr>
-                <tr>
-                  <td>2020</td>
-                  <td class="hosts-list">
-                    Amherst, Baldwin Wallace, Bethel, Bowdoin, DePauw, Hope,
-                    Ithaca, Marymount, Messiah, Scranton, SUNY New Paltz,
-                    Transylvania, Trinity (TX), UW-Whitewater, Wartburg, Western
-                    New England
-                  </td>
-                  <td class="hosts-list">Not played</td>
-                </tr>
-                <tr>
+                  <td class="team-name">WashU</td>
+                  <td class="stat-col">24</td>
+                  <td>21</td>
+                  <td>3</td>
                   <td>2019</td>
-                  <td class="hosts-list">
-                    Amherst, Bowdoin, DeSales, Gettysburg, Ithaca, Messiah,
-                    Scranton, St. Thomas (MN), SUNY New Paltz, Thomas More,
-                    Transylvania, Tufts, UT Dallas, UW-Oshkosh, Wartburg, WashU
-                  </td>
-                  <td class="hosts-list">
-                    Bowdoin, Scranton, St. Thomas (MN), Thomas More
-                  </td>
-                </tr>
-                <tr>
-                  <td>2018</td>
-                  <td class="hosts-list">
-                    Amherst, Bowdoin, Hope, Illinois Wesleyan, Messiah,
-                    Montclair St., Randolph-Macon, Rochester, Scranton, St.
-                    Thomas (MN), TCNJ, Thomas More, Tufts, UT Dallas,
-                    UW-Whitewater, Wartburg
-                  </td>
-                  <td class="hosts-list">Amherst, Hope, Scranton, Wartburg</td>
-                </tr>
-                <tr>
                   <td>2017</td>
-                  <td class="hosts-list">
-                    Amherst, Christopher Newport, FDU-Florham, Guilford, Ithaca,
-                    Montclair St., Ohio Northern, Puget Sound, Scranton, St.
-                    Thomas (MN), SUNY Geneseo, Thomas More, Tufts, UT Dallas,
-                    UW-Oshkosh, WashU
-                  </td>
-                  <td class="hosts-list">
-                    Amherst, Ohio Northern, St. Thomas (MN), WashU
-                  </td>
                 </tr>
                 <tr>
-                  <td>2016</td>
-                  <td class="hosts-list">
-                    Bowdoin, Hope, Maryville, Montclair St., Muhlenberg,
-                    Rochester, Rowan, Scranton, Stevens, Texas-Tyler, Thomas
-                    More, University of New England, UW-Oshkosh, UW-River Falls,
-                    UW-Stevens Point, WashU
-                  </td>
-                  <td class="hosts-list">
-                    Amherst, Scranton, St. Thomas (MN), Thomas More
-                  </td>
+                  <td class="team-name">Bowdoin</td>
+                  <td class="stat-col">23</td>
+                  <td>19</td>
+                  <td>4</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-recent">2025</span></td>
                 </tr>
                 <tr>
-                  <td>2015</td>
-                  <td class="hosts-list">
-                    Bowdoin, Calvin, DePauw, FDU-Florham, George Fox, Montclair
-                    St., NYU, Salisbury, Scranton, St. Thomas (MN), SUNY
-                    Geneseo, Thomas More, Tufts, UT Dallas, WashU, Wheaton (IL)
-                  </td>
-                  <td class="hosts-list">
-                    Calvin, Montclair St., Thomas More, Tufts
-                  </td>
+                  <td class="team-name">St. Thomas (MN)</td>
+                  <td class="stat-col">21</td>
+                  <td>14</td>
+                  <td>7</td>
+                  <td>2019</td>
+                  <td>2019</td>
                 </tr>
                 <tr>
-                  <td>2014</td>
-                  <td class="hosts-list">
-                    Bowdoin, Carthage, DePauw, FDU-Florham, Ferrum, Hartwick,
-                    Ithaca, Montclair St., Rhodes, Scranton, St. Thomas (MN),
-                    Thomas More, Tufts, UW-Oshkosh, Whitman, York (PA)
-                  </td>
-                  <td class="hosts-list">
-                    DePauw, FDU-Florham, Tufts, Whitman
-                  </td>
-                </tr>
-                <tr>
+                  <td class="team-name">Southern Maine</td>
+                  <td class="stat-col">20</td>
+                  <td>16</td>
+                  <td>4</td>
                   <td>2013</td>
-                  <td class="hosts-list">
-                    Amherst, Catholic, Christopher Newport, Cornell, DePauw,
-                    Emory, Hope, Lebanon Valley, Lewis & Clark, Messiah, Rhodes,
-                    Rochester, Simpson, Southern Maine, Tufts, UW-Whitewater
-                  </td>
-                  <td class="hosts-list">
-                    Amherst, DePauw, UW-Whitewater, Williams
-                  </td>
+                  <td><span class="host-stale">2006</span></td>
                 </tr>
                 <tr>
-                  <td>2012</td>
-                  <td class="hosts-list">
-                    Amherst, Calvin, Centre, Chicago, DePauw, George Fox,
-                    Ithaca, Juniata, King's, Lebanon Valley, Mary Washington,
-                    Mt. Union, Rhode Island College, St. Thomas (MN), Thomas
-                    More, Tufts
-                  </td>
-                  <td class="hosts-list">
-                    Amherst, Chicago, Mary Washington, Mt. Union
-                  </td>
+                  <td class="team-name">Amherst</td>
+                  <td class="stat-col">19</td>
+                  <td>10</td>
+                  <td>9</td>
+                  <td>2022</td>
+                  <td>2022</td>
                 </tr>
                 <tr>
-                  <td>2011</td>
-                  <td class="hosts-list">
-                    Amherst, Bowdoin, Calvin, Chapman, Christopher Newport, Coe,
-                    Hope, Illinois Wesleyan, Juniata, Kean, Lebanon Valley,
-                    Rochester, SUNY Geneseo, Thomas More, UW-Stevens Point,
-                    William Paterson
-                  </td>
-                  <td class="hosts-list">
-                    Amherst, Lebanon Valley, Thomas More, UW-Stevens Point
-                  </td>
+                  <td class="team-name">DePauw</td>
+                  <td class="stat-col">17</td>
+                  <td>14</td>
+                  <td>3</td>
+                  <td><span class="host-recent">2024</span></td>
+                  <td>2014</td>
                 </tr>
                 <tr>
-                  <td>2010</td>
-                  <td class="hosts-list">
-                    Amherst, Bowdoin, Christopher Newport, Colby, George Fox,
-                    Hope, Illinois Wesleyan, Ithaca, Kean, Marymount, Messiah,
-                    Moravian, Rochester, St. Norbert, UW-Whitewater, WashU
-                  </td>
-                  <td class="hosts-list">
-                    Amherst, Illinois Wesleyan, Kean, WashU
-                  </td>
+                  <td class="team-name">Hope</td>
+                  <td class="stat-col">16</td>
+                  <td>14</td>
+                  <td>2</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td>2022</td>
                 </tr>
                 <tr>
-                  <td>2009</td>
-                  <td class="hosts-list">
-                    Amherst, Bowdoin, Brandeis, Chapman, George Fox, Hope,
-                    Illinois Wesleyan, Messiah, Moravian, NYU, Oglethorpe,
-                    Rochester, Scranton, St. Benedict, UW-Stevens Point, WashU,
-                    York (PA)
-                  </td>
-                  <td class="hosts-list">
-                    Amherst, Illinois Wesleyan, Rochester, Thomas More
-                  </td>
+                  <td class="team-name">UW-Oshkosh</td>
+                  <td class="stat-col">16</td>
+                  <td>14</td>
+                  <td>2</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-recent">2026</span></td>
                 </tr>
                 <tr>
+                  <td class="team-name">Thomas More</td>
+                  <td class="stat-col">16</td>
+                  <td>10</td>
+                  <td>6</td>
+                  <td>2019</td>
+                  <td>2019</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Messiah</td>
+                  <td class="stat-col">15</td>
+                  <td>14</td>
+                  <td>1</td>
+                  <td>2023</td>
                   <td>2008</td>
-                  <td class="hosts-list">
-                    Baldwin Wallace, Bridgewater St., DePauw, Howard Payne,
-                    Illinois Wesleyan, Kean, Mary Washington, McMurry, Messiah,
-                    Mt. St. Mary, Muhlenberg, Puget Sound, Scranton, Simpson,
-                    Thomas More, UW-Stevens Point, William Smith
-                  </td>
-                  <td class="hosts-list">
-                    Howard Payne, Kean, Messiah, UW-Whitewater
-                  </td>
                 </tr>
                 <tr>
+                  <td class="team-name">Maryville</td>
+                  <td class="stat-col">15</td>
+                  <td>14</td>
+                  <td>1</td>
+                  <td>2016</td>
+                  <td><span class="host-stale">1995</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">UW-Whitewater</td>
+                  <td class="stat-col">14</td>
+                  <td>10</td>
+                  <td>4</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-recent">2024</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Capital</td>
+                  <td class="stat-col">14</td>
+                  <td>12</td>
+                  <td>2</td>
+                  <td><span class="host-stale">2006</span></td>
+                  <td><span class="host-stale">1995</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Ithaca</td>
+                  <td class="stat-col">13</td>
+                  <td>13</td>
+                  <td>0</td>
+                  <td>2023</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Marymount</td>
+                  <td class="stat-col">13</td>
+                  <td>11</td>
+                  <td>2</td>
+                  <td>2020</td>
+                  <td><span class="host-stale">2004</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Millikin</td>
+                  <td class="stat-col">13</td>
+                  <td>10</td>
+                  <td>3</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">1997</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Tufts</td>
+                  <td class="stat-col">12</td>
+                  <td>9</td>
+                  <td>3</td>
+                  <td>2023</td>
+                  <td>2023</td>
+                </tr>
+                <tr>
+                  <td class="team-name">UW-Eau Claire</td>
+                  <td class="stat-col">12</td>
+                  <td>10</td>
+                  <td>2</td>
+                  <td>2022</td>
+                  <td><span class="host-stale">2003</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">St. Benedict</td>
+                  <td class="stat-col">12</td>
+                  <td>10</td>
+                  <td>2</td>
+                  <td>2009</td>
+                  <td><span class="host-stale">1999</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Baldwin Wallace</td>
+                  <td class="stat-col">11</td>
+                  <td>10</td>
+                  <td>1</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td><span class="host-stale">2001</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Randolph-Macon</td>
+                  <td class="stat-col">11</td>
+                  <td>9</td>
+                  <td>2</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td><span class="host-stale">2005</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Rochester</td>
+                  <td class="stat-col">11</td>
+                  <td>9</td>
+                  <td>2</td>
+                  <td>2018</td>
+                  <td>2009</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Calvin</td>
+                  <td class="stat-col">11</td>
+                  <td>8</td>
+                  <td>3</td>
+                  <td>2015</td>
+                  <td>2015</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Salem St.</td>
+                  <td class="stat-col">11</td>
+                  <td>10</td>
+                  <td>1</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">1995</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Hardin-Simmons</td>
+                  <td class="stat-col">10</td>
+                  <td>8</td>
+                  <td>2</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">2003</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Johns Hopkins</td>
+                  <td class="stat-col">10</td>
+                  <td>10</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">UW-Stevens Point</td>
+                  <td class="stat-col">10</td>
+                  <td>7</td>
+                  <td>3</td>
+                  <td>2016</td>
+                  <td>2011</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Concordia (MN)</td>
+                  <td class="stat-col">9</td>
+                  <td>8</td>
+                  <td>1</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">1988</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Illinois Wesleyan</td>
+                  <td class="stat-col">9</td>
+                  <td>6</td>
+                  <td>3</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td><span class="host-recent">2025</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Christopher Newport</td>
+                  <td class="stat-col">9</td>
+                  <td>9</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2024</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Wartburg</td>
+                  <td class="stat-col">9</td>
+                  <td>7</td>
+                  <td>2</td>
+                  <td><span class="host-recent">2024</span></td>
+                  <td>2018</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Rowan</td>
+                  <td class="stat-col">9</td>
+                  <td>7</td>
+                  <td>2</td>
+                  <td>2016</td>
+                  <td><span class="host-stale">2000</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">SUNY Geneseo</td>
+                  <td class="stat-col">8</td>
+                  <td>7</td>
+                  <td>1</td>
+                  <td>2017</td>
+                  <td><span class="host-stale">1993</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Elizabethtown</td>
+                  <td class="stat-col">8</td>
+                  <td>8</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2001</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Transylvania</td>
+                  <td class="stat-col">7</td>
+                  <td>5</td>
+                  <td>2</td>
+                  <td><span class="host-recent">2024</span></td>
+                  <td>2023</td>
+                </tr>
+                <tr>
+                  <td class="team-name">George Fox</td>
+                  <td class="stat-col">7</td>
+                  <td>7</td>
+                  <td>0</td>
+                  <td>2015</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Chapman</td>
+                  <td class="stat-col">7</td>
+                  <td>7</td>
+                  <td>0</td>
+                  <td>2011</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Kean</td>
+                  <td class="stat-col">7</td>
+                  <td>5</td>
+                  <td>2</td>
+                  <td>2011</td>
+                  <td>2010</td>
+                </tr>
+                <tr>
+                  <td class="team-name">William Smith</td>
+                  <td class="stat-col">7</td>
+                  <td>7</td>
+                  <td>0</td>
+                  <td>2008</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">DeSales</td>
+                  <td class="stat-col">6</td>
+                  <td>6</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2024</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Montclair St.</td>
+                  <td class="stat-col">6</td>
+                  <td>5</td>
+                  <td>1</td>
+                  <td>2018</td>
+                  <td>2015</td>
+                </tr>
+                <tr>
+                  <td class="team-name">TCNJ</td>
+                  <td class="stat-col">6</td>
+                  <td>5</td>
+                  <td>1</td>
+                  <td>2018</td>
+                  <td><span class="host-stale">2001</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Mt. Union</td>
+                  <td class="stat-col">6</td>
+                  <td>4</td>
+                  <td>2</td>
+                  <td>2012</td>
+                  <td>2012</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Moravian</td>
+                  <td class="stat-col">6</td>
+                  <td>5</td>
+                  <td>1</td>
+                  <td>2010</td>
+                  <td><span class="host-stale">1992</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Luther</td>
+                  <td class="stat-col">6</td>
+                  <td>4</td>
+                  <td>2</td>
                   <td>2007</td>
-                  <td class="hosts-list">
-                    Bowdoin, Chapman, DePauw, Emmanuel, George Fox, Howard
-                    Payne, Lake Forest, Luther, Mary Washington, Messiah, NYU,
-                    Randolph-Macon, Scranton, Southern Maine, SUNY Cortland,
-                    UW-Stout, Wilmington
-                  </td>
-                  <td class="hosts-list">Emmanuel, Luther, NYU, Scranton</td>
+                  <td>2007</td>
                 </tr>
                 <tr>
-                  <td>2006</td>
-                  <td class="hosts-list">
-                    Baldwin Wallace, Bowdoin, Capital, DePauw, Mary Washington,
-                    Maryville, McMurry, Messiah, Mt. St. Mary, Pacific Lutheran,
-                    Randolph-Macon, Rochester, Scranton, Simpson, Southern
-                    Maine, WashU, Wheaton (IL)
-                  </td>
-                  <td class="hosts-list">
-                    DePauw, Pacific Lutheran, Scranton, Southern Maine
-                  </td>
+                  <td class="team-name">St. John Fisher</td>
+                  <td class="stat-col">6</td>
+                  <td>5</td>
+                  <td>1</td>
+                  <td><span class="host-stale">2003</span></td>
+                  <td><span class="host-stale">1988</span></td>
                 </tr>
                 <tr>
-                  <td>2005</td>
-                  <td class="hosts-list">
-                    Albion, Alvernia, Baldwin Wallace, Bates, Bowdoin, Buena
-                    Vista, Calvin, Chapman, DePauw, Dickinson, George Fox,
-                    Howard Payne, Ithaca, Maryville, McDaniel, Millikin, Mt. St.
-                    Mary, Oswego St., Randolph-Macon, Ripon, Scranton, Southern
-                    Maine, Springfield, St. Benedict, Staten Island, Trinity
-                    (TX), UW-Stout, WashU, Wesleyan (CT), William Smith
-                  </td>
-                  <td class="hosts-list">
-                    Calvin, Randolph-Macon, Scranton, Southern Maine
-                  </td>
+                  <td class="team-name">Defiance</td>
+                  <td class="stat-col">6</td>
+                  <td>4</td>
+                  <td>2</td>
+                  <td><span class="host-stale">2001</span></td>
+                  <td><span class="host-stale">1997</span></td>
                 </tr>
                 <tr>
-                  <td>2004</td>
-                  <td class="hosts-list">
-                    Bethany, Bowdoin, Buena Vista, Carleton, Chapman, DePauw,
-                    Eastern Mennonite, Franklin, Gwynedd Mercy, Hardin-Simmons,
-                    Ithaca, Johns Hopkins, Marymount, Maryville, McDaniel,
-                    Messiah, Millikin, NYU, Puget Sound, Ripon, Rochester, Salem
-                    St., Salve Regina, Scranton, Southern Maine, TCNJ, Thomas
-                    More, Union, UW-Stevens Point, WashU, Wilmington, Wittenberg
-                  </td>
-                  <td class="hosts-list">
-                    Bowdoin, Marymount, Thomas More, UW-Stevens Point
-                  </td>
+                  <td class="team-name">Western Connecticut St.</td>
+                  <td class="stat-col">6</td>
+                  <td>6</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1998</span></td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>2003</td>
-                  <td class="hosts-list">
-                    Baldwin Wallace, Bowdoin, Carleton, Chapman, DeSales,
-                    Eastern Connecticut St., Emmanuel, Fontbonne, Gustavus
-                    Adolphus, Gwynedd Mercy, Hardin-Simmons, Hope, Ithaca, Johns
-                    Hopkins, Marymount, Maryville, Messiah, Mt. St. Mary,
-                    Pacific Lutheran, Randolph-Macon, Rochester, Salem St.,
-                    Scranton, Southern Maine, St. John Fisher, St. Norbert,
-                    Trinity (TX), UW-Eau Claire, Washington & Jefferson, WashU,
-                    Wilmington
-                  </td>
-                  <td class="hosts-list">
-                    Hardin-Simmons, King's, Rochester, UW-Eau Claire
-                  </td>
+                  <td class="team-name">Smith</td>
+                  <td class="stat-col">5</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td>2023</td>
                 </tr>
                 <tr>
-                  <td>2002</td>
-                  <td class="hosts-list">
-                    Alvernia, Anderson, Bethany, Bowdoin, Buffalo St., Carleton,
-                    Chapman, Christopher Newport, DePauw, Eastern Connecticut
-                    St., Guilford, Hardin-Simmons, Hope, Ithaca, King's,
-                    Lakeland, Marymount, Maryville, Messiah, Mt. St. Mary,
-                    Pacific Lutheran, Salisbury, Salve Regina, Scranton,
-                    Southern Maine, Springfield, St. Benedict, St. Lawrence,
-                    UW-Stevens Point, WashU, Webster, Wilmington
-                  </td>
-                  <td class="hosts-list">
-                    Salisbury, Springfield, UW-Stevens Point, Wilmington
-                  </td>
+                  <td class="team-name">UW-Stout</td>
+                  <td class="stat-col">5</td>
+                  <td>5</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>2001</td>
-                  <td class="hosts-list">
-                    Baldwin Wallace, Centre, Defiance, Eastern Connecticut St.,
-                    Elizabethtown, Emmanuel, Fontbonne, George Fox, Guilford,
-                    Hardin-Simmons, Hope, Ithaca, King's, Lake Forest,
-                    Marymount, Maryville, Messiah, Millikin, Nebraska Wesleyan,
-                    NYU, Rensselaer, Salem St., Salisbury, Springfield, St.
-                    Lawrence, St. Thomas (MN), SUNY Oneonta, Swarthmore, TCNJ,
-                    UW-Eau Claire, Wartburg, WashU
-                  </td>
-                  <td class="hosts-list">
-                    Baldwin Wallace, NYU, St. Thomas (MN), TCNJ
-                  </td>
+                  <td class="team-name">Simpson</td>
+                  <td class="stat-col">5</td>
+                  <td>5</td>
+                  <td>0</td>
+                  <td>2022</td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>2000</td>
-                  <td class="hosts-list">None listed</td>
-                  <td class="hosts-list">
-                    Hardin-Simmons, Rowan, Scranton, WashU
-                  </td>
+                  <td class="team-name">Salisbury</td>
+                  <td class="stat-col">5</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td>2015</td>
+                  <td><span class="host-stale">2002</span></td>
                 </tr>
                 <tr>
-                  <td>1999</td>
-                  <td class="hosts-list">
-                    Baldwin Wallace, Bowdoin, Bridgewater (VA), Calvin, Capital,
-                    Colby-Sawyer, Defiance, DePauw, Elizabethtown, Elmira,
-                    Hardin-Simmons, Johns Hopkins, Lakeland, NYU, Pacific
-                    Lutheran, Randolph-Macon, Rowan, Salem St., Scranton,
-                    Simpson, Southern Maine, St. Benedict, St. Mary's (MD), SUNY
-                    Cortland, Susquehanna, TCNJ, UW-Eau Claire, UW-Oshkosh,
-                    Wartburg, WashU, William Smith, Williams
-                  </td>
-                  <td class="hosts-list">
-                    Calvin, Scranton, St. Benedict, Williams
-                  </td>
+                  <td class="team-name">Centre</td>
+                  <td class="stat-col">5</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td>2012</td>
+                  <td><span class="host-stale">1989</span></td>
                 </tr>
                 <tr>
-                  <td>1998</td>
-                  <td class="hosts-list">
-                    Alvernia, Austin, Baldwin Wallace, Bates, Binghamton,
-                    Bridgewater (VA), Calvin, Christopher Newport, DePauw,
-                    DeSales, Johns Hopkins, Luther, Millikin, Mt. Union, NYU,
-                    Randolph-Macon, Rowan, Salem St., Scranton, Southern Maine,
-                    St. Benedict, St. Mary's (MD), St. Thomas (MN), SUNY
-                    Oneonta, TCNJ, UC San Diego, UW-Eau Claire, UW-Oshkosh,
-                    WashU, Western Connecticut St., William Paterson, William
-                    Smith
-                  </td>
-                  <td class="hosts-list">
-                    Bridgewater (VA), Rowan, Southern Maine, St. Thomas (MN)
-                  </td>
+                  <td class="team-name">Mary Washington</td>
+                  <td class="stat-col">5</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td>2012</td>
+                  <td>2012</td>
                 </tr>
                 <tr>
-                  <td>1997</td>
-                  <td class="hosts-list">
-                    Alma, Alvernia, Baldwin Wallace, Binghamton, Bridgewater
-                    (VA), Buena Vista, Capital, Clark, Colby-Sawyer, Defiance,
-                    Elizabethtown, Emory, Hartwick, Hendrix, Johns Hopkins,
-                    Marymount, Millikin, NYU, Roanoke, Rowan, Salem St.,
-                    Scranton, Southern Maine, St. Benedict, St. Thomas (MN), UC
-                    San Diego, UW-Eau Claire, UW-Oshkosh, UW-Stout, Western
-                    Connecticut St., William Paterson, William Smith
-                  </td>
-                  <td class="hosts-list">Defiance, Millikin, NYU, Scranton</td>
+                  <td class="team-name">St. Norbert</td>
+                  <td class="stat-col">5</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td>2010</td>
+                  <td><span class="host-stale">1985</span></td>
                 </tr>
                 <tr>
-                  <td>1996</td>
-                  <td class="hosts-list">
-                    Alma, Bethel, Buena Vista, Calvin, Capital,
-                    Claremont-Mudd-Scripps, Defiance, DeSales, Goucher, Johns
-                    Hopkins, Marymount, Maryville, Middlebury, Millikin,
-                    Millsaps, Mt. Union, Nazareth, NYU, Randolph-Macon, Rowan,
-                    Salem St., Scranton, Southern Maine, St. Thomas (MN), SUNY
-                    Geneseo, UC San Diego, UW-Eau Claire, UW-Oshkosh, WashU,
-                    Westfield St., Wheaton (IL), William Smith
-                  </td>
-                  <td class="hosts-list">
-                    Defiance, Millikin, NYU, Randolph-Macon
-                  </td>
+                  <td class="team-name">Mt. St. Mary</td>
+                  <td class="stat-col">5</td>
+                  <td>5</td>
+                  <td>0</td>
+                  <td>2008</td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>1995</td>
-                  <td class="hosts-list">
-                    Buena Vista, Capital, Claremont-Mudd-Scripps, Clark,
-                    Concordia (MN), Elizabethtown, Emory, Ferrum, Franklin,
-                    Johns Hopkins, Luther, Marymount, Maryville, Millikin, Mt.
-                    Union, NYU, Ohio Wesleyan, Salem St., Salisbury, Scranton,
-                    Southern Maine, St. Benedict, St. John Fisher, St. Thomas
-                    (MN), SUNY Geneseo, UW-Eau Claire, UW-Oshkosh,
-                    UW-Whitewater, WashU, Wheaton (MA), William Paterson,
-                    William Smith, Wittenberg
-                  </td>
-                  <td class="hosts-list">
-                    Capital, Maryville, Mt. Union, Salem St., St. Thomas (MN)
-                  </td>
+                  <td class="team-name">Wilmington</td>
+                  <td class="stat-col">5</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td>2007</td>
+                  <td><span class="host-stale">2002</span></td>
                 </tr>
                 <tr>
-                  <td>1994</td>
-                  <td class="hosts-list">
-                    Aurora, Bethel, Capital, Central, Elizabethtown, Franklin,
-                    Marymount, Maryville, Millikin, NYU, Penn St. Behrend,
-                    Roanoke, Rowan, Scranton, St. Benedict, St. John Fisher, St.
-                    Thomas (MN), SUNY Geneseo, UW-Oshkosh, UW-Stout, WashU,
-                    Western Connecticut St., Wheaton (MA), Wittenberg
-                  </td>
-                  <td class="hosts-list">
-                    Capital, Marymount, Scranton, UW-Oshkosh
-                  </td>
+                  <td class="team-name">Pacific Lutheran</td>
+                  <td class="stat-col">5</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td><span class="host-stale">2006</span></td>
+                  <td><span class="host-stale">2006</span></td>
                 </tr>
                 <tr>
-                  <td>1993</td>
-                  <td class="hosts-list">
-                    Calvin, Capital, Central, Concordia (MN), Marymount,
-                    Maryville, Moravian, NYU, Rowan, Scranton, Southern Maine,
-                    St. Benedict, SUNY Geneseo, UW-Eau Claire, WashU, Western
-                    Connecticut St.
-                  </td>
-                  <td class="hosts-list">
-                    Babson, Central, St. Benedict, SUNY Geneseo
-                  </td>
+                  <td class="team-name">Buena Vista</td>
+                  <td class="stat-col">5</td>
+                  <td>5</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>1992</td>
-                  <td class="hosts-list">
-                    Adrian, Albany (NY), Capital, Christopher Newport, Eastern
-                    Connecticut St., Maryville, Moravian, Ohio Wesleyan,
-                    Southern Maine, St. Benedict, St. Thomas (MN), SUNY
-                    Cortland, Susquehanna, UW-Eau Claire, Wartburg, WashU
-                  </td>
-                  <td class="hosts-list">
-                    Albany (NY), Moravian, UW-Eau Claire, Wartburg
-                  </td>
+                  <td class="team-name">Eastern Connecticut St.</td>
+                  <td class="stat-col">5</td>
+                  <td>4</td>
+                  <td>1</td>
+                  <td><span class="host-stale">2003</span></td>
+                  <td><span class="host-stale">1991</span></td>
                 </tr>
                 <tr>
-                  <td>1991</td>
-                  <td class="hosts-list">
-                    Adrian, Capital, Concordia (MN), Frostburg State, Luther,
-                    Maryville, Moravian, NYU, Roanoke, Salem St., St. John
-                    Fisher, St. Thomas (MN), Susquehanna, UW-Oshkosh, WashU,
-                    Western Connecticut St.
-                  </td>
-                  <td class="hosts-list">
-                    Eastern Connecticut St., Muskingum, Roanoke, St. Thomas (MN)
-                  </td>
+                  <td class="team-name">Bates</td>
+                  <td class="stat-col">4</td>
+                  <td>4</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>1990</td>
-                  <td class="hosts-list">
-                    Centre, Concordia (MN), Hartwick, Heidelberg, Hope,
-                    Scranton, WashU, Western Connecticut St.
-                  </td>
-                  <td class="hosts-list">None listed</td>
+                  <td class="team-name">Bethel</td>
+                  <td class="stat-col">4</td>
+                  <td>4</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>1989</td>
-                  <td class="hosts-list">
-                    Augustana, Clark, Concordia (MN), Elizabethtown, Maryville,
-                    Muskingum, Stony Brook, UW-River Falls
-                  </td>
-                  <td class="hosts-list">
-                    Centre, Clarkson, Muskingum, Stanislaus St.
-                  </td>
+                  <td class="team-name">Ohio Wesleyan</td>
+                  <td class="stat-col">4</td>
+                  <td>4</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>1988</td>
-                  <td class="hosts-list">
-                    Centre, Concordia (MN), Elizabethtown, Kean, Southern Maine,
-                    St. John Fisher, UW-River Falls, William Penn
-                  </td>
-                  <td class="hosts-list">
-                    Concordia (MN), Luther, Southern Maine, St. John Fisher
-                  </td>
+                  <td class="team-name">Gettysburg</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td><span class="host-recent">2025</span></td>
                 </tr>
                 <tr>
-                  <td>1987</td>
-                  <td class="hosts-list">
-                    Capital, NYU, Rockford, Rust, Scranton, Southern Maine,
-                    Stanislaus St., UW-Stevens Point
-                  </td>
-                  <td class="hosts-list">None listed</td>
+                  <td class="team-name">Trinity (TX)</td>
+                  <td class="stat-col">4</td>
+                  <td>4</td>
+                  <td>0</td>
+                  <td>2023</td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>1986</td>
-                  <td class="hosts-list">
-                    Batten, Capital, Elmhurst, NYU, Salem St., Scranton, St.
-                    Mary's (MN), St. Norbert
-                  </td>
-                  <td class="hosts-list">None listed</td>
+                  <td class="team-name">UT Dallas</td>
+                  <td class="stat-col">4</td>
+                  <td>4</td>
+                  <td>0</td>
+                  <td>2019</td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
                 <tr>
-                  <td>1985</td>
-                  <td class="hosts-list">
-                    Buffalo St., Capital, Millikin, Pomona-Pitzer, Rust,
-                    Scranton
-                  </td>
-                  <td class="hosts-list">
-                    Millikin, Muskingum, Scranton, St. Norbert
-                  </td>
+                  <td class="team-name">FDU-Florham</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td>2017</td>
+                  <td>2014</td>
                 </tr>
                 <tr>
-                  <td>1984</td>
-                  <td class="hosts-list">
-                    Carroll, Elizabethtown, Kean, Millikin, Rust
-                  </td>
-                  <td class="hosts-list">None listed</td>
+                  <td class="team-name">Lebanon Valley</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td>2013</td>
+                  <td>2011</td>
                 </tr>
                 <tr>
-                  <td>1983</td>
-                  <td class="hosts-list">
-                    Concordia (MN), North Central (IL), Pitt.-Johnstown, St.
-                    Norbert, Susquehanna, Wooster
-                  </td>
-                  <td class="hosts-list">None listed</td>
+                  <td class="team-name">King's</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td>2012</td>
+                  <td><span class="host-stale">2003</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">William Paterson</td>
+                  <td class="stat-col">4</td>
+                  <td>4</td>
+                  <td>0</td>
+                  <td>2011</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Howard Payne</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td>2008</td>
+                  <td>2008</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Emmanuel</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td>2007</td>
+                  <td>2007</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Alvernia</td>
+                  <td class="stat-col">4</td>
+                  <td>4</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Springfield</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">2002</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Bridgewater (VA)</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td><span class="host-stale">1999</span></td>
+                  <td><span class="host-stale">1998</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Susquehanna</td>
+                  <td class="stat-col">4</td>
+                  <td>4</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1999</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Roanoke</td>
+                  <td class="stat-col">4</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td><span class="host-stale">1997</span></td>
+                  <td><span class="host-stale">1991</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Muskingum</td>
+                  <td class="stat-col">4</td>
+                  <td>1</td>
+                  <td>3</td>
+                  <td><span class="host-stale">1989</span></td>
+                  <td><span class="host-stale">1991</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Carroll</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Washington & Lee</td>
+                  <td class="stat-col">3</td>
+                  <td>2</td>
+                  <td>1</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-recent">2026</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Rhode Island College</td>
+                  <td class="stat-col">3</td>
+                  <td>2</td>
+                  <td>1</td>
+                  <td><span class="host-recent">2024</span></td>
+                  <td><span class="host-recent">2024</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">SUNY New Paltz</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2024</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Babson</td>
+                  <td class="stat-col">3</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>2023</td>
+                  <td>2023</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Chicago</td>
+                  <td class="stat-col">3</td>
+                  <td>2</td>
+                  <td>1</td>
+                  <td>2023</td>
+                  <td>2012</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Ohio Northern</td>
+                  <td class="stat-col">3</td>
+                  <td>2</td>
+                  <td>1</td>
+                  <td>2023</td>
+                  <td>2017</td>
+                </tr>
+                <tr>
+                  <td class="team-name">Rhodes</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>2022</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Guilford</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>2017</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Puget Sound</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>2017</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">UW-River Falls</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>2016</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Wheaton (IL)</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>2015</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Hartwick</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>2014</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Emory</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>2013</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Williams</td>
+                  <td class="stat-col">3</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td><span class="host-stale">1999</span></td>
+                  <td>2013</td>
+                </tr>
+                <tr>
+                  <td class="team-name">SUNY Cortland</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td>2007</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Carleton</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Franklin</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Wittenberg</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">UC San Diego</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1998</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Clark</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1997</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Central</td>
+                  <td class="stat-col">3</td>
+                  <td>2</td>
+                  <td>1</td>
+                  <td><span class="host-stale">1994</span></td>
+                  <td><span class="host-stale">1993</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Rust</td>
+                  <td class="stat-col">3</td>
+                  <td>3</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1987</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Catholic</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Gustavus Adolphus</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Muhlenberg</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td>2016</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Ferrum</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td>2014</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Whitman</td>
+                  <td class="stat-col">2</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td>2014</td>
+                  <td>2014</td>
+                </tr>
+                <tr>
+                  <td class="team-name">York (PA)</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td>2014</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Juniata</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td>2012</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">McMurry</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td>2008</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Lake Forest</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td>2007</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">McDaniel</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Ripon</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Bethany</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Gwynedd Mercy</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Salve Regina</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Fontbonne</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2003</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Buffalo St.</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2002</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Lakeland</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2002</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">St. Lawrence</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2002</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">SUNY Oneonta</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2001</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Colby-Sawyer</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1999</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">St. Mary's (MD)</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1999</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Binghamton</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1998</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Alma</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1997</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Claremont-Mudd-Scripps</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1996</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Wheaton (MA)</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1995</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Adrian</td>
+                  <td class="stat-col">2</td>
+                  <td>2</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1992</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Albany (NY)</td>
+                  <td class="stat-col">2</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td><span class="host-stale">1992</span></td>
+                  <td><span class="host-stale">1992</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Stanislaus St.</td>
+                  <td class="stat-col">2</td>
+                  <td>1</td>
+                  <td>1</td>
+                  <td><span class="host-stale">1987</span></td>
+                  <td><span class="host-stale">1989</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Denison</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">John Carroll</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2026</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">East Texas Baptist</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-recent">2025</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Loras</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2023</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Trinity (CT)</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2023</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Trine</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2022</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Western New England</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2020</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Stevens</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2016</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Texas-Tyler</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2016</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">University of New England</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2016</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Carthage</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2014</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Cornell</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2013</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Lewis & Clark</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2013</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Coe</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2011</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Colby</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2010</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Brandeis</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2009</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Oglethorpe</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2009</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Bridgewater St.</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td>2008</td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Albion</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Dickinson</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Oswego St.</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Staten Island</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Wesleyan (CT)</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2005</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Eastern Mennonite</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Union</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2004</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Washington & Jefferson</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2003</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Anderson</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2002</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Webster</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2002</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Nebraska Wesleyan</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2001</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Rensselaer</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2001</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Swarthmore</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">2001</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Elmira</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1999</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Austin</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1998</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Hendrix</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1997</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Goucher</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1996</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Middlebury</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1996</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Millsaps</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1996</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Nazareth</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1996</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Westfield St.</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1996</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Aurora</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1994</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Penn St. Behrend</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1994</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Frostburg State</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1991</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Heidelberg</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1990</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Augustana</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1989</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Clarkson</td>
+                  <td class="stat-col">1</td>
+                  <td>0</td>
+                  <td>1</td>
+                  <td><span class="host-stale">None</span></td>
+                  <td><span class="host-stale">1989</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Stony Brook</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1989</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">William Penn</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1988</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Rockford</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1987</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Batten</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1986</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Elmhurst</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1986</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">St. Mary's (MN)</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1986</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Pomona-Pitzer</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1985</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">North Central (IL)</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1983</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Pitt.-Johnstown</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1983</span></td>
+                  <td><span class="host-stale">None</span></td>
+                </tr>
+                <tr>
+                  <td class="team-name">Wooster</td>
+                  <td class="stat-col">1</td>
+                  <td>1</td>
+                  <td>0</td>
+                  <td><span class="host-stale">1983</span></td>
+                  <td><span class="host-stale">None</span></td>
                 </tr>
               </tbody>
             </table>
           </section>
           <p class="footer">
-            Updated December 21, 2026, 12:34 PM ET<br />
+            Updated December 21, 2026, 12:38 PM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >
