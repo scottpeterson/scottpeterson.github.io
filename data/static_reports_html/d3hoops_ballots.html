@@ -430,6 +430,7 @@
       }
       h2 {
         font-size: 16px;
+        line-height: 1.2;
         margin-bottom: var(--s1);
       }
       .note {
@@ -728,91 +729,93 @@
         </div>
       </div>
     </header>
-    <div class="wrap">
-      <section>
-        <h2 class="sr-only" id="ballot-title">Ballot</h2>
-        <div class="tallies">
-          <div>
-            <div class="caption">Teams by conference</div>
-            <div class="pills" id="confs"></div>
+    <main>
+      <div class="wrap">
+        <section>
+          <h2 class="sr-only" id="ballot-title">Ballot</h2>
+          <div class="tallies">
+            <div>
+              <div class="caption">Teams by conference</div>
+              <div class="pills" id="confs"></div>
+            </div>
+            <div>
+              <div class="caption">Teams by region</div>
+              <div class="regions" id="regions"></div>
+            </div>
           </div>
-          <div>
-            <div class="caption">Teams by region</div>
-            <div class="regions" id="regions"></div>
+          <div class="ballot-cols">
+            <div class="card">
+              <table class="ballot" id="ballot-a">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <table class="ballot" id="ballot-b">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
           </div>
-        </div>
-        <div class="ballot-cols">
-          <div class="card">
-            <table class="ballot" id="ballot-a">
-              <thead></thead>
-              <tbody></tbody>
-            </table>
+          <div id="dropped-box" class="missed-box hidden">
+            <div class="caption" id="dropped-cap">Dropped out</div>
+            <div class="missed" id="dropped"></div>
           </div>
-          <div class="card">
-            <table class="ballot" id="ballot-b">
-              <thead></thead>
-              <tbody></tbody>
-            </table>
+          <div id="missed-box" class="missed-box">
+            <div class="caption">Just missed</div>
+            <div class="missed" id="missed"></div>
           </div>
-        </div>
-        <div id="dropped-box" class="missed-box hidden">
-          <div class="caption" id="dropped-cap">Dropped out</div>
-          <div class="missed" id="dropped"></div>
-        </div>
-        <div id="missed-box" class="missed-box">
-          <div class="caption">Just missed</div>
-          <div class="missed" id="missed"></div>
-        </div>
-      </section>
-      <section class="philosophy" id="philosophy">
-        <h2>Top 25 Voting Philosophy</h2>
-        <p class="ph-q">"Who would win on a neutral court today?"</p>
-        <ul>
-          <li>
-            as evidenced by strong wins this year, narrow losses to great teams,
-            good underlying stats in the biggest games
-          </li>
-          <li>as evidenced by watching games</li>
-          <li>
-            as evidenced by strong performance last year + lots of returners
-          </li>
-          <li>elite wins are extra evidence</li>
-          <li>a bad loss is bad evidence</li>
-          <li>injuries are considered</li>
-        </ul>
-        <div class="ph-sub" data-poll="Preseason">
-          <h3>Added for Preseason</h3>
+        </section>
+        <section class="philosophy" id="philosophy">
+          <h2>Top 25 Voting Philosophy</h2>
+          <p class="ph-q">"Who would win on a neutral court today?"</p>
           <ul>
-            <li>Track record matters</li>
-            <li>Head Coach matters</li>
-            <li>Losing All-Americans or elite elite PGs matter</li>
+            <li>
+              as evidenced by strong wins this year, narrow losses to great
+              teams, good underlying stats in the biggest games
+            </li>
+            <li>as evidenced by watching games</li>
+            <li>
+              as evidenced by strong performance last year + lots of returners
+            </li>
+            <li>elite wins are extra evidence</li>
+            <li>a bad loss is bad evidence</li>
+            <li>injuries are considered</li>
           </ul>
-        </div>
-      </section>
+          <div class="ph-sub" data-poll="Preseason">
+            <h3>Added for Preseason</h3>
+            <ul>
+              <li>Track record matters</li>
+              <li>Head Coach matters</li>
+              <li>Losing All-Americans or elite elite PGs matter</li>
+            </ul>
+          </div>
+        </section>
 
-      <section id="history" class="hidden">
-        <div class="banner" id="history-banner"></div>
-        <h2 id="history-title"></h2>
-        <p class="note">
-          Rank on every one of my ballots. "Just missed" means the team was one
-          of my next teams out. A dash means neither.
-        </p>
-        <div class="card">
-          <table id="history-table">
-            <thead></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
+        <section id="history" class="hidden">
+          <div class="banner" id="history-banner"></div>
+          <h2 id="history-title"></h2>
+          <p class="note">
+            Rank on every one of my ballots. "Just missed" means the team was
+            one of my next teams out. A dash means neither.
+          </p>
+          <div class="card">
+            <table id="history-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
 
-      <footer>
-        The D3hoops.com Women's Top 25 poll is published at
-        <a href="https://www.d3hoops.com" target="_blank" rel="noopener"
-          >D3hoops.com</a
-        >. Built December 20, 2026. Conferences and regions follow each season's
-        alignment.
-      </footer>
-    </div>
+        <footer>
+          The D3hoops.com Women's Top 25 poll is published at
+          <a href="https://www.d3hoops.com" target="_blank" rel="noopener"
+            >D3hoops.com</a
+          >. Built December 21, 2026. Conferences and regions follow each
+          season's alignment.
+        </footer>
+      </div>
+    </main>
     <script>
       const BALLOTS = [
         {

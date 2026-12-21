@@ -742,141 +742,157 @@
       </div>
 
       <div class="report-schedule_builder">
-        <div class="top">
-          <div>
-            <h1>D3 Women's Basketball Schedule Builder</h1>
-            <p class="subtitle">
-              Build a 2026-27 schedule and see whether its NCAA Power Index
-              (NPI) reaches your goal. Opponent strength comes from each team's
-              median simulated final NPI rank as of 2026-12-20.
-            </p>
-          </div>
-          <div class="theme-ctl">
-            <span class="seglabel" id="lbl-theme">Theme</span>
-            <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
-              <button type="button" class="th" data-theme="light">Light</button
-              ><button type="button" class="th" data-theme="dark">Dark</button>
+        <div class="report-main">
+          <div class="top">
+            <div>
+              <h1>D3 Women's Basketball Schedule Builder</h1>
+              <p class="subtitle">
+                Build a 2026-27 schedule and see whether its NCAA Power Index
+                (NPI) reaches your goal. Opponent strength comes from each
+                team's median simulated final NPI rank as of 2026-12-21.
+              </p>
+            </div>
+            <div class="theme-ctl">
+              <span class="seglabel" id="lbl-theme">Theme</span>
+              <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
+                <button type="button" class="th" data-theme="light">
+                  Light</button
+                ><button type="button" class="th" data-theme="dark">
+                  Dark
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="panel">
-          <div class="controls-row">
-            <label class="control"
-              >Main team
-              <select id="team-select"></select>
-            </label>
-            <label class="control"
-              >Goal
-              <select id="goal-select">
-                <option value="top4">Top 4 seed (≈ 65.9)</option>
-                <option value="top8">Top 8 seed (≈ 64.1)</option>
-                <option value="top16">Top 16 seed (≈ 62.1)</option>
-                <option value="poolC" selected>At-large bid (≈ 58.4)</option>
-              </select>
-            </label>
-            <button class="reset-btn" id="reset-btn">Reset schedule</button>
+          <div class="panel">
+            <div class="controls-row">
+              <label class="control"
+                >Main team
+                <select id="team-select"></select>
+              </label>
+              <label class="control"
+                >Goal
+                <select id="goal-select">
+                  <option value="top4">Top 4 seed (≈ 65.9)</option>
+                  <option value="top8">Top 8 seed (≈ 64.1)</option>
+                  <option value="top16">Top 16 seed (≈ 62.1)</option>
+                  <option value="poolC" selected>At-large bid (≈ 58.4)</option>
+                </select>
+              </label>
+              <button class="reset-btn" id="reset-btn">Reset schedule</button>
+            </div>
           </div>
-        </div>
 
-        <div class="panel">
-          <p class="team-line">
-            Projected NPI <strong id="team-npi"></strong
-            ><span class="sub" id="team-record"></span>
-          </p>
-          <ul class="goal-list">
-            <li id="th-top4">
-              <span>Top 4 <span class="need">≥ 65.9</span></span
-              ><span class="margin" id="th-top4-v"></span>
-            </li>
-            <li id="th-top8">
-              <span>Top 8 <span class="need">≥ 64.1</span></span
-              ><span class="margin" id="th-top8-v"></span>
-            </li>
-            <li id="th-top16">
-              <span>Top 16 <span class="need">≥ 62.1</span></span
-              ><span class="margin" id="th-top16-v"></span>
-            </li>
-            <li id="th-poolc">
-              <span>At-large <span class="need">≥ 58.4</span></span
-              ><span class="margin" id="th-poolc-v"></span>
-            </li>
-          </ul>
-          <div class="why" id="why-text">Pick a team to see guidance.</div>
-        </div>
-
-        <div class="panel">
-          <h2>Schedule</h2>
-          <p class="panel-note">
-            Played games show the final score and stay fixed.
-          </p>
-          <table id="schedule-table">
-            <thead>
-              <tr>
-                <th data-sort="opp" tabindex="0" aria-sort="none" class="left">
-                  Opponent <span class="sort-arrow" aria-hidden="true"></span>
-                </th>
-                <th data-sort="rank" tabindex="0" aria-sort="none">
-                  <span class="sort-arrow pre" aria-hidden="true"></span
-                  >Sim&nbsp;Rank
-                </th>
-                <th data-sort="oppNpi" tabindex="0" aria-sort="descending">
-                  <span class="sort-arrow pre" aria-hidden="true"></span
-                  >Opp&nbsp;NPI
-                </th>
-                <th
-                  data-sort="result"
-                  tabindex="0"
-                  aria-sort="none"
-                  class="ctr"
-                >
-                  W / L <span class="sort-arrow" aria-hidden="true"></span>
-                </th>
-                <th data-sort="wp" tabindex="0" aria-sort="none">
-                  <span class="sort-arrow pre" aria-hidden="true"></span>WP
-                </th>
-                <th data-sort="sos" tabindex="0" aria-sort="none">
-                  <span class="sort-arrow pre" aria-hidden="true"></span>SOS
-                </th>
-                <th data-sort="qwb" tabindex="0" aria-sort="none">
-                  <span class="sort-arrow pre" aria-hidden="true"></span>QWB
-                </th>
-                <th data-sort="gn" tabindex="0" aria-sort="none">
-                  <span class="sort-arrow pre" aria-hidden="true"></span
-                  >Game&nbsp;NPI
-                </th>
-                <th data-sort="winRank" tabindex="0" aria-sort="none">
-                  <span class="sort-arrow pre" aria-hidden="true"></span
-                  >Win&nbsp;Rank
-                </th>
-                <th data-sort="count" tabindex="0" aria-sort="none" class="txt">
-                  Count <span class="sort-arrow" aria-hidden="true"></span>
-                </th>
-              </tr>
-            </thead>
-            <tbody id="schedule-body"></tbody>
-          </table>
-          <div class="legend">
-            <span
-              ><span class="slot-tag conf">Conf</span> conference regular-season
-              game. The page enters it, and you can change it.</span
-            >
-            <span
-              ><span class="slot-tag tourney">Tourn</span> conference tournament
-              game</span
-            >
-            <span
-              ><span class="slot-tag nonconf">Non-conf</span> non-conference
-              slot</span
-            >
+          <div class="panel">
+            <p class="team-line">
+              Projected NPI <strong id="team-npi"></strong
+              ><span class="sub" id="team-record"></span>
+            </p>
+            <ul class="goal-list">
+              <li id="th-top4">
+                <span>Top 4 <span class="need">≥ 65.9</span></span
+                ><span class="margin" id="th-top4-v"></span>
+              </li>
+              <li id="th-top8">
+                <span>Top 8 <span class="need">≥ 64.1</span></span
+                ><span class="margin" id="th-top8-v"></span>
+              </li>
+              <li id="th-top16">
+                <span>Top 16 <span class="need">≥ 62.1</span></span
+                ><span class="margin" id="th-top16-v"></span>
+              </li>
+              <li id="th-poolc">
+                <span>At-large <span class="need">≥ 58.4</span></span
+                ><span class="margin" id="th-poolc-v"></span>
+              </li>
+            </ul>
+            <div class="why" id="why-text">Pick a team to see guidance.</div>
           </div>
-        </div>
 
-        <p class="footer">
-          <a href="https://thed3statlab.com" target="_blank" rel="noopener"
-            >The D3 Stat Lab</a
-          >
-        </p>
+          <div class="panel">
+            <h2>Schedule</h2>
+            <p class="panel-note">
+              Played games show the final score and stay fixed.
+            </p>
+            <table id="schedule-table">
+              <thead>
+                <tr>
+                  <th
+                    data-sort="opp"
+                    tabindex="0"
+                    aria-sort="none"
+                    class="left"
+                  >
+                    Opponent <span class="sort-arrow" aria-hidden="true"></span>
+                  </th>
+                  <th data-sort="rank" tabindex="0" aria-sort="none">
+                    <span class="sort-arrow pre" aria-hidden="true"></span
+                    >Sim&nbsp;Rank
+                  </th>
+                  <th data-sort="oppNpi" tabindex="0" aria-sort="descending">
+                    <span class="sort-arrow pre" aria-hidden="true"></span
+                    >Opp&nbsp;NPI
+                  </th>
+                  <th
+                    data-sort="result"
+                    tabindex="0"
+                    aria-sort="none"
+                    class="ctr"
+                  >
+                    W / L <span class="sort-arrow" aria-hidden="true"></span>
+                  </th>
+                  <th data-sort="wp" tabindex="0" aria-sort="none">
+                    <span class="sort-arrow pre" aria-hidden="true"></span>WP
+                  </th>
+                  <th data-sort="sos" tabindex="0" aria-sort="none">
+                    <span class="sort-arrow pre" aria-hidden="true"></span>SOS
+                  </th>
+                  <th data-sort="qwb" tabindex="0" aria-sort="none">
+                    <span class="sort-arrow pre" aria-hidden="true"></span>QWB
+                  </th>
+                  <th data-sort="gn" tabindex="0" aria-sort="none">
+                    <span class="sort-arrow pre" aria-hidden="true"></span
+                    >Game&nbsp;NPI
+                  </th>
+                  <th data-sort="winRank" tabindex="0" aria-sort="none">
+                    <span class="sort-arrow pre" aria-hidden="true"></span
+                    >Win&nbsp;Rank
+                  </th>
+                  <th
+                    data-sort="count"
+                    tabindex="0"
+                    aria-sort="none"
+                    class="txt"
+                  >
+                    Count <span class="sort-arrow" aria-hidden="true"></span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="schedule-body"></tbody>
+            </table>
+            <div class="legend">
+              <span
+                ><span class="slot-tag conf">Conf</span> conference
+                regular-season game. The page enters it, and you can change
+                it.</span
+              >
+              <span
+                ><span class="slot-tag tourney">Tourn</span> conference
+                tournament game</span
+              >
+              <span
+                ><span class="slot-tag nonconf">Non-conf</span> non-conference
+                slot</span
+              >
+            </div>
+          </div>
+
+          <p class="footer">
+            <a href="https://thed3statlab.com" target="_blank" rel="noopener"
+              >The D3 Stat Lab</a
+            >
+          </p>
+        </div>
       </div>
     </main>
 
@@ -1362,7 +1378,7 @@
             ['Centenary (LA)', '20261207', 'NON-CONF', 92, 63],
             ['Lyon', '20261215', 'NON-CONF', 86, 41],
             ['La Verne', '20261219', 'NON-CONF', 59, 41],
-            ['Ohio Northern', '20261220', 'NON-CONF', 0, 0],
+            ['Ohio Northern', '20261220', 'NON-CONF', 58, 70],
             ['Worcester St.', '20261229', 'NON-CONF', 0, 0],
             ['Washington & Lee', '20261230', 'NON-CONF', 0, 0],
             ['Trinity (TX)', '20270105', 'NON-CONF', 0, 0],
@@ -1467,7 +1483,7 @@
             ['Bethel', '20261121', 'NON-CONF', 62, 66],
             ['Dubuque', '20261204', 'NON-CONF', 90, 44],
             ['MSOE', '20261209', 'NON-CONF', 61, 44],
-            ['Whitworth', '20261220', 'NON-CONF', 0, 0],
+            ['Whitworth', '20261220', 'NON-CONF', 66, 56],
             ['Lewis & Clark', '20261221', 'NON-CONF', 0, 0],
             ['Calvin', '20261230', 'NON-CONF', 0, 0],
             ['UW-River Falls', '20270102', 'CONF', 0, 0],
@@ -2071,7 +2087,7 @@
             ['Millsaps', '20261211', 'CONF', 64, 58],
             ['Rhodes', '20261213', 'CONF', 58, 54],
             ['Trinity (TX)', '20261218', 'CONF', 69, 72],
-            ['Southwestern', '20261220', 'CONF', 60, 76],
+            ['Southwestern', '20261220', 'CONF', 60, 75],
             ['Spalding', '20261229', 'NON-CONF', 0, 0],
             ['Asbury', '20270108', 'NON-CONF', 0, 0],
             ['Maryville', '20270112', 'CONF', 0, 0],
@@ -3595,7 +3611,7 @@
             ['Luther', '20261209', 'CONF', 61, 57],
             ['Knox', '20261215', 'CONF', 55, 34],
             ['Redlands', '20261219', 'NON-CONF', 40, 73],
-            ['Chapman', '20261220', 'NON-CONF', 0, 0],
+            ['Chapman', '20261220', 'NON-CONF', 50, 68],
             ['Lakeland', '20270102', 'NON-CONF', 0, 0],
             ['Ripon', '20270106', 'CONF', 0, 0],
             ['Grinnell', '20270109', 'CONF', 0, 0],
@@ -4088,7 +4104,7 @@
             ['St. Olaf', '20261205', 'CONF', 62, 35],
             ['Augsburg', '20261209', 'CONF', 67, 43],
             ['Wooster', '20261219', 'NON-CONF', 63, 51],
-            ['Penn College', '20261220', 'NON-CONF', 0, 0],
+            ['Penn College', '20261220', 'NON-CONF', 65, 36],
             ["St. Mary's (MN)", '20270102', 'CONF', 0, 0],
             ['Carleton', '20270106', 'CONF', 0, 0],
             ['Bethel', '20270109', 'CONF', 0, 0],
@@ -5115,7 +5131,7 @@
             ['Calvin', '20261212', 'CONF', 48, 63],
             ['DePauw', '20261215', 'NON-CONF', 67, 75],
             ['Penn College', '20261219', 'NON-CONF', 65, 48],
-            ['Wooster', '20261220', 'NON-CONF', 0, 0],
+            ['Wooster', '20261220', 'NON-CONF', 66, 73],
             ['Capital', '20261229', 'NON-CONF', 0, 0],
             ['Adrian', '20270102', 'CONF', 0, 0],
             ["St. Mary's (IN)", '20270109', 'CONF', 0, 0],
@@ -5928,7 +5944,7 @@
             ['Occidental', '20261213', 'CONF', 70, 65],
             ['McMurry', '20261215', 'NON-CONF', 88, 65],
             ['Schreiner', '20261219', 'NON-CONF', 67, 63],
-            ['Lawrence', '20261220', 'NON-CONF', 0, 0],
+            ['Lawrence', '20261220', 'NON-CONF', 68, 50],
             ['UW-Stevens Point', '20261228', 'NON-CONF', 0, 0],
             ['Whitworth', '20261229', 'NON-CONF', 0, 0],
             ['Claremont-Mudd-Scripps', '20270102', 'CONF', 0, 0],
@@ -8019,7 +8035,7 @@
             ['Trinity (TX)', '20261208', 'CONF', 74, 56],
             ['Oglethorpe', '20261213', 'CONF', 74, 63],
             ['Maryville', '20261218', 'CONF', 67, 77],
-            ['Centre', '20261220', 'CONF', 76, 60],
+            ['Centre', '20261220', 'CONF', 75, 60],
             ['Dallas', '20261230', 'NON-CONF', 0, 0],
             ['Rhodes', '20270108', 'CONF', 0, 0],
             ['Millsaps', '20270110', 'CONF', 0, 0],
@@ -8251,7 +8267,7 @@
             ['Wittenberg', '20261205', 'NON-CONF', 62, 52],
             ['Wilmington', '20261209', 'CONF', 67, 57],
             ['Capital', '20261212', 'CONF', 64, 55],
-            ['East Texas Baptist', '20261220', 'NON-CONF', 0, 0],
+            ['East Texas Baptist', '20261220', 'NON-CONF', 70, 58],
             ['Marymount', '20261221', 'NON-CONF', 0, 0],
             ['Mt. Union', '20270102', 'CONF', 0, 0],
             ['Heidelberg', '20270106', 'CONF', 0, 0],
@@ -8683,7 +8699,7 @@
             ['Chapman', '20261213', 'CONF', 65, 70],
             ['McMurry', '20261216', 'NON-CONF', 62, 69],
             ['UC Santa Cruz', '20261219', 'NON-CONF', 51, 58],
-            ['Lewis & Clark', '20261220', 'NON-CONF', 0, 0],
+            ['Lewis & Clark', '20261220', 'NON-CONF', 65, 58],
             ['Cal Lutheran', '20270102', 'CONF', 0, 0],
             ['Claremont-Mudd-Scripps', '20270104', 'CONF', 0, 0],
             ['Pomona-Pitzer', '20270109', 'CONF', 0, 0],
@@ -8864,7 +8880,7 @@
             ['La Roche', '20261212', 'NON-CONF', 83, 71],
             ['Geneva', '20261215', 'NON-CONF', 61, 39],
             ['St. Benedict', '20261219', 'NON-CONF', 51, 63],
-            ['Albion', '20261220', 'NON-CONF', 0, 0],
+            ['Albion', '20261220', 'NON-CONF', 73, 66],
             ['Hiram', '20261230', 'NON-CONF', 0, 0],
             ['John Carroll', '20270106', 'CONF', 0, 0],
             ['Denison', '20270109', 'CONF', 0, 0],
@@ -9044,7 +9060,7 @@
             ['La Verne', '20261122', 'NON-CONF', 56, 65],
             ['Whitworth', '20261204', 'CONF', 66, 60],
             ['Whitman', '20261205', 'CONF', 40, 65],
-            ['Occidental', '20261220', 'NON-CONF', 0, 0],
+            ['Occidental', '20261220', 'NON-CONF', 58, 65],
             ['UW-Whitewater', '20261221', 'NON-CONF', 0, 0],
             ['Pacific', '20261230', 'CONF', 0, 0],
             ['Pacific', '20270102', 'CONF', 0, 0],
@@ -9603,7 +9619,7 @@
             ['Alfred', '20261212', 'NON-CONF', 61, 47],
             ['Carlow', '20261216', 'NON-CONF', 52, 48],
             ['Albion', '20261219', 'NON-CONF', 48, 65],
-            ['St. Benedict', '20261220', 'NON-CONF', 0, 0],
+            ['St. Benedict', '20261220', 'NON-CONF', 36, 65],
             ['St. Elizabeth', '20270106', 'NON-CONF', 0, 0],
             ['Penn St. Brandywine', '20270109', 'CONF', 0, 0],
             ['Wilson', '20270113', 'CONF', 0, 0],
@@ -11443,7 +11459,7 @@
             ['La Verne', '20261117', 'NON-CONF', 62, 67],
             ['Lewis & Clark', '20261204', 'CONF', 60, 66],
             ['Linfield', '20261205', 'CONF', 58, 46],
-            ['UW-Whitewater', '20261220', 'NON-CONF', 0, 0],
+            ['UW-Whitewater', '20261220', 'NON-CONF', 56, 66],
             ['UC Santa Cruz', '20261221', 'NON-CONF', 0, 0],
             ['Chapman', '20261229', 'NON-CONF', 0, 0],
             ["St. Mary's (IN)", '20261230', 'NON-CONF', 0, 0],
@@ -12127,18 +12143,18 @@
           { name: 'Scranton', conf: 'LAND', region: 5, rank: 4 },
           { name: 'Christopher Newport', conf: 'C2C', region: 6, rank: 5 },
           { name: 'UW-Oshkosh', conf: 'WIAC', region: 9, rank: 6 },
-          { name: 'Johns Hopkins', conf: 'CC', region: 5, rank: 7 },
-          { name: 'Randolph-Macon', conf: 'ODAC', region: 6, rank: 8 },
+          { name: 'Randolph-Macon', conf: 'ODAC', region: 6, rank: 7 },
+          { name: 'Johns Hopkins', conf: 'CC', region: 5, rank: 8 },
           { name: 'Hope', conf: 'MIAA', region: 7, rank: 9 },
           { name: 'Gettysburg', conf: 'CC', region: 5, rank: 10 },
           { name: 'Wartburg', conf: 'ARC', region: 9, rank: 11 },
-          { name: 'UW-Whitewater', conf: 'WIAC', region: 9, rank: 12 },
-          { name: 'Denison', conf: 'NCAC', region: 7, rank: 13 },
+          { name: 'Denison', conf: 'NCAC', region: 7, rank: 12 },
+          { name: 'UW-Whitewater', conf: 'WIAC', region: 9, rank: 13 },
           { name: 'Babson', conf: 'NEWMAC', region: 2, rank: 14 },
           { name: 'Ripon', conf: 'MWC', region: 9, rank: 15 },
-          { name: 'Gustavus Adolphus', conf: 'MIAC', region: 9, rank: 16 },
-          { name: 'Trine', conf: 'MIAA', region: 7, rank: 17 },
-          { name: 'Otterbein', conf: 'OAC', region: 7, rank: 18 },
+          { name: 'Trine', conf: 'MIAA', region: 7, rank: 16 },
+          { name: 'Otterbein', conf: 'OAC', region: 7, rank: 17 },
+          { name: 'Gustavus Adolphus', conf: 'MIAC', region: 9, rank: 18 },
           {
             name: 'Johnson & Wales Providence',
             conf: 'CNE',
@@ -12156,398 +12172,398 @@
           },
           { name: 'WashU', conf: 'UAA', region: 8, rank: 24 },
           { name: 'Clark', conf: 'NEWMAC', region: 2, rank: 25 },
-          { name: 'Redlands', conf: 'SCIAC', region: 10, rank: 26 },
-          { name: 'Messiah', conf: 'MACC', region: 5, rank: 27 },
-          { name: 'Whitman', conf: 'NWC', region: 10, rank: 28 },
+          { name: 'Messiah', conf: 'MACC', region: 5, rank: 26 },
+          { name: 'Redlands', conf: 'SCIAC', region: 10, rank: 27 },
+          { name: 'Bates', conf: 'NESCAC', region: 1, rank: 28 },
           { name: 'Berry', conf: 'SAA', region: 6, rank: 29 },
-          { name: 'Bates', conf: 'NESCAC', region: 1, rank: 30 },
+          { name: 'Whitman', conf: 'NWC', region: 10, rank: 30 },
           { name: 'Transylvania', conf: 'HCAC', region: 8, rank: 31 },
           { name: 'Western New England', conf: 'CNE', region: 2, rank: 32 },
-          { name: 'East Texas Baptist', conf: 'ASC', region: 10, rank: 33 },
-          { name: 'Smith', conf: 'NEWMAC', region: 2, rank: 34 },
-          { name: 'Hardin-Simmons', conf: 'ASC', region: 10, rank: 35 },
-          { name: 'Illinois Wesleyan', conf: 'CCIW', region: 8, rank: 36 },
-          { name: 'Catholic', conf: 'LAND', region: 5, rank: 37 },
+          { name: 'Smith', conf: 'NEWMAC', region: 2, rank: 33 },
+          { name: 'Hardin-Simmons', conf: 'ASC', region: 10, rank: 34 },
+          { name: 'UW-Stout', conf: 'WIAC', region: 9, rank: 35 },
+          { name: 'Catholic', conf: 'LAND', region: 5, rank: 36 },
+          { name: 'Illinois Wesleyan', conf: 'CCIW', region: 8, rank: 37 },
           { name: 'Middlebury', conf: 'NESCAC', region: 1, rank: 38 },
-          { name: 'UW-Stout', conf: 'WIAC', region: 9, rank: 39 },
-          { name: 'Washington & Jefferson', conf: 'PAC', region: 7, rank: 40 },
-          { name: 'Emory', conf: 'UAA', region: 6, rank: 41 },
-          { name: 'WPI', conf: 'NEWMAC', region: 2, rank: 42 },
-          { name: "St. Mary's (MN)", conf: 'MIAC', region: 9, rank: 43 },
+          { name: 'Washington & Jefferson', conf: 'PAC', region: 7, rank: 39 },
+          { name: 'Emory', conf: 'UAA', region: 6, rank: 40 },
+          { name: 'WPI', conf: 'NEWMAC', region: 2, rank: 41 },
           {
             name: 'University of New England',
             conf: 'CNE',
             region: 2,
-            rank: 44,
+            rank: 42,
           },
-          { name: 'TCNJ', conf: 'NJAC', region: 4, rank: 45 },
-          { name: 'SUNY Cobleskill', conf: 'SUNYAC', region: 3, rank: 46 },
-          { name: 'Rochester', conf: 'UAA', region: 3, rank: 47 },
+          { name: "St. Mary's (MN)", conf: 'MIAC', region: 9, rank: 43 },
+          { name: 'TCNJ', conf: 'NJAC', region: 4, rank: 44 },
+          { name: 'SUNY Cobleskill', conf: 'SUNYAC', region: 3, rank: 45 },
+          { name: 'Rochester', conf: 'UAA', region: 3, rank: 46 },
+          { name: 'Carnegie Mellon', conf: 'UAA', region: 7, rank: 47 },
           { name: 'William Paterson', conf: 'NJAC', region: 4, rank: 48 },
-          { name: 'Carnegie Mellon', conf: 'UAA', region: 7, rank: 49 },
+          { name: 'East Texas Baptist', conf: 'ASC', region: 10, rank: 49 },
           { name: 'Colby', conf: 'NESCAC', region: 1, rank: 50 },
           { name: 'Hollins', conf: 'ODAC', region: 6, rank: 51 },
-          { name: 'Drew', conf: 'LAND', region: 5, rank: 52 },
-          { name: 'Batten', conf: 'ODAC', region: 6, rank: 53 },
-          { name: 'UW-Stevens Point', conf: 'WIAC', region: 9, rank: 54 },
-          { name: 'Hamilton', conf: 'NESCAC', region: 1, rank: 55 },
-          { name: 'Ohio Wesleyan', conf: 'NCAC', region: 7, rank: 56 },
+          { name: 'Ohio Wesleyan', conf: 'NCAC', region: 7, rank: 52 },
+          { name: 'UW-Stevens Point', conf: 'WIAC', region: 9, rank: 53 },
+          { name: 'Drew', conf: 'LAND', region: 5, rank: 54 },
+          { name: 'Batten', conf: 'ODAC', region: 6, rank: 55 },
+          { name: 'Hamilton', conf: 'NESCAC', region: 1, rank: 56 },
           { name: 'Emmanuel', conf: 'GNAC', region: 1, rank: 57 },
           { name: 'McDaniel', conf: 'CC', region: 5, rank: 58 },
           { name: 'Connecticut College', conf: 'NESCAC', region: 1, rank: 59 },
           { name: 'Keene St.', conf: 'LEC', region: 2, rank: 60 },
-          { name: 'Rowan', conf: 'NJAC', region: 4, rank: 61 },
-          { name: 'Wisconsin Lutheran', conf: 'NACC', region: 8, rank: 62 },
+          { name: 'Wisconsin Lutheran', conf: 'NACC', region: 8, rank: 61 },
+          { name: 'Rowan', conf: 'NJAC', region: 4, rank: 62 },
           { name: 'Webster', conf: 'SLIAC', region: 8, rank: 63 },
           { name: 'Tufts', conf: 'NESCAC', region: 1, rank: 64 },
           { name: 'Montclair St.', conf: 'NJAC', region: 4, rank: 65 },
-          { name: 'Endicott', conf: 'CNE', region: 2, rank: 66 },
+          { name: 'Chapman', conf: 'SCIAC', region: 10, rank: 66 },
           { name: 'Manhattanville', conf: 'SKY', region: 3, rank: 67 },
-          { name: 'Bethel', conf: 'MIAC', region: 9, rank: 68 },
+          { name: 'Endicott', conf: 'CNE', region: 2, rank: 68 },
           { name: 'Immaculata', conf: 'AEC', region: 5, rank: 69 },
-          { name: 'St. Lawrence', conf: 'LL', region: 3, rank: 70 },
-          { name: 'Pfeiffer', conf: 'USAC', region: 6, rank: 71 },
-          { name: 'Concordia (MN)', conf: 'MIAC', region: 9, rank: 72 },
-          { name: 'Ozarks', conf: 'SCAC', region: 10, rank: 73 },
-          { name: 'Hamline', conf: 'MIAC', region: 9, rank: 74 },
-          { name: 'Muhlenberg', conf: 'CC', region: 5, rank: 75 },
-          { name: 'UW-Eau Claire', conf: 'WIAC', region: 9, rank: 76 },
-          { name: 'Carroll', conf: 'CCIW', region: 8, rank: 77 },
-          { name: 'Nazareth', conf: 'E8', region: 3, rank: 78 },
-          { name: 'Trinity (TX)', conf: 'SAA', region: 6, rank: 79 },
-          { name: 'Chapman', conf: 'SCIAC', region: 10, rank: 80 },
-          { name: 'Union', conf: 'LL', region: 3, rank: 81 },
-          { name: 'SUNY Cortland', conf: 'SUNYAC', region: 3, rank: 82 },
-          { name: 'William Peace', conf: 'USAC', region: 6, rank: 83 },
-          { name: 'Coe', conf: 'ARC', region: 9, rank: 84 },
+          { name: 'Hamline', conf: 'MIAC', region: 9, rank: 70 },
+          { name: 'Concordia (MN)', conf: 'MIAC', region: 9, rank: 71 },
+          { name: 'St. Lawrence', conf: 'LL', region: 3, rank: 72 },
+          { name: 'Pfeiffer', conf: 'USAC', region: 6, rank: 73 },
+          { name: 'Ozarks', conf: 'SCAC', region: 10, rank: 74 },
+          { name: 'St. Benedict', conf: 'MIAC', region: 9, rank: 75 },
+          { name: 'Bethel', conf: 'MIAC', region: 9, rank: 76 },
+          { name: 'Muhlenberg', conf: 'CC', region: 5, rank: 77 },
+          { name: 'UW-Eau Claire', conf: 'WIAC', region: 9, rank: 78 },
+          { name: 'Nazareth', conf: 'E8', region: 3, rank: 79 },
+          { name: 'Trinity (TX)', conf: 'SAA', region: 6, rank: 80 },
+          { name: 'Carroll', conf: 'CCIW', region: 8, rank: 81 },
+          { name: 'Union', conf: 'LL', region: 3, rank: 82 },
+          { name: 'SUNY Cortland', conf: 'SUNYAC', region: 3, rank: 83 },
+          { name: 'William Peace', conf: 'USAC', region: 6, rank: 84 },
           { name: 'Mt. St. Mary', conf: 'SKY', region: 3, rank: 85 },
           { name: 'Maine Maritime', conf: 'NAC', region: 1, rank: 86 },
           { name: 'DePauw', conf: 'NCAC', region: 7, rank: 87 },
           { name: 'Marietta', conf: 'OAC', region: 7, rank: 88 },
           { name: 'Stevens', conf: 'MACF', region: 4, rank: 89 },
-          { name: 'Eastern Mennonite', conf: 'ODAC', region: 6, rank: 90 },
-          { name: 'UMass Boston', conf: 'LEC', region: 2, rank: 91 },
-          { name: 'Hendrix', conf: 'SCAC', region: 10, rank: 92 },
-          { name: 'Ursinus', conf: 'CC', region: 5, rank: 93 },
+          { name: 'Coe', conf: 'ARC', region: 9, rank: 90 },
+          { name: 'Hendrix', conf: 'SCAC', region: 10, rank: 91 },
+          { name: 'Ursinus', conf: 'CC', region: 5, rank: 92 },
+          { name: 'Eastern Mennonite', conf: 'ODAC', region: 6, rank: 93 },
           { name: 'DeSales', conf: 'MACF', region: 4, rank: 94 },
           { name: 'Muskingum', conf: 'OAC', region: 7, rank: 95 },
-          { name: 'Piedmont', conf: 'CCS', region: 6, rank: 96 },
-          { name: 'St. Benedict', conf: 'MIAC', region: 9, rank: 97 },
-          { name: 'MSOE', conf: 'NACC', region: 8, rank: 98 },
-          { name: 'Mt. Union', conf: 'OAC', region: 7, rank: 99 },
-          { name: 'Mary Washington', conf: 'C2C', region: 6, rank: 100 },
-          { name: "St. Joseph's (ME)", conf: 'GNAC', region: 1, rank: 101 },
-          { name: 'Merchant Marine', conf: 'SKY', region: 3, rank: 102 },
-          { name: 'Carthage', conf: 'CCIW', region: 8, rank: 103 },
-          { name: 'Millsaps', conf: 'SAA', region: 6, rank: 104 },
-          { name: 'Shenandoah', conf: 'ODAC', region: 6, rank: 105 },
-          { name: 'Lawrence', conf: 'MWC', region: 9, rank: 106 },
-          { name: 'Trinity (CT)', conf: 'NESCAC', region: 1, rank: 107 },
-          { name: 'Calvin', conf: 'MIAA', region: 7, rank: 108 },
-          { name: 'Husson', conf: 'NAC', region: 1, rank: 109 },
-          { name: 'Susquehanna', conf: 'LAND', region: 5, rank: 110 },
+          { name: 'UMass Boston', conf: 'LEC', region: 2, rank: 96 },
+          { name: 'Piedmont', conf: 'CCS', region: 6, rank: 97 },
+          { name: 'Mt. Union', conf: 'OAC', region: 7, rank: 98 },
+          { name: 'Mary Washington', conf: 'C2C', region: 6, rank: 99 },
+          { name: "St. Joseph's (ME)", conf: 'GNAC', region: 1, rank: 100 },
+          { name: 'Merchant Marine', conf: 'SKY', region: 3, rank: 101 },
+          { name: 'Carthage', conf: 'CCIW', region: 8, rank: 102 },
+          { name: 'MSOE', conf: 'NACC', region: 8, rank: 103 },
+          { name: 'Shenandoah', conf: 'ODAC', region: 6, rank: 104 },
+          { name: 'Millsaps', conf: 'SAA', region: 6, rank: 105 },
+          { name: 'Trinity (CT)', conf: 'NESCAC', region: 1, rank: 106 },
+          { name: 'Husson', conf: 'NAC', region: 1, rank: 107 },
+          { name: 'Susquehanna', conf: 'LAND', region: 5, rank: 108 },
+          { name: 'Southwestern', conf: 'SAA', region: 6, rank: 109 },
+          { name: 'Calvin', conf: 'MIAA', region: 7, rank: 110 },
           { name: 'Carleton', conf: 'MIAC', region: 9, rank: 111 },
           { name: 'Hartford', conf: 'CNE', region: 2, rank: 112 },
-          { name: 'Sewanee', conf: 'SAA', region: 6, rank: 113 },
           {
             name: 'Eastern Connecticut St.',
             conf: 'LEC',
             region: 2,
-            rank: 114,
+            rank: 113,
           },
-          { name: 'Marymount', conf: 'AEC', region: 5, rank: 115 },
-          { name: 'Puget Sound', conf: 'NWC', region: 10, rank: 116 },
+          { name: 'Wellesley', conf: 'NEWMAC', region: 2, rank: 114 },
+          { name: 'Rhode Island College', conf: 'LEC', region: 2, rank: 115 },
+          { name: 'Brooklyn', conf: 'CUNYAC', region: 4, rank: 116 },
           { name: 'Augustana', conf: 'CCIW', region: 8, rank: 117 },
-          { name: 'Wellesley', conf: 'NEWMAC', region: 2, rank: 118 },
-          { name: 'Brooklyn', conf: 'CUNYAC', region: 4, rank: 119 },
-          { name: 'Rhode Island College', conf: 'LEC', region: 2, rank: 120 },
-          { name: 'Mt. Aloysius', conf: 'AMCC', region: 7, rank: 121 },
-          { name: 'Case Western', conf: 'UAA', region: 7, rank: 122 },
-          { name: 'Southwestern', conf: 'SAA', region: 6, rank: 123 },
-          { name: 'Cal Lutheran', conf: 'SCIAC', region: 10, rank: 124 },
-          { name: 'Widener', conf: 'MACC', region: 5, rank: 125 },
-          { name: 'St. Thomas (TX)', conf: 'SCAC', region: 10, rank: 126 },
+          { name: 'Puget Sound', conf: 'NWC', region: 10, rank: 118 },
+          { name: 'Mt. Aloysius', conf: 'AMCC', region: 7, rank: 119 },
+          { name: 'Marymount', conf: 'AEC', region: 5, rank: 120 },
+          { name: 'Case Western', conf: 'UAA', region: 7, rank: 121 },
+          { name: 'Lawrence', conf: 'MWC', region: 9, rank: 122 },
+          { name: 'Widener', conf: 'MACC', region: 5, rank: 123 },
+          { name: 'Ohio Northern', conf: 'OAC', region: 7, rank: 124 },
+          { name: 'Cal Lutheran', conf: 'SCIAC', region: 10, rank: 125 },
+          { name: 'Alma', conf: 'MIAA', region: 7, rank: 126 },
           { name: 'Vassar', conf: 'LL', region: 3, rank: 127 },
-          { name: 'Alma', conf: 'MIAA', region: 7, rank: 128 },
+          { name: 'Baldwin Wallace', conf: 'OAC', region: 7, rank: 128 },
           { name: 'SUNY Oneonta', conf: 'SUNYAC', region: 3, rank: 129 },
-          { name: 'Benedictine', conf: 'NACC', region: 8, rank: 130 },
-          { name: 'Baldwin Wallace', conf: 'OAC', region: 7, rank: 131 },
-          { name: 'Wesleyan (CT)', conf: 'NESCAC', region: 1, rank: 132 },
+          { name: 'Wesleyan (CT)', conf: 'NESCAC', region: 1, rank: 130 },
+          { name: 'Benedictine', conf: 'NACC', region: 8, rank: 131 },
+          { name: 'Bethany Lutheran', conf: 'UMAC', region: 9, rank: 132 },
           { name: 'St. Vincent', conf: 'PAC', region: 7, rank: 133 },
-          { name: 'Bethany Lutheran', conf: 'UMAC', region: 9, rank: 134 },
-          { name: 'Swarthmore', conf: 'CC', region: 5, rank: 135 },
-          { name: 'Rensselaer', conf: 'LL', region: 3, rank: 136 },
+          { name: 'St. Thomas (TX)', conf: 'SCAC', region: 10, rank: 134 },
+          { name: 'Rensselaer', conf: 'LL', region: 3, rank: 135 },
+          { name: 'Swarthmore', conf: 'CC', region: 5, rank: 136 },
           { name: 'Fredonia St.', conf: 'SUNYAC', region: 3, rank: 137 },
           { name: 'Grove City', conf: 'PAC', region: 7, rank: 138 },
-          { name: 'MUW', conf: 'SLIAC', region: 8, rank: 139 },
-          { name: 'St. Joseph (CT)', conf: 'GNAC', region: 1, rank: 140 },
-          { name: 'Wheaton (IL)', conf: 'CCIW', region: 8, rank: 141 },
-          { name: 'Lebanon Valley', conf: 'MACF', region: 4, rank: 142 },
+          { name: 'St. Joseph (CT)', conf: 'GNAC', region: 1, rank: 139 },
+          { name: 'Wheaton (IL)', conf: 'CCIW', region: 8, rank: 140 },
+          { name: 'Lebanon Valley', conf: 'MACF', region: 4, rank: 141 },
+          { name: 'MUW', conf: 'SLIAC', region: 8, rank: 142 },
           { name: 'Aurora', conf: 'NACC', region: 8, rank: 143 },
-          { name: 'Brevard', conf: 'USAC', region: 6, rank: 144 },
-          { name: 'Elizabethtown', conf: 'LAND', region: 5, rank: 145 },
-          { name: 'Roger Williams', conf: 'CNE', region: 2, rank: 146 },
-          { name: 'Wittenberg', conf: 'NCAC', region: 7, rank: 147 },
-          { name: 'Berea', conf: 'HCAC', region: 8, rank: 148 },
-          { name: 'St. Catherine', conf: 'MIAC', region: 9, rank: 149 },
+          { name: 'Wittenberg', conf: 'NCAC', region: 7, rank: 144 },
+          { name: 'Brevard', conf: 'USAC', region: 6, rank: 145 },
+          { name: 'Elizabethtown', conf: 'LAND', region: 5, rank: 146 },
+          { name: 'Roger Williams', conf: 'CNE', region: 2, rank: 147 },
+          { name: 'Sewanee', conf: 'SAA', region: 6, rank: 148 },
+          { name: 'Berea', conf: 'HCAC', region: 8, rank: 149 },
           { name: 'Maryville', conf: 'SAA', region: 6, rank: 150 },
-          { name: 'Framingham St.', conf: 'MASCAC', region: 1, rank: 151 },
+          { name: 'Houghton', conf: 'E8', region: 3, rank: 151 },
           { name: 'Southern Maine', conf: 'LEC', region: 2, rank: 152 },
-          { name: 'UW-La Crosse', conf: 'WIAC', region: 9, rank: 153 },
-          { name: 'Emerson', conf: 'NEWMAC', region: 2, rank: 154 },
-          { name: 'MIT', conf: 'NEWMAC', region: 2, rank: 155 },
+          { name: 'Emerson', conf: 'NEWMAC', region: 2, rank: 153 },
+          { name: 'UW-La Crosse', conf: 'WIAC', region: 9, rank: 154 },
+          { name: 'Framingham St.', conf: 'MASCAC', region: 1, rank: 155 },
           { name: 'RIT', conf: 'LL', region: 3, rank: 156 },
-          { name: 'Houghton', conf: 'E8', region: 3, rank: 157 },
+          { name: 'St. Catherine', conf: 'MIAC', region: 9, rank: 157 },
           { name: 'Salisbury', conf: 'C2C', region: 5, rank: 158 },
-          { name: 'Franklin & Marshall', conf: 'CC', region: 5, rank: 159 },
-          { name: 'Texas Lutheran', conf: 'SCAC', region: 10, rank: 160 },
+          { name: 'MIT', conf: 'NEWMAC', region: 2, rank: 159 },
+          { name: 'Franklin & Marshall', conf: 'CC', region: 5, rank: 160 },
           { name: 'Delaware Valley', conf: 'MACF', region: 4, rank: 161 },
-          { name: 'Centre', conf: 'SAA', region: 6, rank: 162 },
+          { name: 'Illinois College', conf: 'MWC', region: 9, rank: 162 },
           { name: 'Springfield', conf: 'NEWMAC', region: 2, rank: 163 },
-          { name: 'Illinois College', conf: 'MWC', region: 9, rank: 164 },
-          { name: 'Misericordia', conf: 'MACF', region: 4, rank: 165 },
-          { name: 'Elmhurst', conf: 'CCIW', region: 8, rank: 166 },
-          { name: 'Bridgewater (VA)', conf: 'ODAC', region: 6, rank: 167 },
-          { name: 'Farmingdale St.', conf: 'SKY', region: 3, rank: 168 },
-          { name: 'Chatham', conf: 'PAC', region: 7, rank: 169 },
-          { name: 'SUNY Poly', conf: 'E8', region: 3, rank: 170 },
-          { name: 'Ohio Northern', conf: 'OAC', region: 7, rank: 171 },
-          { name: 'John Carroll', conf: 'NCAC', region: 7, rank: 172 },
-          { name: 'Alfred', conf: 'E8', region: 3, rank: 173 },
-          { name: 'Albright', conf: 'MACC', region: 5, rank: 174 },
-          { name: 'Dickinson', conf: 'CC', region: 5, rank: 175 },
-          { name: 'Mt. St. Joseph', conf: 'HCAC', region: 8, rank: 176 },
-          { name: 'Bridgewater St.', conf: 'MASCAC', region: 1, rank: 177 },
-          { name: 'Elms', conf: 'GNAC', region: 1, rank: 178 },
-          { name: 'Fitchburg St.', conf: 'MASCAC', region: 1, rank: 179 },
-          { name: 'Simpson', conf: 'ARC', region: 9, rank: 180 },
-          { name: 'Howard Payne', conf: 'ASC', region: 10, rank: 181 },
-          { name: 'NC Wesleyan', conf: 'USAC', region: 6, rank: 182 },
-          { name: 'New England College', conf: 'GNAC', region: 1, rank: 183 },
-          { name: 'Worcester St.', conf: 'MASCAC', region: 1, rank: 184 },
-          { name: 'St. John Fisher', conf: 'E8', region: 3, rank: 185 },
+          { name: 'Texas Lutheran', conf: 'SCAC', region: 10, rank: 164 },
+          { name: 'Elmhurst', conf: 'CCIW', region: 8, rank: 165 },
+          { name: 'Bridgewater (VA)', conf: 'ODAC', region: 6, rank: 166 },
+          { name: 'Misericordia', conf: 'MACF', region: 4, rank: 167 },
+          { name: 'SUNY Poly', conf: 'E8', region: 3, rank: 168 },
+          { name: 'Farmingdale St.', conf: 'SKY', region: 3, rank: 169 },
+          { name: 'Chatham', conf: 'PAC', region: 7, rank: 170 },
+          { name: 'Simpson', conf: 'ARC', region: 9, rank: 171 },
+          { name: 'Albright', conf: 'MACC', region: 5, rank: 172 },
+          { name: 'John Carroll', conf: 'NCAC', region: 7, rank: 173 },
+          { name: 'Dickinson', conf: 'CC', region: 5, rank: 174 },
+          { name: 'Bridgewater St.', conf: 'MASCAC', region: 1, rank: 175 },
+          { name: 'Centre', conf: 'SAA', region: 6, rank: 176 },
+          { name: 'Alfred', conf: 'E8', region: 3, rank: 177 },
+          { name: 'Mt. St. Joseph', conf: 'HCAC', region: 8, rank: 178 },
+          { name: 'Elms', conf: 'GNAC', region: 1, rank: 179 },
+          { name: 'Fitchburg St.', conf: 'MASCAC', region: 1, rank: 180 },
+          { name: 'NC Wesleyan', conf: 'USAC', region: 6, rank: 181 },
+          { name: 'New England College', conf: 'GNAC', region: 1, rank: 182 },
+          { name: 'Howard Payne', conf: 'ASC', region: 10, rank: 183 },
+          { name: 'Lynchburg', conf: 'ODAC', region: 6, rank: 184 },
+          { name: 'Worcester St.', conf: 'MASCAC', region: 1, rank: 185 },
           { name: 'Penn St. Altoona', conf: 'AMCC', region: 7, rank: 186 },
-          { name: 'Pomona-Pitzer', conf: 'SCIAC', region: 10, rank: 187 },
-          { name: 'Albion', conf: 'MIAA', region: 7, rank: 188 },
-          { name: 'Lynchburg', conf: 'ODAC', region: 6, rank: 189 },
-          { name: 'North Central (IL)', conf: 'CCIW', region: 8, rank: 190 },
-          { name: 'Curry', conf: 'CNE', region: 2, rank: 191 },
-          { name: 'Northwestern (MN)', conf: 'UMAC', region: 9, rank: 192 },
-          { name: 'McMurry', conf: 'ASC', region: 10, rank: 193 },
+          { name: 'McMurry', conf: 'ASC', region: 10, rank: 187 },
+          { name: 'St. John Fisher', conf: 'E8', region: 3, rank: 188 },
+          { name: 'North Central (IL)', conf: 'CCIW', region: 8, rank: 189 },
+          { name: 'Pomona-Pitzer', conf: 'SCIAC', region: 10, rank: 190 },
+          { name: 'Central', conf: 'ARC', region: 9, rank: 191 },
+          { name: 'Curry', conf: 'CNE', region: 2, rank: 192 },
+          { name: 'Northwestern (MN)', conf: 'UMAC', region: 9, rank: 193 },
           { name: 'Nichols', conf: 'CNE', region: 2, rank: 194 },
-          { name: 'Central', conf: 'ARC', region: 9, rank: 195 },
-          { name: 'Norwich', conf: 'GNAC', region: 1, rank: 196 },
-          { name: 'Sage', conf: 'E8', region: 3, rank: 197 },
-          { name: 'Washington College', conf: 'CC', region: 5, rank: 198 },
-          { name: 'St. Olaf', conf: 'MIAC', region: 9, rank: 199 },
+          { name: 'Norwich', conf: 'GNAC', region: 1, rank: 195 },
+          { name: 'Sage', conf: 'E8', region: 3, rank: 196 },
+          { name: 'Washington College', conf: 'CC', region: 5, rank: 197 },
+          { name: 'St. Olaf', conf: 'MIAC', region: 9, rank: 198 },
+          { name: 'Penn St. Abington', conf: 'UEC', region: 4, rank: 199 },
           { name: 'Mt. St. Vincent', conf: 'SKY', region: 3, rank: 200 },
-          { name: 'Penn St. Abington', conf: 'UEC', region: 4, rank: 201 },
-          { name: 'George Fox', conf: 'NWC', region: 10, rank: 202 },
-          { name: 'Whittier', conf: 'SCIAC', region: 10, rank: 203 },
-          { name: 'Utica', conf: 'E8', region: 3, rank: 204 },
-          { name: 'Lycoming', conf: 'LAND', region: 5, rank: 205 },
-          { name: 'Penn College', conf: 'UEC', region: 4, rank: 206 },
-          { name: "St. Mary's (IN)", conf: 'MIAA', region: 7, rank: 207 },
-          { name: 'Austin', conf: 'SCAC', region: 10, rank: 208 },
-          { name: 'Rose-Hulman', conf: 'HCAC', region: 8, rank: 209 },
-          { name: 'Loras', conf: 'ARC', region: 9, rank: 210 },
-          { name: 'Randolph', conf: 'ODAC', region: 6, rank: 211 },
-          { name: 'Moravian', conf: 'LAND', region: 5, rank: 212 },
-          { name: 'Skidmore', conf: 'LL', region: 3, rank: 213 },
-          { name: 'Cornell', conf: 'MWC', region: 9, rank: 214 },
-          { name: 'Rutgers-Camden', conf: 'NJAC', region: 4, rank: 215 },
-          { name: 'SUNY Canton', conf: 'SUNYAC', region: 3, rank: 216 },
+          { name: 'Utica', conf: 'E8', region: 3, rank: 201 },
+          { name: 'Loras', conf: 'ARC', region: 9, rank: 202 },
+          { name: 'Lycoming', conf: 'LAND', region: 5, rank: 203 },
+          { name: 'Whittier', conf: 'SCIAC', region: 10, rank: 204 },
+          { name: "St. Mary's (IN)", conf: 'MIAA', region: 7, rank: 205 },
+          { name: 'Austin', conf: 'SCAC', region: 10, rank: 206 },
+          { name: 'Rose-Hulman', conf: 'HCAC', region: 8, rank: 207 },
+          { name: 'George Fox', conf: 'NWC', region: 10, rank: 208 },
+          { name: 'Randolph', conf: 'ODAC', region: 6, rank: 209 },
+          { name: 'Moravian', conf: 'LAND', region: 5, rank: 210 },
+          { name: 'Skidmore', conf: 'LL', region: 3, rank: 211 },
+          { name: 'Cornell', conf: 'MWC', region: 9, rank: 212 },
+          { name: 'Rutgers-Camden', conf: 'NJAC', region: 4, rank: 213 },
+          { name: 'SUNY Canton', conf: 'SUNYAC', region: 3, rank: 214 },
           {
             name: 'Claremont-Mudd-Scripps',
             conf: 'SCIAC',
             region: 10,
-            rank: 217,
+            rank: 215,
           },
-          { name: 'Westfield St.', conf: 'MASCAC', region: 1, rank: 218 },
-          { name: 'Westminster (PA)', conf: 'PAC', region: 7, rank: 219 },
-          { name: 'Kenyon', conf: 'NCAC', region: 7, rank: 220 },
-          { name: 'Franklin', conf: 'HCAC', region: 8, rank: 221 },
+          { name: 'Westminster (PA)', conf: 'PAC', region: 7, rank: 216 },
+          { name: 'Westfield St.', conf: 'MASCAC', region: 1, rank: 217 },
+          { name: 'Kenyon', conf: 'NCAC', region: 7, rank: 218 },
+          { name: 'Albion', conf: 'MIAA', region: 7, rank: 219 },
+          { name: 'Franklin', conf: 'HCAC', region: 8, rank: 220 },
+          { name: 'Penn College', conf: 'UEC', region: 4, rank: 221 },
           { name: 'Waynesburg', conf: 'PAC', region: 7, rank: 222 },
           { name: 'Asbury', conf: 'CCS', region: 6, rank: 223 },
           { name: 'Lehman', conf: 'CUNYAC', region: 4, rank: 224 },
           { name: 'Greenville', conf: 'SLIAC', region: 8, rank: 225 },
-          { name: 'Notre Dame (MD)', conf: 'UEC', region: 4, rank: 226 },
-          { name: 'York (PA)', conf: 'MACC', region: 5, rank: 227 },
-          { name: 'UW-River Falls', conf: 'WIAC', region: 9, rank: 228 },
-          { name: 'Hanover', conf: 'HCAC', region: 8, rank: 229 },
-          { name: 'Penn St. Harrisburg', conf: 'UEC', region: 4, rank: 230 },
-          { name: 'St. Scholastica', conf: 'MIAC', region: 9, rank: 231 },
-          { name: 'Huntingdon', conf: 'CCS', region: 6, rank: 232 },
-          { name: 'Cedar Crest', conf: 'UEC', region: 4, rank: 233 },
-          { name: 'Maine Farmington', conf: 'NAC', region: 1, rank: 234 },
-          { name: 'Luther', conf: 'MWC', region: 9, rank: 235 },
+          { name: 'York (PA)', conf: 'MACC', region: 5, rank: 226 },
+          { name: 'Notre Dame (MD)', conf: 'UEC', region: 4, rank: 227 },
+          { name: 'Penn St. Harrisburg', conf: 'UEC', region: 4, rank: 228 },
+          { name: 'UW-River Falls', conf: 'WIAC', region: 9, rank: 229 },
+          { name: 'Whitworth', conf: 'NWC', region: 10, rank: 230 },
+          { name: 'Hanover', conf: 'HCAC', region: 8, rank: 231 },
+          { name: 'Cedar Crest', conf: 'UEC', region: 4, rank: 232 },
+          { name: 'St. Scholastica', conf: 'MIAC', region: 9, rank: 233 },
+          { name: 'Huntingdon', conf: 'CCS', region: 6, rank: 234 },
+          { name: 'Maine Farmington', conf: 'NAC', region: 1, rank: 235 },
+          { name: 'Wooster', conf: 'NCAC', region: 7, rank: 236 },
+          { name: 'Luther', conf: 'MWC', region: 9, rank: 237 },
           {
             name: 'Western Connecticut St.',
             conf: 'LEC',
             region: 2,
-            rank: 236,
+            rank: 238,
           },
-          { name: 'La Verne', conf: 'SCIAC', region: 10, rank: 237 },
-          { name: 'Coast Guard', conf: 'NEWMAC', region: 2, rank: 238 },
-          { name: 'St. Norbert', conf: 'NACC', region: 8, rank: 239 },
-          { name: "St. Joseph's Brooklyn", conf: 'SKY', region: 3, rank: 240 },
-          { name: 'Whitworth', conf: 'NWC', region: 10, rank: 241 },
-          { name: 'Brandeis', conf: 'UAA', region: 2, rank: 242 },
-          { name: 'Lake Forest', conf: 'MWC', region: 9, rank: 243 },
-          { name: 'Minnesota Morris', conf: 'UMAC', region: 9, rank: 244 },
-          { name: 'Concordia (WI)', conf: 'NACC', region: 8, rank: 245 },
-          { name: "St. Mary's (MD)", conf: 'UEC', region: 4, rank: 246 },
-          { name: 'Nebraska Wesleyan', conf: 'ARC', region: 9, rank: 247 },
-          { name: 'Averett', conf: 'ODAC', region: 6, rank: 248 },
-          { name: 'Eastern', conf: 'MACC', region: 5, rank: 249 },
-          { name: 'Linfield', conf: 'NWC', region: 10, rank: 250 },
+          { name: 'Colorado College', conf: 'SCAC', region: 10, rank: 239 },
+          { name: 'Lake Forest', conf: 'MWC', region: 9, rank: 240 },
+          { name: 'Minnesota Morris', conf: 'UMAC', region: 9, rank: 241 },
+          { name: 'Coast Guard', conf: 'NEWMAC', region: 2, rank: 242 },
+          { name: "St. Joseph's Brooklyn", conf: 'SKY', region: 3, rank: 243 },
+          { name: "St. Mary's (MD)", conf: 'UEC', region: 4, rank: 244 },
+          { name: 'Brandeis', conf: 'UAA', region: 2, rank: 245 },
+          { name: 'Nebraska Wesleyan', conf: 'ARC', region: 9, rank: 246 },
+          { name: 'St. Norbert', conf: 'NACC', region: 8, rank: 247 },
+          { name: 'Concordia (WI)', conf: 'NACC', region: 8, rank: 248 },
+          { name: 'La Verne', conf: 'SCIAC', region: 10, rank: 249 },
+          { name: 'Averett', conf: 'ODAC', region: 6, rank: 250 },
           { name: 'Oglethorpe', conf: 'SAA', region: 6, rank: 251 },
           { name: 'Roanoke', conf: 'ODAC', region: 6, rank: 252 },
-          { name: 'Allegheny', conf: 'PAC', region: 7, rank: 253 },
-          { name: 'Ramapo', conf: 'NJAC', region: 4, rank: 254 },
-          { name: 'Ithaca', conf: 'LL', region: 3, rank: 255 },
-          { name: 'Keuka', conf: 'E8', region: 3, rank: 256 },
-          { name: 'Colorado College', conf: 'SCAC', region: 10, rank: 257 },
+          { name: 'Eastern', conf: 'MACC', region: 5, rank: 253 },
+          { name: 'Allegheny', conf: 'PAC', region: 7, rank: 254 },
+          { name: 'Ramapo', conf: 'NJAC', region: 4, rank: 255 },
+          { name: 'Ithaca', conf: 'LL', region: 3, rank: 256 },
+          { name: 'Keuka', conf: 'E8', region: 3, rank: 257 },
           { name: 'SUNY Brockport', conf: 'E8', region: 3, rank: 258 },
-          { name: 'Lyon', conf: 'SLIAC', region: 8, rank: 259 },
-          { name: 'Illinois Tech', conf: 'NACC', region: 8, rank: 260 },
+          { name: 'Linfield', conf: 'NWC', region: 10, rank: 259 },
+          { name: 'Lyon', conf: 'SLIAC', region: 8, rank: 260 },
           { name: 'UMass Dartmouth', conf: 'LEC', region: 2, rank: 261 },
-          { name: 'Bethany', conf: 'PAC', region: 7, rank: 262 },
-          { name: 'Guilford', conf: 'ODAC', region: 6, rank: 263 },
-          { name: 'Stevenson', conf: 'MACC', region: 5, rank: 264 },
-          { name: 'Wooster', conf: 'NCAC', region: 7, rank: 265 },
+          { name: 'Illinois Tech', conf: 'NACC', region: 8, rank: 262 },
+          { name: 'Bethany', conf: 'PAC', region: 7, rank: 263 },
+          { name: 'Guilford', conf: 'ODAC', region: 6, rank: 264 },
+          { name: 'Stevenson', conf: 'MACC', region: 5, rank: 265 },
           { name: 'Kean', conf: 'NJAC', region: 4, rank: 266 },
-          { name: 'Suffolk', conf: 'CNE', region: 2, rank: 267 },
+          { name: 'Wilkes', conf: 'LAND', region: 5, rank: 267 },
           { name: 'Plattsburgh St.', conf: 'SUNYAC', region: 3, rank: 268 },
-          { name: 'Wilkes', conf: 'LAND', region: 5, rank: 269 },
+          { name: 'Suffolk', conf: 'CNE', region: 2, rank: 269 },
           { name: 'Plymouth St.', conf: 'LEC', region: 2, rank: 270 },
-          { name: 'Alfred St.', conf: 'SUNYAC', region: 3, rank: 271 },
-          { name: 'Neumann', conf: 'MACC', region: 5, rank: 272 },
-          { name: 'North Park', conf: 'CCIW', region: 8, rank: 273 },
-          { name: 'Lasell', conf: 'GNAC', region: 1, rank: 274 },
-          { name: 'UW-Platteville', conf: 'WIAC', region: 9, rank: 275 },
+          { name: 'Neumann', conf: 'MACC', region: 5, rank: 271 },
+          { name: 'UW-Platteville', conf: 'WIAC', region: 9, rank: 272 },
+          { name: 'Lasell', conf: 'GNAC', region: 1, rank: 273 },
+          { name: 'Alfred St.', conf: 'SUNYAC', region: 3, rank: 274 },
+          { name: 'North Park', conf: 'CCIW', region: 8, rank: 275 },
           { name: 'Spalding', conf: 'SLIAC', region: 8, rank: 276 },
-          { name: 'Arcadia', conf: 'MACF', region: 4, rank: 277 },
-          { name: 'Purchase', conf: 'SKY', region: 3, rank: 278 },
-          { name: 'Penn St. Behrend', conf: 'AMCC', region: 7, rank: 279 },
-          { name: 'William Smith', conf: 'LL', region: 3, rank: 280 },
-          { name: 'Pacific', conf: 'NWC', region: 10, rank: 281 },
-          { name: 'John Jay', conf: 'CUNYAC', region: 4, rank: 282 },
-          { name: 'Wilmington', conf: 'OAC', region: 7, rank: 283 },
-          { name: 'Bluffton', conf: 'HCAC', region: 8, rank: 284 },
+          { name: 'Purchase', conf: 'SKY', region: 3, rank: 277 },
+          { name: 'William Smith', conf: 'LL', region: 3, rank: 278 },
+          { name: 'Arcadia', conf: 'MACF', region: 4, rank: 279 },
+          { name: 'Wilmington', conf: 'OAC', region: 7, rank: 280 },
+          { name: 'Bluffton', conf: 'HCAC', region: 8, rank: 281 },
+          { name: 'Dominican', conf: 'NACC', region: 8, rank: 282 },
+          { name: 'John Jay', conf: 'CUNYAC', region: 4, rank: 283 },
+          { name: 'Penn St. Behrend', conf: 'AMCC', region: 7, rank: 284 },
           { name: 'Buena Vista', conf: 'ARC', region: 9, rank: 285 },
-          { name: 'Dominican', conf: 'NACC', region: 8, rank: 286 },
-          { name: 'St. Elizabeth', conf: 'AEC', region: 5, rank: 287 },
-          { name: 'Concordia (TX)', conf: 'SCAC', region: 10, rank: 288 },
-          { name: 'Thiel', conf: 'PAC', region: 7, rank: 289 },
+          { name: 'St. Elizabeth', conf: 'AEC', region: 5, rank: 286 },
+          { name: 'Pacific', conf: 'NWC', region: 10, rank: 287 },
+          { name: 'Haverford', conf: 'CC', region: 5, rank: 288 },
+          { name: 'Concordia (TX)', conf: 'SCAC', region: 10, rank: 289 },
           { name: 'Heidelberg', conf: 'OAC', region: 7, rank: 290 },
-          { name: 'Haverford', conf: 'CC', region: 5, rank: 291 },
-          { name: 'Schreiner', conf: 'ASC', region: 10, rank: 292 },
-          { name: 'UW-Superior', conf: 'UMAC', region: 9, rank: 293 },
-          { name: 'Wheaton (MA)', conf: 'NEWMAC', region: 2, rank: 294 },
-          { name: 'Clarkson', conf: 'LL', region: 3, rank: 295 },
-          { name: 'Thomas', conf: 'NAC', region: 1, rank: 296 },
-          { name: 'Greensboro', conf: 'USAC', region: 6, rank: 297 },
-          { name: 'Colby-Sawyer', conf: 'GNAC', region: 1, rank: 298 },
-          { name: 'Bryn Mawr', conf: 'CC', region: 5, rank: 299 },
-          { name: 'Gordon', conf: 'CNE', region: 2, rank: 300 },
-          { name: 'SUNY Morrisville', conf: 'SUNYAC', region: 3, rank: 301 },
-          { name: 'Covenant', conf: 'CCS', region: 6, rank: 302 },
-          { name: 'Grinnell', conf: 'MWC', region: 9, rank: 303 },
+          { name: 'Thiel', conf: 'PAC', region: 7, rank: 291 },
+          { name: 'Occidental', conf: 'SCIAC', region: 10, rank: 292 },
+          { name: 'Wheaton (MA)', conf: 'NEWMAC', region: 2, rank: 293 },
+          { name: 'Schreiner', conf: 'ASC', region: 10, rank: 294 },
+          { name: 'UW-Superior', conf: 'UMAC', region: 9, rank: 295 },
+          { name: 'Rhodes', conf: 'SAA', region: 6, rank: 296 },
+          { name: 'Clarkson', conf: 'LL', region: 3, rank: 297 },
+          { name: 'Thomas', conf: 'NAC', region: 1, rank: 298 },
+          { name: 'Greensboro', conf: 'USAC', region: 6, rank: 299 },
+          { name: 'Colby-Sawyer', conf: 'GNAC', region: 1, rank: 300 },
+          { name: 'Bryn Mawr', conf: 'CC', region: 5, rank: 301 },
+          { name: 'Gordon', conf: 'CNE', region: 2, rank: 302 },
+          { name: 'SUNY Morrisville', conf: 'SUNYAC', region: 3, rank: 303 },
           { name: 'Adrian', conf: 'MIAA', region: 7, rank: 304 },
-          { name: 'Sarah Lawrence', conf: 'SKY', region: 3, rank: 305 },
-          { name: 'Alvernia', conf: 'MACC', region: 5, rank: 306 },
-          { name: 'FDU-Florham', conf: 'MACF', region: 4, rank: 307 },
-          { name: 'UC Santa Cruz', conf: 'C2C', region: 10, rank: 308 },
-          { name: 'Occidental', conf: 'SCIAC', region: 10, rank: 309 },
-          { name: 'LeTourneau', conf: 'SCAC', region: 10, rank: 310 },
-          { name: 'Kalamazoo', conf: 'MIAA', region: 7, rank: 311 },
-          { name: 'Methodist', conf: 'USAC', region: 6, rank: 312 },
-          { name: 'Southern Virginia', conf: 'USAC', region: 6, rank: 313 },
+          { name: 'Grinnell', conf: 'MWC', region: 9, rank: 305 },
+          { name: 'Sarah Lawrence', conf: 'SKY', region: 3, rank: 306 },
+          { name: 'Alvernia', conf: 'MACC', region: 5, rank: 307 },
+          { name: 'FDU-Florham', conf: 'MACF', region: 4, rank: 308 },
+          { name: 'Covenant', conf: 'CCS', region: 6, rank: 309 },
+          { name: 'UC Santa Cruz', conf: 'C2C', region: 10, rank: 310 },
+          { name: 'Southern Virginia', conf: 'USAC', region: 6, rank: 311 },
+          { name: 'Kalamazoo', conf: 'MIAA', region: 7, rank: 312 },
+          { name: 'Methodist', conf: 'USAC', region: 6, rank: 313 },
           { name: 'Buffalo St.', conf: 'SUNYAC', region: 3, rank: 314 },
           { name: 'Concordia (IL)', conf: 'NACC', region: 8, rank: 315 },
-          { name: 'Rhodes', conf: 'SAA', region: 6, rank: 316 },
+          { name: 'LeTourneau', conf: 'SCAC', region: 10, rank: 316 },
           { name: 'Dubuque', conf: 'ARC', region: 9, rank: 317 },
-          { name: 'Macalester', conf: 'MIAC', region: 9, rank: 318 },
-          { name: 'SUNY Geneseo', conf: 'E8', region: 3, rank: 319 },
+          { name: 'SUNY Geneseo', conf: 'E8', region: 3, rank: 318 },
+          { name: 'Macalester', conf: 'MIAC', region: 9, rank: 319 },
           { name: 'Rivier', conf: 'GNAC', region: 1, rank: 320 },
           { name: 'SUNY New Paltz', conf: 'NJAC', region: 4, rank: 321 },
           { name: 'Meredith', conf: 'USAC', region: 6, rank: 322 },
-          { name: 'Lewis & Clark', conf: 'NWC', region: 10, rank: 323 },
-          { name: 'Regis', conf: 'GNAC', region: 1, rank: 324 },
+          { name: 'Regis', conf: 'GNAC', region: 1, rank: 323 },
+          { name: 'Capital', conf: 'OAC', region: 7, rank: 324 },
           { name: 'Stockton', conf: 'NJAC', region: 4, rank: 325 },
-          { name: 'LaGrange', conf: 'CCS', region: 6, rank: 326 },
-          { name: 'Bard', conf: 'LL', region: 3, rank: 327 },
-          { name: 'Crown', conf: 'UMAC', region: 9, rank: 328 },
+          { name: 'Bard', conf: 'LL', region: 3, rank: 326 },
+          { name: 'Crown', conf: 'UMAC', region: 9, rank: 327 },
+          { name: 'LaGrange', conf: 'CCS', region: 6, rank: 328 },
           { name: 'Hunter', conf: 'CUNYAC', region: 4, rank: 329 },
-          { name: "King's", conf: 'MACF', region: 4, rank: 330 },
-          { name: 'Capital', conf: 'OAC', region: 7, rank: 331 },
+          { name: 'Lewis & Clark', conf: 'NWC', region: 10, rank: 330 },
+          { name: "King's", conf: 'MACF', region: 4, rank: 331 },
           { name: 'VTSU Castleton', conf: 'LEC', region: 2, rank: 332 },
           { name: 'Penn St. Berks', conf: 'UEC', region: 4, rank: 333 },
-          { name: 'Earlham', conf: 'HCAC', region: 8, rank: 334 },
-          { name: 'Goucher', conf: 'LAND', region: 5, rank: 335 },
-          { name: 'Elmira', conf: 'E8', region: 3, rank: 336 },
+          { name: 'Goucher', conf: 'LAND', region: 5, rank: 334 },
+          { name: 'Earlham', conf: 'HCAC', region: 8, rank: 335 },
+          { name: 'Gallaudet', conf: 'UEC', region: 4, rank: 336 },
           { name: 'Oswego St.', conf: 'SUNYAC', region: 3, rank: 337 },
-          { name: 'Gallaudet', conf: 'UEC', region: 4, rank: 338 },
-          { name: 'Gwynedd Mercy', conf: 'AEC', region: 5, rank: 339 },
+          { name: 'Gwynedd Mercy', conf: 'AEC', region: 5, rank: 338 },
+          { name: 'Elmira', conf: 'E8', region: 3, rank: 339 },
           { name: 'Albertus Magnus', conf: 'GNAC', region: 1, rank: 340 },
-          { name: 'Millikin', conf: 'CCIW', region: 8, rank: 341 },
-          { name: 'Baruch', conf: 'CUNYAC', region: 4, rank: 342 },
+          { name: 'Baruch', conf: 'CUNYAC', region: 4, rank: 341 },
+          { name: 'Millikin', conf: 'CCIW', region: 8, rank: 342 },
           { name: 'North Central (MN)', conf: 'UMAC', region: 9, rank: 343 },
-          { name: 'Beloit', conf: 'MWC', region: 9, rank: 344 },
-          { name: 'Edgewood', conf: 'NACC', region: 8, rank: 345 },
-          { name: 'Willamette', conf: 'NWC', region: 10, rank: 346 },
-          { name: 'Martin Luther', conf: 'UMAC', region: 9, rank: 347 },
-          { name: 'Belhaven', conf: 'CCS', region: 6, rank: 348 },
-          { name: 'Carlow', conf: 'AMCC', region: 7, rank: 349 },
-          { name: 'Pitt-Bradford', conf: 'AMCC', region: 7, rank: 350 },
+          { name: 'Edgewood', conf: 'NACC', region: 8, rank: 344 },
+          { name: 'Beloit', conf: 'MWC', region: 9, rank: 345 },
+          { name: 'Martin Luther', conf: 'UMAC', region: 9, rank: 346 },
+          { name: 'Pitt-Bradford', conf: 'AMCC', region: 7, rank: 347 },
+          { name: 'Carlow', conf: 'AMCC', region: 7, rank: 348 },
+          { name: 'Willamette', conf: 'NWC', region: 10, rank: 349 },
+          { name: 'Belhaven', conf: 'CCS', region: 6, rank: 350 },
           { name: 'SUNY Delhi', conf: 'SUNYAC', region: 3, rank: 351 },
           { name: 'Oberlin', conf: 'NCAC', region: 7, rank: 352 },
           { name: 'Salve Regina', conf: 'NEWMAC', region: 2, rank: 353 },
           { name: 'Hartwick', conf: 'E8', region: 3, rank: 354 },
-          { name: 'Blackburn', conf: 'SLIAC', region: 8, rank: 355 },
-          { name: 'Geneva', conf: 'PAC', region: 7, rank: 356 },
+          { name: 'Geneva', conf: 'PAC', region: 7, rank: 355 },
+          { name: 'Blackburn', conf: 'SLIAC', region: 8, rank: 356 },
           { name: 'Maine Presque Isle', conf: 'NAC', region: 1, rank: 357 },
           { name: 'Hood', conf: 'MACC', region: 5, rank: 358 },
-          { name: 'VTSU Lyndon', conf: 'NAC', region: 1, rank: 359 },
-          { name: 'Caltech', conf: 'SCIAC', region: 10, rank: 360 },
-          { name: 'Marywood', conf: 'MACF', region: 4, rank: 361 },
-          { name: 'Rockford', conf: 'NACC', region: 8, rank: 362 },
-          { name: 'Anderson', conf: 'HCAC', region: 8, rank: 363 },
-          { name: 'Mitchell', conf: 'GNAC', region: 1, rank: 364 },
-          { name: 'Marian', conf: 'NACC', region: 8, rank: 365 },
+          { name: 'Caltech', conf: 'SCIAC', region: 10, rank: 359 },
+          { name: 'VTSU Lyndon', conf: 'NAC', region: 1, rank: 360 },
+          { name: 'Rockford', conf: 'NACC', region: 8, rank: 361 },
+          { name: 'Anderson', conf: 'HCAC', region: 8, rank: 362 },
+          { name: 'Marywood', conf: 'MACF', region: 4, rank: 363 },
+          { name: 'La Roche', conf: 'AMCC', region: 7, rank: 364 },
+          { name: 'Mitchell', conf: 'GNAC', region: 1, rank: 365 },
           { name: 'Wilson', conf: 'UEC', region: 4, rank: 366 },
-          { name: 'Lancaster Bible', conf: 'UEC', region: 4, rank: 367 },
+          { name: 'Marian', conf: 'NACC', region: 8, rank: 367 },
           { name: 'Cairn', conf: 'UEC', region: 4, rank: 368 },
-          { name: 'Penn St. Brandywine', conf: 'UEC', region: 4, rank: 369 },
-          { name: 'Lakeland', conf: 'NACC', region: 8, rank: 370 },
-          { name: 'Principia', conf: 'SLIAC', region: 8, rank: 371 },
-          { name: 'Hiram', conf: 'PAC', region: 7, rank: 372 },
-          { name: 'La Roche', conf: 'AMCC', region: 7, rank: 373 },
+          { name: 'Lancaster Bible', conf: 'UEC', region: 4, rank: 369 },
+          { name: 'Penn St. Brandywine', conf: 'UEC', region: 4, rank: 370 },
+          { name: 'Lakeland', conf: 'NACC', region: 8, rank: 371 },
+          { name: 'Principia', conf: 'SLIAC', region: 8, rank: 372 },
+          { name: 'Dean', conf: 'GNAC', region: 1, rank: 373 },
           { name: 'Salem St.', conf: 'MASCAC', region: 1, rank: 374 },
-          { name: 'Dean', conf: 'GNAC', region: 1, rank: 375 },
+          { name: 'Hiram', conf: 'PAC', region: 7, rank: 375 },
           { name: 'Monmouth', conf: 'MWC', region: 9, rank: 376 },
           { name: 'Manchester', conf: 'HCAC', region: 8, rank: 377 },
           { name: 'Salem (NC)', conf: 'USAC', region: 6, rank: 378 },
           { name: 'CCNY', conf: 'CUNYAC', region: 4, rank: 379 },
           { name: 'Mary Hardin-Baylor', conf: 'ASC', region: 10, rank: 380 },
           { name: 'Yeshiva', conf: 'SKY', region: 3, rank: 381 },
-          { name: 'Juniata', conf: 'LAND', region: 5, rank: 382 },
-          { name: 'Augsburg', conf: 'MIAC', region: 9, rank: 383 },
-          { name: 'Dallas', conf: 'SCAC', region: 10, rank: 384 },
+          { name: 'Dallas', conf: 'SCAC', region: 10, rank: 382 },
+          { name: 'Juniata', conf: 'LAND', region: 5, rank: 383 },
+          { name: 'Augsburg', conf: 'MIAC', region: 9, rank: 384 },
           { name: 'SUNY Potsdam', conf: 'SUNYAC', region: 3, rank: 385 },
           { name: 'Centenary (NJ)', conf: 'AEC', region: 5, rank: 386 },
           { name: 'Wentworth', conf: 'CNE', region: 2, rank: 387 },
           { name: 'Agnes Scott', conf: 'CCS', region: 6, rank: 388 },
           { name: 'Hilbert', conf: 'AMCC', region: 7, rank: 389 },
           { name: 'Westminster (MO)', conf: 'SLIAC', region: 8, rank: 390 },
-          { name: 'Mt. Holyoke', conf: 'NEWMAC', region: 2, rank: 391 },
-          { name: 'Alverno', conf: 'C2C', region: 8, rank: 392 },
+          { name: 'Alverno', conf: 'C2C', region: 8, rank: 391 },
+          { name: 'Mt. Holyoke', conf: 'NEWMAC', region: 2, rank: 392 },
           { name: 'SUNY Old Westbury', conf: 'SKY', region: 3, rank: 393 },
           { name: 'VTSU Johnson', conf: 'NAC', region: 1, rank: 394 },
-          { name: 'Eureka', conf: 'SLIAC', region: 8, rank: 395 },
-          { name: 'York (NY)', conf: 'CUNYAC', region: 4, rank: 396 },
-          { name: 'Pratt', conf: 'AEC', region: 5, rank: 397 },
+          { name: 'York (NY)', conf: 'CUNYAC', region: 4, rank: 395 },
+          { name: 'Pratt', conf: 'AEC', region: 5, rank: 396 },
+          { name: 'Eureka', conf: 'SLIAC', region: 8, rank: 397 },
           { name: 'Mary Baldwin', conf: 'USAC', region: 6, rank: 398 },
           { name: 'Keystone', conf: 'UEC', region: 4, rank: 399 },
           { name: 'Lesley', conf: 'NAC', region: 1, rank: 400 },
@@ -12557,8 +12573,8 @@
           { name: 'Knox', conf: 'MWC', region: 9, rank: 404 },
           { name: 'Olivet', conf: 'MIAA', region: 7, rank: 405 },
           { name: 'Franciscan', conf: 'PAC', region: 7, rank: 406 },
-          { name: 'Centenary (LA)', conf: 'SCAC', region: 10, rank: 407 },
-          { name: 'Pacific Lutheran', conf: 'NWC', region: 10, rank: 408 },
+          { name: 'Pacific Lutheran', conf: 'NWC', region: 10, rank: 407 },
+          { name: 'Centenary (LA)', conf: 'SCAC', region: 10, rank: 408 },
           { name: 'Warren Wilson', conf: 'C2C', region: 6, rank: 409 },
           { name: 'Maranatha Baptist', conf: 'IND', region: 8, rank: 410 },
           { name: 'Rutgers-Newark', conf: 'NJAC', region: 4, rank: 411 },
