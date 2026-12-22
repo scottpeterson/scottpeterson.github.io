@@ -121,7 +121,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -406,7 +406,7 @@
       /* 6px side padding: at 8px the 15 columns were 18px wider than the 740px page. */
       table.movers th,
       table.movers td {
-        padding: 4px 6px;
+        padding: 4px 8px;
         text-align: left;
         white-space: nowrap;
         border-bottom: 1px solid var(--line);
@@ -435,7 +435,7 @@
         line-height: 1.5;
       }
       .notes p {
-        margin: 0 0 6px;
+        margin: 0 0 8px;
       }
       .footer {
         text-align: center;
@@ -457,6 +457,33 @@
         }
         h1 {
           font-size: 1.5rem;
+        }
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
     </style>

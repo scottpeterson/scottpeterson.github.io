@@ -218,7 +218,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 0 14px;
+        padding: 0 12px;
         height: var(--pill);
         font-size: var(--fs-body);
         min-width: 44px;
@@ -754,7 +754,7 @@
         #ct-wrap td,
         .od th,
         .od td {
-          padding: var(--s2) 6px;
+          padding: var(--s2) 8px;
         }
         #sched td.lead,
         #ct-wrap td.lead,
@@ -765,14 +765,14 @@
           white-space: nowrap;
         }
         .opp {
-          gap: 6px;
+          gap: 8px;
           min-width: 120px;
         }
         .opp .site {
           min-width: 1.2em;
         }
         .seg button {
-          padding: 0 10px;
+          padding: 0 8px;
           min-width: 44px;
         }
         #ct-wrap select {
@@ -797,6 +797,33 @@
         }
         .od .opp {
           min-width: 0;
+        }
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
     </style>

@@ -190,7 +190,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -293,7 +293,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 20px;
-        margin-bottom: 30px;
+        margin-bottom: 32px;
         justify-content: center;
       }
 
@@ -315,13 +315,13 @@
       .region-header {
         width: 0;
         min-width: 100%;
-        padding: 14px 20px;
+        padding: 12px 20px;
         font-size: 1rem;
         font-weight: 600;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 4px 10px;
+        gap: 4px 8px;
       }
 
       .region-icon {
@@ -330,7 +330,7 @@
         justify-content: center;
         min-width: 32px;
         height: 32px;
-        padding: 0 6px;
+        padding: 0 8px;
         box-sizing: border-box;
         flex-shrink: 0;
         border-radius: 8px;
@@ -354,7 +354,7 @@
       }
 
       th {
-        padding: 10px 6px;
+        padding: 8px 8px;
         text-align: left;
         font-weight: 600;
         font-size: 0.75rem;
@@ -364,7 +364,7 @@
       }
 
       td {
-        padding: 8px 6px;
+        padding: 8px 8px;
         border-bottom: 1px solid var(--line);
         font-size: 0.875rem;
         text-align: right;
@@ -440,7 +440,7 @@
         font-size: 0.75rem;
         letter-spacing: 0.027em;
         font-weight: 600;
-        padding: 2px 6px;
+        padding: 2px 8px;
         border-radius: 4px;
         margin-left: 8px;
         vertical-align: middle;
@@ -459,7 +459,7 @@
         font-size: 0.75rem;
         letter-spacing: 0.027em;
         font-weight: 600;
-        padding: 2px 6px;
+        padding: 2px 8px;
         border-radius: 4px;
         margin-left: 8px;
         vertical-align: middle;
@@ -486,7 +486,7 @@
         font-weight: 600;
       }
       .host-history {
-        margin: 0 auto 30px;
+        margin: 0 auto 32px;
         width: fit-content;
         max-width: 100%;
       }
@@ -517,7 +517,7 @@
       }
 
       .region-note {
-        padding: 10px 20px;
+        padding: 8px 20px;
         font-size: 0.875rem;
         color: var(--muted);
         font-style: italic;
@@ -527,7 +527,7 @@
       .footer {
         text-align: center;
         color: var(--muted);
-        margin-top: 30px;
+        margin-top: 32px;
         font-size: 0.875rem;
       }
       .footer a {
@@ -542,12 +542,12 @@
 
       .methodology th {
         background: var(--head-bg);
-        padding: 6px 8px;
+        padding: 8px 8px;
         text-align: right;
       }
 
       .methodology td {
-        padding: 6px 8px;
+        padding: 8px 8px;
         text-align: right;
       }
       .methodology th:first-child,
@@ -558,8 +558,8 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
-        margin-bottom: 30px;
+        gap: 8px;
+        margin-bottom: 32px;
         text-align: center;
       }
       .subtitle.small {
@@ -641,6 +641,33 @@
       .rg-w .region-title,
       .rgname-w {
         color: var(--w-text);
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
     </style>
   </head>

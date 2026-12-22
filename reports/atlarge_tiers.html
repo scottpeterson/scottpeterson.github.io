@@ -146,7 +146,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -330,7 +330,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 6px 4px;
+        padding: 8px 4px;
         border-bottom: 1px solid var(--line);
         break-inside: avoid;
       }
@@ -431,6 +431,38 @@
         }
         .report-atlarge_tiers h1 {
           font-size: 1.5rem;
+        }
+      }
+      .report-atlarge_tiers button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-atlarge_tiers .seg button:active,
+      .report-atlarge_tiers .theme-seg button:active {
+        scale: 1;
+      }
+      .report-atlarge_tiers
+        .seg
+        button:active:not(
+          .active,
+          .report-atlarge_tiers [aria-pressed='true'],
+          .report-atlarge_tiers [aria-selected='true']
+        ),
+      .report-atlarge_tiers
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-atlarge_tiers [aria-pressed='true'],
+          .report-atlarge_tiers [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-atlarge_tiers :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-atlarge_tiers button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
 

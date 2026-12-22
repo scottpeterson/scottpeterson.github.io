@@ -148,7 +148,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -231,7 +231,7 @@
         flex-direction: column;
         align-items: center;
         gap: 12px;
-        margin: 0 0 22px;
+        margin: 0 0 20px;
       }
       h1 {
         margin: 0;
@@ -259,16 +259,19 @@
         margin: 0 0 16px;
       }
       .method {
+        width: fit-content;
+        max-width: 100%;
+        box-sizing: border-box;
         background: var(--surface);
         border: 1px solid transparent;
         box-shadow:
           0 0 0 1px var(--edge),
           var(--lift);
         padding: 12px 16px;
-        margin: 16px 0;
+        margin: 16px auto;
       }
       .method p {
-        margin: 6px 0;
+        margin: 8px 0;
         max-width: 56ch;
       }
       .toggles {
@@ -276,7 +279,7 @@
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        margin: 0 auto 18px;
+        margin: 0 auto 16px;
       }
       code {
         overflow-wrap: break-word;
@@ -306,7 +309,7 @@
         padding: 4px;
       }
       .tab {
-        padding: 7px 20px;
+        padding: 8px 20px;
         flex: none;
         border: none;
         background: transparent;
@@ -321,9 +324,21 @@
       .tab:hover {
         color: var(--ink);
       }
+      .tab::before {
+        content: '\2713\00a0';
+        visibility: hidden;
+      }
+      .tab.active::before {
+        visibility: visible;
+      }
+      @media (max-width: 600px) {
+        .tab {
+          padding: 8px;
+        }
+      }
       .tab.active {
-        background: var(--tab-on-bg);
-        color: var(--tab-on-ink);
+        background: var(--accent);
+        color: var(--on-accent);
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
       }
       .summary-note {
@@ -344,7 +359,7 @@
         border: 1px solid transparent;
         border-radius: 6px;
         corner-shape: squircle;
-        padding: 10px 16px;
+        padding: 8px 16px;
         min-width: 150px;
         box-shadow:
           0 0 0 1px var(--edge),
@@ -369,12 +384,12 @@
       th {
         background: var(--head-bg);
         color: var(--head-ink);
-        padding: 8px 10px;
+        padding: 8px 8px;
         text-align: left;
         font-weight: 600;
       }
       td {
-        padding: 6px 10px;
+        padding: 8px 8px;
         border-bottom: 1px solid var(--line);
       }
       th.num,
@@ -438,6 +453,33 @@
       .empty {
         color: var(--muted);
         font-style: italic;
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
     </style>
   </head>

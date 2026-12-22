@@ -478,7 +478,7 @@
           -webkit-appearance: none;
           width: 20px;
           height: 20px;
-          margin-top: -7px;
+          margin-top: calc((6px - 20px) / 2);
           border-radius: 50%;
           background: var(--accent);
           border: 2px solid var(--surface);
@@ -982,6 +982,38 @@
           }
           .embed-odac .embed-main {
             padding: var(--s4) var(--s3) var(--s6);
+          }
+        }
+        .embed-odac button:active:not(:disabled) {
+          scale: 0.97;
+        }
+        .embed-odac .seg button:active,
+        .embed-odac .theme-seg button:active {
+          scale: 1;
+        }
+        .embed-odac
+          .seg
+          button:active:not(
+            .active,
+            .embed-odac [aria-pressed='true'],
+            .embed-odac [aria-selected='true']
+          ),
+        .embed-odac
+          .theme-seg
+          button:active:not(
+            .active,
+            .embed-odac [aria-pressed='true'],
+            .embed-odac [aria-selected='true']
+          ) {
+          color: var(--ink);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .embed-odac :where(h1, h2, h3, h4, h5, h6) {
+            color: inherit;
+          }
+          .embed-odac button:active:not(:disabled) {
+            scale: 1;
+            filter: brightness(0.9);
           }
         }
       </style>

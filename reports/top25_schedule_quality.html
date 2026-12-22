@@ -184,7 +184,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -268,11 +268,11 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
         margin-bottom: 24px;
       }
       .report-top25_schedule_quality .top .theme-ctl {
-        margin-top: 10px;
+        margin-top: 8px;
       }
       .report-top25_schedule_quality h1 {
         text-align: center;
@@ -287,7 +287,7 @@
       .report-top25_schedule_quality .legend {
         display: flex;
         justify-content: center;
-        gap: 12px 30px;
+        gap: 12px 32px;
         margin-bottom: 20px;
         font-size: 14px;
         flex-wrap: wrap;
@@ -327,7 +327,7 @@
         color: var(--drop-ink) !important;
       }
       .report-top25_schedule_quality .game-cell.dropped {
-        padding: 2px 5px;
+        padding: 2px 4px;
       }
       .report-top25_schedule_quality .legend-dropped {
         display: flex;
@@ -357,7 +357,7 @@
       .report-top25_schedule_quality th {
         background: var(--head-bg);
         color: var(--ink);
-        padding: 12px 6px;
+        padding: 12px 8px 12px 4px;
         font-size: 12px;
         letter-spacing: 0.027em;
         font-weight: 600;
@@ -396,7 +396,7 @@
       }
       .report-top25_schedule_quality tr.section td {
         text-align: left;
-        padding: 16px 8px 6px;
+        padding: 16px 8px 8px;
         font-size: 14px;
         letter-spacing: 0;
         font-weight: 400;
@@ -408,7 +408,7 @@
         font-weight: 600;
       }
       .report-top25_schedule_quality tr.cut td {
-        padding: 6px 8px;
+        padding: 8px 8px;
         text-align: left;
         font-weight: 400;
         color: var(--muted);
@@ -426,7 +426,7 @@
         grid-template-columns: auto 1fr;
         align-items: center;
         column-gap: 4px;
-        padding: 3px 6px;
+        padding: 4px 8px 4px 4px;
         min-width: 88px;
         cursor: default;
         position: relative;
@@ -478,10 +478,10 @@
       }
       .report-top25_schedule_quality th:last-child,
       .report-top25_schedule_quality td:last-child {
-        padding-right: 10px;
+        padding-right: 8px;
       }
       .report-top25_schedule_quality tbody tr:last-child td {
-        padding-bottom: 10px;
+        padding-bottom: 8px;
       }
       .report-top25_schedule_quality .row-num {
         color: var(--muted);
@@ -541,6 +541,38 @@
         margin-top: 0;
         padding-top: 0;
         border-top: none;
+      }
+      .report-top25_schedule_quality button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-top25_schedule_quality .seg button:active,
+      .report-top25_schedule_quality .theme-seg button:active {
+        scale: 1;
+      }
+      .report-top25_schedule_quality
+        .seg
+        button:active:not(
+          .active,
+          .report-top25_schedule_quality [aria-pressed='true'],
+          .report-top25_schedule_quality [aria-selected='true']
+        ),
+      .report-top25_schedule_quality
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-top25_schedule_quality [aria-pressed='true'],
+          .report-top25_schedule_quality [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-top25_schedule_quality :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-top25_schedule_quality button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
       .report-top25_schedule_quality th[data-sort-col] {
         cursor: pointer;

@@ -114,7 +114,7 @@
       }
       h1 {
         text-align: center;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         color: var(--strong);
         font-size: 32px;
       }
@@ -134,7 +134,7 @@
       .control-group {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 8px;
       }
       .caption {
         font-size: 12px;
@@ -154,7 +154,7 @@
         border: 1px solid var(--btn-line);
         border-radius: 6px;
         corner-shape: squircle;
-        padding: 6px 10px;
+        padding: 8px 8px;
         font-size: 14px;
         cursor: pointer;
       }
@@ -198,12 +198,12 @@
         border: 1px solid var(--btn-line);
         border-radius: 6px;
         corner-shape: squircle;
-        padding: 5px 8px;
+        padding: 4px 8px;
         font-size: 14px;
       }
       .search {
         font-size: 16px;
-        padding: 6px 10px;
+        padding: 8px 8px;
       }
       .count {
         text-align: center;
@@ -230,7 +230,7 @@
       th {
         background: linear-gradient(180deg, #0f3460 0%, #0a2540 100%);
         color: #fff;
-        padding: 12px 10px;
+        padding: 12px 8px;
         font-size: 12px;
         letter-spacing: 0.027em;
         font-weight: 600;
@@ -272,7 +272,7 @@
         letter-spacing: 0.027em;
       }
       td {
-        padding: 8px 10px;
+        padding: 8px 8px;
         font-size: 14px;
         text-align: right;
         vertical-align: middle;
@@ -313,7 +313,7 @@
         font-size: 12px;
         letter-spacing: 0.027em;
         font-weight: 400;
-        margin-left: 6px;
+        margin-left: 8px;
       }
       tbody tr:nth-child(even) {
         background: var(--stripe);
@@ -324,7 +324,7 @@
       .rank-badge {
         display: inline-block;
         min-width: 44px;
-        padding: 3px 6px;
+        padding: 4px 6px;
         border-radius: 4px;
         font-weight: 600;
         font-size: 12px;
@@ -386,7 +386,7 @@
         max-width: 60ch;
       }
       .explainer p + p {
-        margin-top: 10px;
+        margin-top: 8px;
       }
       .subtitle a {
         color: var(--accent);
@@ -411,6 +411,33 @@
       .footer a {
         color: var(--accent);
         text-decoration: underline;
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
     </style>
   </head>

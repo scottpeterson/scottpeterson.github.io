@@ -225,7 +225,7 @@ body {
   font-size: var(--fs-h3);
   font-weight: 600;
   color: #fff;
-  padding: 15px 0;
+  padding: 16px 0;
   /* Keep the site name on one line. The links wrap instead. */
   white-space: nowrap;
   flex-shrink: 0;
@@ -249,14 +249,14 @@ body {
 }
 
 .nav-links li {
-  margin: 0 5px;
+  margin: 0 4px;
 }
 
 .nav-links a {
   display: block;
   color: #ecf0f1;
   text-decoration: none;
-  padding: 8px 10px;
+  padding: 8px 8px;
   margin: 4px 0;
   font-size: var(--fs-small);
 }
@@ -376,7 +376,7 @@ body.home.nav-solid .home-hero::before {
 
 .dropdown-menu a {
   display: block;
-  padding: 10px 20px;
+  padding: 8px 20px;
   color: #ecf0f1;
   text-decoration: none;
   font-size: var(--fs-small);
@@ -428,10 +428,10 @@ main {
 }
 
 header {
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   border-radius: var(--r-md);
   corner-shape: squircle;
-  padding: 25px;
+  padding: 24px;
   box-shadow: var(--elev-2);
   backdrop-filter: blur(10px);
   /* Brand-gradient border that RESPECTS the rounded corners. border-image can't
@@ -455,14 +455,14 @@ header {
 h1 {
   font-size: var(--fs-h1);
   color: var(--chrome);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   font-weight: 600;
 }
 
 h2 {
   font-size: var(--fs-h2);
   color: var(--chrome);
-  margin-bottom: 15px;
+  margin-bottom: 16px;
   font-weight: 600;
 }
 
@@ -556,7 +556,7 @@ pre {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 26px;
+  padding: 12px 24px;
   border-radius: var(--r-sm);
   corner-shape: squircle;
   font-weight: 600;
@@ -681,7 +681,7 @@ pre {
 .btn--lg,
 .premium-button,
 .form-submit {
-  padding: 16px 34px;
+  padding: 16px 32px;
   font-size: var(--fs-body);
 }
 
@@ -739,7 +739,7 @@ pre {
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 90px 20px;
+  padding: 88px 20px;
   color: #fff;
 }
 
@@ -760,7 +760,7 @@ pre {
 }
 
 .home-badge {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   color: var(--brand-light);
 }
 
@@ -769,7 +769,7 @@ pre {
   line-height: 1.05;
   font-weight: 600;
   color: #fff;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   max-width: 16ch;
   text-shadow: 0 2px 24px rgb(0 0 0 / 45%);
 }
@@ -785,12 +785,12 @@ pre {
 .home-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
 }
 
 /* --- Explore hub ---------------------------------------------------------- */
 .home-explore {
-  margin: 50px 0;
+  margin: 48px 0;
 }
 
 .home-section__title {
@@ -804,11 +804,11 @@ pre {
   color: var(--text-3);
   font-size: var(--fs-body);
   max-width: 60ch;
-  margin: 0 0 26px;
+  margin: 0 0 24px;
 }
 
 .home-grid--explore {
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 /* Surface card: the shared frosted-white box (design-system phase 2).
@@ -850,7 +850,7 @@ pre {
 .explore-card p {
   color: var(--text-3);
   font-size: var(--fs-body);
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 
 .explore-card {
@@ -882,7 +882,7 @@ pre {
    A card stacks its copy at the top and its price and button at the bottom.
    The two buttons then line up whatever the copy length. */
 .home-premium {
-  margin: 50px 0;
+  margin: 48px 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: var(--space-4);
@@ -896,7 +896,7 @@ pre {
   corner-shape: squircle;
   background: var(--grad-chrome);
   box-shadow: var(--elev-3);
-  padding: 48px 30px;
+  padding: 48px 32px;
   text-align: center;
   color: #fff;
 }
@@ -909,7 +909,7 @@ pre {
 }
 
 .home-premium__eyebrow {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   color: var(--accent-soft);
 }
 
@@ -917,21 +917,21 @@ pre {
   font-size: var(--fs-h2);
   font-weight: 600;
   color: #fff;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .home-premium__tagline {
   font-size: var(--fs-body);
   line-height: 1.55;
   color: var(--text-on-dark-2);
-  margin: 0 auto 22px;
+  margin: 0 auto 20px;
   max-width: 56ch;
 }
 
 .home-premium__features {
   list-style: none;
   padding: 0;
-  margin: 0 auto 26px;
+  margin: 0 auto 24px;
   display: inline-block;
   text-align: left;
 }
@@ -939,7 +939,7 @@ pre {
 .home-premium__features li {
   position: relative;
   padding-left: 28px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--text-on-dark-2);
   font-size: var(--fs-body);
 }
@@ -956,7 +956,7 @@ pre {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 24px;
 }
 
@@ -1000,7 +1000,7 @@ pre {
 .home-card h3 {
   color: var(--chrome);
   font-size: var(--fs-h3);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   font-weight: 600;
 }
 
@@ -1038,7 +1038,7 @@ pre {
   }
 
   .home-hero__inner {
-    padding: 60px 18px;
+    padding: 60px 16px;
   }
 
   .home-hero__actions {
@@ -1051,7 +1051,7 @@ pre {
   }
 
   .home-premium__card {
-    padding: 38px 22px;
+    padding: 40px 20px;
   }
 
   .home-grid,
@@ -1073,8 +1073,8 @@ pre {
   box-shadow:
     0 0 0 1px var(--edge),
     var(--elev-3);
-  padding: 25px;
-  margin-bottom: 30px;
+  padding: 24px;
+  margin-bottom: 32px;
   border: 1px solid transparent;
   transition: all 0.3s ease;
 
@@ -1090,7 +1090,7 @@ pre {
   overflow-x: auto;
   height: 800px;
   overflow-y: auto;
-  margin-top: 15px;
+  margin-top: 16px;
 
   /* Only horizontal scrolling - let page handle vertical scroll */
   border: 1px solid var(--border);
@@ -1128,7 +1128,7 @@ pre {
   color: #fff;
   font-weight: 600;
   text-align: center;
-  padding: 12px 15px;
+  padding: 12px 16px;
   border: 1px solid var(--brand-strong);
   z-index: 100;
   box-shadow: var(--glow-blue);
@@ -1207,7 +1207,7 @@ pre {
 body > footer {
   color: var(--text-on-dark);
   text-align: center;
-  padding: 25px;
+  padding: 24px;
   margin-top: 40px;
   box-shadow: var(--elev-top);
   backdrop-filter: blur(10px);
@@ -1220,7 +1220,7 @@ body > footer {
 @media screen and (max-width: 768px) {
   .nav-container {
     flex-direction: column;
-    padding: 10px;
+    padding: 8px;
   }
 
   .nav-links {
@@ -1234,12 +1234,12 @@ body > footer {
   }
 
   .nav-links a {
-    padding: 10px;
+    padding: 8px;
     border-bottom: 1px solid var(--chrome-mid);
   }
 
   .main-nav .logo {
-    padding: 10px 0;
+    padding: 8px 0;
   }
 
   h1 {
@@ -1252,7 +1252,7 @@ body > footer {
 
   .stats-table th,
   .stats-table td {
-    padding: 10px 12px;
+    padding: 8px 12px;
   }
 
   /* Mobile table container adjustments */
@@ -1279,7 +1279,7 @@ body > footer {
   justify-content: space-between;
   margin-bottom: 20px;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 16px;
 }
 
 .search-container,
@@ -1366,9 +1366,9 @@ body > footer {
 .progress-indicators {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  margin-bottom: 25px;
-  padding: 25px;
+  gap: 32px;
+  margin-bottom: 24px;
+  padding: 24px;
   background: var(--surface);
   backdrop-filter: blur(10px);
   border-radius: var(--r-lg);
@@ -1394,7 +1394,7 @@ body > footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .progress-title {
@@ -1489,7 +1489,7 @@ body > footer {
   display: inline-block;
   width: 1em;
   height: 1em;
-  margin-left: 6px;
+  margin-left: 8px;
   vertical-align: -0.15em;
   background-color: currentcolor;
   opacity: 0.55;
@@ -1547,7 +1547,7 @@ body > footer {
   backdrop-filter: blur(10px);
   border-radius: var(--r-lg);
   corner-shape: squircle;
-  padding: 30px;
+  padding: 32px;
   box-shadow:
     0 0 0 1px var(--edge),
     var(--elev-3);
@@ -1601,7 +1601,7 @@ body > footer {
   backdrop-filter: blur(10px);
   border-radius: var(--r-lg);
   corner-shape: squircle;
-  padding: 25px;
+  padding: 24px;
   box-shadow:
     0 0 0 1px var(--edge),
     var(--elev-2);
@@ -1611,13 +1611,13 @@ body > footer {
 .contact-info h3 {
   color: var(--chrome);
   font-weight: 600;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
   font-size: var(--fs-h3);
 }
 
 .contact-info p {
   color: var(--text-3);
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
 .contact-links {
@@ -1626,7 +1626,7 @@ body > footer {
 }
 
 .contact-links li {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .contact-links a {
@@ -1652,7 +1652,7 @@ body > footer {
    reference-specific components.
    =========================================================================== */
 .reference-section {
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .reference-section p {
@@ -1664,14 +1664,14 @@ body > footer {
 
 .reference-section ul {
   margin: 0 0 16px;
-  padding-left: 22px;
+  padding-left: 20px;
   max-width: 60ch;
 }
 
 .reference-section li {
   color: var(--text-2);
   line-height: 1.65;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .reference-section strong {
@@ -1729,7 +1729,7 @@ body > footer {
 .reference-table th,
 .reference-table td {
   text-align: left;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
@@ -1776,7 +1776,7 @@ body > footer {
   .progress-indicators {
     grid-template-columns: 1fr;
     gap: 20px;
-    padding: 15px;
+    padding: 16px;
   }
 
   .progress-title {
@@ -1791,7 +1791,7 @@ body > footer {
   .contact-form-container {
     grid-template-columns: 1fr;
     gap: 20px;
-    padding: 0 10px;
+    padding: 0 8px;
   }
 
   .contact-form,
@@ -1810,7 +1810,7 @@ body > footer {
   /* 32px hit area. The padding keeps the three bars at their 30 x 21 size. */
   width: 32px;
   height: 32px;
-  padding: 5px 1px;
+  padding: 4px 1px;
   cursor: pointer;
   z-index: 98;
 }
@@ -1859,7 +1859,7 @@ body > footer {
 /* Responsive Navigation Adjustments */
 @media screen and (max-width: 768px) {
   .nav-container {
-    padding: 15px 20px;
+    padding: 16px 20px;
     justify-content: space-between;
   }
 
@@ -1925,7 +1925,7 @@ body > footer {
        screen, to the right of the drawer. Nowrap forces one column so overflow-y
        takes over and the drawer scrolls. */
     flex-wrap: nowrap;
-    padding: 60px 0 30px;
+    padding: 60px 0 32px;
     transition:
       transform 0.3s ease,
       display 0.3s allow-discrete;
@@ -1951,11 +1951,11 @@ body > footer {
   }
 
   .nav-links li:first-child {
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .nav-links a {
-    padding: 15px 25px;
+    padding: 16px 24px;
     width: 100%;
     font-size: var(--fs-body);
     border-bottom: 1px solid var(--chrome-mid);
@@ -2006,7 +2006,7 @@ body > footer {
   }
 
   .dropdown-menu a {
-    padding: 12px 35px;
+    padding: 12px 36px;
     border-bottom: 1px solid var(--chrome);
   }
 
@@ -2068,12 +2068,12 @@ body > footer {
 @media (max-width: 768px) {
   .legend-section h2 {
     font-size: var(--fs-h3);
-    margin-bottom: 15px;
+    margin-bottom: 16px;
   }
 
   .legend-grid {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
   }
 
   .legend-column {
@@ -2094,7 +2094,7 @@ body > footer {
 .distances-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 /* Oversized click targets for the school dropdowns */
@@ -2105,7 +2105,7 @@ body > footer {
 }
 
 .distances-form .form-select {
-  padding: 16px 44px 16px 18px;
+  padding: 16px 44px 16px 16px;
   font-size: var(--fs-body);
   min-height: 56px;
   cursor: pointer;
@@ -2118,11 +2118,11 @@ body > footer {
 }
 
 .distance-result {
-  margin-top: 30px;
+  margin-top: 32px;
   background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
   border-radius: var(--r-md);
   corner-shape: squircle;
-  padding: 30px;
+  padding: 32px;
   text-align: center;
   box-shadow:
     0 0 0 1px var(--edge),
@@ -2143,7 +2143,7 @@ body > footer {
 .distance-miles .distance-unit {
   font-size: var(--fs-h3);
   color: var(--text-3);
-  margin-left: 6px;
+  margin-left: 8px;
 }
 
 .distance-meta {
@@ -2175,7 +2175,7 @@ body > footer {
 /* Light gray for no data found */
 .distance-error {
   margin-top: 20px;
-  padding: 15px 20px;
+  padding: 16px 20px;
   background: #f2f3f4;
   border: 1px solid #bdc3c7;
   border-radius: var(--r-sm);
@@ -2185,7 +2185,7 @@ body > footer {
 }
 
 .distances-about {
-  margin-top: 30px;
+  margin-top: 32px;
   padding: 20px 24px;
   background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
   border-radius: 10px;
@@ -2207,11 +2207,11 @@ body > footer {
 .distances-about h3 {
   color: var(--chrome);
   font-size: var(--fs-body);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .distances-about p {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .distances-about p:last-child {
@@ -2219,14 +2219,14 @@ body > footer {
 }
 
 .distance-request-btn {
-  margin-top: 15px;
+  margin-top: 16px;
   width: auto;
-  padding: 10px 24px;
+  padding: 8px 24px;
   font-size: var(--fs-body);
 }
 
 .distance-request-status {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: var(--fs-small);
 }
 
@@ -2256,7 +2256,7 @@ body > footer {
 .ryan-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   max-width: 500px;
   margin: 0 auto;
 }
@@ -2269,7 +2269,7 @@ body > footer {
 }
 
 .ryan-form .form-select {
-  padding: 16px 44px 16px 18px;
+  padding: 16px 44px 16px 16px;
   font-size: var(--fs-body);
   min-height: 56px;
   cursor: pointer;
@@ -2282,13 +2282,13 @@ body > footer {
 }
 
 .ryan-results {
-  margin-top: 30px;
+  margin-top: 32px;
 }
 
 .ryan-results-heading {
   color: var(--chrome);
   font-size: var(--fs-h3);
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
 /* Two side-by-side tables */
@@ -2338,13 +2338,13 @@ body > footer {
 
 /* Nonconference opponents section: narrower than the distance tables above */
 .ryan-nonconf {
-  margin-top: 30px;
+  margin-top: 32px;
   max-width: 280px;
 }
 
 /* NCAA Tournament matchups: the 5-column table needs more room than nonconference */
 .ryan-ncaa-matchups {
-  margin-top: 30px;
+  margin-top: 32px;
   max-width: 600px;
 }
 
@@ -2369,21 +2369,21 @@ body > footer {
 }
 
 .premium-features {
-  margin-bottom: 50px;
+  margin-bottom: 48px;
 }
 
 .premium-features h2 {
   text-align: center;
   font-size: var(--fs-h2);
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   color: var(--chrome);
 }
 
 .features-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  margin-bottom: 30px;
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
 .feature-card {
@@ -2403,7 +2403,7 @@ body > footer {
 }
 
 .feature-icon {
-  margin-bottom: 15px;
+  margin-bottom: 16px;
   text-align: center;
   /* Line-icon SVGs (design system phase 5) inherit this through stroke=currentColor */
   color: var(--brand);
@@ -2428,7 +2428,7 @@ body > footer {
 }
 
 .premium-pricing {
-  margin-bottom: 50px;
+  margin-bottom: 48px;
 }
 
 .premium-pricing h3 {
@@ -2440,7 +2440,7 @@ body > footer {
 .premium-pricing h2 {
   text-align: center;
   font-size: var(--fs-h2);
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   color: var(--chrome);
 }
 
@@ -2456,7 +2456,7 @@ body > footer {
 }
 
 .price {
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .price-original {
@@ -2464,7 +2464,7 @@ body > footer {
   color: var(--text-4);
   text-decoration: line-through;
   text-decoration-color: var(--text-4);
-  margin-right: 10px;
+  margin-right: 8px;
   position: relative;
 }
 
@@ -2493,13 +2493,13 @@ body > footer {
   text-align: center;
   color: var(--text-3);
   font-size: var(--fs-small);
-  margin: 15px 0 25px;
+  margin: 16px 0 24px;
   line-height: 1.6;
 }
 
 .pricing-features {
   list-style: none;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   text-align: left;
   max-width: 350px;
   margin-left: auto;
@@ -2507,7 +2507,7 @@ body > footer {
 }
 
 .pricing-features li {
-  padding: 10px 0;
+  padding: 8px 0;
   color: var(--text-3);
   font-size: var(--fs-body);
   border-bottom: 1px solid var(--border);
@@ -2520,7 +2520,7 @@ body > footer {
 /* The .premium-button styles are in the BUTTON SYSTEM block (primary + lg). */
 
 .trust-signal {
-  margin-top: 15px;
+  margin-top: 16px;
   font-size: var(--fs-small);
   color: var(--text-3);
 }
@@ -2536,8 +2536,8 @@ body > footer {
 /* Premium Sample Section */
 .premium-sample {
   text-align: center;
-  margin: 50px 0;
-  padding: 30px 20px;
+  margin: 48px 0;
+  padding: 32px 20px;
 }
 
 /* The .sample-button styles are in the BUTTON SYSTEM block (success variant). */
@@ -2615,22 +2615,34 @@ body > footer {
 .premium-faq h2 {
   text-align: center;
   font-size: var(--fs-h2);
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   color: var(--chrome);
 }
 
-.faq-item {
+.faq-list {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-inline: auto;
   background: #fff;
   border-radius: var(--r-sm);
   corner-shape: squircle;
-  padding: 25px;
-  margin-bottom: 20px;
   box-shadow: var(--elev-0);
+  display: flow-root;
+}
+
+.faq-item {
+  margin: 24px;
+}
+
+.faq-item + .faq-item {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
 }
 
 .faq-item h3 {
   font-size: var(--fs-h3);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--chrome);
 }
 
@@ -2650,12 +2662,12 @@ body > footer {
   background: #fff;
   border-radius: var(--r-md);
   corner-shape: squircle;
-  padding: 50px 40px;
+  padding: 48px 40px;
   box-shadow: var(--elev-2);
 }
 
 .simple-page-actions {
-  margin-top: 30px;
+  margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2670,7 +2682,7 @@ body > footer {
   border: 2px solid #f39c12;
   border-radius: var(--r-md);
   corner-shape: squircle;
-  padding: 35px;
+  padding: 36px;
   margin-top: 40px;
 }
 
@@ -2683,7 +2695,7 @@ body > footer {
 .honor-content p {
   color: var(--text-3);
   line-height: 1.8;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
 .honor-content p strong {
@@ -2699,13 +2711,13 @@ body > footer {
 
 /* Multi-Product Premium Layout */
 .product-section {
-  margin-bottom: 50px;
-  padding-bottom: 10px;
+  margin-bottom: 48px;
+  padding-bottom: 8px;
 }
 
 .product-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .product-header h2 {
@@ -2716,7 +2728,7 @@ body > footer {
 
 .product-badge {
   display: inline-block;
-  padding: 4px 14px;
+  padding: 4px 12px;
   border-radius: var(--r-pill);
   font-size: var(--fs-caption);
   letter-spacing: 0.027em;
@@ -2743,7 +2755,7 @@ body > footer {
 }
 
 .product-countdown {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: var(--fs-body);
   color: var(--text-3);
 }
@@ -2767,7 +2779,7 @@ body > footer {
 .product-divider {
   border: none;
   border-top: 1px solid var(--border);
-  margin: 30px 0 60px;
+  margin: 32px 0 60px;
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
@@ -2843,7 +2855,7 @@ body > footer {
   font-style: italic;
   font-size: var(--fs-body);
   margin-top: 20px;
-  padding: 15px;
+  padding: 16px;
   background: #f5f5f5;
   border-radius: var(--r-sm);
   corner-shape: squircle;
@@ -2851,12 +2863,12 @@ body > footer {
 
 /* Premium Form Styles */
 .premium-form {
-  margin-top: 30px;
+  margin-top: 32px;
   width: 100%;
 }
 
 .form-group {
-  margin-bottom: 25px;
+  margin-bottom: 24px;
   text-align: left;
 }
 
@@ -2916,14 +2928,14 @@ body > footer {
 
 .form-hint {
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: var(--fs-small);
   color: var(--text-3);
 }
 
 .form-checkbox-group {
   margin-top: 20px;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .checkbox-label {
@@ -2985,7 +2997,7 @@ body > footer {
 .premium-cta-content h3 {
   color: #fff;
   font-size: var(--fs-h3);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   font-weight: 600;
 }
 
@@ -3064,7 +3076,7 @@ body > footer {
   }
 
   .pricing-card {
-    padding: 30px 20px;
+    padding: 32px 20px;
   }
 
   .price-amount {
@@ -3072,11 +3084,11 @@ body > footer {
   }
 
   .faq-item {
-    padding: 20px;
+    margin: 20px;
   }
 
   .simple-page-content {
-    padding: 40px 25px;
+    padding: 40px 24px;
   }
 
   .form-input,
@@ -3276,7 +3288,7 @@ body > footer {
   font: inherit;
   font-size: var(--fs-small);
   /* 10px sides keep all three chips on one row in the 300px field column. */
-  padding: 6px 10px;
+  padding: 6px 8px;
 }
 
 .bb-chip:hover {
@@ -3323,7 +3335,7 @@ body > footer {
   color: var(--text-2);
   cursor: grab;
   font: inherit;
-  padding: 6px var(--space-1);
+  padding: calc(4px + 1px) var(--space-1);
   text-align: left;
 }
 
@@ -3334,7 +3346,7 @@ body > footer {
 .bb-team.is-selected .bb-team-btn,
 .bb-slot-team.is-selected {
   border: 1px solid var(--brand);
-  padding: 5px calc(var(--space-1) - 1px);
+  padding: 4px calc(var(--space-1) - 1px);
 }
 
 .bb-team-btn:hover,
@@ -4031,5 +4043,29 @@ main:has(.bb) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Pressed state. A button shrinks to 97% while it is pressed. A button that opens a menu or a panel
+   changes brightness and keeps its size, because the menu takes its position from the button. */
+button:active:not(:disabled),
+.btn:active,
+.cta-button:active {
+  scale: 0.97;
+}
+
+.menu-toggle:active,
+button[aria-haspopup]:active,
+button[aria-expanded]:active {
+  filter: brightness(0.9);
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active:not(:disabled),
+  .btn:active,
+  .cta-button:active {
+    filter: brightness(0.9);
+    scale: 1;
   }
 }

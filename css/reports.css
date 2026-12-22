@@ -32,7 +32,7 @@
   backdrop-filter: blur(10px);
   border-radius: var(--r-md);
   corner-shape: squircle;
-  padding: 20px 25px;
+  padding: 20px 24px;
   text-decoration: none;
   color: var(--text-1);
   box-shadow:
@@ -112,7 +112,7 @@
   font-weight: 500;
   /* 1px more than before on each side: the ring below replaces a 1px border
      and takes no space, so the link keeps its size. */
-  padding: 9px 17px;
+  padding: 8px 16px;
   background: rgb(255 255 255 / 90%);
   border-radius: var(--r-sm);
   corner-shape: squircle;
@@ -317,7 +317,7 @@
 
 .dropdown-menu a {
   display: block;
-  padding: 10px 20px;
+  padding: 8px 20px;
   color: #ecf0f1;
   text-decoration: none;
   font-size: var(--fs-small);
@@ -383,7 +383,7 @@
   }
 
   .dropdown-menu a {
-    padding: 12px 35px;
+    padding: 12px 36px;
     border-bottom: 1px solid var(--chrome);
   }
 
@@ -394,7 +394,7 @@
   /* Reports grid on mobile */
   .reports-grid {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 16px;
   }
 
   .report-card {
@@ -402,10 +402,10 @@
   }
 
   .report-wrapper {
-    padding: 15px;
+    padding: 16px;
   }
 
   .report-back-link {
-    margin-bottom: 15px;
+    margin-bottom: 16px;
   }
 }

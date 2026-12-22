@@ -142,7 +142,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -227,7 +227,7 @@
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        margin-bottom: 30px;
+        margin-bottom: 32px;
       }
       .top .theme-ctl {
         margin-top: 8px;
@@ -250,7 +250,7 @@
         border-radius: 12px;
         corner-shape: squircle;
         padding: 20px;
-        margin-bottom: 30px;
+        margin-bottom: 32px;
         /* Sized to its 60ch paragraphs and centered with the title and table. */
         width: fit-content;
         max-width: 100%;
@@ -297,7 +297,7 @@
       }
       th {
         background: var(--head-bg);
-        padding: 12px 5px;
+        padding: 12px 4px;
         text-align: left;
         vertical-align: middle;
         font-weight: 600;
@@ -319,7 +319,7 @@
         padding-right: 12px;
       }
       td {
-        padding: 10px 5px;
+        padding: 8px 4px;
         white-space: nowrap;
         border-bottom: 1px solid var(--line);
         text-align: left;
@@ -348,7 +348,7 @@
         margin-bottom: 12px;
       }
       .chip {
-        padding: 6px 14px;
+        padding: 6px 12px;
         border-radius: 999px;
         font: inherit;
         font-size: 0.875rem;
@@ -368,7 +368,7 @@
       .team-name {
         font-weight: 600;
         text-align: left;
-        padding: 10px 4px 10px 12px;
+        padding: 8px 4px 8px 12px;
         min-width: 140px;
         white-space: normal;
       }
@@ -505,7 +505,7 @@
       .footer {
         text-align: center;
         color: var(--muted);
-        margin-top: 30px;
+        margin-top: 32px;
         font-size: 0.875rem;
         line-height: 1.6;
       }
@@ -516,8 +516,35 @@
       @media (max-width: 768px) {
         th,
         td {
-          padding: 10px 8px;
+          padding: 8px 8px;
           font-size: 0.875rem;
+        }
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
     </style>

@@ -131,7 +131,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -420,7 +420,7 @@
       }
       .report-alwyni_comparison table.movers th,
       .report-alwyni_comparison table.movers td {
-        padding: 4px 6px;
+        padding: 4px 8px;
         text-align: left;
         white-space: nowrap;
         border-bottom: 1px solid var(--line);
@@ -448,7 +448,7 @@
         line-height: 1.5;
       }
       .report-alwyni_comparison .notes p {
-        margin: 0 0 6px;
+        margin: 0 0 8px;
       }
       .report-alwyni_comparison .footer {
         text-align: center;
@@ -473,6 +473,38 @@
         }
         .report-alwyni_comparison h1 {
           font-size: 1.5rem;
+        }
+      }
+      .report-alwyni_comparison button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-alwyni_comparison .seg button:active,
+      .report-alwyni_comparison .theme-seg button:active {
+        scale: 1;
+      }
+      .report-alwyni_comparison
+        .seg
+        button:active:not(
+          .active,
+          .report-alwyni_comparison [aria-pressed='true'],
+          .report-alwyni_comparison [aria-selected='true']
+        ),
+      .report-alwyni_comparison
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-alwyni_comparison [aria-pressed='true'],
+          .report-alwyni_comparison [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-alwyni_comparison :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-alwyni_comparison button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
       .report-alwyni_comparison th[data-sort-col] {
@@ -763,7 +795,8 @@
                   <div class="item">
                     <div class="t">
                       <span class="name">Ripon</span>
-                      <span class="conf">MWC</span> <span class="bid">AQ</span>
+                      <span class="conf">MWC</span>
+                      <span class="bid">AQ</span>
                     </div>
                     <div class="nums">
                       <span class="val likely">97%</span
@@ -996,7 +1029,8 @@
                   <div class="item">
                     <div class="t">
                       <span class="name">Berry</span>
-                      <span class="conf">SAA</span> <span class="bid">AQ</span>
+                      <span class="conf">SAA</span>
+                      <span class="bid">AQ</span>
                     </div>
                     <div class="nums">
                       <span class="val bubble">54%</span
@@ -1360,7 +1394,8 @@
                   <div class="item">
                     <div class="t">
                       <span class="name">Rowan</span>
-                      <span class="conf">NJAC</span> <span class="bid">AQ</span>
+                      <span class="conf">NJAC</span>
+                      <span class="bid">AQ</span>
                     </div>
                     <div class="nums">
                       <span class="val out">7%</span

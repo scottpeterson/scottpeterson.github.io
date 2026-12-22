@@ -118,7 +118,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -221,15 +221,15 @@
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 30px;
-        margin-bottom: 30px;
+        gap: 32px;
+        margin-bottom: 32px;
       }
 
       .stat-box {
         background: var(--surface);
         border-radius: 12px;
         corner-shape: squircle;
-        padding: 20px 30px;
+        padding: 20px 32px;
         text-align: center;
         border: 1px solid transparent;
         box-shadow:
@@ -247,7 +247,7 @@
       .stat-label {
         font-size: 0.875rem;
         color: var(--muted);
-        margin-top: 5px;
+        margin-top: 4px;
       }
 
       .table-container {
@@ -281,7 +281,7 @@
       }
 
       td {
-        padding: 14px 12px;
+        padding: 12px 12px;
         border-bottom: 1px solid var(--line);
         text-align: left;
       }
@@ -367,7 +367,7 @@
       .footer {
         text-align: center;
         color: var(--muted);
-        margin-top: 30px;
+        margin-top: 32px;
         line-height: 1.6;
         font-size: 0.875rem;
       }
@@ -415,7 +415,7 @@
         }
         th,
         td {
-          padding: 10px 8px;
+          padding: 8px 8px;
         }
         .stats-row {
           flex-wrap: nowrap;
@@ -431,8 +431,35 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 14px;
-        margin-bottom: 30px;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
     </style>
   </head>

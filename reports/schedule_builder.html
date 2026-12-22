@@ -158,7 +158,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -267,15 +267,15 @@
         color: var(--muted);
         font-size: 12px;
         letter-spacing: 0.027em;
-        margin-bottom: 6px;
+        margin-bottom: 8px;
       }
       .report-schedule_builder .panel {
         background: var(--surface);
         border: 1px solid transparent;
         border-radius: 12px;
         corner-shape: squircle;
-        padding: 14px 16px;
-        margin-bottom: 14px;
+        padding: 12px 16px;
+        margin-bottom: 12px;
         box-shadow:
           0 0 0 1px var(--edge),
           var(--lift);
@@ -299,7 +299,7 @@
         color: var(--ink);
         border: 1px solid var(--field-line);
         border-radius: 4px;
-        padding: 7px 40px 7px 9px;
+        padding: 8px 40px 8px 8px;
         font-size: 14px;
         min-width: 240px;
         max-width: 100%;
@@ -346,7 +346,7 @@
       }
       .report-schedule_builder .goal-list li {
         border-top: 1px solid var(--line);
-        padding: 6px 2px;
+        padding: 8px 2px;
         font-size: 14px;
         display: flex;
         justify-content: space-between;
@@ -368,7 +368,7 @@
       .report-schedule_builder table {
         width: auto;
         border-collapse: collapse;
-        margin-top: 6px;
+        margin-top: 8px;
         font-size: 12px;
         letter-spacing: 0.027em;
       }
@@ -402,15 +402,15 @@
         outline-offset: -3px;
       }
       .report-schedule_builder th .sort-arrow {
-        margin-left: 3px;
+        margin-left: 4px;
         font-size: 12px;
         letter-spacing: 0.027em;
       }
       .report-schedule_builder th .sort-arrow.pre {
-        margin: 0 3px 0 0;
+        margin: 0 4px 0 0;
       }
       .report-schedule_builder td {
-        padding: 3px 4px;
+        padding: 4px 4px;
         text-align: right;
         border-bottom: 1px solid var(--line);
         color: var(--ink);
@@ -525,7 +525,7 @@
         font-size: 12px;
         letter-spacing: 0.027em;
         margin-right: 6px;
-        padding: 1px 5px;
+        padding: 1px 4px;
         border-radius: 4px;
       }
       .report-schedule_builder .slot-tag.conf {
@@ -546,18 +546,18 @@
         line-height: 1.5;
         color: var(--ink);
         background: var(--field-bg);
-        padding: 10px 14px;
+        padding: 8px 12px;
         border-radius: 8px;
         corner-shape: squircle;
         border: 1px solid var(--rule);
-        margin-top: 10px;
+        margin-top: 8px;
       }
       .report-schedule_builder .reset-btn {
         background: var(--field-bg);
         color: var(--ink);
         border: 1px solid var(--field-line);
         border-radius: 4px;
-        padding: 7px 14px;
+        padding: 8px 12px;
         cursor: pointer;
         font-size: 14px;
       }
@@ -571,7 +571,7 @@
         margin-top: 8px;
         display: flex;
         flex-wrap: wrap;
-        gap: 6px 14px;
+        gap: 6px 12px;
       }
       .report-schedule_builder .footer {
         text-align: center;
@@ -591,6 +591,38 @@
           display: block;
           max-width: 100%;
           overflow-x: auto;
+        }
+      }
+      .report-schedule_builder button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-schedule_builder .seg button:active,
+      .report-schedule_builder .theme-seg button:active {
+        scale: 1;
+      }
+      .report-schedule_builder
+        .seg
+        button:active:not(
+          .active,
+          .report-schedule_builder [aria-pressed='true'],
+          .report-schedule_builder [aria-selected='true']
+        ),
+      .report-schedule_builder
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-schedule_builder [aria-pressed='true'],
+          .report-schedule_builder [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-schedule_builder :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-schedule_builder button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
 
@@ -12186,7 +12218,12 @@
           { name: 'Illinois Wesleyan', conf: 'CCIW', region: 8, rank: 35 },
           { name: 'Middlebury', conf: 'NESCAC', region: 1, rank: 36 },
           { name: 'Catholic', conf: 'LAND', region: 5, rank: 37 },
-          { name: 'Washington & Jefferson', conf: 'PAC', region: 7, rank: 38 },
+          {
+            name: 'Washington & Jefferson',
+            conf: 'PAC',
+            region: 7,
+            rank: 38,
+          },
           { name: 'WPI', conf: 'NEWMAC', region: 2, rank: 39 },
           {
             name: 'University of New England',
@@ -12212,7 +12249,12 @@
           { name: 'Hamilton', conf: 'NESCAC', region: 1, rank: 56 },
           { name: 'UW-Stevens Point', conf: 'WIAC', region: 9, rank: 57 },
           { name: 'McDaniel', conf: 'CC', region: 5, rank: 58 },
-          { name: 'Connecticut College', conf: 'NESCAC', region: 1, rank: 59 },
+          {
+            name: 'Connecticut College',
+            conf: 'NESCAC',
+            region: 1,
+            rank: 59,
+          },
           { name: 'Keene St.', conf: 'LEC', region: 2, rank: 60 },
           { name: 'Rowan', conf: 'NJAC', region: 4, rank: 61 },
           { name: 'Wisconsin Lutheran', conf: 'NACC', region: 8, rank: 62 },
@@ -12412,7 +12454,12 @@
           { name: 'Brandeis', conf: 'UAA', region: 2, rank: 241 },
           { name: 'Coast Guard', conf: 'NEWMAC', region: 2, rank: 242 },
           { name: "St. Mary's (MD)", conf: 'UEC', region: 4, rank: 243 },
-          { name: "St. Joseph's Brooklyn", conf: 'SKY', region: 3, rank: 244 },
+          {
+            name: "St. Joseph's Brooklyn",
+            conf: 'SKY',
+            region: 3,
+            rank: 244,
+          },
           { name: 'Concordia (WI)', conf: 'NACC', region: 8, rank: 245 },
           { name: 'Averett', conf: 'ODAC', region: 6, rank: 246 },
           { name: 'St. Norbert', conf: 'NACC', region: 8, rank: 247 },

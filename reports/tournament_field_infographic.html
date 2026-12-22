@@ -155,7 +155,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -316,7 +316,7 @@
       }
       .report-tournament_field_infographic .column-header,
       .report-tournament_field_infographic .bubble-header {
-        padding: 10px 12px;
+        padding: 8px 12px;
         border-bottom: 1px solid var(--line);
         font-weight: 600;
         font-size: 0.75rem;
@@ -361,10 +361,10 @@
       .report-tournament_field_infographic .bubble-card {
         display: flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 6px;
+        gap: 8px;
+        padding: 4px 8px;
         border-radius: 4px;
-        margin-bottom: 3px;
+        margin-bottom: 4px;
 
         border: 1px solid transparent;
         box-shadow: 0 0 0 1px var(--edge);
@@ -473,6 +473,38 @@
         }
         .report-tournament_field_infographic h1 {
           font-size: 1.5rem;
+        }
+      }
+      .report-tournament_field_infographic button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-tournament_field_infographic .seg button:active,
+      .report-tournament_field_infographic .theme-seg button:active {
+        scale: 1;
+      }
+      .report-tournament_field_infographic
+        .seg
+        button:active:not(
+          .active,
+          .report-tournament_field_infographic [aria-pressed='true'],
+          .report-tournament_field_infographic [aria-selected='true']
+        ),
+      .report-tournament_field_infographic
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-tournament_field_infographic [aria-pressed='true'],
+          .report-tournament_field_infographic [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-tournament_field_infographic :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-tournament_field_infographic button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
 

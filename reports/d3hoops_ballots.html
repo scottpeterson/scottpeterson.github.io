@@ -225,7 +225,7 @@
       }
       .report-d3hoops_ballots select {
         font: inherit;
-        padding: 6px 10px;
+        padding: 8px 8px;
         border: 1px solid var(--line);
         border-radius: 8px;
         corner-shape: squircle;
@@ -249,7 +249,7 @@
       }
       .report-d3hoops_ballots .seg button {
         font: inherit;
-        padding: 6px 12px;
+        padding: 8px 12px;
         background: var(--card);
         color: var(--ink-2);
         border: 0;
@@ -302,7 +302,7 @@
         border: 1px solid var(--line);
         border-radius: 16px;
         corner-shape: round;
-        padding: 2px 4px 2px 10px;
+        padding: 2px 4px 2px 8px;
         font-size: 12px;
         letter-spacing: 0.027em;
         font-weight: 600;
@@ -328,7 +328,7 @@
         border-radius: 8px;
         corner-shape: squircle;
         text-align: center;
-        padding: 3px 0;
+        padding: 4px 0;
         line-height: 1.2;
       }
       .report-d3hoops_ballots .reg .n {
@@ -476,7 +476,7 @@
         color: #fff;
         font-size: 12px;
         letter-spacing: 0.027em;
-        padding: 9px 10px;
+        padding: 8px 8px;
         cursor: pointer;
         user-select: none;
         white-space: nowrap;
@@ -486,7 +486,7 @@
         background: var(--head-hover);
       }
       .report-d3hoops_ballots tbody td {
-        padding: 7px 10px;
+        padding: 8px 8px;
         border-top: 1px solid var(--line);
         text-align: right;
         font-variant-numeric: tabular-nums;
@@ -527,7 +527,7 @@
         font-size: 14px;
       }
       .report-d3hoops_ballots .ballot tbody tr:last-child td {
-        padding-bottom: 10px;
+        padding-bottom: 8px;
       }
       .report-d3hoops_ballots .ballot td.rk {
         font-size: 20px;
@@ -594,12 +594,12 @@
         height: 24px;
         object-fit: contain;
         vertical-align: middle;
-        margin-right: 9px;
+        margin-right: 8px;
       }
       .report-d3hoops_ballots .logo-gap {
         display: inline-block;
         width: 24px;
-        margin-right: 9px;
+        margin-right: 8px;
       }
       .report-d3hoops_ballots .banner {
         display: flex;
@@ -705,13 +705,13 @@
         }
         .report-d3hoops_ballots thead th,
         .report-d3hoops_ballots tbody td {
-          padding: 7px 8px;
+          padding: 8px 8px;
         }
         .report-d3hoops_ballots .ballot thead th {
-          padding: 7px 6px;
+          padding: 8px 8px;
         }
         .report-d3hoops_ballots .ballot tbody td {
-          padding: 9px 6px;
+          padding: 8px 8px;
         }
         .report-d3hoops_ballots header .controls,
         .report-d3hoops_ballots header .controls > div:first-child {
@@ -720,6 +720,38 @@
         .report-d3hoops_ballots header select {
           min-width: 0;
           width: 100%;
+        }
+      }
+      .report-d3hoops_ballots button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-d3hoops_ballots .seg button:active,
+      .report-d3hoops_ballots .theme-seg button:active {
+        scale: 1;
+      }
+      .report-d3hoops_ballots
+        .seg
+        button:active:not(
+          .active,
+          .report-d3hoops_ballots [aria-pressed='true'],
+          .report-d3hoops_ballots [aria-selected='true']
+        ),
+      .report-d3hoops_ballots
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-d3hoops_ballots [aria-pressed='true'],
+          .report-d3hoops_ballots [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-d3hoops_ballots :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-d3hoops_ballots button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
 

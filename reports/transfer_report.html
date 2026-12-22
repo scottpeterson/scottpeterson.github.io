@@ -187,7 +187,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -277,7 +277,7 @@
         flex-direction: column;
         align-items: center;
         gap: 12px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
       .report-transfer_report h1 {
         text-align: center;
@@ -294,13 +294,13 @@
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        margin: 0 auto 18px;
+        margin: 0 auto 16px;
       }
       .report-transfer_report .toggle-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
       }
       .report-transfer_report .toggle-row .label {
         font-size: 0.75rem;
@@ -322,7 +322,7 @@
       .report-transfer_report .tab {
         font-family: inherit;
         min-height: 32px;
-        padding: 7px 20px;
+        padding: 8px 20px;
         border: none;
         background: transparent;
         color: var(--muted);
@@ -334,6 +334,16 @@
       }
       .report-transfer_report .tab:hover {
         color: var(--ink);
+      }
+      .report-transfer_report .tab::before {
+        content: '\2713\00a0';
+        visibility: hidden;
+      }
+      .report-transfer_report .tab.active::before {
+        visibility: visible;
+      }
+      .report-transfer_report .chip.active::before {
+        content: '\2713\00a0';
       }
       .report-transfer_report .tab.active {
         background: var(--accent);
@@ -376,7 +386,7 @@
       }
       .report-transfer_report .chip .chip-count {
         font-weight: 400;
-        margin-left: 3px;
+        margin-left: 4px;
       }
       .report-transfer_report .chip.chip-more {
         border-style: dashed;
@@ -406,7 +416,7 @@
       }
       .report-transfer_report table.overview thead td.blank {
         background: var(--head-bg);
-        padding: 10px 8px;
+        padding: 8px 8px;
         border: 0;
       }
       @media (max-width: 480px) {
@@ -415,8 +425,8 @@
         }
         .report-transfer_report table.divtable.overview th,
         .report-transfer_report table.divtable.overview td {
-          padding-left: 5px;
-          padding-right: 5px;
+          padding-left: 4px;
+          padding-right: 4px;
         }
       }
       .report-transfer_report table.overview th {
@@ -427,7 +437,7 @@
       .report-transfer_report table.overview th .sort-arrow {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        margin-left: 3px;
+        margin-left: 4px;
       }
       .report-transfer_report table.overview tfoot td {
         font-weight: 600;
@@ -459,7 +469,7 @@
       .report-transfer_report .card h2 {
         font-size: 1.25rem;
         color: var(--title);
-        margin-bottom: 14px;
+        margin-bottom: 12px;
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
@@ -471,13 +481,13 @@
         color: var(--muted);
         font-weight: 400;
         background: var(--surface2);
-        padding: 3px 10px;
+        padding: 4px 8px;
         border-radius: 999px;
       }
       .report-transfer_report .card h3 {
         font-size: 1rem;
         color: var(--ink);
-        margin: 16px 0 10px;
+        margin: 16px 0 8px;
       }
       .report-transfer_report .empty-state {
         text-align: center;
@@ -501,7 +511,7 @@
       .report-transfer_report table.divtable th {
         background: var(--head-bg);
         color: var(--head-ink);
-        padding: 10px 8px;
+        padding: 8px 8px;
         text-align: right;
         font-weight: 600;
         cursor: pointer;
@@ -513,7 +523,7 @@
       .report-transfer_report table.divtable th .sort-arrow {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        margin-left: 3px;
+        margin-left: 4px;
       }
       .report-transfer_report table.divtable th:focus-visible,
       .report-transfer_report table.players th:focus-visible,
@@ -525,7 +535,7 @@
         text-align: left;
       }
       .report-transfer_report table.divtable td {
-        padding: 10px 8px;
+        padding: 8px 8px;
         text-align: right;
         border-bottom: 1px solid var(--line);
       }
@@ -577,7 +587,7 @@
         display: flex;
         gap: 24px;
         flex-wrap: wrap;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
         font-size: 0.875rem;
       }
       .report-transfer_report .counts .count-item {
@@ -608,7 +618,7 @@
       .report-transfer_report table.players th {
         background: var(--head-bg);
         color: var(--head-ink);
-        padding: 7px 6px;
+        padding: 8px 8px 8px 4px;
         text-align: right;
         font-weight: 600;
         font-size: 0.875rem;
@@ -627,14 +637,14 @@
       .report-transfer_report table.players th .sort-arrow {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        margin-left: 3px;
+        margin-left: 4px;
         opacity: 0.5;
       }
       .report-transfer_report table.players th.sort-active .sort-arrow {
         opacity: 1;
       }
       .report-transfer_report table.players td {
-        padding: 5px 6px;
+        padding: 4px 8px 4px 4px;
         border-bottom: 1px solid var(--line);
         text-align: right;
         white-space: nowrap;
@@ -647,8 +657,15 @@
       .report-transfer_report table.players td.code {
         text-align: center;
       }
+      .report-transfer_report table.players th:first-child,
+      .report-transfer_report table.players td:first-child {
+        padding-left: 8px;
+      }
+      .report-transfer_report table.players tbody tr:last-child td {
+        padding-bottom: 8px;
+      }
       .report-transfer_report th[data-type='num'] .sort-arrow {
-        margin: 0 3px 0 0;
+        margin: 0 4px 0 0;
       }
       .report-transfer_report table.players tr:nth-child(even) {
         background: var(--stripe);
@@ -703,7 +720,7 @@
       }
       .report-transfer_report .pill {
         display: inline-block;
-        padding: 1px 7px;
+        padding: 1px 8px;
         border-radius: 999px;
         font-size: 0.75rem;
         letter-spacing: 0.027em;
@@ -737,7 +754,7 @@
       .report-transfer_report .elite-badge {
         display: inline-block;
         margin-left: 6px;
-        padding: 1px 7px;
+        padding: 1px 8px;
         border-radius: 999px;
         font-size: 0.75rem;
         letter-spacing: 0.027em;
@@ -757,7 +774,7 @@
         color: var(--faded);
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        margin-top: 30px;
+        margin-top: 32px;
         overflow-wrap: break-word;
       }
       .report-transfer_report .footer {
@@ -768,6 +785,38 @@
       }
       .report-transfer_report .footer a {
         color: var(--link);
+      }
+      .report-transfer_report button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-transfer_report .seg button:active,
+      .report-transfer_report .theme-seg button:active {
+        scale: 1;
+      }
+      .report-transfer_report
+        .seg
+        button:active:not(
+          .active,
+          .report-transfer_report [aria-pressed='true'],
+          .report-transfer_report [aria-selected='true']
+        ),
+      .report-transfer_report
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-transfer_report [aria-pressed='true'],
+          .report-transfer_report [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-transfer_report :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-transfer_report button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
 
       /* The report's page color sits about 1.0:1 on the site's background,
@@ -17805,7 +17854,11 @@
                   avg_pts_per30: 13.86,
                   avg_reb_per30: 4.92,
                   avg_ast_per30: 1.97,
-                  max_min: { player: 'Bria Medina', team: 'Knox', value: 937 },
+                  max_min: {
+                    player: 'Bria Medina',
+                    team: 'Knox',
+                    value: 937,
+                  },
                   max_pts_per30: {
                     player: 'Bria Medina',
                     team: 'Knox',

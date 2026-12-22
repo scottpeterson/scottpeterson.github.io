@@ -143,7 +143,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -229,7 +229,7 @@
           sans-serif;
 
         margin: 0;
-        padding: 30px 16px;
+        padding: 32px 16px;
         min-height: 100vh;
         box-sizing: border-box;
         background: var(--page-bg);
@@ -240,14 +240,14 @@
       }
       .report-d3hoops_schedule_report h1 {
         color: var(--ink);
-        margin-bottom: 5px;
+        margin-bottom: 4px;
         text-align: center;
       }
       .report-d3hoops_schedule_report .date-header {
         color: var(--muted);
         font-size: 1.25em;
         line-height: 1.2;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
       .report-d3hoops_schedule_report .intro {
         max-width: 60ch;
@@ -322,7 +322,7 @@
         content: '\25BE\00a0';
       }
       .report-d3hoops_schedule_report td {
-        padding: 10px 4px;
+        padding: 8px 4px;
         border-bottom: 1px solid var(--line);
       }
       .report-d3hoops_schedule_report th:first-child,
@@ -383,8 +383,8 @@
         font-weight: 600;
       }
       .report-d3hoops_schedule_report .legend {
-        margin: 15px 0;
-        padding: 10px 15px;
+        margin: 16px 0;
+        padding: 8px 16px;
         background-color: var(--surface);
         border: 1px solid transparent;
         box-shadow: 0 0 0 1px var(--edge);
@@ -397,7 +397,7 @@
         font-size: 0.875em;
       }
       .report-d3hoops_schedule_report .tourney-update {
-        margin: 5px 0 15px 0;
+        margin: 4px 0 16px 0;
         font-size: 0.875em;
         color: var(--muted);
         font-style: italic;
@@ -415,6 +415,38 @@
         align-items: center;
         gap: 8px;
         margin-bottom: 8px;
+      }
+      .report-d3hoops_schedule_report button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-d3hoops_schedule_report .seg button:active,
+      .report-d3hoops_schedule_report .theme-seg button:active {
+        scale: 1;
+      }
+      .report-d3hoops_schedule_report
+        .seg
+        button:active:not(
+          .active,
+          .report-d3hoops_schedule_report [aria-pressed='true'],
+          .report-d3hoops_schedule_report [aria-selected='true']
+        ),
+      .report-d3hoops_schedule_report
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-d3hoops_schedule_report [aria-pressed='true'],
+          .report-d3hoops_schedule_report [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-d3hoops_schedule_report :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-d3hoops_schedule_report button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
       .report-d3hoops_schedule_report th[data-sort-col] {
         cursor: pointer;

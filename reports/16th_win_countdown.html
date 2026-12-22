@@ -152,7 +152,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -242,7 +242,7 @@
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        margin-bottom: 30px;
+        margin-bottom: 32px;
       }
       .report-16th_win_countdown .top .theme-ctl {
         margin-top: 8px;
@@ -265,7 +265,7 @@
         border-radius: 12px;
         corner-shape: squircle;
         padding: 20px;
-        margin-bottom: 30px;
+        margin-bottom: 32px;
 
         width: fit-content;
         max-width: 100%;
@@ -307,7 +307,7 @@
       }
       .report-16th_win_countdown th {
         background: var(--head-bg);
-        padding: 12px 5px;
+        padding: 12px 4px;
         text-align: left;
         vertical-align: middle;
         font-weight: 600;
@@ -328,7 +328,7 @@
         padding-right: 12px;
       }
       .report-16th_win_countdown td {
-        padding: 10px 5px;
+        padding: 8px 4px;
         white-space: nowrap;
         border-bottom: 1px solid var(--line);
         text-align: left;
@@ -354,7 +354,7 @@
         margin-bottom: 12px;
       }
       .report-16th_win_countdown .chip {
-        padding: 6px 14px;
+        padding: 6px 12px;
         border-radius: 999px;
         font: inherit;
         font-size: 0.875rem;
@@ -374,7 +374,7 @@
       .report-16th_win_countdown .team-name {
         font-weight: 600;
         text-align: left;
-        padding: 10px 4px 10px 12px;
+        padding: 8px 4px 8px 12px;
         min-width: 140px;
         white-space: normal;
       }
@@ -510,7 +510,7 @@
       .report-16th_win_countdown .footer {
         text-align: center;
         color: var(--muted);
-        margin-top: 30px;
+        margin-top: 32px;
         font-size: 0.875rem;
         line-height: 1.6;
       }
@@ -524,8 +524,40 @@
         }
         .report-16th_win_countdown th,
         .report-16th_win_countdown td {
-          padding: 10px 8px;
+          padding: 8px 8px;
           font-size: 0.875rem;
+        }
+      }
+      .report-16th_win_countdown button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-16th_win_countdown .seg button:active,
+      .report-16th_win_countdown .theme-seg button:active {
+        scale: 1;
+      }
+      .report-16th_win_countdown
+        .seg
+        button:active:not(
+          .active,
+          .report-16th_win_countdown [aria-pressed='true'],
+          .report-16th_win_countdown [aria-selected='true']
+        ),
+      .report-16th_win_countdown
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-16th_win_countdown [aria-pressed='true'],
+          .report-16th_win_countdown [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-16th_win_countdown :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-16th_win_countdown button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
       .report-16th_win_countdown th[data-sort-col] {

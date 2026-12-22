@@ -136,7 +136,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -314,7 +314,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 6px 4px;
+        padding: 8px 4px;
         border-bottom: 1px solid var(--line);
         break-inside: avoid;
       }
@@ -412,6 +412,33 @@
       @media (max-width: 768px) {
         h1 {
           font-size: 1.5rem;
+        }
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
     </style>

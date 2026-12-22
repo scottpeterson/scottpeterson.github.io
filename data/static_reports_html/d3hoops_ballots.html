@@ -216,7 +216,7 @@
       }
       select {
         font: inherit;
-        padding: 6px 10px;
+        padding: 8px 8px;
         border: 1px solid var(--line);
         border-radius: 8px;
         corner-shape: squircle;
@@ -240,7 +240,7 @@
       }
       .seg button {
         font: inherit;
-        padding: 6px 12px;
+        padding: 8px 12px;
         background: var(--card);
         color: var(--ink-2);
         border: 0;
@@ -293,7 +293,7 @@
         border: 1px solid var(--line);
         border-radius: 16px;
         corner-shape: round;
-        padding: 2px 4px 2px 10px;
+        padding: 2px 4px 2px 8px;
         font-size: 12px;
         letter-spacing: 0.027em;
         font-weight: 600;
@@ -319,7 +319,7 @@
         border-radius: 8px;
         corner-shape: squircle;
         text-align: center;
-        padding: 3px 0;
+        padding: 4px 0;
         line-height: 1.2;
       }
       .reg .n {
@@ -467,7 +467,7 @@
         color: #fff;
         font-size: 12px;
         letter-spacing: 0.027em;
-        padding: 9px 10px;
+        padding: 8px 8px;
         cursor: pointer;
         user-select: none;
         white-space: nowrap;
@@ -477,7 +477,7 @@
         background: var(--head-hover);
       }
       tbody td {
-        padding: 7px 10px;
+        padding: 8px 8px;
         border-top: 1px solid var(--line);
         text-align: right;
         font-variant-numeric: tabular-nums;
@@ -518,7 +518,7 @@
         font-size: 14px;
       }
       .ballot tbody tr:last-child td {
-        padding-bottom: 10px;
+        padding-bottom: 8px;
       }
       .ballot td.rk {
         font-size: 20px;
@@ -585,12 +585,12 @@
         height: 24px;
         object-fit: contain;
         vertical-align: middle;
-        margin-right: 9px;
+        margin-right: 8px;
       }
       .logo-gap {
         display: inline-block;
         width: 24px;
-        margin-right: 9px;
+        margin-right: 8px;
       }
       .banner {
         display: flex;
@@ -684,13 +684,13 @@
         }
         thead th,
         tbody td {
-          padding: 7px 8px;
+          padding: 8px 8px;
         }
         .ballot thead th {
-          padding: 7px 6px;
+          padding: 8px 8px;
         }
         .ballot tbody td {
-          padding: 9px 6px;
+          padding: 8px 8px;
         }
         header .controls,
         header .controls > div:first-child {
@@ -699,6 +699,33 @@
         header select {
           min-width: 0;
           width: 100%;
+        }
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
     </style>

@@ -227,7 +227,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 0 14px;
+        padding: 0 12px;
         height: var(--pill);
         font-size: var(--fs-body);
         min-width: 44px;
@@ -780,7 +780,7 @@
         .report-npi_calculator #ct-wrap td,
         .report-npi_calculator .od th,
         .report-npi_calculator .od td {
-          padding: var(--s2) 6px;
+          padding: var(--s2) 8px;
         }
         .report-npi_calculator #sched td.lead,
         .report-npi_calculator #ct-wrap td.lead,
@@ -791,14 +791,14 @@
           white-space: nowrap;
         }
         .report-npi_calculator .opp {
-          gap: 6px;
+          gap: 8px;
           min-width: 120px;
         }
         .report-npi_calculator .opp .site {
           min-width: 1.2em;
         }
         .report-npi_calculator .seg button {
-          padding: 0 10px;
+          padding: 0 8px;
           min-width: 44px;
         }
         .report-npi_calculator #ct-wrap select {
@@ -823,6 +823,38 @@
         }
         .report-npi_calculator .od .opp {
           min-width: 0;
+        }
+      }
+      .report-npi_calculator button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .report-npi_calculator .seg button:active,
+      .report-npi_calculator .theme-seg button:active {
+        scale: 1;
+      }
+      .report-npi_calculator
+        .seg
+        button:active:not(
+          .active,
+          .report-npi_calculator [aria-pressed='true'],
+          .report-npi_calculator [aria-selected='true']
+        ),
+      .report-npi_calculator
+        .theme-seg
+        button:active:not(
+          .active,
+          .report-npi_calculator [aria-pressed='true'],
+          .report-npi_calculator [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .report-npi_calculator :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-npi_calculator button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
 

@@ -129,7 +129,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -212,7 +212,7 @@
         /* Padding, not margin: the site wraps the report in a box that takes
                these body rules, and only padding keeps space inside that box. */
         margin: 0;
-        padding: 30px 16px;
+        padding: 32px 16px;
         min-height: 100vh;
         box-sizing: border-box;
         background: var(--page-bg);
@@ -223,14 +223,14 @@
       }
       h1 {
         color: var(--ink);
-        margin-bottom: 5px;
+        margin-bottom: 4px;
         text-align: center;
       }
       .date-header {
         color: var(--muted);
         font-size: 1.25em;
         line-height: 1.2;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
       .intro {
         max-width: 60ch;
@@ -308,7 +308,7 @@
         content: '\25BE\00a0';
       }
       td {
-        padding: 10px 4px;
+        padding: 8px 4px;
         border-bottom: 1px solid var(--line);
       }
       /* Space between the table's edges and its first and last columns. */
@@ -372,8 +372,8 @@
         font-weight: 600;
       }
       .legend {
-        margin: 15px 0;
-        padding: 10px 15px;
+        margin: 16px 0;
+        padding: 8px 16px;
         background-color: var(--surface);
         border: 1px solid transparent;
         box-shadow: 0 0 0 1px var(--edge);
@@ -386,7 +386,7 @@
         font-size: 0.875em;
       }
       .tourney-update {
-        margin: 5px 0 15px 0;
+        margin: 4px 0 16px 0;
         font-size: 0.875em;
         color: var(--muted);
         font-style: italic;
@@ -404,6 +404,33 @@
         align-items: center;
         gap: 8px;
         margin-bottom: 8px;
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
     </style>
     <meta name="ste-allow" content="CCIW,CCS,ET,GNAC,MWC,NEWMAC,NWC,OAC,TBA" />

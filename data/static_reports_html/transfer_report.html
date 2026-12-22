@@ -176,7 +176,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -261,7 +261,7 @@
         flex-direction: column;
         align-items: center;
         gap: 12px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
       h1 {
         text-align: center;
@@ -280,13 +280,13 @@
         flex-direction: column;
         align-items: center;
         gap: 8px;
-        margin: 0 auto 18px;
+        margin: 0 auto 16px;
       }
       .toggle-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
       }
       .toggle-row .label {
         font-size: 0.75rem;
@@ -308,7 +308,7 @@
       .tab {
         font-family: inherit;
         min-height: 32px;
-        padding: 7px 20px;
+        padding: 8px 20px;
         border: none;
         background: transparent;
         color: var(--muted);
@@ -320,6 +320,16 @@
       }
       .tab:hover {
         color: var(--ink);
+      }
+      .tab::before {
+        content: '\2713\00a0';
+        visibility: hidden;
+      }
+      .tab.active::before {
+        visibility: visible;
+      }
+      .chip.active::before {
+        content: '\2713\00a0';
       }
       .tab.active {
         background: var(--accent);
@@ -362,7 +372,7 @@
       }
       .chip .chip-count {
         font-weight: 400;
-        margin-left: 3px;
+        margin-left: 4px;
       }
       .chip.chip-more {
         border-style: dashed;
@@ -393,14 +403,14 @@
       /* The corner above Division has no label, so it is a td: an empty th is a header with no text (axe empty-table-header). */
       table.overview thead td.blank {
         background: var(--head-bg);
-        padding: 10px 8px;
+        padding: 8px 8px;
         border: 0;
       }
       @media (max-width: 480px) {
         table.divtable.overview th,
         table.divtable.overview td {
-          padding-left: 5px;
-          padding-right: 5px;
+          padding-left: 4px;
+          padding-right: 4px;
         }
       }
       table.overview th {
@@ -411,7 +421,7 @@
       table.overview th .sort-arrow {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        margin-left: 3px;
+        margin-left: 4px;
       }
       table.overview tfoot td {
         font-weight: 600;
@@ -445,7 +455,7 @@
       .card h2 {
         font-size: 1.25rem;
         color: var(--title);
-        margin-bottom: 14px;
+        margin-bottom: 12px;
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
@@ -457,13 +467,13 @@
         color: var(--muted);
         font-weight: 400;
         background: var(--surface2);
-        padding: 3px 10px;
+        padding: 4px 8px;
         border-radius: 999px;
       }
       .card h3 {
         font-size: 1rem;
         color: var(--ink);
-        margin: 16px 0 10px;
+        margin: 16px 0 8px;
       }
       .empty-state {
         text-align: center;
@@ -488,7 +498,7 @@
       table.divtable th {
         background: var(--head-bg);
         color: var(--head-ink);
-        padding: 10px 8px;
+        padding: 8px 8px;
         text-align: right;
         font-weight: 600;
         cursor: pointer;
@@ -500,7 +510,7 @@
       table.divtable th .sort-arrow {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        margin-left: 3px;
+        margin-left: 4px;
       }
       table.divtable th:focus-visible,
       table.players th:focus-visible,
@@ -512,7 +522,7 @@
         text-align: left;
       }
       table.divtable td {
-        padding: 10px 8px;
+        padding: 8px 8px;
         text-align: right;
         border-bottom: 1px solid var(--line);
       }
@@ -566,7 +576,7 @@
         display: flex;
         gap: 24px;
         flex-wrap: wrap;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
         font-size: 0.875rem;
       }
       .counts .count-item {
@@ -598,7 +608,7 @@
       table.players th {
         background: var(--head-bg);
         color: var(--head-ink);
-        padding: 7px 6px;
+        padding: 8px 8px 8px 4px;
         text-align: right;
         font-weight: 600;
         font-size: 0.875rem;
@@ -617,14 +627,14 @@
       table.players th .sort-arrow {
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        margin-left: 3px;
+        margin-left: 4px;
         opacity: 0.5;
       }
       table.players th.sort-active .sort-arrow {
         opacity: 1;
       }
       table.players td {
-        padding: 5px 6px;
+        padding: 4px 8px 4px 4px;
         border-bottom: 1px solid var(--line);
         text-align: right;
         white-space: nowrap;
@@ -637,8 +647,15 @@
       table.players td.code {
         text-align: center;
       }
+      table.players th:first-child,
+      table.players td:first-child {
+        padding-left: 8px;
+      }
+      table.players tbody tr:last-child td {
+        padding-bottom: 8px;
+      }
       th[data-type='num'] .sort-arrow {
-        margin: 0 3px 0 0;
+        margin: 0 4px 0 0;
       }
       table.players tr:nth-child(even) {
         background: var(--stripe);
@@ -693,7 +710,7 @@
       }
       .pill {
         display: inline-block;
-        padding: 1px 7px;
+        padding: 1px 8px;
         border-radius: 999px;
         font-size: 0.75rem;
         letter-spacing: 0.027em;
@@ -727,7 +744,7 @@
       .elite-badge {
         display: inline-block;
         margin-left: 6px;
-        padding: 1px 7px;
+        padding: 1px 8px;
         border-radius: 999px;
         font-size: 0.75rem;
         letter-spacing: 0.027em;
@@ -747,7 +764,7 @@
         color: var(--faded);
         font-size: 0.75rem;
         letter-spacing: 0.027em;
-        margin-top: 30px;
+        margin-top: 32px;
         overflow-wrap: break-word;
       }
       .footer {
@@ -758,6 +775,33 @@
       }
       .footer a {
         color: var(--link);
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
+        }
       }
     </style>
   </head>

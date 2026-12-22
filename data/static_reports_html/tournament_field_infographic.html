@@ -145,7 +145,7 @@
         border: 0;
         background: transparent;
         color: var(--muted);
-        padding: 6px 14px;
+        padding: 8px 12px;
         font: inherit;
         cursor: pointer;
         min-width: 44px;
@@ -303,7 +303,7 @@
       }
       .column-header,
       .bubble-header {
-        padding: 10px 12px;
+        padding: 8px 12px;
         border-bottom: 1px solid var(--line);
         font-weight: 600;
         font-size: 0.75rem;
@@ -348,10 +348,10 @@
       .bubble-card {
         display: flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 6px;
+        gap: 8px;
+        padding: 4px 8px;
         border-radius: 4px;
-        margin-bottom: 3px;
+        margin-bottom: 4px;
         /* A team color can sit near the page color, so a ring draws each row's edge. */
         border: 1px solid transparent;
         box-shadow: 0 0 0 1px var(--edge);
@@ -454,6 +454,33 @@
         }
         h1 {
           font-size: 1.5rem;
+        }
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
     </style>
