@@ -28,7 +28,7 @@
     />
     <meta
       name="ste-allow"
-      content="ASC,C2C,ET,IN,LAND,MIAA,MWC,NESCAC,NWC,NYU,ODAC,SAA,SCIAC,SKY,UAA,UW,WIAC"
+      content="ASC,C2C,ET,IN,LAND,MIAA,MWC,NESCAC,NYU,ODAC,SAA,SCIAC,SKY,UAA,UW,WIAC"
     />
     <title>D3 Women's Basketball Undefeated Teams Watch</title>
     <style>
@@ -173,6 +173,33 @@
         .theme-seg button,
         .seg button {
           min-height: 44px;
+        }
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
 
@@ -434,33 +461,6 @@
         gap: 12px;
         margin-bottom: 32px;
       }
-      button:active:not(:disabled) {
-        scale: 0.97;
-      }
-      .seg button:active,
-      .theme-seg button:active {
-        scale: 1;
-      }
-      .seg
-        button:active:not(
-          .active,
-          [aria-pressed='true'],
-          [aria-selected='true']
-        ),
-      .theme-seg
-        button:active:not(
-          .active,
-          [aria-pressed='true'],
-          [aria-selected='true']
-        ) {
-        color: var(--ink);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        button:active:not(:disabled) {
-          scale: 1;
-          filter: brightness(0.9);
-        }
-      }
     </style>
   </head>
   <body>
@@ -469,7 +469,7 @@
         <div class="top">
           <h1>Undefeated Teams Watch</h1>
           <p class="subtitle">
-            D3 Women's Basketball 2026-27<br />Updated December 22, 2026, 11:08
+            D3 Women's Basketball 2026-27<br />Updated December 23, 2026, 8:12
             AM ET
           </p>
           <div class="theme-ctl">
@@ -483,11 +483,11 @@
 
         <div class="stats-row">
           <div class="stat-box">
-            <div class="stat-value">17</div>
+            <div class="stat-value">16</div>
             <div class="stat-label">Undefeated Teams</div>
           </div>
           <div class="stat-box">
-            <div class="stat-value">1</div>
+            <div class="stat-value">0</div>
             <div class="stat-label">In Action Tonight</div>
           </div>
         </div>
@@ -507,28 +507,16 @@
             </thead>
             <tbody>
               <tr>
-                <td data-sort="Whitman">
-                  <div class="team-name">Whitman</div>
-                  <div class="conf-name">NWC</div>
-                </td>
-                <td class="num record" data-sort="7">7-0</td>
-                <td class="num tourn-pct" data-sort="92.8">93%</td>
-                <td class="opponent">Emmanuel</td>
-                <td class="game-date today" data-sort="20261222">Dec 22</td>
-                <td class="location neutral">Neutral</td>
-                <td class="num win-prob prob-med" data-sort="66.9">67%</td>
-              </tr>
-              <tr>
                 <td data-sort="Chapman">
                   <div class="team-name">Chapman</div>
                   <div class="conf-name">SCIAC</div>
                 </td>
                 <td class="num record" data-sort="7">7-0</td>
-                <td class="num tourn-pct" data-sort="29.0">29%</td>
+                <td class="num tourn-pct" data-sort="28.2">28%</td>
                 <td class="opponent">UW-Stevens Point</td>
                 <td class="game-date" data-sort="20261228">Dec 28</td>
                 <td class="location neutral">Neutral</td>
-                <td class="num win-prob prob-low" data-sort="31.2">31%</td>
+                <td class="num win-prob prob-low" data-sort="30.8">31%</td>
               </tr>
               <tr>
                 <td data-sort="UW-Stevens Point">
@@ -536,11 +524,11 @@
                   <div class="conf-name">WIAC</div>
                 </td>
                 <td class="num record" data-sort="9">9-0</td>
-                <td class="num tourn-pct" data-sort="24.7">25%</td>
+                <td class="num tourn-pct" data-sort="24.1">24%</td>
                 <td class="opponent">Chapman</td>
                 <td class="game-date" data-sort="20261228">Dec 28</td>
                 <td class="location neutral">Neutral</td>
-                <td class="num win-prob prob-med" data-sort="68.8">69%</td>
+                <td class="num win-prob prob-med" data-sort="69.2">69%</td>
               </tr>
               <tr>
                 <td data-sort="Redlands">
@@ -548,11 +536,11 @@
                   <div class="conf-name">SCIAC</div>
                 </td>
                 <td class="num record" data-sort="8">8-0</td>
-                <td class="num tourn-pct" data-sort="88.7">89%</td>
+                <td class="num tourn-pct" data-sort="81.8">82%</td>
                 <td class="opponent">St. Mary's (IN)</td>
                 <td class="game-date" data-sort="20261228">Dec 28</td>
                 <td class="location neutral">Neutral</td>
-                <td class="num win-prob prob-high" data-sort="92.1">92%</td>
+                <td class="num win-prob prob-high" data-sort="91.1">91%</td>
               </tr>
               <tr>
                 <td data-sort="Ripon">
@@ -560,11 +548,11 @@
                   <div class="conf-name">MWC</div>
                 </td>
                 <td class="num record" data-sort="10">10-0</td>
-                <td class="num tourn-pct" data-sort="99.7">>99%</td>
+                <td class="num tourn-pct" data-sort="99.8">>99%</td>
                 <td class="opponent">UW-Platteville</td>
                 <td class="game-date" data-sort="20261228">Dec 28</td>
                 <td class="location neutral">Neutral</td>
-                <td class="num win-prob prob-high" data-sort="93.7">94%</td>
+                <td class="num win-prob prob-high" data-sort="93.8">94%</td>
               </tr>
               <tr>
                 <td data-sort="Amherst">
@@ -584,7 +572,7 @@
                   <div class="conf-name">ODAC</div>
                 </td>
                 <td class="num record" data-sort="9">9-0</td>
-                <td class="num tourn-pct" data-sort="100.0">>99%</td>
+                <td class="num tourn-pct" data-sort="99.9">>99%</td>
                 <td class="opponent">Amherst</td>
                 <td class="game-date" data-sort="20261229">Dec 29</td>
                 <td class="location neutral">Neutral</td>
@@ -596,11 +584,11 @@
                   <div class="conf-name">ASC</div>
                 </td>
                 <td class="num record" data-sort="10">10-0</td>
-                <td class="num tourn-pct" data-sort="75.4">75%</td>
+                <td class="num tourn-pct" data-sort="73.6">74%</td>
                 <td class="opponent">Trine</td>
                 <td class="game-date" data-sort="20261229">Dec 29</td>
                 <td class="location home">Home</td>
-                <td class="num win-prob prob-low" data-sort="39.0">39%</td>
+                <td class="num win-prob prob-low" data-sort="38.3">38%</td>
               </tr>
               <tr>
                 <td data-sort="Christopher Newport">
@@ -612,7 +600,7 @@
                 <td class="opponent">Denison</td>
                 <td class="game-date" data-sort="20261229">Dec 29</td>
                 <td class="location neutral">Neutral</td>
-                <td class="num win-prob prob-med" data-sort="52.3">52%</td>
+                <td class="num win-prob prob-med" data-sort="52.1">52%</td>
               </tr>
               <tr>
                 <td data-sort="Berry">
@@ -620,11 +608,11 @@
                   <div class="conf-name">SAA</div>
                 </td>
                 <td class="num record" data-sort="11">11-0</td>
-                <td class="num tourn-pct" data-sort="89.1">89%</td>
+                <td class="num tourn-pct" data-sort="93.0">93%</td>
                 <td class="opponent">Colby</td>
                 <td class="game-date" data-sort="20261229">Dec 29</td>
                 <td class="location neutral">Neutral</td>
-                <td class="num win-prob prob-med" data-sort="57.5">58%</td>
+                <td class="num win-prob prob-med" data-sort="57.8">58%</td>
               </tr>
               <tr>
                 <td data-sort="Bowdoin">
@@ -648,7 +636,7 @@
                 <td class="opponent">Hartford</td>
                 <td class="game-date" data-sort="20261229">Dec 29</td>
                 <td class="location home">Home</td>
-                <td class="num win-prob prob-high" data-sort="99.1">99%</td>
+                <td class="num win-prob prob-high" data-sort="99.0">99%</td>
               </tr>
               <tr>
                 <td data-sort="Hope">
@@ -668,7 +656,7 @@
                   <div class="conf-name">UAA</div>
                 </td>
                 <td class="num record" data-sort="9">9-0</td>
-                <td class="num tourn-pct" data-sort="95.1">95%</td>
+                <td class="num tourn-pct" data-sort="96.0">96%</td>
                 <td class="opponent">St. Olaf</td>
                 <td class="game-date" data-sort="20261230">Dec 30</td>
                 <td class="location away">Away</td>
@@ -680,11 +668,11 @@
                   <div class="conf-name">SKY</div>
                 </td>
                 <td class="num record" data-sort="11">11-0</td>
-                <td class="num tourn-pct" data-sort="93.3">93%</td>
+                <td class="num tourn-pct" data-sort="90.0">90%</td>
                 <td class="opponent">Mt. St. Mary</td>
                 <td class="game-date" data-sort="20270102">Jan 2</td>
                 <td class="location away">Away</td>
-                <td class="num win-prob prob-med" data-sort="69.2">69%</td>
+                <td class="num win-prob prob-med" data-sort="69.0">69%</td>
               </tr>
               <tr>
                 <td data-sort="Eastern Mennonite">
@@ -692,7 +680,7 @@
                   <div class="conf-name">ODAC</div>
                 </td>
                 <td class="num record" data-sort="7">7-0</td>
-                <td class="num tourn-pct" data-sort="7.2">7%</td>
+                <td class="num tourn-pct" data-sort="10.8">11%</td>
                 <td class="opponent">Averett</td>
                 <td class="game-date" data-sort="20270102">Jan 2</td>
                 <td class="location home">Home</td>
@@ -717,7 +705,7 @@
         <p class="footer">
           Win probability uses each team's efficiency margin.<br />
           A <span class="today-key">gold date</span> means the game is today.<br />
-          Updated December 22, 2026, 11:08 AM ET<br />
+          Updated December 23, 2026, 8:12 AM ET<br />
           <a href="https://thed3statlab.com" target="_blank" rel="noopener"
             >The D3 Stat Lab</a
           >

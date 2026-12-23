@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Generator: uv run python generate_alwyni_comparison.py --date 2026-12-22 --since 2026-12-21 -->
+<!-- Generator: uv run python generate_alwyni_comparison.py --date 2026-12-23 --since 2026-12-22 -->
 <html lang="en">
   <head>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,11 +24,11 @@
     />
     <meta
       name="description"
-      content="Change in each team&#x27;s At Large When You Need It (ALWYNI) chance, December 20, 2026 to December 21, 2026."
+      content="Change in each team&#x27;s At Large When You Need It (ALWYNI) chance, December 21, 2026 to December 22, 2026."
     />
     <meta
       name="ste-allow"
-      content="AL,AQ,ASC,CC,CCIW,CNE,ET,GNAC,HCAC,LAND,LEC,MACC,ME,MIAA,MIAC,MN,MWC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SUNY,SUNYAC,TCNJ,TX,UAA,UW,WIAC,WPI"
+      content="AL,AQ,ASC,CC,CCIW,CCS,CNE,ET,GNAC,HCAC,LAND,LEC,LL,MACC,MACF,ME,MIAA,MIAC,MN,MSOE,MUW,MWC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SLIAC,SUNY,SUNYAC,TCNJ,UAA,USAC,UW,WIAC,WPI"
     />
     <title>At Large When You Need It (ALWYNI) changes</title>
     <style>
@@ -176,6 +176,33 @@
         .theme-seg button,
         .seg button {
           min-height: 44px;
+        }
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      .seg button:active,
+      .theme-seg button:active {
+        scale: 1;
+      }
+      .seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ),
+      .theme-seg
+        button:active:not(
+          .active,
+          [aria-pressed='true'],
+          [aria-selected='true']
+        ) {
+        color: var(--ink);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active:not(:disabled) {
+          scale: 1;
+          filter: brightness(0.9);
         }
       }
 
@@ -459,33 +486,6 @@
           font-size: 1.5rem;
         }
       }
-      button:active:not(:disabled) {
-        scale: 0.97;
-      }
-      .seg button:active,
-      .theme-seg button:active {
-        scale: 1;
-      }
-      .seg
-        button:active:not(
-          .active,
-          [aria-pressed='true'],
-          [aria-selected='true']
-        ),
-      .theme-seg
-        button:active:not(
-          .active,
-          [aria-pressed='true'],
-          [aria-selected='true']
-        ) {
-        color: var(--ink);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        button:active:not(:disabled) {
-          scale: 1;
-          filter: brightness(0.9);
-        }
-      }
     </style>
   </head>
   <body>
@@ -494,8 +494,8 @@
         <div class="top">
           <h1>At Large When You Need It (ALWYNI)</h1>
           <p class="subtitle">
-            The Change column is the ALWYNI after the games of December 21,
-            2026, minus the ALWYNI after the games of December 20, 2026.
+            The Change column is the ALWYNI after the games of December 22,
+            2026, minus the ALWYNI after the games of December 21, 2026.
           </p>
           <div class="notes">
             <p>
@@ -547,13 +547,13 @@
             <div class="col">
               <div class="item">
                 <div class="t">
-                  <span class="name">Denison</span>
-                  <span class="conf">NCAC</span> <span class="bid">AQ</span>
+                  <span class="name">Randolph-Macon</span>
+                  <span class="conf">ODAC</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
                   <span class="val lock">>99%</span
-                  ><span class="delta up">+0.2</span
-                  ><span class="prev">99%</span>
+                  ><span class="delta up">+0.1</span
+                  ><span class="prev">>99%</span>
                 </div>
               </div>
               <div class="item">
@@ -562,30 +562,8 @@
                   <span class="conf">WIAC</span> <span class="bid">AL-03</span>
                 </div>
                 <div class="nums">
-                  <span class="val likely">99%</span
-                  ><span class="delta up">+0.3</span
-                  ><span class="prev">99%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Trine</span> <span class="conf">MIAA</span>
-                  <span class="bid">AL-04</span>
-                </div>
-                <div class="nums">
                   <span class="val likely">98%</span
-                  ><span class="delta up">+0.8</span
-                  ><span class="prev">97%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Ripon</span> <span class="conf">MWC</span>
-                  <span class="bid">AQ</span>
-                </div>
-                <div class="nums">
-                  <span class="val likely">97%</span
-                  ><span class="delta down">-0.5</span
+                  ><span class="delta down">-0.2</span
                   ><span class="prev">98%</span>
                 </div>
               </div>
@@ -595,20 +573,42 @@
                   <span class="conf">NEWMAC</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val likely">97%</span
-                  ><span class="delta up">+0.6</span
-                  ><span class="prev">96%</span>
+                  <span class="val likely">98%</span
+                  ><span class="delta up">+0.2</span
+                  ><span class="prev">98%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
                   <span class="name">Chicago</span>
-                  <span class="conf">UAA</span> <span class="bid">AL-05</span>
+                  <span class="conf">UAA</span> <span class="bid">AL-04</span>
+                </div>
+                <div class="nums">
+                  <span class="val likely">96%</span
+                  ><span class="delta down">-0.2</span
+                  ><span class="prev">96%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Ripon</span> <span class="conf">MWC</span>
+                  <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
                   <span class="val likely">95%</span
-                  ><span class="delta up">+2.3</span
+                  ><span class="delta up">+2.5</span
                   ><span class="prev">93%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Trine</span> <span class="conf">MIAA</span>
+                  <span class="bid">AL-05</span>
+                </div>
+                <div class="nums">
+                  <span class="val likely">95%</span
+                  ><span class="delta up">+0.3</span
+                  ><span class="prev">95%</span>
                 </div>
               </div>
               <div class="item">
@@ -617,31 +617,20 @@
                   <span class="conf">OAC</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val likely">95%</span
-                  ><span class="delta up">+2.0</span
-                  ><span class="prev">93%</span>
+                  <span class="val likely">92%</span
+                  ><span class="delta down">-0.6</span
+                  ><span class="prev">92%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Williams</span>
-                  <span class="conf">NESCAC</span>
+                  <span class="name">Clark</span>
+                  <span class="conf">NEWMAC</span>
                   <span class="bid">AL-06</span>
                 </div>
                 <div class="nums">
-                  <span class="val likely">93%</span
-                  ><span class="delta up">+0.8</span
-                  ><span class="prev">93%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Washington & Lee</span>
-                  <span class="conf">ODAC</span> <span class="bid">AL-07</span>
-                </div>
-                <div class="nums">
                   <span class="val likely">92%</span
-                  ><span class="delta up">+1.4</span
+                  ><span class="delta up">+0.2</span
                   ><span class="prev">91%</span>
                 </div>
               </div>
@@ -651,21 +640,44 @@
                   <span class="conf">CNE</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val likely">89%</span
-                  ><span class="delta up">+1.4</span
-                  ><span class="prev">88%</span>
+                  <span class="val likely">91%</span
+                  ><span class="delta up">+0.3</span
+                  ><span class="prev">91%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Clark</span>
-                  <span class="conf">NEWMAC</span>
-                  <span class="bid">AL-08</span>
+                  <span class="name">Bates</span>
+                  <span class="conf">NESCAC</span>
+                  <span class="bid">AL-07</span>
+                </div>
+                <div class="nums">
+                  <span class="val likely">89%</span
+                  ><span class="delta down">-0.5</span
+                  ><span class="prev">89%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Washington & Lee</span>
+                  <span class="conf">ODAC</span> <span class="bid">AL-08</span>
                 </div>
                 <div class="nums">
                   <span class="val likely">87%</span
-                  ><span class="delta up">+1.5</span
+                  ><span class="delta up">+0.4</span
                   ><span class="prev">86%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Williams</span>
+                  <span class="conf">NESCAC</span>
+                  <span class="bid">AL-09</span>
+                </div>
+                <div class="nums">
+                  <span class="val likely">86%</span
+                  ><span class="delta up">+0.3</span
+                  ><span class="prev">85%</span>
                 </div>
               </div>
               <div class="item">
@@ -674,9 +686,9 @@
                   <span class="conf">MIAC</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val likely">87%</span
-                  ><span class="delta down">-5.1</span
-                  ><span class="prev">92%</span>
+                  <span class="val likely">84%</span
+                  ><span class="delta up">+0.4</span
+                  ><span class="prev">83%</span>
                 </div>
               </div>
               <div class="item">
@@ -685,32 +697,9 @@
                   <span class="conf">SKY</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val likely">85%</span
-                  ><span class="delta up">+0.9</span
+                  <span class="val likely">83%</span
+                  ><span class="delta down">-1.0</span
                   ><span class="prev">84%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">WashU</span> <span class="conf">UAA</span>
-                  <span class="bid">AL-09</span>
-                </div>
-                <div class="nums">
-                  <span class="val likely">85%</span
-                  ><span class="delta up">+3.9</span
-                  ><span class="prev">81%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Bates</span>
-                  <span class="conf">NESCAC</span>
-                  <span class="bid">AL-10</span>
-                </div>
-                <div class="nums">
-                  <span class="val likely">81%</span
-                  ><span class="delta up">+2.4</span
-                  ><span class="prev">78%</span>
                 </div>
               </div>
               <div class="item">
@@ -719,54 +708,87 @@
                   <span class="conf">MACC</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">71%</span
-                  ><span class="delta up">+1.2</span
-                  ><span class="prev">69%</span>
+                  <span class="val bubble">75%</span
+                  ><span class="delta up">+0.4</span
+                  ><span class="prev">74%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Western New England</span>
-                  <span class="conf">CNE</span> <span class="bid">AL-11</span>
+                  <span class="name">WashU</span> <span class="conf">UAA</span>
+                  <span class="bid">AL-10</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">70%</span
-                  ><span class="delta up">+2.8</span
-                  ><span class="prev">67%</span>
+                  <span class="val bubble">74%</span
+                  ><span class="delta neutral">0.0</span
+                  ><span class="prev">74%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
                   <span class="name">Smith</span>
                   <span class="conf">NEWMAC</span>
-                  <span class="bid">AL-12</span>
+                  <span class="bid">AL-11</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">69%</span
-                  ><span class="delta up">+1.9</span
-                  ><span class="prev">67%</span>
+                  <span class="val bubble">70%</span
+                  ><span class="delta up">+0.6</span
+                  ><span class="prev">70%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Redlands</span>
-                  <span class="conf">SCIAC</span> <span class="bid">AQ</span>
+                  <span class="name">Berry</span> <span class="conf">SAA</span>
+                  <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">69%</span
-                  ><span class="delta up">+0.6</span
-                  ><span class="prev">68%</span>
+                  <span class="val bubble">68%</span
+                  ><span class="delta up">+2.7</span
+                  ><span class="prev">66%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Transylvania</span>
+                  <span class="conf">HCAC</span> <span class="bid">AQ</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">63%</span
+                  ><span class="delta up">+4.4</span
+                  ><span class="prev">59%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
                   <span class="name">Catholic</span>
-                  <span class="conf">LAND</span> <span class="bid">AL-13</span>
+                  <span class="conf">LAND</span> <span class="bid">AL-12</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">65%</span
-                  ><span class="delta up">+1.5</span
-                  ><span class="prev">63%</span>
+                  <span class="val bubble">63%</span
+                  ><span class="delta up">+0.5</span
+                  ><span class="prev">62%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Emmanuel</span>
+                  <span class="conf">GNAC</span> <span class="bid">AQ</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">56%</span
+                  ><span class="delta up">+36.7</span
+                  ><span class="prev">19%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Hardin-Simmons</span>
+                  <span class="conf">ASC</span> <span class="bid">AL-13</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">56%</span
+                  ><span class="delta down">-0.9</span
+                  ><span class="prev">56%</span>
                 </div>
               </div>
               <div class="item">
@@ -776,53 +798,42 @@
                   <span class="bid">AL-14</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">60%</span
-                  ><span class="delta up">+1.7</span
+                  <span class="val bubble">55%</span
+                  ><span class="delta down">-2.5</span
                   ><span class="prev">58%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Whitman</span>
-                  <span class="conf">NWC</span> <span class="bid">AQ</span>
+                  <span class="name">Carnegie Mellon</span>
+                  <span class="conf">UAA</span> <span class="bid">AL-15</span>
                 </div>
                 <div class="nums">
                   <span class="val bubble">55%</span
-                  ><span class="delta up">+8.5</span
-                  ><span class="prev">47%</span>
+                  ><span class="delta up">+1.1</span
+                  ><span class="prev">53%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Hardin-Simmons</span>
-                  <span class="conf">ASC</span> <span class="bid">AL-15</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">55%</span
-                  ><span class="delta up">+2.8</span
-                  ><span class="prev">52%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Berry</span> <span class="conf">SAA</span>
-                  <span class="bid">AQ</span>
+                  <span class="name">Redlands</span>
+                  <span class="conf">SCIAC</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
                   <span class="val bubble">54%</span
-                  ><span class="delta down">-2.0</span
-                  ><span class="prev">56%</span>
+                  ><span class="delta up">+0.4</span
+                  ><span class="prev">54%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Transylvania</span>
-                  <span class="conf">HCAC</span> <span class="bid">AQ</span>
+                  <span class="name">Western New England</span>
+                  <span class="conf">CNE</span> <span class="bid">AL-16</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">53%</span
-                  ><span class="delta up">+24.8</span
-                  ><span class="prev">28%</span>
+                  <span class="val bubble">52%</span
+                  ><span class="delta down">-2.0</span
+                  ><span class="prev">54%</span>
                 </div>
               </div>
               <div class="item">
@@ -831,135 +842,43 @@
                   <span class="conf">CCIW</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">48%</span
-                  ><span class="delta up">+8.9</span
-                  ><span class="prev">39%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">WPI</span> <span class="conf">NEWMAC</span>
-                  <span class="bid">AL-16</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">42%</span
-                  ><span class="delta up">+3.2</span
-                  ><span class="prev">38%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Carnegie Mellon</span>
-                  <span class="conf">UAA</span> <span class="bid">AL-17</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">38%</span
-                  ><span class="delta up">+3.3</span
-                  ><span class="prev">35%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Rochester</span>
-                  <span class="conf">UAA</span> <span class="bid">AL-18</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">38%</span
-                  ><span class="delta up">+3.8</span
-                  ><span class="prev">34%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">University of New England</span>
-                  <span class="conf">CNE</span> <span class="bid">AL-19</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">37%</span
-                  ><span class="delta up">+3.0</span
-                  ><span class="prev">34%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Emory</span> <span class="conf">UAA</span>
-                  <span class="bid">AL-20</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">29%</span
-                  ><span class="delta down">-22.5</span
-                  ><span class="prev">52%</span>
-                </div>
-              </div>
-            </div>
-            <div class="col">
-              <div class="item">
-                <div class="t">
-                  <span class="name">Colby</span>
-                  <span class="conf">NESCAC</span>
-                  <span class="bid">AL-21</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">29%</span
-                  ><span class="delta up">+2.0</span
-                  ><span class="prev">27%</span>
-                </div>
-              </div>
-              <div class="cut">
-                <span class="cut-label">Last at-large team in (AL-21)</span>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">St. Mary's (MN)</span>
-                  <span class="conf">MIAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">28%</span
-                  ><span class="delta down">-5.8</span
-                  ><span class="prev">34%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Hollins</span>
-                  <span class="conf">ODAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">27%</span
-                  ><span class="delta up">+2.1</span
-                  ><span class="prev">25%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Hamilton</span>
-                  <span class="conf">NESCAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">26%</span
-                  ><span class="delta down">-0.4</span
-                  ><span class="prev">27%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Connecticut College</span>
-                  <span class="conf">NESCAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">26%</span
-                  ><span class="delta up">+2.2</span
-                  ><span class="prev">24%</span>
+                  <span class="val bubble">41%</span
+                  ><span class="delta up">+0.9</span
+                  ><span class="prev">41%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
                   <span class="name">TCNJ</span> <span class="conf">NJAC</span>
+                  <span class="bid">AL-17</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">25%</span
-                  ><span class="delta up">+2.3</span
-                  ><span class="prev">23%</span>
+                  <span class="val bubble">38%</span
+                  ><span class="delta up">+1.0</span
+                  ><span class="prev">37%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Colby</span>
+                  <span class="conf">NESCAC</span>
+                  <span class="bid">AL-18</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">38%</span
+                  ><span class="delta down">-1.8</span
+                  ><span class="prev">40%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Batten</span>
+                  <span class="conf">ODAC</span> <span class="bid">AL-19</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">34%</span
+                  ><span class="delta up">+0.7</span
+                  ><span class="prev">33%</span>
                 </div>
               </div>
               <div class="item">
@@ -968,20 +887,79 @@
                   <span class="conf">PAC</span> <span class="bid">AQ</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">25%</span
-                  ><span class="delta up">+6.1</span
-                  ><span class="prev">19%</span>
+                  <span class="val bubble">31%</span
+                  ><span class="delta down">-0.5</span
+                  ><span class="prev">31%</span>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="item">
+                <div class="t">
+                  <span class="name">Hamilton</span>
+                  <span class="conf">NESCAC</span>
+                  <span class="bid">AL-20</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">31%</span
+                  ><span class="delta down">-1.2</span
+                  ><span class="prev">32%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Ohio Wesleyan</span>
-                  <span class="conf">NCAC</span>
+                  <span class="name">University of New England</span>
+                  <span class="conf">CNE</span> <span class="bid">AL-21</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">29%</span
+                  ><span class="delta down">-1.1</span
+                  ><span class="prev">30%</span>
+                </div>
+              </div>
+              <div class="cut">
+                <span class="cut-label">Last at-large team in (AL-21)</span>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">WPI</span> <span class="conf">NEWMAC</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">28%</span
+                  ><span class="delta down">-0.8</span
+                  ><span class="prev">29%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Emory</span> <span class="conf">UAA</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">26%</span
+                  ><span class="delta down">-0.4</span
+                  ><span class="prev">26%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Rochester</span>
+                  <span class="conf">UAA</span>
+                </div>
+                <div class="nums">
+                  <span class="val bubble">25%</span
+                  ><span class="delta neutral">0.0</span
+                  ><span class="prev">25%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Connecticut College</span>
+                  <span class="conf">NESCAC</span>
                 </div>
                 <div class="nums">
                   <span class="val bubble">24%</span
-                  ><span class="delta up">+7.5</span
-                  ><span class="prev">17%</span>
+                  ><span class="delta up">+0.6</span
+                  ><span class="prev">24%</span>
                 </div>
               </div>
               <div class="item">
@@ -990,63 +968,53 @@
                   <span class="conf">WIAC</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">23%</span
-                  ><span class="delta down">-1.8</span
-                  ><span class="prev">25%</span>
+                  <span class="val bubble">24%</span
+                  ><span class="delta down">-0.1</span
+                  ><span class="prev">24%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Tufts</span>
-                  <span class="conf">NESCAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">22%</span
-                  ><span class="delta up">+2.3</span
-                  ><span class="prev">20%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Batten</span>
+                  <span class="name">Hollins</span>
                   <span class="conf">ODAC</span>
                 </div>
                 <div class="nums">
-                  <span class="val bubble">21%</span
-                  ><span class="delta up">+1.5</span
+                  <span class="val bubble">22%</span
+                  ><span class="delta up">+0.9</span
+                  ><span class="prev">21%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Endicott</span>
+                  <span class="conf">CNE</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">20%</span
+                  ><span class="delta down">-0.9</span
+                  ><span class="prev">21%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">St. Mary's (MN)</span>
+                  <span class="conf">MIAC</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">20%</span
+                  ><span class="delta neutral">0.0</span
                   ><span class="prev">20%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">UW-Stout</span>
-                  <span class="conf">WIAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val bubble">21%</span
-                  ><span class="delta down">-42.1</span
-                  ><span class="prev">63%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">William Paterson</span>
-                  <span class="conf">NJAC</span>
+                  <span class="name">Ohio Wesleyan</span>
+                  <span class="conf">NCAC</span>
                 </div>
                 <div class="nums">
                   <span class="val out">20%</span
-                  ><span class="delta up">+2.4</span
-                  ><span class="prev">17%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Drew</span> <span class="conf">LAND</span>
-                </div>
-                <div class="nums">
-                  <span class="val out">19%</span
-                  ><span class="delta up">+1.9</span
-                  ><span class="prev">17%</span>
+                  ><span class="delta down">-0.3</span
+                  ><span class="prev">20%</span>
                 </div>
               </div>
               <div class="item">
@@ -1056,19 +1024,40 @@
                 </div>
                 <div class="nums">
                   <span class="val out">18%</span
-                  ><span class="delta up">+2.7</span
-                  ><span class="prev">15%</span>
+                  ><span class="delta down">-1.0</span
+                  ><span class="prev">19%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">McDaniel</span>
-                  <span class="conf">CC</span>
+                  <span class="name">UW-Stout</span>
+                  <span class="conf">WIAC</span>
                 </div>
                 <div class="nums">
                   <span class="val out">18%</span
-                  ><span class="delta up">+0.9</span
+                  ><span class="delta up">+0.4</span
                   ><span class="prev">17%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Drew</span> <span class="conf">LAND</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">17%</span
+                  ><span class="delta down">-0.1</span
+                  ><span class="prev">17%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Concordia (MN)</span>
+                  <span class="conf">MIAC</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">16%</span
+                  ><span class="delta up">+0.5</span
+                  ><span class="prev">15%</span>
                 </div>
               </div>
               <div class="item">
@@ -1078,52 +1067,19 @@
                 </div>
                 <div class="nums">
                   <span class="val out">16%</span
-                  ><span class="delta up">+2.5</span
-                  ><span class="prev">13%</span>
+                  ><span class="delta down">-4.5</span
+                  ><span class="prev">20%</span>
                 </div>
               </div>
               <div class="item">
                 <div class="t">
-                  <span class="name">Emmanuel</span>
-                  <span class="conf">GNAC</span> <span class="bid">AQ</span>
+                  <span class="name">William Paterson</span>
+                  <span class="conf">NJAC</span>
                 </div>
                 <div class="nums">
-                  <span class="val out">14%</span
-                  ><span class="delta up">+5.6</span
-                  ><span class="prev">8%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Endicott</span>
-                  <span class="conf">CNE</span>
-                </div>
-                <div class="nums">
-                  <span class="val out">13%</span
-                  ><span class="delta up">+1.2</span
-                  ><span class="prev">12%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Concordia (MN)</span>
-                  <span class="conf">MIAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val out">12%</span
-                  ><span class="delta up">+3.1</span
-                  ><span class="prev">9%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Chapman</span>
-                  <span class="conf">SCIAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val out">12%</span
-                  ><span class="delta up">+2.0</span
-                  ><span class="prev">10%</span>
+                  <span class="val out">15%</span
+                  ><span class="delta up">+0.7</span
+                  ><span class="prev">15%</span>
                 </div>
               </div>
               <div class="item">
@@ -1132,9 +1088,31 @@
                   <span class="conf">NJAC</span>
                 </div>
                 <div class="nums">
-                  <span class="val out">11%</span
-                  ><span class="delta up">+1.0</span
-                  ><span class="prev">10%</span>
+                  <span class="val out">14%</span
+                  ><span class="delta neutral">0.0</span
+                  ><span class="prev">14%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Chapman</span>
+                  <span class="conf">SCIAC</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">13%</span
+                  ><span class="delta up">+0.7</span
+                  ><span class="prev">13%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Tufts</span>
+                  <span class="conf">NESCAC</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">13%</span
+                  ><span class="delta down">-0.3</span
+                  ><span class="prev">13%</span>
                 </div>
               </div>
               <div class="item">
@@ -1143,9 +1121,31 @@
                   <span class="conf">MIAC</span>
                 </div>
                 <div class="nums">
+                  <span class="val out">12%</span
+                  ><span class="delta down">-0.2</span
+                  ><span class="prev">13%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">McDaniel</span>
+                  <span class="conf">CC</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">12%</span
+                  ><span class="delta down">-0.7</span
+                  ><span class="prev">13%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">UW-Eau Claire</span>
+                  <span class="conf">WIAC</span>
+                </div>
+                <div class="nums">
                   <span class="val out">11%</span
-                  ><span class="delta up">+3.2</span
-                  ><span class="prev">8%</span>
+                  ><span class="delta down">-0.2</span
+                  ><span class="prev">11%</span>
                 </div>
               </div>
               <div class="item">
@@ -1154,9 +1154,53 @@
                   <span class="conf">MIAC</span>
                 </div>
                 <div class="nums">
-                  <span class="val out">9%</span
+                  <span class="val out">10%</span
+                  ><span class="delta up">+0.1</span
+                  ><span class="prev">10%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Whitman</span>
+                  <span class="conf">NWC</span> <span class="bid">AQ</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">10%</span
+                  ><span class="delta down">-40.7</span
+                  ><span class="prev">50%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Eastern Mennonite</span>
+                  <span class="conf">ODAC</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">10%</span
                   ><span class="delta up">+1.7</span
                   ><span class="prev">8%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">Keene St.</span>
+                  <span class="conf">LEC</span> <span class="bid">AQ</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">8%</span
+                  ><span class="delta up">+1.2</span
+                  ><span class="prev">7%</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="t">
+                  <span class="name">DePauw</span>
+                  <span class="conf">NCAC</span>
+                </div>
+                <div class="nums">
+                  <span class="val out">7%</span
+                  ><span class="delta up">+0.2</span
+                  ><span class="prev">6%</span>
                 </div>
               </div>
               <div class="item">
@@ -1166,52 +1210,8 @@
                 </div>
                 <div class="nums">
                   <span class="val out">7%</span
-                  ><span class="delta up">+0.2</span
-                  ><span class="prev">7%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Eastern Mennonite</span>
-                  <span class="conf">ODAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val out">6%</span
-                  ><span class="delta up">+1.3</span
-                  ><span class="prev">5%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">UW-Eau Claire</span>
-                  <span class="conf">WIAC</span>
-                </div>
-                <div class="nums">
-                  <span class="val out">6%</span
-                  ><span class="delta up">+1.2</span
-                  ><span class="prev">5%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Keene St.</span>
-                  <span class="conf">LEC</span> <span class="bid">AQ</span>
-                </div>
-                <div class="nums">
-                  <span class="val out">6%</span
-                  ><span class="delta up">+1.7</span
-                  ><span class="prev">4%</span>
-                </div>
-              </div>
-              <div class="item">
-                <div class="t">
-                  <span class="name">Wisconsin Lutheran</span>
-                  <span class="conf">NACC</span> <span class="bid">AQ</span>
-                </div>
-                <div class="nums">
-                  <span class="val out">5%</span
-                  ><span class="delta up">+0.7</span
-                  ><span class="prev">5%</span>
+                  ><span class="delta up">+0.8</span
+                  ><span class="prev">6%</span>
                 </div>
               </div>
               <div class="item">
@@ -1220,9 +1220,9 @@
                   <span class="conf">MIAC</span>
                 </div>
                 <div class="nums">
-                  <span class="val out">2%</span
-                  ><span class="delta down">-8.0</span
-                  ><span class="prev">10%</span>
+                  <span class="val out">6%</span
+                  ><span class="delta up">+0.2</span
+                  ><span class="prev">5%</span>
                 </div>
               </div>
             </div>
@@ -1259,213 +1259,213 @@
             <tbody>
               <tr>
                 <td class="num">1</td>
-                <td class="team">Hendrix</td>
-                <td>SCAC</td>
-                <td class="num">29%</td>
-                <td class="num">38%</td>
-                <td class="num"><span class="delta up">+8.8</span></td>
-                <td class="num">29%</td>
-                <td class="num">38%</td>
-                <td class="num"><span class="delta up">+8.9</span></td>
-                <td class="num"><1%</td>
-                <td class="num"><1%</td>
-                <td class="num"><span class="delta down">-0.1</span></td>
+                <td class="team">Emmanuel</td>
+                <td>GNAC</td>
+                <td class="num">80%</td>
+                <td class="num">92%</td>
+                <td class="num"><span class="delta up">+11.9</span></td>
+                <td class="num">76%</td>
+                <td class="num">82%</td>
+                <td class="num"><span class="delta up">+6.6</span></td>
+                <td class="num">19%</td>
+                <td class="num">56%</td>
+                <td class="num"><span class="delta up">+36.7</span></td>
               </tr>
               <tr>
                 <td class="num">2</td>
-                <td class="team">Emmanuel</td>
-                <td>GNAC</td>
-                <td class="num">62%</td>
-                <td class="num">70%</td>
-                <td class="num"><span class="delta up">+8.1</span></td>
-                <td class="num">59%</td>
-                <td class="num">66%</td>
-                <td class="num"><span class="delta up">+6.7</span></td>
-                <td class="num">8%</td>
-                <td class="num">14%</td>
-                <td class="num"><span class="delta up">+5.6</span></td>
+                <td class="team">Puget Sound</td>
+                <td>NWC</td>
+                <td class="num">9%</td>
+                <td class="num">12%</td>
+                <td class="num"><span class="delta up">+3.6</span></td>
+                <td class="num">9%</td>
+                <td class="num">12%</td>
+                <td class="num"><span class="delta up">+3.6</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">3</td>
-                <td class="team">Ohio Wesleyan</td>
-                <td>NCAC</td>
-                <td class="num">23%</td>
-                <td class="num">30%</td>
-                <td class="num"><span class="delta up">+6.7</span></td>
-                <td class="num">8%</td>
-                <td class="num">8%</td>
-                <td class="num"><span class="delta down">-0.2</span></td>
-                <td class="num">17%</td>
-                <td class="num">24%</td>
-                <td class="num"><span class="delta up">+7.5</span></td>
+                <td class="team">Wisconsin Lutheran</td>
+                <td>NACC</td>
+                <td class="num">47%</td>
+                <td class="num">48%</td>
+                <td class="num"><span class="delta up">+1.8</span></td>
+                <td class="num">45%</td>
+                <td class="num">47%</td>
+                <td class="num"><span class="delta up">+1.8</span></td>
+                <td class="num">3%</td>
+                <td class="num">3%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">4</td>
-                <td class="team">Illinois Wesleyan</td>
-                <td>CCIW</td>
-                <td class="num">78%</td>
-                <td class="num">83%</td>
-                <td class="num"><span class="delta up">+5.4</span></td>
-                <td class="num">63%</td>
-                <td class="num">67%</td>
-                <td class="num"><span class="delta up">+3.9</span></td>
-                <td class="num">39%</td>
-                <td class="num">48%</td>
-                <td class="num"><span class="delta up">+8.9</span></td>
+                <td class="team">Eastern Mennonite</td>
+                <td>ODAC</td>
+                <td class="num">9%</td>
+                <td class="num">11%</td>
+                <td class="num"><span class="delta up">+1.7</span></td>
+                <td class="num">1%</td>
+                <td class="num">1%</td>
+                <td class="num"><span class="delta up">+0.1</span></td>
+                <td class="num">8%</td>
+                <td class="num">10%</td>
+                <td class="num"><span class="delta up">+1.7</span></td>
               </tr>
               <tr>
                 <td class="num">5</td>
-                <td class="team">SUNY Cobleskill</td>
-                <td>SUNYAC</td>
-                <td class="num">50%</td>
-                <td class="num">55%</td>
-                <td class="num"><span class="delta up">+5.0</span></td>
-                <td class="num">41%</td>
-                <td class="num">45%</td>
-                <td class="num"><span class="delta up">+4.1</span></td>
-                <td class="num">15%</td>
-                <td class="num">18%</td>
-                <td class="num"><span class="delta up">+2.7</span></td>
+                <td class="team">Chapman</td>
+                <td>SCIAC</td>
+                <td class="num">27%</td>
+                <td class="num">28%</td>
+                <td class="num"><span class="delta up">+1.4</span></td>
+                <td class="num">16%</td>
+                <td class="num">17%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
+                <td class="num">13%</td>
+                <td class="num">13%</td>
+                <td class="num"><span class="delta up">+0.7</span></td>
               </tr>
               <tr>
                 <td class="num">6</td>
-                <td class="team">Berry</td>
-                <td>SAA</td>
-                <td class="num">84%</td>
-                <td class="num">89%</td>
-                <td class="num"><span class="delta up">+4.9</span></td>
-                <td class="num">64%</td>
-                <td class="num">76%</td>
-                <td class="num"><span class="delta up">+12.3</span></td>
-                <td class="num">56%</td>
-                <td class="num">54%</td>
-                <td class="num"><span class="delta down">-2.0</span></td>
+                <td class="team">Ozarks</td>
+                <td>SCAC</td>
+                <td class="num">23%</td>
+                <td class="num">25%</td>
+                <td class="num"><span class="delta up">+1.3</span></td>
+                <td class="num">23%</td>
+                <td class="num">24%</td>
+                <td class="num"><span class="delta up">+1.3</span></td>
+                <td class="num">1%</td>
+                <td class="num">1%</td>
+                <td class="num"><span class="delta down">-0.1</span></td>
               </tr>
               <tr>
                 <td class="num">7</td>
-                <td class="team">Hamline</td>
-                <td>MIAC</td>
-                <td class="num">11%</td>
-                <td class="num">15%</td>
-                <td class="num"><span class="delta up">+4.4</span></td>
-                <td class="num">3%</td>
-                <td class="num">5%</td>
-                <td class="num"><span class="delta up">+1.5</span></td>
-                <td class="num">8%</td>
-                <td class="num">11%</td>
-                <td class="num"><span class="delta up">+3.2</span></td>
+                <td class="team">Rhode Island College</td>
+                <td>LEC</td>
+                <td class="num">16%</td>
+                <td class="num">18%</td>
+                <td class="num"><span class="delta up">+1.3</span></td>
+                <td class="num">16%</td>
+                <td class="num">18%</td>
+                <td class="num"><span class="delta up">+1.3</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">8</td>
-                <td class="team">Concordia (MN)</td>
-                <td>MIAC</td>
-                <td class="num">13%</td>
-                <td class="num">17%</td>
-                <td class="num"><span class="delta up">+4.3</span></td>
-                <td class="num">5%</td>
-                <td class="num">6%</td>
-                <td class="num"><span class="delta up">+1.5</span></td>
-                <td class="num">9%</td>
-                <td class="num">12%</td>
-                <td class="num"><span class="delta up">+3.1</span></td>
+                <td class="team">Carnegie Mellon</td>
+                <td>UAA</td>
+                <td class="num">54%</td>
+                <td class="num">55%</td>
+                <td class="num"><span class="delta up">+1.2</span></td>
+                <td class="num"><1%</td>
+                <td class="num">1%</td>
+                <td class="num"><span class="delta up">+0.1</span></td>
+                <td class="num">53%</td>
+                <td class="num">55%</td>
+                <td class="num"><span class="delta up">+1.1</span></td>
               </tr>
               <tr>
                 <td class="num">9</td>
-                <td class="team">WashU</td>
-                <td>UAA</td>
-                <td class="num">81%</td>
-                <td class="num">85%</td>
-                <td class="num"><span class="delta up">+3.9</span></td>
-                <td class="num">1%</td>
-                <td class="num">2%</td>
-                <td class="num"><span class="delta up">+0.4</span></td>
-                <td class="num">81%</td>
-                <td class="num">85%</td>
-                <td class="num"><span class="delta up">+3.9</span></td>
+                <td class="team">Baldwin Wallace</td>
+                <td>OAC</td>
+                <td class="num">7%</td>
+                <td class="num">8%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
+                <td class="num">7%</td>
+                <td class="num">8%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">10</td>
-                <td class="team">Rochester</td>
-                <td>UAA</td>
-                <td class="num">34%</td>
-                <td class="num">38%</td>
-                <td class="num"><span class="delta up">+3.8</span></td>
-                <td class="num"><1%</td>
-                <td class="num"><1%</td>
-                <td class="num"><span class="delta down">-0.1</span></td>
-                <td class="num">34%</td>
-                <td class="num">38%</td>
-                <td class="num"><span class="delta up">+3.8</span></td>
+                <td class="team">Hollins</td>
+                <td>ODAC</td>
+                <td class="num">27%</td>
+                <td class="num">28%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
+                <td class="num">7%</td>
+                <td class="num">7%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
+                <td class="num">21%</td>
+                <td class="num">22%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
               </tr>
               <tr>
                 <td class="num">11</td>
-                <td class="team">Carnegie Mellon</td>
-                <td>UAA</td>
-                <td class="num">35%</td>
-                <td class="num">38%</td>
-                <td class="num"><span class="delta up">+3.3</span></td>
+                <td class="team">MUW</td>
+                <td>SLIAC</td>
+                <td class="num">31%</td>
+                <td class="num">32%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
+                <td class="num">31%</td>
+                <td class="num">32%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
                 <td class="num"><1%</td>
                 <td class="num"><1%</td>
                 <td class="num"><span class="delta neutral">0.0</span></td>
-                <td class="num">35%</td>
-                <td class="num">38%</td>
-                <td class="num"><span class="delta up">+3.3</span></td>
               </tr>
               <tr>
                 <td class="num">12</td>
-                <td class="team">WPI</td>
-                <td>NEWMAC</td>
-                <td class="num">44%</td>
-                <td class="num">47%</td>
-                <td class="num"><span class="delta up">+3.0</span></td>
-                <td class="num">9%</td>
-                <td class="num">9%</td>
-                <td class="num"><span class="delta neutral">0.0</span></td>
-                <td class="num">38%</td>
-                <td class="num">42%</td>
-                <td class="num"><span class="delta up">+3.2</span></td>
+                <td class="team">Rowan</td>
+                <td>NJAC</td>
+                <td class="num">34%</td>
+                <td class="num">35%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
+                <td class="num">30%</td>
+                <td class="num">30%</td>
+                <td class="num"><span class="delta up">+0.5</span></td>
+                <td class="num">6%</td>
+                <td class="num">7%</td>
+                <td class="num"><span class="delta up">+0.8</span></td>
               </tr>
               <tr>
                 <td class="num">13</td>
-                <td class="team">DePauw</td>
-                <td>NCAC</td>
-                <td class="num">3%</td>
-                <td class="num">5%</td>
-                <td class="num"><span class="delta up">+2.8</span></td>
-                <td class="num">1%</td>
-                <td class="num">2%</td>
-                <td class="num"><span class="delta up">+0.6</span></td>
-                <td class="num">1%</td>
-                <td class="num">3%</td>
-                <td class="num"><span class="delta up">+2.3</span></td>
+                <td class="team">Montclair St.</td>
+                <td>NJAC</td>
+                <td class="num">28%</td>
+                <td class="num">29%</td>
+                <td class="num"><span class="delta up">+0.8</span></td>
+                <td class="num">16%</td>
+                <td class="num">17%</td>
+                <td class="num"><span class="delta up">+0.9</span></td>
+                <td class="num">14%</td>
+                <td class="num">14%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">14</td>
-                <td class="team">Hollins</td>
-                <td>ODAC</td>
-                <td class="num">30%</td>
-                <td class="num">33%</td>
-                <td class="num"><span class="delta up">+2.6</span></td>
-                <td class="num">7%</td>
-                <td class="num">8%</td>
+                <td class="team">Vassar</td>
+                <td>LL</td>
+                <td class="num">12%</td>
+                <td class="num">13%</td>
                 <td class="num"><span class="delta up">+0.8</span></td>
-                <td class="num">25%</td>
-                <td class="num">27%</td>
-                <td class="num"><span class="delta up">+2.1</span></td>
+                <td class="num">12%</td>
+                <td class="num">13%</td>
+                <td class="num"><span class="delta up">+0.8</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">15</td>
-                <td class="team">St. Benedict</td>
-                <td>MIAC</td>
-                <td class="num">12%</td>
-                <td class="num">14%</td>
-                <td class="num"><span class="delta up">+2.6</span></td>
-                <td class="num">5%</td>
-                <td class="num">6%</td>
-                <td class="num"><span class="delta up">+1.1</span></td>
+                <td class="team">Batten</td>
+                <td>ODAC</td>
+                <td class="num">38%</td>
+                <td class="num">39%</td>
+                <td class="num"><span class="delta up">+0.8</span></td>
                 <td class="num">8%</td>
-                <td class="num">9%</td>
-                <td class="num"><span class="delta up">+1.7</span></td>
+                <td class="num">8%</td>
+                <td class="num"><span class="delta up">+0.3</span></td>
+                <td class="num">33%</td>
+                <td class="num">34%</td>
+                <td class="num"><span class="delta up">+0.7</span></td>
               </tr>
             </tbody>
           </table>
@@ -1497,219 +1497,219 @@
             <tbody>
               <tr>
                 <td class="num">1</td>
-                <td class="team">UW-Stout</td>
-                <td>WIAC</td>
-                <td class="num">65%</td>
-                <td class="num">23%</td>
-                <td class="num"><span class="delta down">-42.2</span></td>
-                <td class="num">5%</td>
-                <td class="num">2%</td>
-                <td class="num"><span class="delta down">-2.8</span></td>
-                <td class="num">63%</td>
-                <td class="num">21%</td>
-                <td class="num"><span class="delta down">-42.1</span></td>
+                <td class="team">Whitman</td>
+                <td>NWC</td>
+                <td class="num">95%</td>
+                <td class="num">86%</td>
+                <td class="num"><span class="delta down">-8.4</span></td>
+                <td class="num">89%</td>
+                <td class="num">85%</td>
+                <td class="num"><span class="delta down">-4.4</span></td>
+                <td class="num">50%</td>
+                <td class="num">10%</td>
+                <td class="num"><span class="delta down">-40.7</span></td>
               </tr>
               <tr>
                 <td class="num">2</td>
-                <td class="team">Emory</td>
-                <td>UAA</td>
-                <td class="num">52%</td>
-                <td class="num">29%</td>
-                <td class="num"><span class="delta down">-22.7</span></td>
-                <td class="num">1%</td>
+                <td class="team">St. Joseph's (ME)</td>
+                <td>GNAC</td>
+                <td class="num">15%</td>
+                <td class="num">10%</td>
+                <td class="num"><span class="delta down">-4.7</span></td>
+                <td class="num">15%</td>
+                <td class="num">10%</td>
+                <td class="num"><span class="delta down">-4.7</span></td>
                 <td class="num"><1%</td>
-                <td class="num"><span class="delta down">-0.5</span></td>
-                <td class="num">52%</td>
-                <td class="num">29%</td>
-                <td class="num"><span class="delta down">-22.5</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">3</td>
-                <td class="team">Bethel</td>
-                <td>MIAC</td>
-                <td class="num">13%</td>
-                <td class="num">4%</td>
-                <td class="num"><span class="delta down">-9.4</span></td>
-                <td class="num">4%</td>
-                <td class="num">2%</td>
-                <td class="num"><span class="delta down">-1.6</span></td>
-                <td class="num">10%</td>
-                <td class="num">2%</td>
-                <td class="num"><span class="delta down">-8.0</span></td>
+                <td class="team">East Texas Baptist</td>
+                <td>ASC</td>
+                <td class="num">67%</td>
+                <td class="num">64%</td>
+                <td class="num"><span class="delta down">-3.1</span></td>
+                <td class="num">59%</td>
+                <td class="num">57%</td>
+                <td class="num"><span class="delta down">-1.4</span></td>
+                <td class="num">20%</td>
+                <td class="num">16%</td>
+                <td class="num"><span class="delta down">-4.5</span></td>
               </tr>
               <tr>
                 <td class="num">4</td>
-                <td class="team">SUNY Cortland</td>
-                <td>SUNYAC</td>
-                <td class="num">43%</td>
-                <td class="num">37%</td>
-                <td class="num"><span class="delta down">-6.5</span></td>
-                <td class="num">43%</td>
-                <td class="num">37%</td>
-                <td class="num"><span class="delta down">-6.4</span></td>
-                <td class="num"><1%</td>
-                <td class="num"><1%</td>
-                <td class="num"><span class="delta down">-0.1</span></td>
+                <td class="team">Middlebury</td>
+                <td>NESCAC</td>
+                <td class="num">58%</td>
+                <td class="num">55%</td>
+                <td class="num"><span class="delta down">-2.4</span></td>
+                <td class="num">1%</td>
+                <td class="num">1%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
+                <td class="num">58%</td>
+                <td class="num">55%</td>
+                <td class="num"><span class="delta down">-2.5</span></td>
               </tr>
               <tr>
                 <td class="num">5</td>
-                <td class="team">Carroll</td>
-                <td>CCIW</td>
-                <td class="num">20%</td>
-                <td class="num">14%</td>
-                <td class="num"><span class="delta down">-5.7</span></td>
-                <td class="num">20%</td>
-                <td class="num">14%</td>
-                <td class="num"><span class="delta down">-5.5</span></td>
-                <td class="num">1%</td>
+                <td class="team">MSOE</td>
+                <td>NACC</td>
+                <td class="num">27%</td>
+                <td class="num">25%</td>
+                <td class="num"><span class="delta down">-2.3</span></td>
+                <td class="num">27%</td>
+                <td class="num">25%</td>
+                <td class="num"><span class="delta down">-2.3</span></td>
                 <td class="num"><1%</td>
-                <td class="num"><span class="delta down">-0.3</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">6</td>
-                <td class="team">St. Mary's (MN)</td>
-                <td>MIAC</td>
+                <td class="team">Colby</td>
+                <td>NESCAC</td>
                 <td class="num">40%</td>
-                <td class="num">35%</td>
-                <td class="num"><span class="delta down">-5.4</span></td>
-                <td class="num">9%</td>
-                <td class="num">9%</td>
-                <td class="num"><span class="delta down">-0.2</span></td>
-                <td class="num">34%</td>
-                <td class="num">28%</td>
-                <td class="num"><span class="delta down">-5.8</span></td>
-              </tr>
-              <tr>
-                <td class="num">7</td>
-                <td class="team">Southwestern</td>
-                <td>SAA</td>
-                <td class="num">11%</td>
-                <td class="num">7%</td>
-                <td class="num"><span class="delta down">-4.0</span></td>
-                <td class="num">11%</td>
-                <td class="num">7%</td>
-                <td class="num"><span class="delta down">-4.0</span></td>
+                <td class="num">38%</td>
+                <td class="num"><span class="delta down">-1.8</span></td>
                 <td class="num"><1%</td>
                 <td class="num"><1%</td>
                 <td class="num"><span class="delta neutral">0.0</span></td>
-              </tr>
-              <tr>
-                <td class="num">8</td>
-                <td class="team">St. Joseph's (ME)</td>
-                <td>GNAC</td>
-                <td class="num">24%</td>
-                <td class="num">20%</td>
-                <td class="num"><span class="delta down">-3.8</span></td>
-                <td class="num">24%</td>
-                <td class="num">20%</td>
-                <td class="num"><span class="delta down">-3.8</span></td>
-                <td class="num"><1%</td>
-                <td class="num"><1%</td>
-                <td class="num"><span class="delta neutral">0.0</span></td>
-              </tr>
-              <tr>
-                <td class="num">9</td>
-                <td class="team">Trinity (TX)</td>
-                <td>SAA</td>
-                <td class="num">16%</td>
-                <td class="num">13%</td>
-                <td class="num"><span class="delta down">-3.8</span></td>
-                <td class="num">14%</td>
-                <td class="num">9%</td>
-                <td class="num"><span class="delta down">-4.7</span></td>
-                <td class="num">3%</td>
-                <td class="num">4%</td>
-                <td class="num"><span class="delta up">+0.9</span></td>
-              </tr>
-              <tr>
-                <td class="num">10</td>
-                <td class="team">St. Thomas (TX)</td>
-                <td>SCAC</td>
-                <td class="num">22%</td>
-                <td class="num">18%</td>
-                <td class="num"><span class="delta down">-3.3</span></td>
-                <td class="num">22%</td>
-                <td class="num">18%</td>
-                <td class="num"><span class="delta down">-3.3</span></td>
-                <td class="num"><1%</td>
-                <td class="num"><1%</td>
-                <td class="num"><span class="delta neutral">0.0</span></td>
-              </tr>
-              <tr>
-                <td class="num">11</td>
-                <td class="team">Ozarks</td>
-                <td>SCAC</td>
-                <td class="num">33%</td>
-                <td class="num">31%</td>
-                <td class="num"><span class="delta down">-2.5</span></td>
-                <td class="num">32%</td>
-                <td class="num">30%</td>
-                <td class="num"><span class="delta down">-2.5</span></td>
-                <td class="num">2%</td>
-                <td class="num">2%</td>
-                <td class="num"><span class="delta up">+0.1</span></td>
-              </tr>
-              <tr>
-                <td class="num">12</td>
-                <td class="team">UW-Stevens Point</td>
-                <td>WIAC</td>
-                <td class="num">27%</td>
-                <td class="num">25%</td>
-                <td class="num"><span class="delta down">-1.9</span></td>
-                <td class="num">2%</td>
-                <td class="num">2%</td>
-                <td class="num"><span class="delta down">-0.1</span></td>
-                <td class="num">25%</td>
-                <td class="num">23%</td>
+                <td class="num">40%</td>
+                <td class="num">38%</td>
                 <td class="num"><span class="delta down">-1.8</span></td>
               </tr>
               <tr>
-                <td class="num">13</td>
-                <td class="team">Texas Lutheran</td>
+                <td class="num">7</td>
+                <td class="team">Western New England</td>
+                <td>CNE</td>
+                <td class="num">65%</td>
+                <td class="num">63%</td>
+                <td class="num"><span class="delta down">-1.5</span></td>
+                <td class="num">23%</td>
+                <td class="num">23%</td>
+                <td class="num"><span class="delta up">+0.1</span></td>
+                <td class="num">54%</td>
+                <td class="num">52%</td>
+                <td class="num"><span class="delta down">-2.0</span></td>
+              </tr>
+              <tr>
+                <td class="num">8</td>
+                <td class="team">Hamilton</td>
+                <td>NESCAC</td>
+                <td class="num">32%</td>
+                <td class="num">31%</td>
+                <td class="num"><span class="delta down">-1.3</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
+                <td class="num">32%</td>
+                <td class="num">31%</td>
+                <td class="num"><span class="delta down">-1.2</span></td>
+              </tr>
+              <tr>
+                <td class="num">9</td>
+                <td class="team">Hendrix</td>
                 <td>SCAC</td>
-                <td class="num">11%</td>
-                <td class="num">9%</td>
-                <td class="num"><span class="delta down">-1.9</span></td>
-                <td class="num">11%</td>
-                <td class="num">9%</td>
-                <td class="num"><span class="delta down">-1.9</span></td>
+                <td class="num">47%</td>
+                <td class="num">46%</td>
+                <td class="num"><span class="delta down">-0.8</span></td>
+                <td class="num">46%</td>
+                <td class="num">46%</td>
+                <td class="num"><span class="delta down">-0.7</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta down">-0.1</span></td>
+              </tr>
+              <tr>
+                <td class="num">10</td>
+                <td class="team">University of New England</td>
+                <td>CNE</td>
+                <td class="num">41%</td>
+                <td class="num">40%</td>
+                <td class="num"><span class="delta down">-0.8</span></td>
+                <td class="num">16%</td>
+                <td class="num">17%</td>
+                <td class="num"><span class="delta up">+0.2</span></td>
+                <td class="num">30%</td>
+                <td class="num">29%</td>
+                <td class="num"><span class="delta down">-1.1</span></td>
+              </tr>
+              <tr>
+                <td class="num">11</td>
+                <td class="team">Endicott</td>
+                <td>CNE</td>
+                <td class="num">27%</td>
+                <td class="num">27%</td>
+                <td class="num"><span class="delta down">-0.8</span></td>
+                <td class="num">8%</td>
+                <td class="num">8%</td>
+                <td class="num"><span class="delta neutral">0.0</span></td>
+                <td class="num">21%</td>
+                <td class="num">20%</td>
+                <td class="num"><span class="delta down">-0.9</span></td>
+              </tr>
+              <tr>
+                <td class="num">12</td>
+                <td class="team">Pfeiffer</td>
+                <td>USAC</td>
+                <td class="num">57%</td>
+                <td class="num">56%</td>
+                <td class="num"><span class="delta down">-0.8</span></td>
+                <td class="num">57%</td>
+                <td class="num">56%</td>
+                <td class="num"><span class="delta down">-0.9</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta up">+0.1</span></td>
+              </tr>
+              <tr>
+                <td class="num">13</td>
+                <td class="team">Piedmont</td>
+                <td>CCS</td>
+                <td class="num">52%</td>
+                <td class="num">51%</td>
+                <td class="num"><span class="delta down">-0.8</span></td>
+                <td class="num">52%</td>
+                <td class="num">51%</td>
+                <td class="num"><span class="delta down">-0.8</span></td>
                 <td class="num"><1%</td>
                 <td class="num"><1%</td>
                 <td class="num"><span class="delta neutral">0.0</span></td>
               </tr>
               <tr>
                 <td class="num">14</td>
-                <td class="team">Gustavus Adolphus</td>
-                <td>MIAC</td>
-                <td class="num">98%</td>
-                <td class="num">96%</td>
-                <td class="num"><span class="delta down">-1.7</span></td>
-                <td class="num">74%</td>
-                <td class="num">72%</td>
-                <td class="num"><span class="delta down">-2.4</span></td>
-                <td class="num">92%</td>
-                <td class="num">87%</td>
-                <td class="num"><span class="delta down">-5.1</span></td>
-              </tr>
-              <tr>
-                <td class="num">15</td>
-                <td class="team">Millsaps</td>
-                <td>SAA</td>
+                <td class="team">Misericordia</td>
+                <td>MACF</td>
                 <td class="num">6%</td>
-                <td class="num">4%</td>
-                <td class="num"><span class="delta down">-1.4</span></td>
                 <td class="num">5%</td>
-                <td class="num">4%</td>
-                <td class="num"><span class="delta down">-1.4</span></td>
+                <td class="num"><span class="delta down">-0.7</span></td>
+                <td class="num">6%</td>
+                <td class="num">5%</td>
+                <td class="num"><span class="delta down">-0.7</span></td>
                 <td class="num"><1%</td>
                 <td class="num"><1%</td>
                 <td class="num"><span class="delta neutral">0.0</span></td>
+              </tr>
+              <tr>
+                <td class="num">15</td>
+                <td class="team">Union</td>
+                <td>LL</td>
+                <td class="num">21%</td>
+                <td class="num">21%</td>
+                <td class="num"><span class="delta down">-0.7</span></td>
+                <td class="num">21%</td>
+                <td class="num">20%</td>
+                <td class="num"><span class="delta down">-0.7</span></td>
+                <td class="num"><1%</td>
+                <td class="num"><1%</td>
+                <td class="num"><span class="delta up">+0.1</span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="footer">
-          Updated December 22, 2026, 11:08 AM ET<br />
+          Updated December 23, 2026, 8:12 AM ET<br />
           <a href="https://thed3statlab.com" target="_blank" rel="noopener"
             >The D3 Stat Lab</a
           >
