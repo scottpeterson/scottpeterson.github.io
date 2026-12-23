@@ -1968,7 +1968,9 @@ body > footer {
     top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
+    /* Not bottom: 0. The backdrop-filter on .main-nav makes this box fixed to
+       the bar, not the window, so bottom: 0 left it 78px tall. */
+    height: 100dvh;
     background-color: rgb(0 0 0 / 50%);
     z-index: 99;
   }

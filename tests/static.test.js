@@ -1,0 +1,176 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const {
+  ROOT,
+  config,
+  pageKeys,
+  tablePages,
+  reports,
+  data,
+} = require('./helpers');
+const KEY = 'D3StatLab2025';
+const decode = f => {
+  const b = Buffer.from(
+    JSON.parse(fs.readFileSync(f, 'utf8'))._encoded,
+    'base64'
+  );
+  return JSON.parse(
+    Buffer.from(b.map((x, i) => x ^ KEY.charCodeAt(i % KEY.length))).toString()
+  );
+};
+// Prettier wraps a long date or a long script value onto more lines than a short
+// one and then adds a comma at the end, so ignore whitespace and that comma.
+const plain = s =>
+  s
+    .replace(
+      /Updated\s+\w+\s+\d+,\s+\d{4},\s+\d+:\d\d\s+[AP]M\s+ET/g,
+      'Updated'
+    )
+    .replace(/\s+/g, '')
+    .replace(/,(?=[}\]])/g, '');
+
+test('committed pages match a fresh build', t => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-build-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  for (const f of [
+    'build.js',
+    'wrap-reports.js',
+    'package.json',
+    '.prettierrc',
+    'config',
+    'templates',
+    'data',
+    'reports',
+    'lib',
+    'js',
+    'css',
+    'styles.css',
+    '.prettierignore',
+  ]) {
+    fs.cpSync(path.join(ROOT, f), path.join(tmp, f), {
+      recursive: true,
+      preserveTimestamps: true,
+    });
+  }
+  fs.symlinkSync(
+    path.join(ROOT, 'node_modules'),
+    path.join(tmp, 'node_modules')
+  );
+  for (const args of [['wrap-reports.js'], ['build.js', 'build']]) {
+    execFileSync(process.execPath, args, { cwd: tmp, stdio: 'pipe' });
+  }
+  const stale = [];
+  for (const f of [
+    ...pageKeys.map(k => `${k}.html`),
+    ...reports.map(r => `reports/${r}`),
+  ]) {
+    if (
+      plain(fs.readFileSync(path.join(ROOT, f), 'utf8')) !==
+      plain(fs.readFileSync(path.join(tmp, f), 'utf8'))
+    ) {
+      stale.push(f);
+    }
+  }
+  for (const f of fs.readdirSync(path.join(tmp, 'data-encoded'))) {
+    if (
+      JSON.stringify(decode(path.join(ROOT, 'data-encoded', f))) !==
+      JSON.stringify(decode(path.join(tmp, 'data-encoded', f)))
+    ) {
+      stale.push(`data-encoded/${f}`);
+    }
+  }
+  assert.deepEqual(stale, []);
+});
+
+for (const key of tablePages) {
+  test(`${key}: every column reads a field that the data has`, () => {
+    const p = config[key],
+      rows = data(p.dataSource),
+      bad = [];
+    assert.ok(rows.length > 0);
+    for (const c of p.columns) {
+      const name = typeof c === 'string' ? c : c.name;
+      const field = p.columnMappings[name];
+      if (!field) {
+        bad.push(`no mapping: ${name}`);
+      } else {
+        const n = rows.filter(r => !(field in r)).length;
+        if (n) {
+          bad.push(`${name} -> ${field}: absent in ${n} rows`);
+        }
+      }
+    }
+    assert.deepEqual(bad, []);
+  });
+}
+
+test('internal links and files resolve', () => {
+  const bad = new Set();
+  for (const f of [
+    ...pageKeys.map(k => `${k}.html`),
+    ...reports.map(r => `reports/${r}`),
+  ]) {
+    const html = fs
+      .readFileSync(path.join(ROOT, f), 'utf8')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, m =>
+        m.slice(0, m.indexOf('>') + 1)
+      );
+    for (const [, url] of html.matchAll(/\s(?:href|src)="([^"#?]+)[^"]*"/g)) {
+      if (/^([a-z]+:|\/\/)/i.test(url)) {
+        continue;
+      }
+      let p = url.startsWith('/')
+        ? path.join(ROOT, url)
+        : path.join(ROOT, path.dirname(f), url);
+      if (p.endsWith('/')) {
+        p += 'index.html';
+      }
+      if (!fs.existsSync(p)) {
+        bad.add(`${f} -> ${url}`);
+      }
+    }
+  }
+  // Scott decided on 2026-12-23 to leave this link broken.
+  bad.delete('premium.html -> data/FDU_Florham_OffseasonOutlook_2026.pdf');
+  assert.deepEqual([...bad], []);
+});
+
+test('data files that other sites read keep their fields', () => {
+  const want = {
+    gameLeverages: ['generated', 'defense', 'games'],
+    newcomers: ['players'],
+    regulars: ['players'],
+  };
+  for (const [f, keys] of Object.entries(want)) {
+    for (const k of keys) {
+      assert.ok(k in data(f), `${f}.${k}`);
+    }
+  }
+  for (const k of [
+    'date',
+    'home',
+    'away',
+    'neutral',
+    'home_rank',
+    'away_rank',
+    'pregame_margin',
+    'pregame_wp',
+    'home_lev',
+    'away_lev',
+  ]) {
+    assert.ok(
+      data('gameLeverages').games.every(g => k in g),
+      k
+    );
+  }
+  for (const k of ['Team', 'Conf', 'Tourn%']) {
+    assert.ok(
+      data('seasonSimulations').every(r => k in r),
+      k
+    );
+  }
+});

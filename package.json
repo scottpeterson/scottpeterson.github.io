@@ -19,7 +19,10 @@
     "format": "prettier --write '**/*.{js,css,html,json,md}'",
     "format:check": "prettier --check '**/*.{js,css,html,json,md}'",
     "verify": "npm run format:check && npm run lint:check",
-    "prepare": "husky"
+    "prepare": "husky",
+    "check:files": "node --test tests/static.test.js",
+    "check:pages": "playwright test",
+    "check:compare": "node tools/compare.js"
   },
   "keywords": [
     "basketball",
@@ -32,12 +35,14 @@
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.0",
     "eslint": "^10.13.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.13.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
+    "pngjs": "7.0.0",
     "prettier": "^3.9.10",
     "serve": "^14.2.6",
     "stylelint": "^17.16.0"

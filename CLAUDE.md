@@ -136,6 +136,18 @@ The mobile navigation system includes:
 2. Test responsive behavior across different screen sizes
 3. Check that mobile navigation still works
 
+## Regression checks
+
+Before you change code, templates, config, or styles, run `npm run check:files` and `npm run check:pages`. Both must pass. After the change, run both again, then run `npm run check:compare`. It compares every page with the commit where the branch started and lists each page whose text or look changed. Every page on the list must be one that you meant to change.
+
+A change must never break these:
+
+- The addresses of the pages and the reports.
+- `data/gameLeverages.json`, `data/newcomers.json`, `data/regulars.json`, and `data/seasonSimulations.json`. Other sites read them.
+- Table search, conference filter, and sorting.
+
+Do not loosen a check to make it pass. If a check conflicts with an approved change, report the conflict.
+
 ## Deployment
 
 GitHub Pages serves the committed HTML directly, so the **hosting** needs no build step or CI
