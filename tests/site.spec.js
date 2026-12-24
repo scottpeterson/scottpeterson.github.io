@@ -524,7 +524,11 @@ test('sport dropdown: every kind of link opens the last sport, and a bad code do
   await isolate(page);
   await page.goto('npi.html');
   await page.evaluate(k => localStorage.setItem(k, 'mbb'), LAST);
-  for (const url of ['index.html', 'reports/bubble_watch.html']) {
+  for (const url of [
+    'index.html',
+    'reports/index.html',
+    'reports/bubble_watch.html',
+  ]) {
     await page.goto(url);
     await expect(
       page.locator('a[href="/mbb/season_simulations.html"]')
