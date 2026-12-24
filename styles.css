@@ -1360,10 +1360,34 @@ body > footer {
   margin-top: 16px;
 }
 
+/* The longest label is "Women's Tennis 2026-27 (in progress)", 279px wide. A closed
+   dropdown cuts off a label that does not fit. */
+@media (width <= 768px) {
+  header:has(.sport-select) {
+    padding-inline: 16px;
+  }
+
+  .sport-select {
+    padding-inline: 12px 24px;
+    background-position: right 8px center;
+  }
+}
+
+@media (width < 390px) {
+  header:has(.sport-select) {
+    padding-inline: 12px;
+  }
+
+  .sport-select {
+    padding-inline: 8px 22px;
+    background-position: right 6px center;
+  }
+}
+
 @media (width >= 769px) {
   header:has(.sport-select) {
     display: grid;
-    grid-template-columns: 1fr 260px;
+    grid-template-columns: 1fr 352px;
     column-gap: 24px;
   }
 

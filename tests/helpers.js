@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { sportPages } = require('../lib/sport-pages');
+const { withLastSeasons } = require('../lib/sports');
 const ROOT = path.join(__dirname, '..');
 const config = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'config/pages.json'), 'utf8')
@@ -16,6 +17,8 @@ const reports = fs
   .sort();
 const data = name =>
   JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `${name}.json`), 'utf8'));
+// Each sport of the dropdowns, also the last season of a sport, such as mten-last
+const allSports = () => data('sports').flatMap(g => withLastSeasons(g.sports));
 // No test may reach another server: analytics, forms, or payments.
 async function isolate(page) {
   const problems = [];
@@ -44,5 +47,6 @@ module.exports = {
   tablePages,
   reports,
   data,
+  allSports,
   isolate,
 };

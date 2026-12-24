@@ -12,8 +12,10 @@ const {
   tablePages,
   reports,
   data,
+  allSports,
 } = require('./helpers');
 const { sportPages } = require('../lib/sport-pages');
+const { baseCode } = require('../lib/sports');
 const {
   TABLES,
   seasonYear,
@@ -281,9 +283,7 @@ const hasTitle = (html, title) =>
   html.replace(/<title>\s+/, '<title>').includes(`<title>${title}`);
 // A page of an unknown season has no year in its title.
 const withYear = (title, code, table) => {
-  const { years } = data('sports')
-    .flatMap(g => g.sports)
-    .find(s => s.code === code);
+  const { years } = allSports().find(s => s.code === code);
   return years?.[table] ? `${title} ${years[table]}` : `${title} - `;
 };
 
@@ -464,6 +464,102 @@ test('season: the final ratings of last season do not say that they change', t =
   }
 });
 
+test('season: last season of tennis has its own page with its own facts', t => {
+  const years = {
+    npi: '2025-26',
+    teamRatings: '2025-26',
+    currentSeasonRankings: '2025-26',
+  };
+  const row = { Team: 'Hope', 'Point Rating': 1 };
+  const site = last =>
+    trialSite(
+      t,
+      [
+        {
+          code: 'mten',
+          name: 'Men\u0027s Tennis',
+          npi: true,
+          years: { npi: '2026-27' },
+          lastSeason: {
+            code: 'mten-last',
+            npi: true,
+            teamRatings: true,
+            years: last,
+          },
+        },
+      ],
+      {
+        'data/mten-last/npi.json': [row],
+        'data/mten-last/teamRatings.json': [row],
+        'data/mten/npi.json': [row],
+      }
+    );
+  const root = site(years);
+  const noteOf = (code, table, from = root) =>
+    seasonNote(pageOf(code, table), from);
+  assert.equal(
+    noteOf('mten-last', 'npi'),
+    'The NCAA did not use the NPI for tennis in 2025-26. These values are from the 2025-26 matches and the NCAA\u0027s 2026-27 rules.'
+  );
+  assert.equal(noteOf('mten-last', 'currentSeasonRankings'), undefined);
+  assert.equal(noteOf('mten', 'npi'), undefined);
+  // The NCAA uses the NPI from 2026-27.
+  assert.equal(
+    noteOf('mten-last', 'npi', site({ ...years, npi: '2026-27' })),
+    undefined
+  );
+  const { npi, efficiency_margin } = config;
+  const pages = sportPages({ npi, efficiency_margin }, root);
+  const ratings = pages['mten-last/team_ratings'];
+  assert.match(ratings.description, /Last season\u0027s rating counts less/);
+  assert.doesNotMatch(
+    seasonDescription(ratings, root),
+    /Last season\u0027s rating/
+  );
+  // The dials of tennis, not the ones of an unknown sport
+  assert.match(pages['mten-last/npi'].legend.QWB, /above 53\.00 earns/);
+});
+
+test('season: before the first result, tennis has its ratings in last season only', t => {
+  const site = extra =>
+    trialSite(
+      t,
+      [
+        {
+          code: 'mten',
+          name: 'Men\u0027s Tennis',
+          years: {
+            seasonSimulations: '2027-28',
+            strengthOfSchedule: '2027-28',
+            ...extra,
+          },
+          lastSeason: {
+            code: 'mten-last',
+            years: { teamRatings: '2026-27', npi: '2026-27' },
+          },
+        },
+      ],
+      {
+        'data/mten/teamRatings.json': [{ 'Point Rating': 1 }],
+        'data/mten/strengthOfSchedule.json': [{ 'Games Left': 1 }],
+        'data/mten/seasonSimulations.json': [{ 'Tourn%': '5%' }],
+      }
+    );
+  const notes = root =>
+    ['strengthOfSchedule', 'seasonSimulations'].map(table =>
+      seasonNote(pageOf('mten', table), root)
+    );
+  assert.deepEqual(notes(site({})), [
+    'The 2027-28 season has no Division III results yet. The opponents are from the 2027-28 schedule, and their ratings are from 2026-27. An opponent with no 2026-27 rating counts as an average team.',
+    'The 2027-28 season has no Division III results yet. The simulations start from the 2026-27 ratings.',
+  ]);
+  // After the first result, the season has ratings of its own.
+  assert.deepEqual(notes(site({ npi: '2027-28', teamRatings: '2027-28' })), [
+    undefined,
+    undefined,
+  ]);
+});
+
 test('season: finished simulations say that no game is left', t => {
   const rated = [{ Record: '9-1', 'Point Rating': 1 }];
   const site = (left, chance) =>
@@ -541,7 +637,7 @@ test('season: each table page has the year of its numbers in its title and headi
     const note = seasonNote(page, ROOT);
     assert.ok(!note || headerOf(html).includes(note), key);
     assert.equal(
-      /no Division III results yet|left to simulate|is not available yet/.test(
+      /no Division III results yet|left to simulate|is not available yet|did not use the NPI/.test(
         headerOf(html)
       ),
       Boolean(note),
@@ -551,6 +647,7 @@ test('season: each table page has the year of its numbers in its title and headi
 });
 
 test('each sport with simulations has a hidden page with its own name and data', () => {
+  // The last season of a sport has no simulations.
   const sports = data('sports')
     .flatMap(g => g.sports)
     .filter(s => s.code !== 'wbb');
@@ -634,8 +731,7 @@ test('Team Ratings: a hidden page for each sport, with the columns of its rating
     );
   const womens = columns(read('efficiency_margin.html'));
   assert.equal(womens.length, 18);
-  const sports = data('sports')
-    .flatMap(g => g.sports)
+  const sports = allSports()
     .filter(s => s.teamRatings && s.code !== 'wbb')
     .filter(
       ({ code }) =>
@@ -649,10 +745,11 @@ test('Team Ratings: a hidden page for each sport, with the columns of its rating
       .filter(k => !sportKeys.includes(k)),
     []
   );
-  for (const { code, name } of [
+  for (const { code, name, sport } of [
     { code: '', name: 'Women\u0027s Basketball' },
     ...sports,
   ]) {
+    const base = sport || code;
     const html = read(path.join(code, 'team_ratings.html'));
     assert.ok(
       hasTitle(
@@ -677,8 +774,8 @@ test('Team Ratings: a hidden page for each sport, with the columns of its rating
       name
     );
     let want = womens;
-    if (code in RATING_UNITS) {
-      const [unit, hasBoth] = RATING_UNITS[code];
+    if (base in RATING_UNITS) {
+      const [unit, hasBoth] = RATING_UNITS[base];
       want = [
         'Team',
         'Conf',
@@ -849,9 +946,7 @@ const legendOf = html =>
   );
 const headerOf = html => words(html.match(/<main>.*?<\/header>/s)[0]);
 const sportsWith = field =>
-  data('sports')
-    .flatMap(g => g.sports)
-    .filter(s => s[field] && s.code !== 'wbb');
+  allSports().filter(s => s[field] && s.code !== 'wbb');
 // Each sport of the list has a page in this build. The page of an earlier build stays
 // in the folder. A file with no teams makes no page.
 const assertBuilt = (field, page) => {
@@ -947,20 +1042,23 @@ const assertNpiText = (code, name, text, legend, bids, isFinal = false) => {
 test('NPI: a hidden page for each sport with a result, with its own bids and rules', () => {
   const womens = tableColumns(readPage('npi.html'));
   assert.equal(womens.length, 17);
-  for (const { code, name, years } of assertBuilt('npi', 'npi')) {
+  for (const entry of assertBuilt('npi', 'npi')) {
+    const { code, name, years, sport } = entry;
     const html = readPage(`${code}/npi.html`);
     assertHidden(html, 'npi.html', name);
     assert.ok(html.includes(`dataSource: '${code}/npi'`), name);
     const legend = legendOf(html);
+    // A finished season has no simulations and no projected bids.
     const bids = Math.round(
-      data(`${code}/seasonSimulations`)
+      (sport ? [] : data(`${code}/seasonSimulations`))
         .map(r => parseFloat(r['At-Large%']) / 100)
-        .reduce((a, b) => a + b)
+        .reduce((a, b) => a + b, 0)
     );
     const isFinal =
-      years.npi === '2026' &&
-      ['bsb', 'sb', 'mlax', 'wlax', 'mvb'].includes(code);
-    assertNpiText(code, name, headerOf(html), legend, bids, isFinal);
+      Boolean(sport) ||
+      (years.npi === '2026' &&
+        ['bsb', 'sb', 'mlax', 'wlax', 'mvb'].includes(code));
+    assertNpiText(baseCode(entry), name, headerOf(html), legend, bids, isFinal);
     // The columns for the next game go away when the season is over.
     const rows = data(`${code}/npi`);
     const columns = womens.filter(
@@ -978,11 +1076,7 @@ test('NPI: a hidden page for each sport with a result, with its own bids and rul
   }
 });
 
-const sportNames = Object.fromEntries(
-  data('sports')
-    .flatMap(g => g.sports)
-    .map(s => [s.code, s.name])
-);
+const sportNames = Object.fromEntries(allSports().map(s => [s.code, s.name]));
 // The number of bids of each sport is the sum of its rounded chances.
 const chances = bids => [
   { 'At-Large%': '99.6%' },
@@ -1123,14 +1217,15 @@ test('NPI and Strength of Schedule: the text of four sports each', t => {
 });
 
 test('Strength of Schedule: a hidden page for each sport, with its own rating', () => {
-  for (const { code, name } of assertBuilt(
+  for (const { code, name, sport } of assertBuilt(
     'strengthOfSchedule',
     'strength_of_schedule'
   )) {
+    const base = sport || code;
     const html = readPage(`${code}/strength_of_schedule.html`);
     assertHidden(html, 'strength_of_schedule.html', name);
     assert.ok(html.includes(`dataSource: '${code}/strengthOfSchedule'`), name);
-    const [unit, hasBoth] = RATING_UNITS[code] || [];
+    const [unit, hasBoth] = RATING_UNITS[base] || [];
     const rating = unit ? `${unit} Rating` : 'AdjEM';
     const text = headerOf(html);
     assert.ok(
@@ -1141,7 +1236,7 @@ test('Strength of Schedule: a hidden page for each sport, with its own rating', 
     );
     assert.equal(
       /through selection day/.test(text),
-      SELECTION_DAY.includes(code),
+      SELECTION_DAY.includes(base),
       name
     );
     const parts = unit
@@ -1180,7 +1275,7 @@ test('Strength of Schedule: a hidden page for each sport, with its own rating', 
     assert.ok(legend['Season SOS'].includes(`average ${rating} of`), name);
     assert.equal(
       /\bmatch/.test(all),
-      ['mvb', 'wvb', 'mten', 'wten', 'msoc', 'wsoc'].includes(code),
+      ['mvb', 'wvb', 'mten', 'wten', 'msoc', 'wsoc'].includes(base),
       name
     );
   }
@@ -1198,7 +1293,7 @@ const RANKINGS = {
 };
 for (const [field, page] of Object.entries(RANKINGS)) {
   test(`${config[page].title}: a hidden page for each sport, with the columns of its data`, () => {
-    for (const { code, name } of assertBuilt(field, page)) {
+    for (const { code, name, sport } of assertBuilt(field, page)) {
       const html = readPage(`${code}/${page}.html`);
       assertHidden(html, `${page}.html`, name);
       assert.ok(html.includes(`dataSource: '${code}/${field}'`), name);
@@ -1225,7 +1320,7 @@ for (const [field, page] of Object.entries(RANKINGS)) {
       );
       assert.equal(
         /through selection day/.test(text),
-        SELECTION_DAY.includes(code),
+        SELECTION_DAY.includes(sport || code),
         name
       );
       assert.doesNotMatch(

@@ -8,6 +8,7 @@ const {
   tablePages,
   reports,
   data,
+  allSports,
   isolate,
 } = require('./helpers');
 const all = [
@@ -392,7 +393,8 @@ test('sport dropdown: lists every sport by season and remembers the last one', a
   // Another test checks which year each heading and sport has.
   expect(
     await select.evaluate(s => {
-      const noYear = text => text.replace(/ 20\d\d(-\d\d)?$/, '');
+      const noYear = text =>
+        text.replace(/ 20\d\d(-\d\d)?( \((final|in progress)\))?$/, '');
       return [...s.children].map(g => ({
         season: noYear(g.label),
         sports: [...g.children].map(o => ({
@@ -733,12 +735,9 @@ test('sport dropdown: a browser that blocks saved settings gets the main page', 
 
 const ratings = code =>
   code === 'wbb' ? 'team_ratings.html' : `${code}/team_ratings.html`;
-const rated = data('sports')
-  .flatMap(g => g.sports)
-  .filter(s => s.teamRatings)
-  .map(s => s.code);
-for (const code of rated) {
-  test(`ratings of ${code}: formats, legend, and the filter by its own simulations`, async ({
+const rated = allSports().filter(s => s.teamRatings);
+for (const { code, sport } of rated) {
+  test(`ratings of ${code}: formats, legend, and the filter by its own NPI`, async ({
     page,
   }) => {
     await isolate(page);
@@ -769,18 +768,20 @@ for (const code of rated) {
     expect(legend).toContain(rating);
     expect(legend.filter(name => !columns.includes(name))).toEqual([]);
 
-    const teams = data(
-      code === 'wbb' ? 'seasonSimulations' : `${code}/seasonSimulations`
-    );
+    // A finished season has its final NPI in place of simulations.
+    const [file, value, label] = sport
+      ? ['npi', 'NPI Value', 'Top 4 by NPI']
+      : ['seasonSimulations', 'Med-NPI', 'Top 4 by median NPI'];
+    const teams = data(code === 'wbb' ? file : `${code}/${file}`);
     const best = teams
-      .map(t => t['Med-NPI'])
+      .map(t => t[value])
       .sort((a, b) => b - a)
       .slice(0, 4);
     const want = teams
-      .filter(t => t['Med-NPI'] >= best[3])
+      .filter(t => t[value] >= best[3])
       .map(t => t.Team)
       .sort();
-    const filter = page.locator('select', { hasText: 'Top 4 by median NPI' });
+    const filter = page.locator('select', { hasText: label });
     await filter.selectOption('4');
     const shown = () =>
       page.locator('#statsTable tbody tr').evaluateAll(trs =>
@@ -955,8 +956,7 @@ test('Team Ratings: the palette entry opens the new page', async ({ page }) => {
 });
 
 const sportsWith = field =>
-  data('sports')
-    .flatMap(g => g.sports)
+  allSports()
     .filter(s => s[field] && s.code !== 'wbb')
     .map(s => s.code);
 const GREEN = 'rgb(26, 112, 26)';
@@ -983,13 +983,17 @@ for (const code of sportsWith('npi')) {
   }) => {
     await isolate(page);
     await openPage(page, `${code}/npi.html`);
+    const rows = data(`${code}/npi`);
+    // A finished season has no bids and no simulations.
+    const chances = rows.some(row => row['Bid Type'])
+      ? data(`${code}/seasonSimulations`)
+      : [];
     const bids = Math.round(
-      data(`${code}/seasonSimulations`)
+      chances
         .map(r => parseFloat(r['At-Large%']) / 100)
-        .reduce((a, b) => a + b)
+        .reduce((a, b) => a + b, 0)
     );
     const shown = await readTable(page);
-    const rows = data(`${code}/npi`);
     expect(shown.length).toBe(rows.length);
     const wrong = shown.filter((row, i) => {
       const bid = rows[i]['Bid Type'];
@@ -1150,7 +1154,8 @@ const rankingText = (name, value) => {
     return `#${value}`;
   }
   if (name === 'Win%') {
-    return `${(value * 100).toFixed(0)}%`;
+    // 0.575 * 100 is 57.49999999999999, and the page shows 58%.
+    return `${Math.round(Number((value * 100).toFixed(6)))}%`;
   }
   if (/^(Value of Results|STAT|STDEV|\w+ Rating)$/.test(name)) {
     return `${value > 0 ? '+' : ''}${value.toFixed(2)}`;
@@ -1300,6 +1305,72 @@ test('sport dropdown: each sport is under its year on this page, or has its own'
   // No year is better than a wrong one.
   const none = [{ code: 'bsb', name: 'BSB', teamRatings: true }];
   expect((await show('team_ratings.html', none))[1]).toEqual(['Spring', 'BSB']);
+});
+
+test('sport dropdown: tennis has last season and the season in progress, each with its label', async ({
+  page,
+}) => {
+  const problems = await isolate(page);
+  await turnOnPreview(page);
+  await page.goto('npi.html');
+  const select = page.locator('#sportSelect');
+  const tennis = data('sports')
+    .flatMap(g => g.sports)
+    .filter(s => s.lastSeason);
+  // The status changes with the date: "in progress", then "final".
+  const label = (name, table, { status, years }) =>
+    status
+      ? `${name} ${years[table]} (${status})`
+      : expect.stringMatching(`^${name}( 20\\d\\d-\\d\\d)?$`);
+  const labels = () =>
+    select
+      .locator('option')
+      .evaluateAll(all =>
+        all.map(o => o.textContent).filter(text => text.includes('Tennis'))
+      );
+  await select.waitFor();
+  expect(tennis.map(s => s.name)).toEqual([
+    'Men\u0027s Tennis',
+    'Women\u0027s Tennis',
+  ]);
+  expect(await labels()).toEqual(
+    tennis.flatMap(s => [
+      `${s.name} ${s.lastSeason.years.npi} (final)`,
+      label(s.name, 'npi', s),
+    ])
+  );
+  // A closed dropdown cuts off a label that does not fit. The longest one,
+  // "Women's Tennis 2026-27 (in progress)", is 279px wide in IBM Plex Sans. These
+  // tests block web fonts, so the check is on the room and not on the text.
+  for (const width of [375, 390, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const room = await select.evaluate(el => {
+      const style = getComputedStyle(el);
+      return (
+        el.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight)
+      );
+    });
+    expect(room, `room for a label at ${width}px`).toBeGreaterThanOrEqual(280);
+  }
+  await select.selectOption('mten-last');
+  await expect(page).toHaveURL(/\/mten-last\/npi\.html$/);
+  await expect(page.locator('h1')).toHaveText(
+    new RegExp(`Men.s Tennis\\s+NPI\\s+${tennis[0].lastSeason.years.npi}`)
+  );
+  await expect(select).toHaveValue('mten-last');
+  // The menu goes back to the finished season, too.
+  await page.goto('index.html');
+  await expect(
+    page.locator('#navMenu a[href="/mten-last/npi.html"]')
+  ).toHaveCount(1);
+  await page.goto('season_simulations.html');
+  await select.waitFor();
+  expect(await labels()).toEqual(
+    tennis.map(s => label(s.name, 'seasonSimulations', s))
+  );
+  expect(problems).toEqual([]);
 });
 
 test('season: a line of the heading does not end inside the year', async ({

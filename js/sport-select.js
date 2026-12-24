@@ -10,7 +10,8 @@
 // last sport of each page. The links to that page, for example in the menu, then
 // go to that sport.
 //
-// data/sports.json has the seasons and sports in the order of the dropdown.
+// data/sports.json has the seasons and sports in the order of the dropdown. A sport can
+// also show last season. `lastSeason` then has that season's code, such as mten-last.
 
 (function () {
   // The pages that have a page for each sport. The part of the address without
@@ -59,14 +60,17 @@
     list
       .map(({ season, sports }) => ({
         season,
-        sports: sports.filter(s => !PAGES[name].field || s[PAGES[name].field]),
+        // Last season has `sport`, and it has no simulations.
+        sports: sports.filter(s =>
+          PAGES[name].field ? s[PAGES[name].field] : !s.sport
+        ),
       }))
       .filter(({ sports }) => sports.length > 0);
   const codesOf = name =>
     seasonsOf(name).flatMap(({ sports }) => sports.map(({ code }) => code));
   const isSport = (name, code) =>
     code === HOME_SPORT ||
-    (list ? codesOf(name).includes(code) : /^[a-z]+$/.test(code));
+    (list ? codesOf(name).includes(code) : /^[a-z]+(-last)?$/.test(code));
 
   function saveSport() {
     try {
@@ -154,6 +158,15 @@
       );
   }
 
+  // A sport with two seasons in the list always has its year, and its status:
+  // "Men's Tennis 2025-26 (final)" and "Men's Tennis 2026-27 (in progress)".
+  function labelOf(sport, groupYear) {
+    const year = yearOf(sport);
+    const own = sport.status || year !== groupYear ? year : '';
+    const status = sport.status && `(${sport.status})`;
+    return [sport.name, own, status].filter(Boolean).join(' ');
+  }
+
   function buildSelect(seasons) {
     const select = document.createElement('select');
     select.id = 'sportSelect';
@@ -163,12 +176,7 @@
       const year = headingYear(sports);
       const group = document.createElement('optgroup');
       group.label = [season, year].filter(Boolean).join(' ');
-      group.append(
-        ...sports.map(s => {
-          const own = yearOf(s) === year ? '' : yearOf(s);
-          return new Option([s.name, own].filter(Boolean).join(' '), s.code);
-        })
-      );
+      group.append(...sports.map(s => new Option(labelOf(s, year), s.code)));
       select.append(group);
     }
     const open = () => {
@@ -226,7 +234,15 @@
     if (!window.sitePreview.isOn() || !window.dataLoader.cache.has('sports')) {
       return;
     }
-    list = loaded;
+    // lib/sports.js does the same for the build.
+    list = loaded.map(({ season, sports }) => ({
+      season,
+      sports: sports.flatMap(s =>
+        s.lastSeason
+          ? [{ name: s.name, sport: s.code, ...s.lastSeason }, s]
+          : [s]
+      ),
+    }));
     if (!isSport(pageName, sport)) {
       // The page of a sport that is no longer in the list
       window.location.replace(address(pageName, HOME_SPORT));
