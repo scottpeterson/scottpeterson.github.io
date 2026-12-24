@@ -27,7 +27,15 @@
          download starts here, during head parse, instead of after
          DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
     <script>
-      window.__PAGE_CONFIG__ = {};
+      window.__PAGE_CONFIG__ = {
+        sport: "Women's Basketball",
+        finalSite: {
+          season: '2027',
+          arena: 'Alliant Energy PowerHouse',
+          place: 'Cedar Rapids, Iowa',
+          dates: 'March 18-20, 2027',
+        },
+      };
       window.__NAV_ITEMS__ = [
         { title: 'Home', href: '/' },
         { title: 'NPI', href: 'npi.html' },
@@ -432,7 +440,8 @@
     <script src="js/main.js"></script>
 
     <!-- Bracket builder page logic -->
-    <script src="js/bracket-builder.js"></script>
+    <!-- The address changed when the page got more sports. An old copy in a browser would show the women's field for each sport. -->
+    <script src="js/bracket-builder.js?sports"></script>
 
     <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <script src="js/team-summary.js"></script>
