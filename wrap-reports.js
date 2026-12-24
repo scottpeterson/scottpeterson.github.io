@@ -190,6 +190,7 @@ ${body}
     <!-- JavaScript for navigation -->
     <script src="/js/navigation.js"></script>
     <script src="/js/reports-nav.js"></script>
+    <script src="/js/sport-dropdown.js"></script>
     <!-- These pages do not load main.js, which starts the mobile menu on the
          other pages. Without this call the menu icon does nothing (iOS Safari
          report, 2026-12-14). -->

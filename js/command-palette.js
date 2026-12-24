@@ -67,9 +67,9 @@
       icon: 'layers',
       description: 'Combined ranking systems',
     },
-    'efficiency_margin.html': {
+    'team_ratings.html': {
       icon: 'chart',
-      description: 'Adjusted offense, defense, and tempo',
+      description: 'Each team compared with an average D3 team',
     },
     'strength_of_schedule.html': {
       icon: 'ranking',

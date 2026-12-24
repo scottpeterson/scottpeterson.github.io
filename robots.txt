@@ -3,6 +3,8 @@
 # Intent: Protect statistical data from automated scraping while allowing
 # normal page indexing for search engines.
 
+Sitemap: https://thed3statlab.com/sitemap.xml
+
 # Block data directories from all crawlers
 User-agent: *
 Disallow: /data/

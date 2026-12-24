@@ -24,6 +24,12 @@ const {
 // This isn't cryptographic security, just obfuscation to deter casual scraping
 const OBFUSCATION_KEY = 'D3StatLab2025';
 
+const SITE_URL = 'https://thed3statlab.com';
+// The server also gives a page at its address without .html. Search engines then use this
+// address.
+const pageAddress = key =>
+  key === 'index' ? `${SITE_URL}/` : `${SITE_URL}/${key}.html`;
+
 class TemplateEngine {
   constructor() {
     this.templates = {};
@@ -223,8 +229,7 @@ class TemplateEngine {
     try {
       const configData = await fs.readFile('config/pages.json', 'utf8');
       this.config = JSON.parse(configData);
-      // The pages of the other sports, for example 'mbb/season_simulations', and
-      // the pages with a new name that is not released yet, such as 'team_ratings'
+      // The pages of the other sports, for example 'mbb/season_simulations'
       Object.assign(this.config, sportPages(this.config, '.'));
       console.log('✓ Configuration loaded');
     } catch (error) {
@@ -289,9 +294,9 @@ class TemplateEngine {
         href: 'composite_rankings.html',
       },
       {
-        key: 'efficiency_margin',
-        label: 'Efficiency Margin',
-        href: 'efficiency_margin.html',
+        key: 'team_ratings',
+        label: 'Team Ratings',
+        href: 'team_ratings.html',
       },
       {
         key: 'strength_of_schedule',
@@ -677,6 +682,7 @@ ${cards}
     <!-- JavaScript for navigation -->
     <script src="/js/navigation.js"></script>
     <script src="/js/reports-nav.js"></script>
+    <script src="/js/sport-dropdown.js"></script>
     <!-- These pages do not load main.js, which starts the mobile menu on the
          other pages. Without this call the menu icon does nothing (iOS Safari
          report, 2026-12-14). -->
@@ -783,6 +789,8 @@ ${cards}
       SEARCH_PLACEHOLDER: data.searchPlaceholder,
       LAST_UPDATED: data.lastUpdated,
       TOP_FILTER_LABEL: data.topFilter ? data.topFilter.label : '',
+      SPORT_CODE: data.sportSelect,
+      CANONICAL: data.canonical,
     };
 
     // Pre-rendered, build-generated markup, inserted verbatim. These are
@@ -916,6 +924,7 @@ ${cards}
       PAGE_SPORT: data.sport,
       PAGE_YEAR: data.year,
       SEASON_NOTE: data.seasonNote,
+      SPORT_SELECT: data.sportSelect,
       LAST_UPDATED: data.lastUpdated,
       LEGEND: data.legend,
       salesEnabled: data.salesEnabled,
@@ -1431,6 +1440,14 @@ ${cards.join('\n')}
   // Generate a single page
   async generatePage(pageKey, pageConfig) {
     try {
+      if (pageConfig.redirectTo) {
+        await this.writeHtml(
+          `${pageKey}.html`,
+          this.renderRedirect(pageKey, pageConfig)
+        );
+        console.log(`✓ Generated ${pageKey}.html`);
+        return;
+      }
       const field =
         pageConfig.fieldSource &&
         JSON.parse(
@@ -1441,7 +1458,6 @@ ${cards.join('\n')}
         field && pageConfig.finalSite?.season === field.season
           ? pageConfig.finalSite
           : undefined;
-
       // Handle special home page content
       let tableContent = '';
       if (pageKey === 'index') {
@@ -1706,6 +1722,10 @@ ${cards.join('\n')}
         year,
         description: seasonDescription(pageConfig, '.'),
         seasonNote: seasonNote(pageConfig, '.'),
+        // The sport that the dropdown starts with, on a page that has one
+        sportSelect:
+          pageConfig.sportCode || (pageConfig.sportPages ? 'wbb' : ''),
+        canonical: pageAddress(pageKey),
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above
         // <main>) instead of the generic header.
         // An embedded document (odac) has its own h1 and intro, so
@@ -1776,6 +1796,75 @@ ${cards.join('\n')}
     }
   }
 
+  // An old address of a page. GitHub Pages cannot answer with a redirect, so the page
+  // sends the visitor on. The script leaves no entry for the Back button.
+  //
+  // A page of the browser's cache can send the visitor back here for 10 minutes after a
+  // rollback. The reload then gets the page that the server has now, and ends the circle.
+  renderRedirect(from, { redirectTo, sport, title }) {
+    const target = `/${redirectTo}.html`;
+    const name = this.escapeHtml(`${sport} ${title}`);
+    return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${name} - The D3 Stat Lab</title>
+    <link rel="canonical" href="${pageAddress(redirectTo)}" />
+    <script>
+      const target = '${target}';
+      // Team Ratings sends its visitors here while it is hidden. A visitor from there has
+      // an old copy of one of the two pages. First get a new copy of this page. Then open
+      // Team Ratings at an address that no browser has a copy of. If the server still
+      // hides it, or does not answer, stop at the link below.
+      if (document.referrer !== location.origin + target) {
+        location.replace(target + location.search + location.hash);
+      } else if (
+        performance.getEntriesByType('navigation')[0].type !== 'reload'
+      ) {
+        location.reload();
+      } else {
+        fetch(target + '?new', { cache: 'reload' })
+          .then(response => response.text())
+          .then(html => {
+            if (!html.includes('/${from}.html')) {
+              location.replace(target + '?new');
+            }
+          })
+          .catch(() => {});
+      }
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=${target}" /></noscript>
+  </head>
+  <body>
+    <p><a href="${target}">${name}</a></p>
+  </body>
+</html>`;
+  }
+
+  // The list of pages for search engines: the pages of the menu, and the page of each
+  // sport. No page links to every sport, because the dropdown is not a set of links.
+  async generateSitemap(pages) {
+    const addresses = pages
+      .filter(key => {
+        const { noIndex, showInNav } = this.config[key];
+        return !noIndex && showInNav !== false;
+      })
+      .map(pageAddress);
+    const entries = [...addresses, `${SITE_URL}/reports/`]
+      .sort()
+      .map(address => `  <url><loc>${address}</loc></url>`);
+    await fs.writeFile(
+      'sitemap.xml',
+      `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join('\n')}
+</urlset>
+`
+    );
+    console.log(`✓ Generated sitemap.xml with ${entries.length} pages`);
+  }
+
   // Generate all pages
   async generateAll() {
     console.log('🔨 Starting build process...\n');
@@ -1797,6 +1886,7 @@ ${cards.join('\n')}
       // Regenerate reports/index.html based on current reports directory
       // The rebuild keeps the nav in sync when report files are added or deleted
       await this.regenerateReportsIndex();
+      await this.generateSitemap(pages);
 
       // Convert distances CSV to JSON before encoding
       await this.convertDistancesCSV();
@@ -1824,7 +1914,7 @@ ${cards.join('\n')}
     const targets = Object.keys(this.config)
       .filter(key => !key.startsWith('_'))
       .map(key => `${key}.html`);
-    targets.push('reports/index.html', 'data/distances.json');
+    targets.push('reports/index.html', 'sitemap.xml', 'data/distances.json');
 
     let removed = 0;
     const tryUnlink = async file => {

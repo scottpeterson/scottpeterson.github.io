@@ -195,10 +195,12 @@ button, so the header keeps its height.
 ### Sport dropdown
 
 `.sport-select` is a `.filter-select` in the page header, on each page with more than one
-sport. It is at the right of the heading, and below the update date on a phone. The headings
-in the list are the seasons. A mouse choice opens the page of that sport at once. After a key
-press, the page opens on Enter or when the dropdown loses focus, because each arrow key on a
-closed dropdown in Windows changes the choice.
+sport. The build writes it with the sport of the page as its only choice, and
+`js/sport-dropdown.js` adds the others, so nothing on the page moves. It is at the right of
+the heading, and below the update date on a phone. The headings in the list are the seasons.
+A mouse choice opens the page of that sport at once. After a key press, the page opens on
+Enter or when the dropdown loses focus, because each arrow key on a closed dropdown in
+Windows changes the choice.
 
 ## 3. Foundations: list of inconsistencies
 

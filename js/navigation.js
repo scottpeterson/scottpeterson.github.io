@@ -296,13 +296,6 @@ function showPreviewState() {
   if (input) {
     input.checked = on;
   }
-  // The sport dropdown is not released yet, so other visitors do not load it.
-  if (on && !document.getElementById('sportSelectScript')) {
-    const script = document.createElement('script');
-    script.id = 'sportSelectScript';
-    script.src = '/js/sport-select.js';
-    document.head.append(script);
-  }
   // Code that shows unreleased work listens for this event and draws again.
   window.dispatchEvent(new Event('sitepreview'));
 }

@@ -130,6 +130,11 @@
     previous pass.
   </p>
   <p>
+    In men's basketball, football, field hockey, men's volleyball, and ice
+    hockey, the average is weighted by where each game was played. A road win
+    counts more than a home win, and a home loss counts more than a road loss.
+  </p>
+  <p>
     Because every rating depends on opponents' ratings, there is no closed form.
     Each pass recalculates the rating of every team. The passes repeat until the
     ratings stabilize. "Settling" means the iteration reaches a stable set of
@@ -144,10 +149,14 @@
   <p><strong>The D3 Stat Lab's implementation:</strong></p>
   <ul>
     <li>
-      This site stops iterating once the average per-team change between passes
-      falls below 0.0001.
+      For women's basketball, this site stops iterating once the average
+      per-team change between passes falls below 0.0001. It runs at least 10
+      passes and at most 80.
     </li>
-    <li>It runs at least 10 passes and at most 80.</li>
+    <li>
+      For the other sports, it stops once that change falls below 0.000000001.
+      It runs at least 10 passes and at most 2,000.
+    </li>
   </ul>
   <p>
     The NCAA does not publish how many iterations its official NPI runs. It most

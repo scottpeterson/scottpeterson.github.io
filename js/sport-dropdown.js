@@ -1,8 +1,7 @@
-// sport-select.js - The sport dropdown
+// sport-dropdown.js - The sport dropdown
 //
-// js/navigation.js loads this file on every page when the preview switch is on. The
-// event `sitepreview` says that the switch can have changed, or that the Back button
-// restored the page. The dropdown then draws again.
+// The build writes the dropdown with the sport of the page as its only choice. This file
+// adds the other sports, so nothing on the page moves.
 //
 // Each sport has its own page: /season_simulations.html is women's basketball, and
 // /mbb/season_simulations.html is men's basketball. The address alone sets the
@@ -17,10 +16,6 @@
   // The pages that have a page for each sport. The part of the address without
   // the folder is the name.
   //   field      a sport is in the dropdown if this field is true in data/sports.json
-  //   replaces   the released page that gets this new name at the launch. While the
-  //              switch is on, its links and its visitors go to the new page.
-  //   oldTitle, title   the names of the two pages in the menu and on the home page.
-  //              A page that keeps its name needs none of these three.
   const PAGES = {
     'season_simulations.html': {},
     'npi.html': { field: 'npi' },
@@ -30,12 +25,7 @@
     'composite_rankings.html': { field: 'compositeRankings' },
     'transfers.html': { field: 'transfers' },
     'bracket_builder.html': { field: 'bracketTeams' },
-    'team_ratings.html': {
-      field: 'teamRatings',
-      replaces: 'efficiency_margin.html',
-      oldTitle: 'Efficiency Margin',
-      title: 'Team Ratings',
-    },
+    'team_ratings.html': { field: 'teamRatings' },
   };
   const HOME_SPORT = 'wbb';
 
@@ -45,12 +35,7 @@
     .pop()
     .replace(/\.html$/, '')}.html`;
   const hasSports = pageName in PAGES;
-  const newName = Object.keys(PAGES).find(
-    name => PAGES[name].replaces === pageName
-  );
   const sport = window.__PAGE_CONFIG__?.sportCode || HOME_SPORT;
-  const firstLinks = new Map();
-  const firstTitles = new Map();
   // The seasons in data/sports.json. It is null until the list loads.
   let list = null;
 
@@ -82,62 +67,28 @@
     }
   }
 
+  function savedSport(name) {
+    try {
+      return window.localStorage.getItem(storageKey(name));
+    } catch {
+      return null; // The browser blocks storage: each link stays on its first sport.
+    }
+  }
+
   // Point each link at the sport that the visitor saw last on that page.
   function setLinks() {
-    for (const [name, { replaces }] of Object.entries(PAGES)) {
-      let code = window.localStorage.getItem(storageKey(name));
+    for (const name of Object.keys(PAGES)) {
+      const code = savedSport(name);
       if (!code || !isSport(name, code)) {
-        if (!replaces) {
-          continue;
-        }
-        code = HOME_SPORT;
+        continue;
       }
-      const selectors = [name, replaces]
-        .filter(Boolean)
-        .map(file => `a[href="${file}"], a[href$="/${file}"]`);
-      document.querySelectorAll(selectors.join(', ')).forEach(link => {
-        if (link.pathname === address(name, code)) {
-          return;
-        }
-        if (!firstLinks.has(link)) {
-          firstLinks.set(link, link.getAttribute('href'));
-        }
-        link.setAttribute('href', address(name, code));
-        if (replaces) {
-          setTitle(link, name);
-        }
-      });
-    }
-  }
-
-  // A menu link has the name of its page. On the home page, the heading of the
-  // link's card has it.
-  function setTitle(link, name) {
-    const { oldTitle, title } = PAGES[name];
-    const element = link.closest('.explore-card')?.querySelector('h3') || link;
-    if (element.textContent.trim() === oldTitle) {
-      firstTitles.set(element, element.textContent);
-      element.textContent = title;
-    }
-    if (name === pageName && link.closest('.nav-links')) {
-      link.classList.add('active');
-    }
-  }
-
-  // The description of a released page can name a page that gets a new name.
-  function setDescription() {
-    for (const { oldTitle, title } of Object.values(PAGES)) {
-      const name =
-        oldTitle && new RegExp(`${oldTitle} page`.replaceAll(' ', '\\s+'));
-      document.querySelectorAll('main > header p').forEach(element => {
-        if (name?.test(element.textContent)) {
-          firstTitles.set(element, element.textContent);
-          element.textContent = element.textContent.replace(
-            name,
-            `${title} page`
-          );
-        }
-      });
+      document
+        .querySelectorAll(`a[href="${name}"], a[href$="/${name}"]`)
+        .forEach(link => {
+          if (link.pathname !== address(name, code)) {
+            link.setAttribute('href', address(name, code));
+          }
+        });
     }
   }
 
@@ -169,18 +120,16 @@
     return [sport.name, own, status].filter(Boolean).join(' ');
   }
 
-  function buildSelect(seasons) {
-    const select = document.createElement('select');
-    select.id = 'sportSelect';
-    select.className = 'filter-select sport-select';
-    select.setAttribute('aria-label', 'Sport');
-    for (const { season, sports } of seasons) {
+  function fillSelect(select, seasons) {
+    const groups = seasons.map(({ season, sports }) => {
       const year = headingYear(sports);
       const group = document.createElement('optgroup');
       group.label = [season, year].filter(Boolean).join(' ');
       group.append(...sports.map(s => new Option(labelOf(s, year), s.code)));
-      select.append(group);
-    }
+      return group;
+    });
+    select.replaceChildren(...groups);
+    select.value = sport;
     const open = () => {
       if (select.value !== sport) {
         window.location.href = address(pageName, select.value);
@@ -215,15 +164,9 @@
         open();
       }
     });
-    return select;
   }
 
-  async function show() {
-    if (newName) {
-      window.location.replace(address(newName, HOME_SPORT));
-      return;
-    }
-    setDescription();
+  async function start() {
     // A page with sports sets its links after it saves its own sport. Before that,
     // its menu item can go to another sport, and it then loses the highlight.
     if (!hasSports) {
@@ -231,9 +174,9 @@
       return;
     }
     const loaded = await window.dataLoader.loadData('sports');
-    // The switch can change while the list loads. A list that did not load is not in
-    // the cache of the data loader.
-    if (!window.sitePreview.isOn() || !window.dataLoader.cache.has('sports')) {
+    // A list that did not load is not in the cache of the data loader. The dropdown then
+    // keeps the sport of the page as its only choice.
+    if (!window.dataLoader.cache.has('sports')) {
       return;
     }
     // lib/sports.js does the same for the build.
@@ -252,36 +195,22 @@
     }
     saveSport();
     setLinks();
-    if (!codesOf(pageName).includes(sport)) {
-      return;
+    if (codesOf(pageName).includes(sport)) {
+      fillSelect(document.getElementById('sportSelect'), seasonsOf(pageName));
     }
-    if (!document.getElementById('sportSelect')) {
-      document
-        .querySelector('main > header')
-        .append(buildSelect(seasonsOf(pageName)));
-    }
-    // The Back button can restore the page with the sport that the visitor chose.
-    document.getElementById('sportSelect').value = sport;
   }
 
-  function hide() {
-    const released = PAGES[pageName]?.replaces;
-    if (released || sport !== HOME_SPORT) {
-      window.location.replace(`/${released || pageName}`);
-      return;
+  start();
+  // The Back button can restore a page with the sport that the visitor chose there, and
+  // with links from before that choice.
+  window.addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) {
+      const select = document.getElementById('sportSelect');
+      if (select) {
+        select.value = sport;
+        saveSport();
+      }
+      setLinks();
     }
-    document.getElementById('sportSelect')?.remove();
-    firstLinks.forEach((href, link) => link.setAttribute('href', href));
-    firstLinks.clear();
-    firstTitles.forEach((text, element) => (element.textContent = text));
-    firstTitles.clear();
-  }
-
-  const draw = () => (window.sitePreview.isOn() ? show() : hide());
-  window.addEventListener('sitepreview', draw);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', draw);
-  } else {
-    draw();
-  }
+  });
 })();

@@ -85,6 +85,12 @@ test('committed pages match a fresh build', t => {
       stale.push(f);
     }
   }
+  if (
+    fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') !==
+    fs.readFileSync(path.join(tmp, 'sitemap.xml'), 'utf8')
+  ) {
+    stale.push('sitemap.xml');
+  }
   const encoded = root =>
     fs
       .readdirSync(path.join(root, 'data-encoded'), { recursive: true })
@@ -150,7 +156,10 @@ const NO_SPORT = [
 test('a page about one sport names it first in its title and heading', () => {
   const bad = [];
   const names = data('sports').flatMap(g => g.sports.map(s => s.name));
-  for (const key of [...pageKeys, 'reports/index']) {
+  for (const key of [
+    ...pageKeys.filter(k => !config[k].redirectTo),
+    'reports/index',
+  ]) {
     const html = fs
       .readFileSync(path.join(ROOT, `${key}.html`), 'utf8')
       .replace(/\s+/g, ' ');
@@ -289,6 +298,95 @@ test('the preview page is hidden: no page or menu names it, and search engines s
   );
   assert.doesNotMatch(read('robots.txt'), /\/preview/i);
   assert.match(read('preview.html'), noIndex);
+});
+
+test('no page links to the old address of Team Ratings or has its old name', () => {
+  const files = [
+    ...pageKeys.filter(k => k !== 'efficiency_margin').map(k => `${k}.html`),
+    'reports/index.html',
+    ...reports.map(r => `reports/${r}`),
+  ];
+  assert.deepEqual(
+    files.filter(f =>
+      /efficiency_margin\.html|Efficiency Margin (page|<)|>Efficiency Margin/.test(
+        fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\s+/g, ' ')
+      )
+    ),
+    []
+  );
+});
+
+test('the sitemap has each page of the menu and of each sport, and no other page', () => {
+  const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const found = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m =>
+    m[1].replace('https://thed3statlab.com/', '')
+  );
+  const menu = [
+    '',
+    'npi.html',
+    'season_simulations.html',
+    'current_season_rankings.html',
+    'conference_rankings.html',
+    'composite_rankings.html',
+    'team_ratings.html',
+    'strength_of_schedule.html',
+    'distances.html',
+    'reports/',
+    'preseason_rankings.html',
+    'returners.html',
+    'publishing_tracker.html',
+    'premium.html',
+    'contact.html',
+    'reference.html',
+  ];
+  assert.deepEqual(
+    [...found].sort(),
+    [...menu, ...sportKeys.map(k => `${k}.html`)].sort()
+  );
+  assert.match(
+    fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'),
+    /^Sitemap: https:\/\/thed3statlab\.com\/sitemap\.xml$/m
+  );
+});
+
+test('the pages about every sport say which texts are only about women\u0027s basketball', () => {
+  const text = f =>
+    fs
+      .readFileSync(path.join(ROOT, f), 'utf8')
+      .replace(/<!--.*?-->/gs, '')
+      .split('<main')[1]
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+  const home = text('index.html');
+  for (const card of [
+    'The women\u0027s basketball reports include',
+    'ranks women\u0027s basketball teams before',
+    'For each women\u0027s basketball team with a published roster',
+    'women\u0027s basketball schedule and roster',
+    'Women\u0027s basketball PDF report',
+    'Women\u0027s basketball recruiting website',
+  ]) {
+    assert.ok(home.includes(card), card);
+  }
+  assert.ok(
+    text('distances.html').includes(
+      'report on your women\u0027s basketball team'
+    )
+  );
+  // The label of Home is for every sport, so its first sentence cannot name only one.
+  const label = 'Division III Sports';
+  const sentence = 'This site houses Division III Women\u0027s Basketball data';
+  const hero = fs
+    .readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+    .replace(/<!--.*?-->/gs, '')
+    .split('<main')[0]
+    .replace(/\s+/g, ' ');
+  assert.ok(!hero.includes(label) || !hero.includes(sentence), sentence);
+  assert.ok(
+    text('reference.html').includes(
+      'For the other sports, it stops once that change falls below 0.000000001.'
+    )
+  );
 });
 
 // Prettier puts a long title on its own line.
@@ -463,7 +561,7 @@ test('season: the final ratings of last season do not say that they change', t =
     );
   }
   for (const code of Object.keys(sportNames)) {
-    const file = code === 'wbb' ? 'efficiency_margin' : `${code}/team_ratings`;
+    const file = code === 'wbb' ? 'team_ratings' : `${code}/team_ratings`;
     const text = headerOf(readPage(`${file}.html`));
     assert.ok(
       !(text.includes('These are the final') && text.includes(carry)),
@@ -513,8 +611,8 @@ test('season: last season of tennis has its own page with its own facts', t => {
     noteOf('mten-last', 'npi', site({ ...years, npi: '2026-27' })),
     undefined
   );
-  const { npi, efficiency_margin } = config;
-  const pages = sportPages({ npi, efficiency_margin }, root);
+  const { npi, team_ratings } = config;
+  const pages = sportPages({ npi, team_ratings }, root);
   const ratings = pages['mten-last/team_ratings'];
   const shown = seasonDescription(ratings, root);
   assert.ok(ratings.description.startsWith(`${shown} `), shown);
@@ -645,7 +743,7 @@ test('season: each table page has the year of its numbers in its title and headi
   }
 });
 
-test('each sport with simulations has a hidden page with its own name and data', () => {
+test('each sport with simulations has a page with its own name and data', () => {
   // The last season of a sport has no simulations.
   const sports = data('sports')
     .flatMap(g => g.sports)
@@ -666,10 +764,7 @@ test('each sport with simulations has a hidden page with its own name and data',
       code
     );
     assert.ok(html.includes(`each D3 ${name.toLowerCase()} team makes`), code);
-    assert.ok(
-      html.includes('<meta name="robots" content="noindex, nofollow" />'),
-      code
-    );
+    assertOpen(html, `${code}/season_simulations`, name);
     assert.ok(
       html.includes(
         `dataSource: '${code}/seasonSimulations', sportCode: '${code}',`
@@ -687,20 +782,6 @@ test('each sport with simulations has a hidden page with its own name and data',
     // The premium report is about women's basketball.
     assert.ok(!html.includes('premium-cta-banner'), code);
   }
-  const open = [
-    ...pageKeys.filter(k => !sportKeys.includes(k)).map(k => `${k}.html`),
-    'reports/index.html',
-    ...reports.map(r => `reports/${r}`),
-    'robots.txt',
-  ];
-  assert.deepEqual(
-    open.filter(f =>
-      sportKeys.some(k =>
-        fs.readFileSync(path.join(ROOT, f), 'utf8').includes(k)
-      )
-    ),
-    []
-  );
 });
 
 // The unit of each sport's rating, and true if the page also has the "For" and "Against"
@@ -721,14 +802,14 @@ const RATING_UNITS = {
   mten: ['Point', false],
   wten: ['Point', false],
 };
-test('Team Ratings: a hidden page for each sport, with the columns of its rating', () => {
+test('Team Ratings: a page for each sport, with the columns of its rating', () => {
   const read = f =>
     fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\s+/g, ' ');
   const columns = html =>
     [...html.matchAll(/<th\b[^>]*>(.*?)<\/th>/g)].map(m =>
       m[1].replace(/<[^>]+>/g, '').trim()
     );
-  const womens = columns(read('efficiency_margin.html'));
+  const womens = columns(read('team_ratings.html'));
   assert.equal(womens.length, 18);
   const sports = allSports()
     .filter(s => s.teamRatings && s.code !== 'wbb')
@@ -757,15 +838,7 @@ test('Team Ratings: a hidden page for each sport, with the columns of its rating
       ),
       name
     );
-    assert.ok(
-      html.includes('<meta name="robots" content="noindex, nofollow" />'),
-      name
-    );
-    assert.match(
-      html,
-      /location\.replace\(.\/efficiency_margin\.html.\)/,
-      name
-    );
+    assertOpen(html, path.join(code, 'team_ratings'), name);
     assert.ok(
       html.includes(
         `dataSource: '${code ? `${code}/teamRatings` : 'efficiencyMargin'}'`
@@ -796,15 +869,6 @@ test('Team Ratings: a hidden page for each sport, with the columns of its rating
     assert.doesNotMatch(legend, /[{}]|undefined/, name);
     assert.equal(/For|Against/.test(legend), /For/.test(want.join()), name);
   }
-  // No released page has the new name yet.
-  assert.deepEqual(
-    [
-      ...pageKeys.filter(k => !sportKeys.includes(k)).map(k => `${k}.html`),
-      'reports/index.html',
-      ...reports.map(r => `reports/${r}`),
-    ].filter(f => read(f).includes('Team Ratings')),
-    []
-  );
 });
 
 // A folder with the data of some sports
@@ -835,9 +899,8 @@ test('Team Ratings: a file from an earlier season, or with no teams, makes no pa
       'data/msoc/teamRatings.json': [],
     }
   );
-  const { efficiency_margin: page } = config;
-  assert.deepEqual(Object.keys(sportPages({ efficiency_margin: page }, root)), [
-    'team_ratings',
+  const { team_ratings: page } = config;
+  assert.deepEqual(Object.keys(sportPages({ team_ratings: page }, root)), [
     'fb/team_ratings',
   ]);
 });
@@ -872,10 +935,7 @@ test('Team Ratings: the text of four sports', t => {
       'data/wten/teamRatings.json': [score('Point', '9-0')],
     }
   );
-  const pages = sportPages(
-    { efficiency_margin: config.efficiency_margin },
-    root
-  );
+  const pages = sportPages({ team_ratings: config.team_ratings }, root);
   const textOf = code => {
     const { description, legend } = pages[`${code}/team_ratings`];
     return { description, ...legend };
@@ -953,10 +1013,13 @@ const assertBuilt = (field, page) => {
 };
 const SELECTION_DAY = ['fb', 'fh', 'msoc', 'wsoc', 'wvb', 'mten', 'wten'];
 const readPage = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const assertHidden = (html, page, name) => {
+const assertOpen = (html, key, name) => {
   assert.ok(hasTitle(html, `${name} `), name);
-  assert.match(html, /name="robots" content="noindex, nofollow"/, name);
-  assert.ok(html.includes(`location.replace('/${page}')`), name);
+  assert.doesNotMatch(html, /noindex|location\.replace/, name);
+  const address = `https://thed3statlab.com/${key}.html`;
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="(.*?)"/)[1];
+  assert.equal(canonical, address);
+  assert.ok(readPage('sitemap.xml').includes(`<loc>${address}</loc>`), name);
 };
 
 // For each sport: the at-large bids of the 2026-27 NCAA Tournament, the NPI where the
@@ -1029,13 +1092,13 @@ const assertNpiText = (code, name, text, legend, bids, isFinal = false) => {
   assert.deepEqual(weights, want, name);
 };
 
-test('NPI: a hidden page for each sport with a result, with its own bids and rules', () => {
+test('NPI: a page for each sport with a result, with its own bids and rules', () => {
   const womens = tableColumns(readPage('npi.html'));
   assert.equal(womens.length, 17);
   for (const entry of assertBuilt('npi', 'npi')) {
     const { code, name, years, sport } = entry;
     const html = readPage(`${code}/npi.html`);
-    assertHidden(html, 'npi.html', name);
+    assertOpen(html, `${code}/npi`, name);
     assert.ok(html.includes(`dataSource: '${code}/npi'`), name);
     const legend = legendOf(html);
     // A finished season has no simulations and no projected bids.
@@ -1257,14 +1320,14 @@ test('NPI and Strength of Schedule: the text of four sports each', t => {
   }
 });
 
-test('Strength of Schedule: a hidden page for each sport, with its own rating', () => {
+test('Strength of Schedule: a page for each sport, with its own rating', () => {
   for (const { code, name, sport } of assertBuilt(
     'strengthOfSchedule',
     'strength_of_schedule'
   )) {
     const base = sport || code;
     const html = readPage(`${code}/strength_of_schedule.html`);
-    assertHidden(html, 'strength_of_schedule.html', name);
+    assertOpen(html, `${code}/strength_of_schedule`, name);
     assert.ok(html.includes(`dataSource: '${code}/strengthOfSchedule'`), name);
     const [unit, hasBoth] = RATING_UNITS[base] || [];
     const rating = unit ? `${unit} Rating` : 'AdjEM';
@@ -1320,10 +1383,9 @@ test('Strength of Schedule: a hidden page for each sport, with its own rating', 
       name
     );
   }
-  // The released page changes its text only while the preview switch is on.
   assert.match(
     headerOf(readPage('strength_of_schedule.html')),
-    /from the Efficiency Margin page\./
+    /from the Team Ratings page\./
   );
 });
 
@@ -1333,10 +1395,10 @@ const RANKINGS = {
   compositeRankings: 'composite_rankings',
 };
 for (const [field, page] of Object.entries(RANKINGS)) {
-  test(`${config[page].title}: a hidden page for each sport, with the columns of its data`, () => {
+  test(`${config[page].title}: a page for each sport, with the columns of its data`, () => {
     for (const { code, name, sport } of assertBuilt(field, page)) {
       const html = readPage(`${code}/${page}.html`);
-      assertHidden(html, `${page}.html`, name);
+      assertOpen(html, `${code}/${page}`, name);
       assert.ok(html.includes(`dataSource: '${code}/${field}'`), name);
       const columns = tableColumns(html);
       assert.deepEqual(
@@ -1813,10 +1875,13 @@ test('Bracket Builder is a hidden menu item of every page, and no page links to 
   const item =
     /<li data-preview hidden>\s*<a href="\/?bracket_builder\.html">Bracket Builder<\/a>\s*<\/li>/;
   for (const f of [
-    ...pageKeys.map(k => `${k}.html`),
+    ...pageKeys.filter(k => !config[k].redirectTo).map(k => `${k}.html`),
     ...reports.map(r => `reports/${r}`),
   ]) {
-    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    // The canonical address of a page is not a link that a visitor sees.
+    const html = fs
+      .readFileSync(path.join(ROOT, f), 'utf8')
+      .replace(/<link\s+rel="canonical"[^>]*>/, '');
     if (!item.test(html)) {
       bad.push(`${f}: no hidden menu item`);
     }

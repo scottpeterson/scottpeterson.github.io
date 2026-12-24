@@ -11,6 +11,7 @@
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
     <title>{{PAGE_TITLE}} - The D3 Stat Lab</title>
+    <link rel="canonical" href="{{CANONICAL}}" />
     <meta name="description" content="{{PAGE_DESCRIPTION}}" />
     <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
@@ -95,7 +96,16 @@
         <p>{{SEASON_NOTE}}</p>
         {{/SEASON_NOTE}} {{#LAST_UPDATED}}
         <p class="last-updated"><em>Updated {{LAST_UPDATED}}</em></p>
-        {{/LAST_UPDATED}}
+        {{/LAST_UPDATED}} {{#SPORT_SELECT}}
+        <!-- js/sport-dropdown.js adds the other sports. -->
+        <select
+          id="sportSelect"
+          class="filter-select sport-select"
+          aria-label="Sport"
+        >
+          <option value="{{SPORT_CODE}}">{{PAGE_SPORT}}</option>
+        </select>
+        {{/SPORT_SELECT}}
       </header>
       {{/SHOW_DEFAULT_HEADER}} {{CONTENT}} {{#LEGEND}}
       <div class="table-section">
@@ -122,8 +132,8 @@
         <h3>Single Team Report</h3>
         <p>
           <!-- ste-keep: word-choice leverage = Fixed name -->
-          A weekly PDF report on your team gives its NCAA Tournament chance and
-          the Leverage of each game.
+          A weekly PDF report on your women's basketball team gives its NCAA
+          Tournament chance and the Leverage of each game.
         </p>
         <a href="premium.html" class="cta-button btn--arrow"
           >Get Premium Access</a
@@ -149,6 +159,7 @@
     <script src="js/formats.js"></script>
     <script src="js/table-controls.js"></script>
     <script src="js/data-loader.js"></script>
+    <script src="js/sport-dropdown.js"></script>
     <script src="js/main.js"></script>
     {{#IS_PREMIUM_PAGE}}
     <!-- Premium page payment logic -->

@@ -7,7 +7,7 @@
   "index": {
     "title": "Home",
     "heading": "The D3 Stat Lab",
-    "description": "I love crunching data of all kinds. This site houses Division III Women's Basketball data (like NPI).",
+    "description": "I love crunching data of all kinds. This site houses Division III data (like NPI) for 16 sports.",
     "hasSearch": false,
     "dataSource": null
   },
@@ -446,13 +446,13 @@
       }
     }
   },
-  "efficiency_margin": {
+  "team_ratings": {
     "sport": "Women's Basketball",
-    "title": "Efficiency Margin",
-    "heading": "Efficiency Margin",
+    "title": "Team Ratings",
+    "heading": "Team Ratings",
     "steKeep": ["undefined-abbreviation EM = Fixed name"],
     "description": "The ratings are a blend of the preseason projection and this season's games until a team has played 8 games this season.",
-    "sectionTitle": "Efficiency Margin",
+    "sectionTitle": "Team Ratings",
     "hasSearch": true,
     "searchPlaceholder": "Search teams",
     "dataSource": "efficiencyMargin",
@@ -464,8 +464,6 @@
       "option": "Top N by median NPI"
     },
     "sportPages": {
-      "page": "team_ratings",
-      "title": "Team Ratings",
       "dataSource": "teamRatings",
       "field": "teamRatings",
       "optional": ["Record"],
@@ -586,12 +584,19 @@
       "Preseason Weight": "Preseason Weight is the share that still comes from the preseason projection (Pre AdjEM)."
     }
   },
+  "efficiency_margin": {
+    "title": "Team Ratings",
+    "sport": "Women's Basketball",
+    "redirectTo": "team_ratings",
+    "showInNav": false
+  },
+
   "strength_of_schedule": {
     "sport": "Women's Basketball",
     "title": "Strength of Schedule",
     "heading": "Strength of Schedule",
     "steKeep": ["undefined-abbreviation NC = Fixed name"],
-    "description": "Each SOS value is the average AdjEM of a team's opponents, from the Efficiency Margin page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.",
+    "description": "Each SOS value is the average AdjEM of a team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.",
     "sectionTitle": "Strength of Schedule",
     "hasSearch": true,
     "searchPlaceholder": "Search teams",
@@ -964,7 +969,7 @@
   "contact": {
     "title": "Contact",
     "heading": "Get in Touch",
-    "description": "Have questions about D3 basketball data or want to collaborate? Send me a message!",
+    "description": "Have questions about D3 data or want to collaborate? Send me a message!",
     "sectionTitle": "Contact Form",
     "hasSearch": false,
     "searchPlaceholder": "",
@@ -988,7 +993,7 @@
     "showInNav": true,
     "isPremiumPage": true,
     "multiProductHeading": "Premium Reports",
-    "multiProductDescription": "The Single Team Report arrives by email every week. School Report Cards grades all 411 programs.",
+    "multiProductDescription": "The Single Team Report for women's basketball arrives by email every week. School Report Cards grades all 411 women's basketball programs.",
     "products": [
       {
         "id": "offseason-report",
@@ -1043,7 +1048,7 @@
       {
         "id": "single-team-report",
         "name": "Single Team Report",
-        "homeEyebrow": "Weekly PDF report",
+        "homeEyebrow": "Women's basketball PDF report",
         "tagline": "Know where your team stands and which games decide its NCAA Tournament chance. A new report arrives in your inbox every Monday.",
         "active": true,
         "badgeText": "Available Now",
@@ -1095,7 +1100,7 @@
         "salesEnabled": true,
         "badgeText": "New: Available Now",
         "externalUrl": "https://profiles.thed3statlab.com/",
-        "homeEyebrow": "Recruiting website",
+        "homeEyebrow": "Women's basketball recruiting website",
         "homeTagline": "School Report Cards grades all 411 programs on nine criteria and ranks them by the priorities you set.",
         "homeFeatures": [
           "Each grade runs from A+ to F.",

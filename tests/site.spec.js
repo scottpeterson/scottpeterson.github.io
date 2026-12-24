@@ -1,10 +1,11 @@
 const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+const http = require('node:http');
 const path = require('node:path');
 const {
   ROOT,
   config,
   pageKeys,
-  sportKeys,
   tablePages,
   reports,
   data,
@@ -23,7 +24,7 @@ const turnOnPreview = page =>
   page.addInitScript(() => localStorage.setItem('d3statlab-preview', 'on'));
 const openPage = async (page, url) => {
   const key = url.replace('.html', '');
-  if (sportKeys.includes(key) || config[key]?.releasedPage) {
+  if (config[key]?.releasedPage) {
     await turnOnPreview(page);
   }
   await page.goto(url, { waitUntil: 'load' });
@@ -222,9 +223,6 @@ test('preview switch: labels every page in this browser until it is off', async 
   await expect(page.locator('#previewSwitch')).not.toBeChecked();
   await page.getByLabel('Show unreleased pages and sports').check();
   await expect(label).toHaveText('Preview');
-  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
-    'd3statlab-preview': 'on',
-  });
   for (const url of ['index.html', 'npi.html', 'reports/bubble_watch.html']) {
     await page.goto(url);
     await expect(label).toBeVisible();
@@ -243,10 +241,10 @@ test('preview switch: labels every page in this browser until it is off', async 
   );
   await page.locator('#previewSwitch').uncheck();
   await expect(label).toHaveCount(0);
-  // The NPI page also saved its sport.
-  expect(
-    await page.evaluate(() => localStorage.getItem('d3statlab-preview'))
-  ).toBe(null);
+  // The NPI page saved its sport.
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
+    'd3statlab-sport-npi': 'wbb',
+  });
   await expect(tab.locator('.preview-label')).toHaveCount(0);
   expect(await tab.evaluate(() => window.heard)).toBe(true);
   await page.goto('npi.html');
@@ -366,29 +364,67 @@ for (const [code, [size, automatic, extra]] of Object.entries(SIMULATIONS)) {
   });
 }
 
-test('sport dropdown: other visitors see no dropdown and no other sport', async ({
-  page,
-}) => {
-  const problems = await isolate(page);
-  const requests = [];
-  page.on('request', r => requests.push(r.url()));
-  await page.goto('season_simulations.html');
-  await page.locator('#statsTable.is-loaded').waitFor();
-  await expect(page.locator('#sportSelect')).toHaveCount(0);
-  await page.goto('mbb/season_simulations.html');
-  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/season_simulations\.html$/);
-  await page.locator('#statsTable.is-loaded').waitFor();
-  await expect(page.locator('h1')).toContainText('Women\u0027s Basketball');
-  await page.waitForLoadState('networkidle');
-  await expect(page.locator('#sportSelect')).toHaveCount(0);
-  expect(requests.filter(u => /sport-select|sports\.json/.test(u))).toEqual([]);
-  expect(problems).toEqual([]);
-});
+for (const [size, viewport] of Object.entries(SIZES)) {
+  test(`first visit ${size}: women\u0027s basketball, and the dropdown moves nothing`, async ({
+    page,
+  }) => {
+    const problems = await isolate(page);
+    await page.setViewportSize(viewport);
+    let release;
+    const wait = new Promise(done => (release = done));
+    await page.route('**/data-encoded/sports.json', async r => {
+      await wait;
+      await r.continue();
+    });
+    for (const name of [
+      'season_simulations',
+      'npi',
+      'strength_of_schedule',
+      'current_season_rankings',
+      'conference_rankings',
+      'composite_rankings',
+      'team_ratings',
+    ]) {
+      await page.goto('contact.html');
+      if (size === 'phone') {
+        await page.locator('#menuToggle').click();
+      }
+      await page.locator(`#navMenu a[href$="${name}.html"]`).click();
+      await expect(page).toHaveURL(new RegExp(`:\\d+/${name}\\.html$`));
+      await expect(page.locator('.page-sport')).toHaveText(
+        'Women\u0027s Basketball'
+      );
+      await page.locator('#statsTable.is-loaded').waitFor();
+      const select = page.locator('#sportSelect');
+      const places = () =>
+        page.evaluate(() =>
+          ['#sportSelect', 'main > header', '#statsTable'].map(s => {
+            const { x, y, width, height } = document
+              .querySelector(s)
+              .getBoundingClientRect();
+            return [s, x, y, width, height];
+          })
+        );
+      if (name === 'season_simulations') {
+        await expect(select.locator('option')).toHaveText([
+          'Women\u0027s Basketball',
+        ]);
+        const before = await places();
+        release();
+        await hasList(select);
+        expect(await places()).toEqual(before);
+      }
+      await hasList(select);
+      await expect(select).toHaveValue('wbb');
+    }
+    expect(problems).toEqual([]);
+  });
+}
+
 test('sport dropdown: lists every sport by season and remembers the last one', async ({
   page,
 }) => {
   const problems = await isolate(page);
-  await turnOnPreview(page);
   const select = page.getByRole('combobox', { name: 'Sport' });
   const heading = page.locator('.page-sport');
   const menuLink = page
@@ -399,6 +435,7 @@ test('sport dropdown: lists every sport by season and remembers the last one', a
   await menuLink.click();
   await expect(heading).toHaveText('Women\u0027s Basketball');
   await expect(select).toHaveValue('wbb');
+  await hasList(select);
   // Another test checks which year each heading and sport has.
   expect(
     await select.evaluate(s => {
@@ -423,6 +460,7 @@ test('sport dropdown: lists every sport by season and remembers the last one', a
   await expect(page).toHaveURL(/\/mbb\/season_simulations\.html$/);
   await expect(heading).toHaveText('Men\u0027s Basketball');
   await expect(select).toHaveValue('mbb');
+  await hasList(select);
   await expect(menuLink).toHaveClass(/active/);
   // The menu of another page goes to the last sport.
   await page.goto('npi.html');
@@ -434,56 +472,44 @@ test('sport dropdown: lists every sport by season and remembers the last one', a
   await page.goto('wsoc/season_simulations.html');
   await expect(heading).toHaveText('Women\u0027s Soccer');
   await expect(select).toHaveValue('wsoc');
+  await hasList(select);
   await page.goto('season_simulations.html');
   await expect(heading).toHaveText('Women\u0027s Basketball');
   await expect(select).toHaveValue('wbb');
 
   // The Back button restores a page with the choice that left it, and sends
   // pageshow. The dropdown then has the sport of the page again.
-  await page.evaluate(() => {
+  await hasList(select);
+  await page.evaluate(k => {
     document.getElementById('sportSelect').value = 'fb';
-    window.dispatchEvent(new Event('pageshow'));
-  });
+    localStorage.setItem(k, 'fb');
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', { persisted: true })
+    );
+  }, LAST);
   await expect(select).toHaveValue('wbb');
+  await expect(menuLink).toHaveAttribute(
+    'href',
+    /^\/?season_simulations\.html$/
+  );
   expect(problems).toEqual([]);
 });
 
-test('sport dropdown: follows the preview switch without a reload', async ({
+test('sport dropdown: the preview switch does not change it', async ({
   page,
 }) => {
   const problems = await isolate(page);
+  await page.goto('mbb/team_ratings.html');
   const select = page.locator('#sportSelect');
-  const menuLink = page
-    .locator('#navMenu a')
-    .getByText('Season Simulations', { exact: true });
-  const setSwitch = on => page.evaluate(v => window.sitePreview.set(v), on);
-  await page.goto('season_simulations.html');
-  await page.locator('#statsTable.is-loaded').waitFor();
-  await setSwitch(true);
-  await expect(select).toBeVisible();
-  await setSwitch(false);
-  await expect(select).toHaveCount(0);
-
-  await setSwitch(true);
-  await select.selectOption('mbb');
-  await expect(page.locator('.page-sport')).toHaveText('Men\u0027s Basketball');
-  await expect(select).toHaveValue('mbb');
-  // The page of another sport is for the preview only. The Back button does not
-  // return to it.
-  const pages = await page.evaluate(() => history.length);
-  await setSwitch(false);
-  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/season_simulations\.html$/);
-  await expect(select).toHaveCount(0);
-  expect(await page.evaluate(() => history.length)).toBe(pages);
-
-  await page.goto('npi.html');
-  await setSwitch(true);
-  await expect(menuLink).toHaveAttribute(
-    'href',
-    '/mbb/season_simulations.html'
-  );
-  await setSwitch(false);
-  await expect(menuLink).toHaveAttribute('href', 'season_simulations.html');
+  const options = () => select.locator('option').allTextContents();
+  await hasList(select);
+  const before = await options();
+  for (const on of [true, false]) {
+    await page.evaluate(v => window.sitePreview.set(v), on);
+    await expect(page.locator('.preview-label')).toHaveCount(on ? 1 : 0);
+    expect(await options()).toEqual(before);
+  }
+  await expect(page).toHaveURL(/\/mbb\/team_ratings\.html$/);
   expect(problems).toEqual([]);
 });
 
@@ -496,7 +522,6 @@ test('sport dropdown: every kind of link opens the last sport, and a bad code do
   page,
 }) => {
   await isolate(page);
-  await turnOnPreview(page);
   await page.goto('npi.html');
   await page.evaluate(k => localStorage.setItem(k, 'mbb'), LAST);
   for (const url of ['index.html', 'reports/bubble_watch.html']) {
@@ -510,7 +535,6 @@ test('sport dropdown: every kind of link opens the last sport, and a bad code do
   }
   await page.evaluate(k => localStorage.setItem(k, '/example.com/x'), LAST);
   await page.goto('npi.html');
-  await page.locator('#sportSelectScript').waitFor({ state: 'attached' });
   await page.waitForLoadState('networkidle');
   await expect(page.locator('#navMenu a[href*="example"]')).toHaveCount(0);
 });
@@ -527,8 +551,11 @@ test('sport dropdown: the palette opens main pages from a sport folder', async (
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/composite_rankings\.html$/);
 });
 
+// The dropdown starts with the sport of the page as its only choice.
+const hasList = select => expect(select.locator('option')).not.toHaveCount(1);
 // A key on the dropdown, and then a new choice
 async function chooseWithKey(select, key, code, altKey = false) {
+  await hasList(select);
   await select.focus();
   await select.evaluate(
     (e, [k, v, alt]) => {
@@ -562,7 +589,6 @@ for (const [platform, key, altKey, opens] of [
     page,
   }) => {
     await isolate(page);
-    await turnOnPreview(page);
     await setPlatform(page, platform);
     await page.goto('season_simulations.html');
     const select = page.locator('#sportSelect');
@@ -577,7 +603,6 @@ test('sport dropdown: the menu keeps its highlight when a script is slow', async
   page,
 }) => {
   await isolate(page);
-  await turnOnPreview(page);
   await page.goto('npi.html');
   await page.evaluate(k => localStorage.setItem(k, 'mbb'), LAST);
   await page.route('**/js/main.js*', async r => {
@@ -585,7 +610,7 @@ test('sport dropdown: the menu keeps its highlight when a script is slow', async
     await r.continue();
   });
   await page.goto('season_simulations.html');
-  await page.locator('#sportSelect').waitFor();
+  await hasList(page.locator('#sportSelect'));
   await page.locator('#statsTable.is-loaded').waitFor();
   await expect(page.locator('#navMenu a.active')).toHaveText(
     'Season Simulations'
@@ -596,7 +621,6 @@ test('sport dropdown: after a key, the choice opens on Enter or when the focus m
   page,
 }) => {
   await isolate(page);
-  await turnOnPreview(page);
   const select = page.locator('#sportSelect');
   await setPlatform(page, 'Win32');
   // What an arrow key does to a closed dropdown on Windows
@@ -615,7 +639,7 @@ test('sport dropdown: after a key, the choice opens on Enter or when the focus m
   await page.locator('#teamSearch').focus();
   await expect(page).toHaveURL(/\/fb\/season_simulations\.html$/);
   // A mouse choice after a key opens at once.
-  await select.waitFor();
+  await hasList(select);
   await select.evaluate(e => {
     e.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })
@@ -631,7 +655,6 @@ test('sport dropdown: a sport that left the list sends the visitor to the main p
   page,
 }) => {
   const problems = await isolate(page);
-  await turnOnPreview(page);
   const last = () => page.evaluate(k => localStorage.getItem(k), LAST);
   for (const list of [
     [{ season: 'Fall', sports: [{ code: 'fb', name: 'Football' }] }],
@@ -655,44 +678,26 @@ test('sport dropdown: a sport that left the list sends the visitor to the main p
     await page.goto('mbb/season_simulations.html');
     await expect(page).toHaveURL(womens);
     await expect.poll(last).toBe('wbb');
-    await expect(page.locator('#sportSelect')).toHaveCount(0);
+    await expect(page.locator('#sportSelect option')).toHaveCount(1);
     expect(warnings).toEqual([]);
   }
   expect(problems).toEqual([]);
 });
 
-test('sport dropdown: it stays away if the list fails or the switch changes first', async ({
+test('sport dropdown: if the list does not load, the sport of the page is the only choice', async ({
   page,
 }) => {
   await isolate(page);
-  await page.goto('season_simulations.html');
-  await page.locator('#statsTable.is-loaded').waitFor();
-  let release;
-  const wait = new Promise(done => (release = done));
-  await page.route('**/data-encoded/sports.json', async r => {
-    await wait;
-    await r.continue();
-  });
-  const asked = page.waitForRequest('**/data-encoded/sports.json');
-  await page.evaluate(() => window.sitePreview.set(true));
-  await asked;
-  await page.evaluate(() => window.sitePreview.set(false));
-  const came = page.waitForResponse('**/data-encoded/sports.json');
-  release();
-  await came;
-  await page.waitForTimeout(300);
-  await expect(page.locator('#sportSelect')).toHaveCount(0);
-
-  await page.unroute('**/data-encoded/sports.json');
   await page.route('**/data-encoded/sports.json', r =>
     r.fulfill({ status: 500 })
   );
-  await turnOnPreview(page);
   await page.goto('mbb/season_simulations.html');
   await page.locator('#statsTable.is-loaded').waitFor();
   await page.waitForLoadState('networkidle');
   await expect(page).toHaveURL(/\/mbb\/season_simulations\.html$/);
-  await expect(page.locator('#sportSelect')).toHaveCount(0);
+  await expect(page.locator('#sportSelect option')).toHaveText([
+    'Men\u0027s Basketball',
+  ]);
 });
 
 test('sport dropdown: works when the browser saves nothing, and with no .html in the address', async ({
@@ -705,7 +710,6 @@ test('sport dropdown: works when the browser saves nothing, and with no .html in
       r.fulfill({ path: path.join(ROOT, `${url}.html`) })
     );
   }
-  await turnOnPreview(page);
   await page.addInitScript(() => {
     const set = Storage.prototype.setItem;
     Storage.prototype.setItem = function (k, v) {
@@ -726,7 +730,7 @@ test('sport dropdown: works when the browser saves nothing, and with no .html in
   expect(problems).toEqual([]);
 });
 
-test('sport dropdown: a browser that blocks saved settings gets the main page', async ({
+test('sport dropdown: works in a browser that blocks saved settings', async ({
   page,
 }) => {
   const problems = await isolate(page);
@@ -737,8 +741,15 @@ test('sport dropdown: a browser that blocks saved settings gets the main page', 
       },
     })
   );
-  await page.goto('mbb/season_simulations.html');
-  await expect(page).toHaveURL(womens);
+  await page.goto('season_simulations.html');
+  const select = page.locator('#sportSelect');
+  await hasList(select);
+  await select.selectOption('mbb');
+  await expect(page).toHaveURL(/\/mbb\/season_simulations\.html$/);
+  await hasList(select);
+  await expect(select).toHaveValue('mbb');
+  await page.goto('distances.html');
+  await page.waitForLoadState('networkidle');
   expect(problems).toEqual([]);
 });
 
@@ -811,90 +822,134 @@ for (const { code, sport } of rated) {
   });
 }
 
-const released = /127\.0\.0\.1:\d+\/efficiency_margin\.html$/;
 const renamed = /127\.0\.0\.1:\d+\/team_ratings\.html$/;
 const ratingsLink = page =>
-  page.locator(
-    '#navMenu a[href$="efficiency_margin.html"], #navMenu a[href$="team_ratings.html"]'
-  );
+  page.locator('#navMenu a[href$="team_ratings.html"]');
 
-test('Team Ratings: other visitors keep the Efficiency Margin page', async ({
+test('Team Ratings: the old address opens the page, and the Back button skips it', async ({
   page,
 }) => {
   const problems = await isolate(page);
-  for (const url of [
-    'efficiency_margin.html',
-    'team_ratings.html',
-    'mbb/team_ratings.html',
-  ]) {
-    await page.goto(url);
-    await expect(page).toHaveURL(released);
-    await page.locator('#statsTable.is-loaded').waitFor();
-    await expect(page.locator('h1')).toContainText('Efficiency Margin');
-    await expect(ratingsLink(page)).toHaveText('Efficiency Margin');
-    await expect(ratingsLink(page)).toHaveAttribute(
-      'href',
-      'efficiency_margin.html'
-    );
-    await expect(page.locator('#sportSelect')).toHaveCount(0);
-  }
-  expect(problems).toEqual([]);
-});
-
-test('Team Ratings: the switch gives the page its new name, and takes it back', async ({
-  page,
-}) => {
-  const problems = await isolate(page);
-  const setSwitch = on => page.evaluate(v => window.sitePreview.set(v), on);
   await page.goto('index.html');
-  const card = page.locator('.explore-card', { hasText: 'View efficiency' });
-  await setSwitch(true);
-  await expect(ratingsLink(page)).toHaveText('Team Ratings');
-  await expect(ratingsLink(page)).toHaveAttribute('href', '/team_ratings.html');
-  await expect(card.locator('h3')).toHaveText('Team Ratings');
-  await expect(card.locator('a')).toHaveText('View efficiency');
-  await expect(card.locator('a')).toHaveAttribute('href', '/team_ratings.html');
-  await setSwitch(false);
-  await expect(ratingsLink(page)).toHaveText('Efficiency Margin');
-  await expect(ratingsLink(page)).toHaveAttribute(
-    'href',
-    'efficiency_margin.html'
-  );
-  await expect(card.locator('h3')).toHaveText('Efficiency Margin');
-  await expect(card.locator('a')).toHaveAttribute(
-    'href',
-    'efficiency_margin.html'
-  );
-
-  // A saved link to the released page opens the new one, and the Back button does
-  // not return to it.
-  await page.goto('efficiency_margin.html');
+  await page.goto('efficiency_margin.html?from=mail#teamSearch');
+  await expect(page).toHaveURL(/\/team_ratings\.html\?from=mail#teamSearch$/);
   await page.locator('#statsTable.is-loaded').waitFor();
-  const pages = await page.evaluate(() => history.length);
-  await setSwitch(true);
-  await expect(page).toHaveURL(renamed);
   await expect(page.locator('h1')).toContainText('Team Ratings');
-  await expect(page.locator('#sportSelect')).toHaveValue('wbb');
+  await expect(ratingsLink(page)).toHaveText('Team Ratings');
   await expect(page.locator('#navMenu a.active')).toHaveText('Team Ratings');
-  await setSwitch(false);
-  await expect(page).toHaveURL(released);
-  await expect(page.locator('#navMenu a.active')).toHaveText(
-    'Efficiency Margin'
-  );
-  expect(await page.evaluate(() => history.length)).toBe(pages);
+  await expect(page.locator('#sportSelect')).toHaveValue('wbb');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/index\.html$/);
   expect(problems).toEqual([]);
 });
+
+test('Team Ratings: the old address works with no JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await isolate(page);
+  await page.goto('efficiency_margin.html');
+  await expect(page).toHaveURL(renamed);
+  await context.close();
+});
+
+// The test server sets no cache time, and the live one sets 10 minutes. `pages` gives the
+// answer for each address and can change during the test. An answer of null is a failure.
+const cachedSite = async (pages, use) => {
+  const asked = [];
+  const server = http.createServer((request, response) => {
+    const { pathname } = new URL(request.url, 'http://localhost');
+    const body = pathname in pages ? pages[pathname] : 'Start';
+    if (pathname.endsWith('.html')) {
+      asked.push(pathname);
+    }
+    if (body === null) {
+      request.socket.destroy();
+      return;
+    }
+    response.writeHead(200, {
+      'content-type': 'text/html',
+      'cache-control': 'max-age=600',
+    });
+    response.end(body);
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  try {
+    await use(`http://127.0.0.1:${server.address().port}`, asked);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+};
+const OLD_ADDRESS = '/efficiency_margin.html';
+const NEW_ADDRESS = '/team_ratings.html';
+const redirectPage = () =>
+  fs.readFileSync(path.join(ROOT, 'efficiency_margin.html'), 'utf8');
+const HIDDEN_RATINGS = `<script>location.replace('${OLD_ADDRESS}')</script>`;
+
+test('Team Ratings: after a rollback, a saved copy of the redirect does not go in a circle', async ({
+  page,
+}) => {
+  const pages = {
+    [OLD_ADDRESS]: redirectPage(),
+    [NEW_ADDRESS]: HIDDEN_RATINGS,
+  };
+  await cachedSite(pages, async (site, asked) => {
+    await page.goto(`${site}/start`);
+    // The browser saves the redirect. Then the rollback is live.
+    await page.evaluate(url => fetch(url).then(r => r.text()), OLD_ADDRESS);
+    pages[OLD_ADDRESS] = '<h1>Efficiency Margin</h1>';
+    await page.evaluate(url => {
+      location.href = url;
+    }, OLD_ADDRESS);
+    await expect(page.locator('h1')).toHaveText('Efficiency Margin');
+    expect(asked).toEqual([OLD_ADDRESS, NEW_ADDRESS, OLD_ADDRESS]);
+  });
+});
+
+for (const [name, later, end] of [
+  ['opens the new page', '<h1>Team Ratings</h1>', `${NEW_ADDRESS}?new`],
+  ['stops if the server still has the hidden page', HIDDEN_RATINGS],
+  ['stops if the server does not answer', null],
+]) {
+  test(`Team Ratings: after the launch, a saved copy of the hidden page ${name}`, async ({
+    page,
+  }) => {
+    const pages = {
+      [OLD_ADDRESS]: '<h1>Efficiency Margin</h1>',
+      [NEW_ADDRESS]: HIDDEN_RATINGS,
+    };
+    await cachedSite(pages, async (site, asked) => {
+      // The browser saves the hidden page, which sends it to the old address.
+      await page.goto(`${site}${NEW_ADDRESS}`);
+      await expect(page.locator('h1')).toHaveText('Efficiency Margin');
+      pages[OLD_ADDRESS] = redirectPage();
+      pages[NEW_ADDRESS] = later;
+      asked.length = 0;
+      await page.reload().catch(() => {}); // The redirect stops the first load.
+      if (end) {
+        await expect(page.locator('h1')).toHaveText('Team Ratings');
+      } else {
+        await page.waitForTimeout(1500);
+        await expect(page.locator('a')).toHaveAttribute('href', NEW_ADDRESS);
+      }
+      await expect(page).toHaveURL(site + (end || OLD_ADDRESS));
+      expect(asked.length).toBeLessThan(8);
+    });
+  });
+}
 
 test('Team Ratings: it remembers its own sport, and every kind of link opens it', async ({
   page,
 }) => {
   const problems = await isolate(page);
-  await turnOnPreview(page);
   await page.goto('team_ratings.html');
   await page.locator('#sportSelect').selectOption('mih');
   await expect(page).toHaveURL(/\/mih\/team_ratings\.html$/);
   await expect(page.locator('.page-sport')).toHaveText('Men\u0027s Ice Hockey');
   await expect(page.locator('#sportSelect')).toHaveValue('mih');
+  await hasList(page.locator('#sportSelect'));
   await expect(page.locator('#navMenu a.active')).toHaveText('Team Ratings');
   await page.goto('season_simulations.html');
   await expect(page.locator('#sportSelect')).toHaveValue('wbb');
@@ -919,7 +974,6 @@ test('Team Ratings: the dropdown has only the sports with ratings', async ({
   page,
 }) => {
   await isolate(page);
-  await turnOnPreview(page);
   const options = () =>
     page.locator('#sportSelect option').evaluateAll(o => o.map(x => x.value));
   const wbb = { code: 'wbb', name: 'Women\u0027s Basketball' };
@@ -936,13 +990,17 @@ test('Team Ratings: the dropdown has only the sports with ratings', async ({
     { season: 'Fall', sports: [fb] },
   ]);
   await page.goto('team_ratings.html');
-  await page.locator('#sportSelect').waitFor();
+  await page.locator('#sportSelect optgroup').first().waitFor({
+    state: 'attached',
+  });
   expect(await options()).toEqual(['mbb', 'wbb']);
   await expect(page.locator('#sportSelect optgroup')).toHaveCount(1);
   await page.goto('fb/team_ratings.html');
   await expect(page).toHaveURL(renamed);
   await page.goto('season_simulations.html');
-  await page.locator('#sportSelect').waitFor();
+  await page.locator('#sportSelect optgroup').first().waitFor({
+    state: 'attached',
+  });
   expect(await options()).toEqual(['mbb', 'wbb', 'fb']);
 
   // Before the first ratings of the other sports
@@ -951,7 +1009,7 @@ test('Team Ratings: the dropdown has only the sports with ratings', async ({
   await page.locator('#statsTable.is-loaded').waitFor();
   await page.waitForLoadState('networkidle');
   await expect(page).toHaveURL(renamed);
-  await expect(page.locator('#sportSelect')).toHaveCount(0);
+  await expect(page.locator('#sportSelect option')).toHaveCount(1);
 });
 
 test('Team Ratings: the palette entry opens the new page', async ({ page }) => {
@@ -959,7 +1017,7 @@ test('Team Ratings: the palette entry opens the new page', async ({ page }) => {
   await openPage(page, 'mbb/team_ratings.html');
   await page.keyboard.press('Control+k');
   await page
-    .locator('.command-palette-item', { hasText: 'Efficiency Margin' })
+    .locator('.command-palette-item', { hasText: 'Team Ratings' })
     .click();
   await expect(page).toHaveURL(renamed);
 });
@@ -1069,7 +1127,7 @@ test('NPI: places with three digits sort in order, and blue stops at the last bi
   ]);
 });
 
-test('NPI: women\u0027s basketball keeps its three colors, with the switch on and off', async ({
+test('NPI: women\u0027s basketball keeps its three colors', async ({
   page,
 }) => {
   await isolate(page);
@@ -1089,10 +1147,6 @@ test('NPI: women\u0027s basketball keeps its three colors, with the switch on an
     });
     expect(wrong).toEqual([]);
   };
-  await page.goto('npi.html');
-  await check();
-  await expect(page.locator('#sportSelect')).toHaveCount(0);
-  await turnOnPreview(page);
   await page.goto('npi.html');
   await check();
   await expect(page.locator('#sportSelect')).toHaveValue('wbb');
@@ -1134,24 +1188,6 @@ for (const code of sportsWith('strengthOfSchedule')) {
     expect(Math.max(...sizes)).toBeLessThan(rows.length);
   });
 }
-
-test('Strength of Schedule: the text names Team Ratings only while the switch is on', async ({
-  page,
-}) => {
-  const problems = await isolate(page);
-  const description = page.locator('main > header p').first();
-  await page.goto('strength_of_schedule.html');
-  await expect(description).toContainText('from the Efficiency Margin page.');
-  const before = await description.textContent();
-  await page.evaluate(() => window.sitePreview.set(true));
-  await expect(description).toContainText('Team Ratings');
-  await expect(description).not.toContainText('Efficiency Margin');
-  await expect(page.locator('#sportSelect')).toHaveValue('wbb');
-  await page.evaluate(() => window.sitePreview.set(false));
-  await expect(page.locator('#sportSelect')).toHaveCount(0);
-  expect(await description.textContent()).toBe(before);
-  expect(problems).toEqual([]);
-});
 
 // The text of each rankings cell, from the value in the data
 const rankingText = (name, value) => {
@@ -1211,22 +1247,24 @@ for (const [name, field] of [
   ['composite_rankings', 'compositeRankings'],
   ['transfers', 'transfers'],
 ]) {
-  test(`${name}: hidden from other visitors, with its own sports and its own last sport`, async ({
+  test(`${name}: open to each visitor, with its own sports and its own last sport`, async ({
     page,
   }) => {
     const problems = await isolate(page);
     const main = new RegExp(`127\\.0\\.0\\.1:\\d+/${name}\\.html$`);
-    // No released page has the transfers, so the visitor gets the home page.
-    const released = name === 'transfers' ? /\/index\.html$/ : main;
-    for (const address of [`${name}.html`, `mih/${name}.html`]) {
-      await page.goto(address);
-      await expect(page).toHaveURL(released);
+    if (config[name].previewOnly) {
+      // No released page has the transfers, so the visitor gets the home page.
+      for (const address of [`${name}.html`, `mih/${name}.html`]) {
+        await page.goto(address);
+        await expect(page).toHaveURL(/\/index\.html$/);
+      }
+      await expect(page.locator('#sportSelect')).toHaveCount(0);
+      await turnOnPreview(page);
     }
-    await expect(page.locator('#sportSelect')).toHaveCount(0);
-    await turnOnPreview(page);
     await page.goto(`${name}.html`);
     const select = page.locator('#sportSelect');
     await expect(select).toHaveValue('wbb');
+    await hasList(select);
     expect(
       await select
         .locator('option')
@@ -1238,6 +1276,7 @@ for (const [name, field] of [
       'Men\u0027s Ice Hockey'
     );
     await expect(select).toHaveValue('mih');
+    await hasList(select);
     await page.goto('index.html');
     await expect(
       page.locator(`#navMenu a[href="/mih/${name}.html"]`)
@@ -1352,7 +1391,6 @@ test('sport dropdown: each sport is under its year on this page, or has its own'
   page,
 }) => {
   await isolate(page);
-  await turnOnPreview(page);
   const sport = (code, ratings, simulations = '2027') => ({
     code,
     name: code.toUpperCase(),
@@ -1371,7 +1409,10 @@ test('sport dropdown: each sport is under its year on this page, or has its own'
       { season: 'Spring', sports: spring },
     ]);
     await page.goto(name);
-    await page.locator('#sportSelect').waitFor();
+    await page
+      .locator('#sportSelect optgroup')
+      .first()
+      .waitFor({ state: 'attached' });
     return groups();
   };
   const winter = ['Winter 2026-27', 'WBB'];
@@ -1412,9 +1453,10 @@ test('sport dropdown: tennis has last season and the season in progress, each wi
   page,
 }) => {
   const problems = await isolate(page);
-  await turnOnPreview(page);
   await page.goto('npi.html');
   const select = page.locator('#sportSelect');
+  // The build writes one choice. The list of sports adds the others.
+  const listLoaded = () => expect(select.locator('option')).not.toHaveCount(1);
   const tennis = data('sports')
     .flatMap(g => g.sports)
     .filter(s => s.lastSeason);
@@ -1429,7 +1471,7 @@ test('sport dropdown: tennis has last season and the season in progress, each wi
       .evaluateAll(all =>
         all.map(o => o.textContent).filter(text => text.includes('Tennis'))
       );
-  await select.waitFor();
+  await listLoaded();
   expect(tennis.map(s => s.name)).toEqual([
     'Men\u0027s Tennis',
     'Women\u0027s Tennis',
@@ -1461,13 +1503,15 @@ test('sport dropdown: tennis has last season and the season in progress, each wi
     new RegExp(`Men.s Tennis\\s+NPI\\s+${tennis[0].lastSeason.years.npi}`)
   );
   await expect(select).toHaveValue('mten-last');
+  // The page saves its sport after the list loads.
+  await listLoaded();
   // The menu goes back to the finished season, too.
   await page.goto('index.html');
   await expect(
     page.locator('#navMenu a[href="/mten-last/npi.html"]')
   ).toHaveCount(1);
   await page.goto('season_simulations.html');
-  await select.waitFor();
+  await listLoaded();
   expect(await labels()).toEqual(
     tennis.map(s => label(s.name, 'seasonSimulations', s))
   );
@@ -1478,7 +1522,6 @@ test('season: a line of the heading does not end inside the year', async ({
   page,
 }) => {
   await isolate(page);
-  await turnOnPreview(page);
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('wih/season_simulations.html');
   const year = page.locator('h1 .page-year');
