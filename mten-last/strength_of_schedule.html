@@ -10,10 +10,10 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
-    <title>Men's Tennis Composite Rankings 2025-26 - The D3 Stat Lab</title>
+    <title>Men's Tennis Strength of Schedule 2025-26 - The D3 Stat Lab</title>
     <meta
       name="description"
-      content="OVR_RANK orders D3 men's tennis teams by the median of their Point Rating, NPI, and Curr Season Results ranks. A team is in the table after its first result. The table leaves out NCAA Tournament matches, so the values are through selection day at the latest."
+      content="Each SOS value is the average Point Rating of a D3 men's tennis team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites. The table leaves out NCAA Tournament matches, so the values are through selection day at the latest."
     />
     <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
@@ -21,6 +21,7 @@
       name="ste-allow"
       content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
     />
+    <!-- ste-keep: undefined-abbreviation NC = Fixed name -->
 
     <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
          client does not fetch config/pages.json on every navigation. The data
@@ -34,27 +35,38 @@
         } catch (error) {}
         if (!on) {
           document.documentElement.hidden = true;
-          location.replace('/composite_rankings.html');
+          location.replace('/strength_of_schedule.html');
         }
       })();
     </script>
     <script>
       window.__PAGE_CONFIG__ = {
-        dataSource: 'mten/compositeRankings',
-        sportCode: 'mten',
+        dataSource: 'mten-last/strengthOfSchedule',
+        sportCode: 'mten-last',
         columnMappings: {
           Team: 'Team',
           Conf: 'Conf',
-          Region: 'Region',
-          'Point Rating Rank': 'Point Rating Rank',
-          'NPI Rank': 'NPI Rank',
-          'Curr Season Results Rank': 'Curr Season Results Rank',
-          'Preseason Rank': 'Preseason Rank',
-          MEDIAN: 'MEDIAN',
-          OVR_RANK: 'OVR_RANK',
-          Stdev: 'Stdev',
+          Record: 'Record',
+          SOS: 'SOS',
+          'SOS Rank': 'SOS Rank',
+          'NC SOS': 'NC SOS',
+          'NC SOS Rank': 'NC SOS Rank',
+          'Conf SOS': 'Conf SOS',
+          'Conf SOS Rank': 'Conf SOS Rank',
+          'Season SOS': 'Season SOS',
+          'Season SOS Rank': 'Season SOS Rank',
         },
-        columnFormats: { 'Point Rating Rank': 'rank' },
+        columnFormats: {
+          SOS: 'signed:2',
+          'SOS Rank': 'rank',
+          'NC SOS': 'signed:2',
+          'NC SOS Rank': 'rank',
+          'Conf SOS': 'signed:2',
+          'Conf SOS Rank': 'rank',
+          'Season SOS': 'signed:2',
+          'Season SOS Rank': 'rank',
+        },
+        topFilter: { source: 'mten-last/npi', field: 'NPI Value' },
       };
       window.__NAV_ITEMS__ = [
         { title: 'Home', href: '/' },
@@ -236,26 +248,22 @@
       <header>
         <h1>
           <span class="page-sport">Men's Tennis</span>
-          Composite Rankings <span class="page-year">2025-26</span>
+          Strength of Schedule <span class="page-year">2025-26</span>
         </h1>
         <p>
-          OVR_RANK orders D3 men's tennis teams by the median of their Point
-          Rating, NPI, and Curr Season Results ranks. A team is in the table
-          after its first result. The table leaves out NCAA Tournament matches,
-          so the values are through selection day at the latest.
-        </p>
-
-        <p>
-          This table has the 2025-26 results. The 2026-27 table is not available
-          yet.
+          Each SOS value is the average Point Rating of a D3 men's tennis team's
+          opponents, from the Team Ratings page. A higher value means a harder
+          schedule. The averages do not adjust for home, road, or neutral sites.
+          The table leaves out NCAA Tournament matches, so the values are
+          through selection day at the latest.
         </p>
 
         <p class="last-updated">
-          <em>Updated December 24, 2026, 9:08 AM ET</em>
+          <em>Updated December 24, 2026, 11:58 AM ET</em>
         </p>
       </header>
       <section class="table-section">
-        <h2>Composite Rankings</h2>
+        <h2>Strength of Schedule</h2>
 
         <!-- Search and Filter Controls -->
         <div class="table-controls">
@@ -277,13 +285,32 @@
               <option value="">All Conferences</option>
             </select>
           </div>
+
+          <!-- Top-N filter (config topFilter). Each option keeps the teams ranked
+         that high by a field of another data file, Med-NPI in
+         seasonSimulations. js/table-controls.js loads that file. -->
+          <div class="filter-container">
+            <select
+              id="topFilter"
+              class="filter-select"
+              aria-label="Limit to the top teams by NPI"
+            >
+              <option value="">All teams</option>
+              <option value="4">Top 4 by NPI</option>
+              <option value="8">Top 8 by NPI</option>
+              <option value="16">Top 16 by NPI</option>
+              <option value="32">Top 32 by NPI</option>
+              <option value="64">Top 64 by NPI</option>
+              <option value="128">Top 128 by NPI</option>
+            </select>
+          </div>
         </div>
 
         <div
           class="table-container"
           tabindex="0"
           role="region"
-          aria-label="Composite Rankings table"
+          aria-label="Strength of Schedule table"
         >
           <!-- is-loading hides the table until JS populates it. The data loads and
          decodes client-side. The first visible paint then has content-sized
@@ -294,14 +321,15 @@
               <tr>
                 <th>Team</th>
                 <th>Conf</th>
-                <th>Region</th>
-                <th>Point Rating Rank</th>
-                <th>NPI Rank</th>
-                <th>Curr Season Results Rank</th>
-                <th>Preseason Rank</th>
-                <th>MEDIAN</th>
-                <th>OVR_RANK</th>
-                <th>Stdev</th>
+                <th>Record</th>
+                <th>SOS</th>
+                <th>SOS Rank</th>
+                <th>NC SOS</th>
+                <th>NC SOS Rank</th>
+                <th>Conf SOS</th>
+                <th>Conf SOS Rank</th>
+                <th>Season SOS</th>
+                <th>Season SOS Rank</th>
               </tr>
             </thead>
             <tbody id="tableBody">
@@ -316,58 +344,37 @@
           <h2>Column Legend</h2>
           <div class="legend-grid">
             <div class="legend-item">
-              <strong class="legend-column">Region</strong>
+              <strong class="legend-column">Record</strong>
               <span class="legend-description"
-                >Region is the team's NCAA Division III region, numbered 1 to
-                10. It is blank for a school with no region.</span
+                >Record is the team's wins and losses against Division III
+                opponents.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">Point Rating Rank</strong>
+              <strong class="legend-column">SOS</strong>
               <span class="legend-description"
-                >Point Rating Rank is the team's rank by Point Rating on the
-                Team Ratings page.</span
+                >SOS is the average Point Rating of the opponents the team
+                played. An opponent met twice counts twice.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">NPI Rank</strong>
+              <strong class="legend-column">NC SOS</strong>
               <span class="legend-description"
-                >NPI Rank places the team with the highest NPI at 1.</span
+                >NC SOS is SOS for the non-conference (NC) matches played.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">Curr Season Results Rank</strong>
+              <strong class="legend-column">Conf SOS</strong>
               <span class="legend-description"
-                >Curr Season Results Rank is the team's Rank on the Current
-                Season Rankings page.</span
+                >Conf SOS is SOS for the conference matches played. It is blank
+                until the team plays a conference match.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">Preseason Rank</strong>
+              <strong class="legend-column">Season SOS</strong>
               <span class="legend-description"
-                >Preseason Rank is the team's rank before the season started. It
-                does not count toward MEDIAN.</span
-              >
-            </div>
-            <div class="legend-item">
-              <strong class="legend-column">MEDIAN</strong>
-              <span class="legend-description"
-                >MEDIAN is the median of the team's Point Rating, NPI, and Curr
-                Season Results ranks.</span
-              >
-            </div>
-            <div class="legend-item">
-              <strong class="legend-column">OVR_RANK</strong>
-              <span class="legend-description"
-                >OVR_RANK orders teams by MEDIAN, lowest first.</span
-              >
-            </div>
-            <div class="legend-item">
-              <strong class="legend-column">Stdev</strong>
-              <span class="legend-description"
-                >Stdev is the standard deviation of the team's Point Rating,
-                NPI, and Curr Season Results ranks. A high Stdev means those
-                rankings disagree about the team.</span
+                >Season SOS is the average Point Rating of every opponent on the
+                team's schedule, played and left to play.</span
               >
             </div>
           </div>

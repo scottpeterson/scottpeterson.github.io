@@ -10,10 +10,10 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
-    <title>Women's Tennis Composite Rankings 2025-26 - The D3 Stat Lab</title>
+    <title>Women's Tennis NPI 2025-26 - The D3 Stat Lab</title>
     <meta
       name="description"
-      content="OVR_RANK orders D3 women's tennis teams by the median of their Point Rating, NPI, and Curr Season Results ranks. A team is in the table after its first result. The table leaves out NCAA Tournament matches, so the values are through selection day at the latest."
+      content="The NCAA ranks D3 women's tennis teams by the NCAA Power Index (NPI). A team is in the table after its first result. The table leaves out NCAA Tournament matches, so the values are through selection day at the latest."
     />
     <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
@@ -34,27 +34,29 @@
         } catch (error) {}
         if (!on) {
           document.documentElement.hidden = true;
-          location.replace('/composite_rankings.html');
+          location.replace('/npi.html');
         }
       })();
     </script>
     <script>
       window.__PAGE_CONFIG__ = {
-        dataSource: 'wten/compositeRankings',
-        sportCode: 'wten',
+        dataSource: 'wten-last/npi',
+        sportCode: 'wten-last',
         columnMappings: {
           Team: 'Team',
           Conf: 'Conf',
-          Region: 'Region',
-          'Point Rating Rank': 'Point Rating Rank',
+          'NPI Value': 'NPI Value',
+          'Value Old': 'Value Old',
+          'Value Diff': 'Value Diff',
           'NPI Rank': 'NPI Rank',
-          'Curr Season Results Rank': 'Curr Season Results Rank',
-          'Preseason Rank': 'Preseason Rank',
-          MEDIAN: 'MEDIAN',
-          OVR_RANK: 'OVR_RANK',
-          Stdev: 'Stdev',
+          'Rank Old': 'Rank Old',
+          'Rank Diff': 'Rank Diff',
+          'Qual Games': 'Qual Games',
+          'Qual Wins': 'Qual Wins',
+          QWB: 'QWB',
+          'Lowest Counting Win': 'Lowest Counting Win',
         },
-        columnFormats: { 'Point Rating Rank': 'rank' },
+        columnFormats: { 'Qual Games': 'fixed:1', 'Qual Wins': 'fixed:1' },
       };
       window.__NAV_ITEMS__ = [
         { title: 'Home', href: '/' },
@@ -236,26 +238,26 @@
       <header>
         <h1>
           <span class="page-sport">Women's Tennis</span>
-          Composite Rankings <span class="page-year">2025-26</span>
+          NPI <span class="page-year">2025-26</span>
         </h1>
         <p>
-          OVR_RANK orders D3 women's tennis teams by the median of their Point
-          Rating, NPI, and Curr Season Results ranks. A team is in the table
-          after its first result. The table leaves out NCAA Tournament matches,
-          so the values are through selection day at the latest.
+          The NCAA ranks D3 women's tennis teams by the NCAA Power Index (NPI).
+          A team is in the table after its first result. The table leaves out
+          NCAA Tournament matches, so the values are through selection day at
+          the latest.
         </p>
 
         <p>
-          This table has the 2025-26 results. The 2026-27 table is not available
-          yet.
+          The NCAA did not use the NPI for tennis in 2025-26. These values are
+          from the 2025-26 matches and the NCAA's 2026-27 rules.
         </p>
 
         <p class="last-updated">
-          <em>Updated December 24, 2026, 9:08 AM ET</em>
+          <em>Updated December 24, 2026, 11:58 AM ET</em>
         </p>
       </header>
       <section class="table-section">
-        <h2>Composite Rankings</h2>
+        <h2>NPI</h2>
 
         <!-- Search and Filter Controls -->
         <div class="table-controls">
@@ -283,7 +285,7 @@
           class="table-container"
           tabindex="0"
           role="region"
-          aria-label="Composite Rankings table"
+          aria-label="NPI table"
         >
           <!-- is-loading hides the table until JS populates it. The data loads and
          decodes client-side. The first visible paint then has content-sized
@@ -294,14 +296,16 @@
               <tr>
                 <th>Team</th>
                 <th>Conf</th>
-                <th>Region</th>
-                <th>Point Rating Rank</th>
+                <th>NPI Value</th>
+                <th>Value Old</th>
+                <th>Value Diff</th>
                 <th>NPI Rank</th>
-                <th>Curr Season Results Rank</th>
-                <th>Preseason Rank</th>
-                <th>MEDIAN</th>
-                <th>OVR_RANK</th>
-                <th>Stdev</th>
+                <th>Rank Old</th>
+                <th>Rank Diff</th>
+                <th>Qual Games</th>
+                <th>Qual Wins</th>
+                <th>QWB</th>
+                <th>Lowest Counting Win</th>
               </tr>
             </thead>
             <tbody id="tableBody">
@@ -316,17 +320,25 @@
           <h2>Column Legend</h2>
           <div class="legend-grid">
             <div class="legend-item">
-              <strong class="legend-column">Region</strong>
+              <strong class="legend-column">NPI Value</strong>
               <span class="legend-description"
-                >Region is the team's NCAA Division III region, numbered 1 to
-                10. It is blank for a school with no region.</span
+                >NPI Value is the average Game NPI of the matches that the NPI
+                counts. The Game NPI of a match comes from its result and the
+                opponent's NPI.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">Point Rating Rank</strong>
+              <strong class="legend-column">Value Old</strong>
               <span class="legend-description"
-                >Point Rating Rank is the team's rank by Point Rating on the
-                Team Ratings page.</span
+                >Value Old is the team's NPI before the last day that has a
+                result in this sport. It is blank if the team had no result
+                before that day.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Value Diff</strong>
+              <span class="legend-description"
+                >Value Diff is NPI Value minus Value Old.</span
               >
             </div>
             <div class="legend-item">
@@ -336,38 +348,46 @@
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">Curr Season Results Rank</strong>
+              <strong class="legend-column">Rank Old</strong>
               <span class="legend-description"
-                >Curr Season Results Rank is the team's Rank on the Current
-                Season Rankings page.</span
+                >Rank Old is the team's rank by Value Old.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">Preseason Rank</strong>
+              <strong class="legend-column">Rank Diff</strong>
               <span class="legend-description"
-                >Preseason Rank is the team's rank before the season started. It
-                does not count toward MEDIAN.</span
+                >Rank Diff is Rank Old minus NPI Rank. A positive number means
+                that the rank got better.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">MEDIAN</strong>
+              <strong class="legend-column">Qual Games</strong>
               <span class="legend-description"
-                >MEDIAN is the median of the team's Point Rating, NPI, and Curr
-                Season Results ranks.</span
+                >Qual Games is the number of matches that the NPI counts. A tie
+                is half a win and half a loss.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">OVR_RANK</strong>
+              <strong class="legend-column">Qual Wins</strong>
               <span class="legend-description"
-                >OVR_RANK orders teams by MEDIAN, lowest first.</span
+                >Qual Wins is the number of wins in Qual Games.</span
               >
             </div>
             <div class="legend-item">
-              <strong class="legend-column">Stdev</strong>
+              <strong class="legend-column">QWB</strong>
               <span class="legend-description"
-                >Stdev is the standard deviation of the team's Point Rating,
-                NPI, and Curr Season Results ranks. A high Stdev means those
-                rankings disagree about the team.</span
+                >A win over a team with an NPI above 54.00 earns a Quality Win
+                Bonus (QWB), which is part of the Game NPI. The bonus is 50% of
+                the opponent's NPI above 54.00, so a win over a 60.00 team earns
+                3.00. A tie earns half of the bonus. QWB is the sum of the
+                team's bonuses.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Lowest Counting Win</strong>
+              <span class="legend-description"
+                >Lowest Counting Win is the lowest Game NPI of a win that the
+                NPI counts. It is blank for a team with no win.</span
               >
             </div>
           </div>
