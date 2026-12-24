@@ -1614,6 +1614,116 @@ for (const [name, time, text] of [
   });
 }
 
+test('bracket: each sport has its own field and its own saved bracket', async ({
+  page,
+}) => {
+  const [mens] = data('mbb/bracket_builder').teams;
+  await turnOnPreview(page);
+  await openBracket(page, { slots: { '0-0-0-0': first }, hosts: {} });
+  const sport = page.locator('#sportSelect');
+  await expect(sport.locator('option')).toHaveText([
+    /^Men's Basketball( \d{4}-\d{2})?$/,
+    /^Women's Basketball( \d{4}-\d{2})?$/,
+  ]);
+  await sport.selectOption('mbb');
+  await expect(page).toHaveURL(/\/mbb\/bracket_builder\.html$/);
+  await expect(page.locator('h1')).toContainText(/Men's Basketball/);
+  await expect(page.locator('#bb-count-placed')).toHaveText('0 / 64');
+  const top = page.locator('#bb-field-list li').first();
+  await expect(top).toHaveAttribute('data-team', mens.team);
+  await top.locator('button').click();
+  await page.locator('[data-slot="0-1-0-0"]').click();
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+  expect((await savedBracket(page)).slots).toEqual({ '0-0-0-0': first });
+  await page.reload();
+  await expect(page.locator('[data-slot="0-1-0-0"]')).toContainText(mens.team);
+  await page.locator('#sportSelect').selectOption('wbb');
+  await expect(page).toHaveURL(/:\d+\/bracket_builder\.html$/);
+  await expect(page.locator('[data-slot="0-0-0-0"]')).toContainText(first);
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+});
+
+test('bracket: with the preview off, only the page of womens basketball opens', async ({
+  page,
+}) => {
+  await isolate(page);
+  await page.goto('mbb/bracket_builder.html');
+  await expect(page).toHaveURL(/:\d+\/bracket_builder\.html$/);
+  await expect(page.locator('#bb-field-list li').first()).toHaveAttribute(
+    'data-team',
+    first
+  );
+  await expect(page.locator('#sportSelect')).toHaveCount(0);
+});
+
+for (const [url, dataFile, sport, file] of [
+  [
+    'bracket_builder.html',
+    'bracket_builder',
+    'Women’s Basketball',
+    'd3-wbb-bracket',
+  ],
+  [
+    'mbb/bracket_builder.html',
+    'mbb/bracket_builder',
+    'Men’s Basketball',
+    'd3-mbb-bracket',
+  ],
+]) {
+  test(`bracket: the shared image and the PDF of ${url} name its sport`, async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.drawn = [];
+      const { fillText } = CanvasRenderingContext2D.prototype;
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) {
+        window.drawn.push(text);
+        return fillText.call(this, text, ...rest);
+      };
+      // The page loads the real jsPDF from another site.
+      window.jspdf = {
+        jsPDF: function () {
+          this.internal = {
+            pageSize: { getWidth: () => 792, getHeight: () => 612 },
+          };
+          this.addImage = () => {};
+          this.save = name => {
+            window.savedPdf = name;
+          };
+        },
+      };
+    });
+    await isolate(page);
+    await turnOnPreview(page);
+    await page.goto(url);
+    await expect(page.locator('#bb-count-placed')).toHaveText('0 / 64');
+    const saved = page.waitForEvent('download');
+    await page.click('#bb-share');
+    expect((await saved).suggestedFilename()).toBe(`${file}.png`);
+    const drawn = await page.evaluate(() => window.drawn);
+    expect(drawn).toContain(`Division III ${sport} Bracket`);
+    // A new field does not have the site of last season's final.
+    const sites = {
+      'd3-wbb-bracket': [
+        'Alliant Energy PowerHouse',
+        'Cedar Rapids, Iowa · March 18-20, 2027',
+      ],
+      'd3-mbb-bracket': [
+        'UPMC Cooper Fieldhouse',
+        'Pittsburgh, Pennsylvania · March 19-21, 2027',
+      ],
+    };
+    const known = Object.values(sites).flat();
+    expect(drawn.filter(text => known.includes(text))).toEqual(
+      data(dataFile).season === '2027' ? sites[file] : []
+    );
+    await page.click('#bb-pdf');
+    await expect
+      .poll(() => page.evaluate(() => window.savedPdf))
+      .toBe(`${file}.pdf`);
+  });
+}
+
 test('bracket: the page works with the saved HTML from before the message', async ({
   page,
 }) => {

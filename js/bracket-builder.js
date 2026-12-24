@@ -1,6 +1,7 @@
 // bracket-builder.js - Bracket Builder page logic
 //
-// Loads bracket_builder.json through the encoded data pipeline. That JSON has
+// Loads bracket_builder.json of the page's sport through the encoded data pipeline.
+// Women's basketball has no folder. That JSON has
 // the field of 64 with seed, seed line, conference, region, and nonconference
 // opponents in the field. It also has the driving distance for every pair and
 // prior NCAA tournament meetings. Users place teams into first-round slots by
@@ -15,6 +16,13 @@
 // left, returned, or is new, until the visitor dismisses it.
 
 (function () {
+  // The page can be an old copy without `sport`. It is then women's basketball.
+  const {
+    sportCode,
+    sport = 'Women’s Basketball',
+    finalSite,
+  } = window.__PAGE_CONFIG__ || {};
+  const fileName = `d3-${sportCode || 'wbb'}-bracket`;
   const FLIGHT_MILES = 500;
   const TOP_HOST_SEED = 16;
 
@@ -881,7 +889,7 @@
   // localStorage can be missing or throw (private windows, blocked site data),
   // so every read and write is guarded and the page works without it.
   function storageKey() {
-    return `bracket-builder-${season}`;
+    return ['bracket-builder', sportCode, season].filter(Boolean).join('-');
   }
 
   function saveBracket() {
@@ -1080,7 +1088,11 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = navy;
     ctx.font = `700 28px ${font}`;
-    ctx.fillText('Division III Women’s Basketball Bracket', width / 2, 50);
+    ctx.fillText(
+      `Division III ${sport.replace(/'/, '’')} Bracket`,
+      width / 2,
+      50
+    );
     ctx.font = `400 15px ${font}`;
     ctx.fillStyle = text3;
     ctx.fillText(
@@ -1243,8 +1255,10 @@
     ctx.fillText('FINAL FOUR', cx, cy - 60);
     ctx.font = `400 13px ${font}`;
     ctx.fillStyle = text3;
-    ctx.fillText('Alliant Energy PowerHouse', cx, cy - 40);
-    ctx.fillText('Cedar Rapids, Iowa · March 18-20, 2027', cx, cy - 24);
+    if (finalSite) {
+      ctx.fillText(finalSite.arena, cx, cy - 40);
+      ctx.fillText(`${finalSite.place} · ${finalSite.dates}`, cx, cy - 24);
+    }
     ctx.fillStyle = text3;
     ctx.font = `400 12px ${font}`;
     ctx.fillText('National champion', cx, cy + 34);
@@ -1288,12 +1302,12 @@
 
   async function shareImage() {
     const blob = await canvasBlob(drawBracket());
-    const file = new File([blob], 'd3-wbb-bracket.png', { type: 'image/png' });
+    const file = new File([blob], `${fileName}.png`, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
         await navigator.share({
           files: [file],
-          title: 'D3 WBB Bracket Builder',
+          title: `D3 ${(sportCode || 'wbb').toUpperCase()} Bracket Builder`,
         });
         return;
       } catch (err) {
@@ -1302,7 +1316,7 @@
         }
       }
     }
-    download(blob, 'd3-wbb-bracket.png');
+    download(blob, `${fileName}.png`);
   }
 
   function loadJsPdf() {
@@ -1344,7 +1358,7 @@
         w,
         h
       );
-      doc.save('d3-wbb-bracket.pdf');
+      doc.save(`${fileName}.pdf`);
     } catch (err) {
       showMessage('The PDF tool did not load. Use Share image instead.');
     }
@@ -1406,7 +1420,9 @@
 
   async function init() {
     try {
-      const data = await window.dataLoader.loadData('bracket_builder');
+      const data = await window.dataLoader.loadData(
+        `${sportCode ? `${sportCode}/` : ''}bracket_builder`
+      );
       teams = data.teams
         .slice()
         .sort((a, b) => a.overall_seed - b.overall_seed);

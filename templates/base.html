@@ -161,7 +161,8 @@
     <script src="js/ryan.js"></script>
     {{/IS_RYAN_PAGE}} {{#IS_BRACKET_BUILDER_PAGE}}
     <!-- Bracket builder page logic -->
-    <script src="js/bracket-builder.js"></script>
+    <!-- The address changed when the page got more sports. An old copy in a browser would show the women's field for each sport. -->
+    <script src="js/bracket-builder.js?sports"></script>
     {{/IS_BRACKET_BUILDER_PAGE}} {{#COMMAND_PALETTE}}
     <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
     <script src="js/team-summary.js"></script>

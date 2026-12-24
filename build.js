@@ -774,6 +774,9 @@ ${cards}
       PAGE_YEAR: data.year,
       SEASON_NOTE: data.seasonNote,
       SECTION_TITLE: data.sectionTitle,
+      FINAL_SITE: data.finalSite
+        ? `The ${data.finalSite.season} semifinals and final are at the ${data.finalSite.arena} in ${data.finalSite.place}, ${data.finalSite.dates}. `
+        : '',
       SEARCH_PLACEHOLDER: data.searchPlaceholder,
       LAST_UPDATED: data.lastUpdated,
       TOP_FILTER_LABEL: data.topFilter ? data.topFilter.label : '',
@@ -1401,6 +1404,17 @@ ${cards.join('\n')}
   // Generate a single page
   async generatePage(pageKey, pageConfig) {
     try {
+      const field =
+        pageConfig.fieldSource &&
+        JSON.parse(
+          await fs.readFile(`data/${pageConfig.fieldSource}.json`, 'utf8')
+        );
+      // The site of last season's final does not go with a new field.
+      const finalSite =
+        field && pageConfig.finalSite?.season === field.season
+          ? pageConfig.finalSite
+          : undefined;
+
       // Handle special home page content
       let tableContent = '';
       if (pageKey === 'index') {
@@ -1490,6 +1504,7 @@ ${cards.join('\n')}
         // Bracket builder: drag-and-drop field of 64 with committee checks
         tableContent = this.renderTemplate(this.templates.bracketBuilderPage, {
           sectionTitle: pageConfig.sectionTitle,
+          finalSite,
         });
       } else if (pageConfig.embedHtml) {
         // Embedded standalone HTML (for example, odac.html). The config
@@ -1542,10 +1557,7 @@ ${cards.join('\n')}
       // file time is not that time: a new result changes the file, not the field.
       // Data without the time gives a page without an "Updated" line.
       let fieldYear;
-      if (pageConfig.fieldSource) {
-        const field = JSON.parse(
-          await fs.readFile(`data/${pageConfig.fieldSource}.json`, 'utf8')
-        );
+      if (field) {
         if (field.field_updated) {
           lastUpdated = this.formatUpdated(new Date(field.field_updated));
         }
@@ -1588,6 +1600,10 @@ ${cards.join('\n')}
         runtimeConfig.sportCode = pageConfig.sportCode;
         // The NPI page colors the names of the projected at-large bids.
         runtimeConfig.atLargeBids = pageConfig.atLargeBids;
+      }
+      if (pageConfig.isBracketBuilderPage) {
+        runtimeConfig.sport = pageConfig.sport;
+        runtimeConfig.finalSite = finalSite;
       }
       if (pageConfig.columnMappings) {
         runtimeConfig.columnMappings = pageConfig.columnMappings;

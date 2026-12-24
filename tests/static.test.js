@@ -1518,6 +1518,24 @@ test('projected field: both pages have its time and season, and the same teams',
   }
 });
 
+test('Bracket Builder: each sport has its own season and final site', () => {
+  const sites = {
+    bracket_builder:
+      'The 2027 semifinals and final are at the Alliant Energy PowerHouse in Cedar Rapids, Iowa, March 18-20, 2027.',
+    'mbb/bracket_builder':
+      'The 2027 semifinals and final are at the UPMC Cooper Fieldhouse in Pittsburgh, Pennsylvania, March 19-21, 2027.',
+  };
+  for (const [page, site] of Object.entries(sites)) {
+    const { season } = data(page);
+    const html = fs
+      .readFileSync(path.join(ROOT, `${page}.html`), 'utf8')
+      .replace(/\s+/g, ' ');
+    // A new field does not have the site of last season's final.
+    assert.equal(html.includes(site), season === '2027', page);
+    assert.ok(html.includes(`>${season - 1}-${season.slice(-2)}</span>`), page);
+  }
+});
+
 test('Bracket Builder is a hidden menu item of every page, and no page links to ryan.html', () => {
   const bad = [];
   const item =
@@ -1537,8 +1555,12 @@ test('Bracket Builder is a hidden menu item of every page, and no page links to 
     if (names[names.indexOf('bracket_builder') - 1] !== 'distances') {
       bad.push(`${f}: Bracket Builder is not after Distances`);
     }
-    // The item is the only link, so a visitor without the preview sees none.
-    if (html.replace(item, '').includes('bracket_builder.html')) {
+    // The item is the only link, so a visitor without the preview sees none. The page of
+    // another sport also sends that visitor to the women's page.
+    const rest = html
+      .replace(item, '')
+      .replace(/location\.replace\('\/bracket_builder\.html'\)/, '');
+    if (rest.includes('bracket_builder.html')) {
       bad.push(`${f}: another link to bracket_builder.html`);
     }
     if (/\bryan(\.html|["'#?])/.test(html)) {
