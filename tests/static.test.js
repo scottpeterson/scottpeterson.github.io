@@ -13,6 +13,7 @@ const {
   reports,
   data,
 } = require('./helpers');
+const { sportPages } = require('../lib/sport-pages');
 const KEY = 'D3StatLab2025';
 const decode = f => {
   const b = Buffer.from(
@@ -323,4 +324,221 @@ test('each sport with simulations has a hidden page with its own name and data',
     ),
     []
   );
+});
+
+// The unit of each sport's rating, and true if the page also has the "For" and "Against"
+// columns. Men's basketball has the columns of women's basketball.
+const RATING_UNITS = {
+  bsb: ['Run', true],
+  sb: ['Run', true],
+  fb: ['Point', true],
+  fh: ['Goal', true],
+  mih: ['Goal', true],
+  wih: ['Goal', true],
+  mlax: ['Goal', true],
+  wlax: ['Goal', true],
+  msoc: ['Goal', false],
+  wsoc: ['Goal', false],
+  mvb: ['Set', false],
+  wvb: ['Set', false],
+  mten: ['Point', false],
+  wten: ['Point', false],
+};
+test('Team Ratings: a hidden page for each sport, with the columns of its rating', () => {
+  const read = f =>
+    fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\s+/g, ' ');
+  const columns = html =>
+    [...html.matchAll(/<th\b[^>]*>(.*?)<\/th>/g)].map(m =>
+      m[1].replace(/<[^>]+>/g, '').trim()
+    );
+  const womens = columns(read('efficiency_margin.html'));
+  assert.equal(womens.length, 18);
+  const sports = data('sports')
+    .flatMap(g => g.sports)
+    .filter(s => s.teamRatings && s.code !== 'wbb')
+    .filter(
+      ({ code }) =>
+        !fs.existsSync(path.join(ROOT, `data/${code}/teamRatings.json`)) ||
+        data(`${code}/teamRatings`).length > 0
+    );
+  // The page of an earlier build stays in the folder, so look at this build.
+  assert.deepEqual(
+    sports
+      .map(s => `${s.code}/team_ratings`)
+      .filter(k => !sportKeys.includes(k)),
+    []
+  );
+  for (const { code, name } of [
+    { code: '', name: 'Women\u0027s Basketball' },
+    ...sports,
+  ]) {
+    const html = read(path.join(code, 'team_ratings.html'));
+    assert.ok(
+      html.includes(`<title>${name} Team Ratings - The D3 Stat Lab</title>`),
+      name
+    );
+    assert.ok(
+      html.includes('<meta name="robots" content="noindex, nofollow" />'),
+      name
+    );
+    assert.match(
+      html,
+      /location\.replace\(.\/efficiency_margin\.html.\)/,
+      name
+    );
+    assert.ok(
+      html.includes(
+        `dataSource: '${code ? `${code}/teamRatings` : 'efficiencyMargin'}'`
+      ),
+      name
+    );
+    let want = womens;
+    if (code in RATING_UNITS) {
+      const [unit, hasBoth] = RATING_UNITS[code];
+      want = [
+        'Team',
+        'Conf',
+        'Record',
+        `${unit} Rating`,
+        `${unit} Rating Rank`,
+      ];
+      if (hasBoth) {
+        want.push(
+          ...['For', 'For Rank', 'Against', 'Against Rank'].map(
+            end => `${unit}s ${end}`
+          )
+        );
+      }
+    }
+    assert.deepEqual(columns(html), want, name);
+    const legend = html.split('Column Legend')[1];
+    assert.doesNotMatch(legend, /[{}]|undefined/, name);
+    assert.equal(/For|Against/.test(legend), /For/.test(want.join()), name);
+  }
+  // No released page has the new name yet.
+  assert.deepEqual(
+    [
+      ...pageKeys.filter(k => !sportKeys.includes(k)).map(k => `${k}.html`),
+      'reports/index.html',
+      ...reports.map(r => `reports/${r}`),
+    ].filter(f => read(f).includes('Team Ratings')),
+    []
+  );
+});
+
+// A folder with the data of some sports
+const trialSite = (t, sports, files) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'site-data-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  files['data/sports.json'] = [{ season: 'Fall', sports }];
+  for (const [file, value] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    fs.writeFileSync(path.join(root, file), JSON.stringify(value));
+  }
+  return root;
+};
+
+test('Team Ratings: a file from an earlier season, or with no teams, makes no page', t => {
+  const row = { Team: 'A', Record: '1-0', 'Goal Rating': 1, 'Goals For': 2 };
+  const root = trialSite(
+    t,
+    [
+      { code: 'fb', name: 'Football', teamRatings: true },
+      // The list has no ratings for field hockey, but its old file is still there.
+      { code: 'fh', name: 'Field Hockey' },
+      { code: 'msoc', name: 'Men\u0027s Soccer', teamRatings: true },
+    ],
+    {
+      'data/fb/teamRatings.json': [row],
+      'data/fh/teamRatings.json': [row],
+      'data/msoc/teamRatings.json': [],
+    }
+  );
+  const { efficiency_margin: page } = config;
+  assert.deepEqual(Object.keys(sportPages({ efficiency_margin: page }, root)), [
+    'team_ratings',
+    'fb/team_ratings',
+  ]);
+});
+
+test('Team Ratings: the text of five sports', t => {
+  const score = (unit, record) => ({
+    Team: 'A',
+    Conf: 'B',
+    Record: record,
+    [`${unit} Rating`]: 1.5,
+    [`${unit} Rating Rank`]: 1,
+    [`${unit}s For`]: 3,
+    [`${unit}s For Rank`]: 1,
+    [`${unit}s Against`]: 2,
+    [`${unit}s Against Rank`]: 1,
+  });
+  const root = trialSite(
+    t,
+    [
+      { code: 'mbb', name: 'Men\u0027s Basketball', teamRatings: true },
+      { code: 'mih', name: 'Men\u0027s Ice Hockey', teamRatings: true },
+      { code: 'msoc', name: 'Men\u0027s Soccer', teamRatings: true },
+      { code: 'wvb', name: 'Women\u0027s Volleyball', teamRatings: true },
+      { code: 'wten', name: 'Women\u0027s Tennis', teamRatings: true },
+    ],
+    {
+      'data/mbb/teamRatings.json': data('efficiencyMargin').slice(0, 1),
+      'data/mih/teamRatings.json': [
+        score('Goal', '9-0'),
+        score('Goal', '5-3-1'),
+      ],
+      'data/msoc/teamRatings.json': [score('Goal', '5-3-1')],
+      'data/wvb/teamRatings.json': [score('Set', '9-0')],
+      'data/wten/teamRatings.json': [score('Point', '9-0')],
+    }
+  );
+  const pages = sportPages(
+    { efficiency_margin: config.efficiency_margin },
+    root
+  );
+  const textOf = code => {
+    const { description, legend } = pages[`${code}/team_ratings`];
+    return { description, ...legend };
+  };
+  assert.equal(
+    textOf('mbb').description,
+    'The D3 Stat Lab rates each D3 men\u0027s basketball team from its box scores every day. Until a team has 8 rated games, its ratings blend the preseason projection with this season\u0027s box scores.'
+  );
+  assert.deepEqual(textOf('mih'), {
+    description:
+      'The D3 Stat Lab rates each D3 men\u0027s ice hockey team from its scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
+    Record:
+      'Record is the team\u0027s wins, losses, and ties against Division III opponents.',
+    'Goal Rating':
+      'Goal Rating is about how many goals per game the team is better than an average D3 team at a neutral site.',
+    'Goals For':
+      'Goals For is about how many goals the team scores per game against an average D3 team at a neutral site.',
+    'Goals Against':
+      'Goals Against is about how many goals the team allows per game against an average D3 team at a neutral site. The lowest possible value is 0. A lower value is better, so Goals Against Rank #1 is the lowest. Goal Rating has its own formula, so it can differ from Goals For minus Goals Against.',
+  });
+  assert.deepEqual(textOf('msoc'), {
+    description:
+      'The D3 Stat Lab rates each D3 men\u0027s soccer team from its scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
+    Record:
+      'Record is the team\u0027s wins, losses, and ties against Division III opponents.',
+    'Goal Rating':
+      'Goal Rating is about how many goals per match the team is better than an average D3 team at a neutral site.',
+  });
+  assert.deepEqual(textOf('wvb'), {
+    description:
+      'The D3 Stat Lab rates each D3 women\u0027s volleyball team from its scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
+    Record:
+      'Record is the team\u0027s wins and losses against Division III opponents.',
+    'Set Rating':
+      'Set Rating is about how many sets per match the team is better than an average D3 team at a neutral site. A team wins at most 3 sets in a match, but the rating has no limit, so a team can be above 3.',
+  });
+  assert.deepEqual(textOf('wten'), {
+    description:
+      'The D3 Stat Lab rates each D3 women\u0027s tennis team from its scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
+    Record:
+      'Record is the team\u0027s wins and losses against Division III opponents.',
+    'Point Rating':
+      'Point Rating is about how many points per match the team is better than an average D3 team at a neutral site. A team wins at most 7 points in a match, but the rating has no limit, so a team can be above 7.',
+  });
 });

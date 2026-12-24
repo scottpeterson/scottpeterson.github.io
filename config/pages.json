@@ -385,6 +385,57 @@
       "label": "Limit to the top teams by median NPI",
       "option": "Top N by median NPI"
     },
+    "sportPages": {
+      "page": "team_ratings",
+      "title": "Team Ratings",
+      "dataSource": "teamRatings",
+      "field": "teamRatings",
+      "description": "The D3 Stat Lab rates each D3 {sport} team from its box scores every day. Until a team has 8 rated games, its ratings blend the preseason projection with this season's box scores.",
+      "otherTable": {
+        "description": "The D3 Stat Lab rates each D3 {sport} team from its scores, adjusted for opponents and home advantage. Last season's rating counts less after each new result.",
+        "omit": {
+          "sports": ["mvb", "wvb", "mten", "wten", "msoc", "wsoc"],
+          "columns": [
+            "{Unit}s For",
+            "{Unit}s For Rank",
+            "{Unit}s Against",
+            "{Unit}s Against Rank"
+          ]
+        },
+        "columns": [
+          "Team",
+          "Conf",
+          "Record",
+          "{Unit} Rating",
+          "{Unit} Rating Rank",
+          "{Unit}s For",
+          "{Unit}s For Rank",
+          "{Unit}s Against",
+          "{Unit}s Against Rank"
+        ],
+        "columnFormats": {
+          "{Unit} Rating": "signed:2",
+          "{Unit} Rating Rank": "rank",
+          "{Unit}s For": "fixed:2",
+          "{Unit}s For Rank": "rank",
+          "{Unit}s Against": "fixed:2",
+          "{Unit}s Against Rank": "rank"
+        },
+        "legend": {
+          "Record": "Record is the team's {record} against Division III opponents.",
+          "{Unit} Rating": "{Unit} Rating is about how many {unit}s per {game} the team is better than an average D3 team at a neutral site.{limit}",
+          "{Unit}s For": "{Unit}s For is about how many {unit}s the team scores per {game} against an average D3 team at a neutral site.",
+          "{Unit}s Against": "{Unit}s Against is about how many {unit}s the team allows per {game} against an average D3 team at a neutral site. The lowest possible value is 0. A lower value is better, so {Unit}s Against Rank #1 is the lowest. {Unit} Rating has its own formula, so it can differ from {Unit}s For minus {Unit}s Against."
+        },
+        "matches": ["mvb", "wvb", "mten", "wten", "msoc", "wsoc"],
+        "limits": {
+          "mvb": " A team wins at most 3 sets in a match, but the rating has no limit, so a team can be above 3.",
+          "wvb": " A team wins at most 3 sets in a match, but the rating has no limit, so a team can be above 3.",
+          "mten": " A team wins at most 7 points in a match, but the rating has no limit, so a team can be above 7.",
+          "wten": " A team wins at most 7 points in a match, but the rating has no limit, so a team can be above 7."
+        }
+      }
+    },
     "columns": [
       "Team",
       "Conf",

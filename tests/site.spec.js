@@ -134,9 +134,11 @@ for (const key of tablePages) {
           );
         }
       }
-      // Every column of the publishing tracker has text or blanks.
+      // Every column of the publishing tracker has text or blanks. Some sports have
+      // only a rating and its rank.
+      const least = key === 'publishing_tracker' ? 0 : 3;
       expect(sorted.length).toBeGreaterThanOrEqual(
-        key === 'publishing_tracker' ? 0 : 3
+        p.columns.length === 5 ? 2 : least
       );
     });
   });
@@ -711,4 +713,227 @@ test('sport dropdown: a browser that blocks saved settings gets the main page', 
   await page.goto('mbb/season_simulations.html');
   await expect(page).toHaveURL(womens);
   expect(problems).toEqual([]);
+});
+
+const ratings = code =>
+  code === 'wbb' ? 'team_ratings.html' : `${code}/team_ratings.html`;
+const rated = data('sports')
+  .flatMap(g => g.sports)
+  .filter(s => s.teamRatings)
+  .map(s => s.code);
+for (const code of rated) {
+  test(`ratings of ${code}: formats, legend, and the filter by its own simulations`, async ({
+    page,
+  }) => {
+    await isolate(page);
+    await openPage(page, ratings(code));
+    const rows = data(
+      code === 'wbb' ? 'efficiencyMargin' : `${code}/teamRatings`
+    );
+    const columns = (
+      await page.locator('#statsTable thead th').allInnerTexts()
+    ).map(t => t.trim());
+    const cells = (
+      await page
+        .locator('#statsTable tbody tr')
+        .first()
+        .locator('td')
+        .allInnerTexts()
+    ).map(t => t.trim());
+    const rating = columns.find(c => c === 'AdjEM' || c.endsWith(' Rating'));
+    const digits = rating === 'AdjEM' ? 1 : 2;
+    expect(cells[columns.indexOf(rating)]).toBe(
+      `+${rows[0][rating].toFixed(digits)}`
+    );
+    expect(cells[columns.indexOf(`${rating} Rank`)]).toBe('#1');
+    for (const part of columns.filter(c => /^\w+s (For|Against)$/.test(c))) {
+      expect(cells[columns.indexOf(part)]).toBe(rows[0][part].toFixed(2));
+    }
+    const legend = await page.locator('.legend-item strong').allInnerTexts();
+    expect(legend).toContain(rating);
+    expect(legend.filter(name => !columns.includes(name))).toEqual([]);
+
+    const teams = data(
+      code === 'wbb' ? 'seasonSimulations' : `${code}/seasonSimulations`
+    );
+    const best = teams
+      .map(t => t['Med-NPI'])
+      .sort((a, b) => b - a)
+      .slice(0, 4);
+    const want = teams
+      .filter(t => t['Med-NPI'] >= best[3])
+      .map(t => t.Team)
+      .sort();
+    const filter = page.locator('select', { hasText: 'Top 4 by median NPI' });
+    await filter.selectOption('4');
+    const shown = () =>
+      page.locator('#statsTable tbody tr').evaluateAll(trs =>
+        trs
+          .filter(t => t.style.display !== 'none')
+          .map(t => t.cells[0].dataset.sort)
+          .sort()
+      );
+    await expect.poll(async () => (await shown()).length).toBeLessThan(9);
+    const got = await shown();
+    expect(got.length).toBeGreaterThanOrEqual(4);
+    expect(got.filter(t => !want.includes(t))).toEqual([]);
+    // Each size is smaller than the number of teams.
+    const sizes = await filter
+      .locator('option')
+      .evaluateAll(o => o.map(x => +x.value));
+    expect(Math.max(...sizes)).toBeLessThan(rows.length);
+  });
+}
+
+const released = /127\.0\.0\.1:\d+\/efficiency_margin\.html$/;
+const renamed = /127\.0\.0\.1:\d+\/team_ratings\.html$/;
+const ratingsLink = page =>
+  page.locator(
+    '#navMenu a[href$="efficiency_margin.html"], #navMenu a[href$="team_ratings.html"]'
+  );
+
+test('Team Ratings: other visitors keep the Efficiency Margin page', async ({
+  page,
+}) => {
+  const problems = await isolate(page);
+  for (const url of [
+    'efficiency_margin.html',
+    'team_ratings.html',
+    'mbb/team_ratings.html',
+  ]) {
+    await page.goto(url);
+    await expect(page).toHaveURL(released);
+    await page.locator('#statsTable.is-loaded').waitFor();
+    await expect(page.locator('h1')).toContainText('Efficiency Margin');
+    await expect(ratingsLink(page)).toHaveText('Efficiency Margin');
+    await expect(ratingsLink(page)).toHaveAttribute(
+      'href',
+      'efficiency_margin.html'
+    );
+    await expect(page.locator('#sportSelect')).toHaveCount(0);
+  }
+  expect(problems).toEqual([]);
+});
+
+test('Team Ratings: the switch gives the page its new name, and takes it back', async ({
+  page,
+}) => {
+  const problems = await isolate(page);
+  const setSwitch = on => page.evaluate(v => window.sitePreview.set(v), on);
+  await page.goto('index.html');
+  const card = page.locator('.explore-card', { hasText: 'View efficiency' });
+  await setSwitch(true);
+  await expect(ratingsLink(page)).toHaveText('Team Ratings');
+  await expect(ratingsLink(page)).toHaveAttribute('href', '/team_ratings.html');
+  await expect(card.locator('h3')).toHaveText('Team Ratings');
+  await expect(card.locator('a')).toHaveText('View efficiency');
+  await expect(card.locator('a')).toHaveAttribute('href', '/team_ratings.html');
+  await setSwitch(false);
+  await expect(ratingsLink(page)).toHaveText('Efficiency Margin');
+  await expect(ratingsLink(page)).toHaveAttribute(
+    'href',
+    'efficiency_margin.html'
+  );
+  await expect(card.locator('h3')).toHaveText('Efficiency Margin');
+  await expect(card.locator('a')).toHaveAttribute(
+    'href',
+    'efficiency_margin.html'
+  );
+
+  // A saved link to the released page opens the new one, and the Back button does
+  // not return to it.
+  await page.goto('efficiency_margin.html');
+  await page.locator('#statsTable.is-loaded').waitFor();
+  const pages = await page.evaluate(() => history.length);
+  await setSwitch(true);
+  await expect(page).toHaveURL(renamed);
+  await expect(page.locator('h1')).toContainText('Team Ratings');
+  await expect(page.locator('#sportSelect')).toHaveValue('wbb');
+  await expect(page.locator('#navMenu a.active')).toHaveText('Team Ratings');
+  await setSwitch(false);
+  await expect(page).toHaveURL(released);
+  await expect(page.locator('#navMenu a.active')).toHaveText(
+    'Efficiency Margin'
+  );
+  expect(await page.evaluate(() => history.length)).toBe(pages);
+  expect(problems).toEqual([]);
+});
+
+test('Team Ratings: it remembers its own sport, and every kind of link opens it', async ({
+  page,
+}) => {
+  const problems = await isolate(page);
+  await turnOnPreview(page);
+  await page.goto('team_ratings.html');
+  await page.locator('#sportSelect').selectOption('mih');
+  await expect(page).toHaveURL(/\/mih\/team_ratings\.html$/);
+  await expect(page.locator('.page-sport')).toHaveText('Men\u0027s Ice Hockey');
+  await expect(page.locator('#sportSelect')).toHaveValue('mih');
+  await expect(page.locator('#navMenu a.active')).toHaveText('Team Ratings');
+  await page.goto('season_simulations.html');
+  await expect(page.locator('#sportSelect')).toHaveValue('wbb');
+  for (const url of [
+    'season_simulations.html',
+    'index.html',
+    'reports/bubble_watch.html',
+  ]) {
+    await page.goto(url);
+    await expect(page.locator('a[href="/mih/team_ratings.html"]')).toHaveCount(
+      url === 'index.html' ? 2 : 1
+    );
+    await expect(ratingsLink(page)).toHaveText('Team Ratings');
+  }
+  // A saved link always means women's basketball.
+  await page.goto('efficiency_margin.html');
+  await expect(page).toHaveURL(renamed);
+  expect(problems).toEqual([]);
+});
+
+test('Team Ratings: the dropdown has only the sports with ratings', async ({
+  page,
+}) => {
+  await isolate(page);
+  await turnOnPreview(page);
+  const options = () =>
+    page.locator('#sportSelect option').evaluateAll(o => o.map(x => x.value));
+  const wbb = { code: 'wbb', name: 'Women\u0027s Basketball' };
+  const mbb = { code: 'mbb', name: 'Men\u0027s Basketball' };
+  const fb = { code: 'fb', name: 'Football' };
+  await sendList(page, [
+    {
+      season: 'Winter',
+      sports: [
+        { ...mbb, teamRatings: true },
+        { ...wbb, teamRatings: true },
+      ],
+    },
+    { season: 'Fall', sports: [fb] },
+  ]);
+  await page.goto('team_ratings.html');
+  await page.locator('#sportSelect').waitFor();
+  expect(await options()).toEqual(['mbb', 'wbb']);
+  await expect(page.locator('#sportSelect optgroup')).toHaveCount(1);
+  await page.goto('fb/team_ratings.html');
+  await expect(page).toHaveURL(renamed);
+  await page.goto('season_simulations.html');
+  await page.locator('#sportSelect').waitFor();
+  expect(await options()).toEqual(['mbb', 'wbb', 'fb']);
+
+  // Before the first ratings of the other sports
+  await sendList(page, [{ season: 'Winter', sports: [mbb, wbb] }]);
+  await page.goto('team_ratings.html');
+  await page.locator('#statsTable.is-loaded').waitFor();
+  await page.waitForLoadState('networkidle');
+  await expect(page).toHaveURL(renamed);
+  await expect(page.locator('#sportSelect')).toHaveCount(0);
+});
+
+test('Team Ratings: the palette entry opens the new page', async ({ page }) => {
+  await isolate(page);
+  await openPage(page, 'mbb/team_ratings.html');
+  await page.keyboard.press('Control+k');
+  await page
+    .locator('.command-palette-item', { hasText: 'Efficiency Margin' })
+    .click();
+  await expect(page).toHaveURL(renamed);
 });

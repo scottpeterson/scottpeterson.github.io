@@ -15,7 +15,20 @@
 (function () {
   // The pages that have a page for each sport. The part of the address without
   // the folder is the name.
-  const PAGES = ['season_simulations.html'];
+  //   field      a sport is in the dropdown if this field is true in data/sports.json
+  //   replaces   the released page that gets this new name at the launch. While the
+  //              switch is on, its links and its visitors go to the new page.
+  //   oldTitle, title   the names of the two pages in the menu and on the home page.
+  //              A page that keeps its name needs none of these three.
+  const PAGES = {
+    'season_simulations.html': {},
+    'team_ratings.html': {
+      field: 'teamRatings',
+      replaces: 'efficiency_margin.html',
+      oldTitle: 'Efficiency Margin',
+      title: 'Team Ratings',
+    },
+  };
   const HOME_SPORT = 'wbb';
 
   // The server also gives a page at its address without .html.
@@ -23,18 +36,32 @@
     .split('/')
     .pop()
     .replace(/\.html$/, '')}.html`;
-  const hasSports = PAGES.includes(pageName);
+  const hasSports = pageName in PAGES;
+  const newName = Object.keys(PAGES).find(
+    name => PAGES[name].replaces === pageName
+  );
   const sport = window.__PAGE_CONFIG__?.sportCode || HOME_SPORT;
   const firstLinks = new Map();
-  // The codes in data/sports.json. It is null until the list loads.
-  let codes = null;
+  const firstTitles = new Map();
+  // The seasons in data/sports.json. It is null until the list loads.
+  let list = null;
 
   const storageKey = name => `d3statlab-sport-${name.replace('.html', '')}`;
   const address = (name, code) =>
     code === HOME_SPORT ? `/${name}` : `/${code}/${name}`;
-  const isSport = code =>
+  // The seasons and sports that have the page
+  const seasonsOf = name =>
+    list
+      .map(({ season, sports }) => ({
+        season,
+        sports: sports.filter(s => !PAGES[name].field || s[PAGES[name].field]),
+      }))
+      .filter(({ sports }) => sports.length > 0);
+  const codesOf = name =>
+    seasonsOf(name).flatMap(({ sports }) => sports.map(({ code }) => code));
+  const isSport = (name, code) =>
     code === HOME_SPORT ||
-    (codes ? codes.includes(code) : /^[a-z]+$/.test(code));
+    (list ? codesOf(name).includes(code) : /^[a-z]+$/.test(code));
 
   function saveSport() {
     try {
@@ -46,22 +73,43 @@
 
   // Point each link at the sport that the visitor saw last on that page.
   function setLinks() {
-    for (const name of PAGES) {
-      const code = window.localStorage.getItem(storageKey(name));
-      if (!code || !isSport(code)) {
-        continue;
+    for (const [name, { replaces }] of Object.entries(PAGES)) {
+      let code = window.localStorage.getItem(storageKey(name));
+      if (!code || !isSport(name, code)) {
+        if (!replaces) {
+          continue;
+        }
+        code = HOME_SPORT;
       }
-      document
-        .querySelectorAll(`a[href="${name}"], a[href$="/${name}"]`)
-        .forEach(link => {
-          if (link.pathname === address(name, code)) {
-            return;
-          }
-          if (!firstLinks.has(link)) {
-            firstLinks.set(link, link.getAttribute('href'));
-          }
-          link.setAttribute('href', address(name, code));
-        });
+      const selectors = [name, replaces]
+        .filter(Boolean)
+        .map(file => `a[href="${file}"], a[href$="/${file}"]`);
+      document.querySelectorAll(selectors.join(', ')).forEach(link => {
+        if (link.pathname === address(name, code)) {
+          return;
+        }
+        if (!firstLinks.has(link)) {
+          firstLinks.set(link, link.getAttribute('href'));
+        }
+        link.setAttribute('href', address(name, code));
+        if (replaces) {
+          setTitle(link, name);
+        }
+      });
+    }
+  }
+
+  // A menu link has the name of its page. On the home page, the heading of the
+  // link's card has it.
+  function setTitle(link, name) {
+    const { oldTitle, title } = PAGES[name];
+    const element = link.closest('.explore-card')?.querySelector('h3') || link;
+    if (element.textContent.trim() === oldTitle) {
+      firstTitles.set(element, element.textContent);
+      element.textContent = title;
+    }
+    if (name === pageName && link.closest('.nav-links')) {
+      link.classList.add('active');
     }
   }
 
@@ -114,48 +162,53 @@
   }
 
   async function show() {
+    if (newName) {
+      window.location.replace(address(newName, HOME_SPORT));
+      return;
+    }
     // A page with sports sets its links after it saves its own sport. Before that,
     // its menu item can go to another sport, and it then loses the highlight.
     if (!hasSports) {
       setLinks();
       return;
     }
-    const seasons = await window.dataLoader.loadData('sports');
+    const loaded = await window.dataLoader.loadData('sports');
     // The switch can change while the list loads. A list that did not load is not in
     // the cache of the data loader.
     if (!window.sitePreview.isOn() || !window.dataLoader.cache.has('sports')) {
       return;
     }
-    codes = seasons.flatMap(({ sports }) => sports.map(({ code }) => code));
-    if (!isSport(sport)) {
+    list = loaded;
+    if (!isSport(pageName, sport)) {
       // The page of a sport that is no longer in the list
-      leave();
+      window.location.replace(address(pageName, HOME_SPORT));
       return;
     }
     saveSport();
     setLinks();
-    if (!codes.includes(sport)) {
+    if (!codesOf(pageName).includes(sport)) {
       return;
     }
     if (!document.getElementById('sportSelect')) {
-      document.querySelector('main > header').append(buildSelect(seasons));
+      document
+        .querySelector('main > header')
+        .append(buildSelect(seasonsOf(pageName)));
     }
     // The Back button can restore the page with the sport that the visitor chose.
     document.getElementById('sportSelect').value = sport;
   }
 
-  function leave() {
-    window.location.replace(address(pageName, HOME_SPORT));
-  }
-
   function hide() {
-    if (sport !== HOME_SPORT) {
-      leave();
+    const released = PAGES[pageName]?.replaces;
+    if (released || sport !== HOME_SPORT) {
+      window.location.replace(`/${released || pageName}`);
       return;
     }
     document.getElementById('sportSelect')?.remove();
     firstLinks.forEach((href, link) => link.setAttribute('href', href));
     firstLinks.clear();
+    firstTitles.forEach((text, element) => (element.textContent = text));
+    firstTitles.clear();
   }
 
   const draw = () => (window.sitePreview.isOn() ? show() : hide());

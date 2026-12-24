@@ -218,7 +218,8 @@ class TemplateEngine {
     try {
       const configData = await fs.readFile('config/pages.json', 'utf8');
       this.config = JSON.parse(configData);
-      // The pages of the other sports, for example 'mbb/season_simulations'
+      // The pages of the other sports, for example 'mbb/season_simulations', and
+      // the pages with a new name that is not released yet, such as 'team_ratings'
       Object.assign(this.config, sportPages(this.config, '.'));
       console.log('✓ Configuration loaded');
     } catch (error) {
@@ -1568,10 +1569,10 @@ ${cards.join('\n')}
       // source of truth on the server instead of in a hand-maintained
       // client-side copy.
       const paletteNavItems = await this.getPaletteNavItems();
-      // While the preview switch is off, the page of another sport sends the
-      // visitor to the women's basketball page. The key is PREVIEW_KEY in
-      // js/navigation.js.
-      const previewOnly = pageConfig.sportCode
+      // While the preview switch is off, a page that is not released sends the
+      // visitor to the released one (see lib/sport-pages.js). The key is
+      // PREVIEW_KEY in js/navigation.js.
+      const previewOnly = pageConfig.releasedPage
         ? `<script>
         (function () {
           var on = false;
@@ -1580,7 +1581,7 @@ ${cards.join('\n')}
           } catch (error) {}
           if (!on) {
             document.documentElement.hidden = true;
-            location.replace('/${pageKey.split('/').pop()}.html');
+            location.replace('/${pageConfig.releasedPage}');
           }
         })();
       </script>`
