@@ -274,6 +274,11 @@ class TemplateEngine {
         href: 'season_simulations.html',
       },
       {
+        key: 'bracket_builder',
+        label: 'Bracket Builder',
+        href: 'bracket_builder.html',
+      },
+      {
         key: 'current_season_rankings',
         label: 'Current Season Rankings',
         href: 'current_season_rankings.html',
@@ -354,7 +359,8 @@ class TemplateEngine {
       // A folder's pages are palette destinations of their own. The folder
       // has no page to open, so it gets no entry.
       for (const page of item.children || [item]) {
-        if (this.isNavPageVisible(page)) {
+        // js/command-palette.js reads the previewOnly pages from the menu.
+        if (this.isNavPageVisible(page) && !this.config[page.key].previewOnly) {
           items.push({ title: page.label, href: page.href });
         }
       }
@@ -400,8 +406,13 @@ class TemplateEngine {
         continue;
       }
 
+      // A page that is not released has a hidden item. js/navigation.js shows it
+      // while the preview switch is on.
+      const preview = this.config[item.key].previewOnly
+        ? ' data-preview hidden'
+        : '';
       navItems.push(
-        `<li><a href="${href(item.href)}">${this.escapeHtml(item.label)}</a></li>`
+        `<li${preview}><a href="${href(item.href)}">${this.escapeHtml(item.label)}</a></li>`
       );
     }
 
@@ -959,28 +970,32 @@ ${cards}
   async getDataUpdatedDate(filePath) {
     try {
       const stats = await fs.stat(filePath);
-      // Approved update-line format: "November 12, 2026, 7:14 AM ET" (no
-      // leading zero on the hour, and Eastern Time (ET) for both standard
-      // and daylight time). Built from parts because toLocaleString writes
-      // "at" and "EST".
-      const parts = Object.fromEntries(
-        new Intl.DateTimeFormat('en-US', {
-          timeZone: 'America/New_York',
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: true,
-        })
-          .formatToParts(stats.mtime)
-          .map(p => [p.type, p.value])
-      );
-      return `${parts.month} ${parts.day}, ${parts.year}, ${parts.hour}:${parts.minute} ${parts.dayPeriod} ET`;
+      return this.formatUpdated(stats.mtime);
     } catch (error) {
       console.warn(`Could not stat ${filePath}:`, error.message);
       return null;
     }
+  }
+
+  formatUpdated(date) {
+    // Approved update-line format: "November 12, 2026, 7:14 AM ET" (no
+    // leading zero on the hour, and Eastern Time (ET) for both standard
+    // and daylight time). Built from parts because toLocaleString writes
+    // "at" and "EST".
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      })
+        .formatToParts(date)
+        .map(p => [p.type, p.value])
+    );
+    return `${parts.month} ${parts.day}, ${parts.year}, ${parts.hour}:${parts.minute} ${parts.dayPeriod} ET`;
   }
 
   // Feature-card icon set (design system phase 5). It is one deliberate icon
@@ -1523,6 +1538,19 @@ ${cards.join('\n')}
           'data/calculated_distances.csv'
         );
       }
+      // The data of a page with the projected field has the time of the field. The
+      // file time is not that time: a new result changes the file, not the field.
+      // Data without the time gives a page without an "Updated" line.
+      let fieldYear;
+      if (pageConfig.fieldSource) {
+        const field = JSON.parse(
+          await fs.readFile(`data/${pageConfig.fieldSource}.json`, 'utf8')
+        );
+        if (field.field_updated) {
+          lastUpdated = this.formatUpdated(new Date(field.field_updated));
+        }
+        fieldYear = `${field.season - 1}-${field.season.slice(-2)}`;
+      }
 
       // Render full page
       const navItems = await this.generateNavigation();
@@ -1611,7 +1639,7 @@ ${cards.join('\n')}
         })();
       </script>`;
 
-      const year = seasonYear(pageConfig, '.');
+      const year = fieldYear || seasonYear(pageConfig, '.');
       let fullPage = this.renderTemplate(this.templates.base, {
         // A page about one sport has the sport, with the gender, in its config.
         // The name comes first in the browser title and the heading. The year of the

@@ -1005,10 +1005,11 @@
     "sport": "Women's Basketball",
     "title": "Bracketing Helper",
     "heading": "NCAA Tournament Bracketing Helper",
-    "description": "For a selected NCAA Tournament team, see the tournament teams within 499 driving miles, its nonconference tournament opponents, and its past NCAA Tournament opponents.",
+    "description": "For a selected NCAA Tournament team, see the tournament teams within 499 driving miles, its nonconference tournament opponents, and its past NCAA Tournament opponents. The field is projected from the season simulations.",
     "sectionTitle": "Select a Tournament Team",
     "hasSearch": false,
     "dataSource": null,
+    "fieldSource": "bracket_builder",
     "showInNav": false,
     "isRyanPage": true
   },
@@ -1016,11 +1017,13 @@
     "sport": "Women's Basketball",
     "title": "Bracket Builder",
     "heading": "Bracket Builder",
-    "description": "Place the projected 2026-27 NCAA Tournament field of 64 into a bracket and check each game and pod against the committee's rules.",
+    "description": "Place the NCAA Tournament field of 64, projected from the season simulations, into a bracket and check each game and pod against the committee's rules.",
     "sectionTitle": "Build the Bracket",
     "hasSearch": false,
     "dataSource": null,
-    "showInNav": false,
+    "fieldSource": "bracket_builder",
+    "previewOnly": true,
+    "noIndex": true,
     "isBracketBuilderPage": true
   },
   "odac": {

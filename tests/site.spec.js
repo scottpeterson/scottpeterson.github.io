@@ -1384,3 +1384,338 @@ test('season: a line of the heading does not end inside the year', async ({
   await expect(year).toHaveText(/^20\d\d-\d\d$/);
   expect(await year.evaluate(e => e.getClientRects().length)).toBe(1);
 });
+
+// The saved bracket after the projected field changes.
+const field = data('bracket_builder');
+const bracketKey = `bracket-builder-${field.season}`;
+const [first, second] = field.teams.map(t => t.team);
+const openBracket = async (page, saved) => {
+  await isolate(page);
+  await page.goto('contact.html');
+  await page.evaluate(
+    ([k, v]) => localStorage.setItem(k, JSON.stringify(v)),
+    [bracketKey, saved]
+  );
+  await page.goto('bracket_builder.html');
+  await expect(page.locator('#bb-count-placed')).toHaveText(/\/ 64/);
+};
+const savedBracket = page =>
+  page.evaluate(k => JSON.parse(localStorage.getItem(k)), bracketKey);
+
+test('bracket: a team that left the field is named until Dismiss, and its slot is saved', async ({
+  page,
+}) => {
+  // The format of a bracket from before the field changed daily
+  await openBracket(page, {
+    slots: { '0-0-0-0': first, '1-2-1-0': 'Gone College' },
+    hosts: { '0-0': first, '1-2': 'Gone College' },
+  });
+  const change = page.locator('#bb-change');
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+  await expect(change).toContainText(
+    'No longer in the field: Gone College (Bottom left, Pod C, line 6).'
+  );
+  await expect(change).not.toContainText('New in the field');
+  await page.reload();
+  await expect(change).toContainText('Gone College');
+  await change.getByRole('button', { name: 'Dismiss' }).click();
+  await expect(change).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+  await expect(change).toBeHidden();
+  expect((await savedBracket(page)).left).toEqual({
+    'Gone College': { slot: '1-2-1-0', host: true },
+  });
+});
+
+test('bracket: a team that returns goes back to its empty slot as the host', async ({
+  page,
+}) => {
+  const known = field.teams.map(t => t.team).filter(t => t !== second);
+  await openBracket(page, {
+    slots: { '0-0-0-0': first },
+    hosts: {},
+    left: { [second]: { slot: '1-2-1-0', host: true } },
+    seen: known,
+  });
+  await expect(page.locator('#bb-change')).toContainText(
+    `Back in the field and in the same slot: ${second}.`
+  );
+  const saved = await savedBracket(page);
+  expect(saved.slots).toEqual({ '0-0-0-0': first, '1-2-1-0': second });
+  expect(saved.hosts).toEqual({ '1-2': second });
+  expect(saved.left).toEqual({});
+});
+
+test('bracket: a returning team does not replace the team in its slot', async ({
+  page,
+}) => {
+  await openBracket(page, {
+    slots: { '1-2-1-0': first },
+    hosts: {},
+    left: { [second]: { slot: '1-2-1-0', host: false } },
+    seen: field.teams.map(t => t.team).filter(t => t !== second),
+  });
+  await expect(page.locator('#bb-change')).toContainText(
+    `New in the field: ${second}.`
+  );
+  expect((await savedBracket(page)).slots).toEqual({ '1-2-1-0': first });
+});
+
+test('bracket: a team that returns and leaves again is named', async ({
+  page,
+}) => {
+  // Dismiss removed the team from `seen`. It then returned to its slot.
+  await openBracket(page, {
+    slots: { '0-0-0-0': first, '1-2-1-0': 'Gone College' },
+    hosts: {},
+    left: {},
+    seen: field.teams.map(t => t.team),
+  });
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+  await expect(page.locator('#bb-change')).toContainText(
+    'No longer in the field: Gone College (Bottom left, Pod C, line 6).'
+  );
+});
+
+test('bracket: a returning team is named if its first opponent is now from its conference', async ({
+  page,
+}) => {
+  const [back, rival] = field.teams
+    .map(t => field.teams.filter(o => o.conference === t.conference))
+    .find(same => same.length > 1)
+    .map(t => t.team);
+  // No Dismiss after the team left, so it is still in `seen`.
+  await openBracket(page, {
+    slots: { '1-2-1-1': rival },
+    hosts: {},
+    left: { [back]: { slot: '1-2-1-0', host: false } },
+    seen: field.teams.map(t => t.team),
+  });
+  await expect(page.locator('#bb-change')).toContainText(
+    `New in the field: ${back}.`
+  );
+  const saved = await savedBracket(page);
+  expect(saved.slots).toEqual({ '1-2-1-1': rival });
+  expect(saved.left).toEqual({});
+});
+
+test('bracket: a team that left is forgotten when the visitor fills its slot', async ({
+  page,
+}) => {
+  await openBracket(page, {
+    slots: { '0-0-0-0': 'Gone College' },
+    hosts: {},
+  });
+  await expect(page.locator('#bb-change')).toContainText('Gone College');
+  await page.locator(`#bb-field-list li[data-team="${first}"] button`).click();
+  await page.locator('[data-slot="0-0-0-0"]').click();
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+  await expect(page.locator('#bb-change')).toBeHidden();
+  const saved = await savedBracket(page);
+  expect(saved.left).toEqual({});
+  expect(saved.seen).not.toContain('Gone College');
+});
+
+for (const [name, damaged] of Object.entries({
+  'left with null': { left: { X: null } },
+  'seen with a number': { seen: 5 },
+  'seen with an object': { seen: {} },
+})) {
+  test(`bracket: damaged saved data does not stop the page: ${name}`, async ({
+    page,
+  }) => {
+    await openBracket(page, {
+      slots: { '0-0-0-0': first },
+      hosts: {},
+      ...damaged,
+    });
+    await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+    await page.click('#bb-reset');
+    await page.click('#bb-reset');
+    await expect(page.locator('#bb-count-placed')).toHaveText('0 / 64');
+  });
+}
+
+test('bracket: Reset forgets the team that left, and a placed team is known', async ({
+  page,
+}) => {
+  await openBracket(page, {
+    slots: { '1-2-1-0': 'Gone College' },
+    hosts: {},
+    left: {},
+    seen: field.teams.map(t => t.team).filter(t => t !== first),
+  });
+  const change = page.locator('#bb-change');
+  await expect(change).toContainText(`New in the field: ${first}.`);
+  await page.locator(`#bb-field-list li[data-team="${first}"] button`).click();
+  await page.locator('[data-slot="0-0-0-0"]').click();
+  await expect(change).toContainText('Gone College');
+  await expect(change).not.toContainText(first);
+  await page.click('#bb-reset');
+  await page.click('#bb-reset');
+  await expect(change).toBeHidden();
+  const saved = await savedBracket(page);
+  expect(saved.slots).toEqual({});
+  expect(saved.left).toEqual({});
+});
+
+test('bracket: the message stays the same element while its text is the same', async ({
+  page,
+}) => {
+  await openBracket(page, {
+    slots: { '1-2-1-0': 'Gone College' },
+    hosts: {},
+  });
+  const change = page.locator('#bb-change');
+  await expect(change).toContainText('Gone College');
+  await change.evaluate(box => {
+    window.changes = 0;
+    new MutationObserver(list => (window.changes += list.length)).observe(box, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+  });
+  await page.locator(`#bb-field-list li[data-team="${first}"] button`).click();
+  await page.locator('[data-slot="0-0-0-0"]').click();
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+  expect(await page.evaluate(() => window.changes)).toBe(0);
+});
+
+for (const [name, time, text] of [
+  ['the date of the field', '2026-12-24T13:08:02Z', ' of December 24, 2026'],
+  ['no date without one in the data', undefined, ''],
+]) {
+  test(`bracket: the shared image has ${name}`, async ({ page }) => {
+    await page.addInitScript(() => {
+      window.drawn = [];
+      const { fillText } = CanvasRenderingContext2D.prototype;
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) {
+        window.drawn.push(text);
+        return fillText.call(this, text, ...rest);
+      };
+    });
+    await isolate(page);
+    await page.route('**/data-encoded/bracket_builder.json', route =>
+      route.fulfill({ json: { ...field, field_updated: time } })
+    );
+    await page.goto('bracket_builder.html');
+    await expect(page.locator('#bb-count-placed')).toHaveText('0 / 64');
+    const saved = page.waitForEvent('download');
+    await page.click('#bb-share');
+    await saved;
+    const year = `${field.season - 1}-${field.season.slice(-2)}`;
+    expect(
+      (await page.evaluate(() => window.drawn)).filter(t =>
+        t.startsWith(`Projected ${year} field${text} ·`)
+      )
+    ).toHaveLength(1);
+  });
+}
+
+test('bracket: the page works with the saved HTML from before the message', async ({
+  page,
+}) => {
+  await page.route('**/bracket_builder.html', async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace('id="bb-change"', '');
+    await route.fulfill({ response, body });
+  });
+  await openBracket(page, { slots: { '0-0-0-0': first }, hosts: {} });
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
+});
+
+test('bracket: a first visit has no message about the field', async ({
+  page,
+}) => {
+  await openBracket(page, null);
+  await expect(page.locator('#bb-count-placed')).toHaveText('0 / 64');
+  await expect(page.locator('#bb-change')).toBeHidden();
+});
+
+// Bracket Builder is not released. Only the preview switch shows its menu item.
+for (const url of ['npi.html', 'reports/bubble_watch.html']) {
+  for (const [size, viewport] of Object.entries(SIZES)) {
+    for (const on of [false, true]) {
+      test(`Bracket Builder in the menu: ${url} ${size}, preview ${on ? 'on' : 'off'}`, async ({
+        page,
+      }) => {
+        await isolate(page);
+        await page.setViewportSize(viewport);
+        if (on) {
+          await turnOnPreview(page);
+        }
+        await page.goto(url);
+        if (size === 'phone') {
+          await page.click('#menuToggle');
+          await expect(page.locator('#navMenu')).toHaveClass(/active/);
+        }
+        const item = page.locator('#navMenu a[href$="bracket_builder.html"]');
+        await expect(item).toBeVisible({ visible: on });
+        const { shown, inTabOrder } = await item.evaluate(a => {
+          a.focus();
+          return {
+            shown: a.parentElement.getClientRects().length > 0,
+            inTabOrder: document.activeElement === a,
+          };
+        });
+        expect({ shown, inTabOrder }).toEqual({ shown: on, inTabOrder: on });
+        if (on) {
+          await item.click();
+          await expect(page).toHaveURL(/\/bracket_builder\.html$/);
+        }
+      });
+    }
+  }
+}
+
+for (const on of [false, true]) {
+  test(`Bracket Builder in the palette: preview ${on ? 'on' : 'off'}`, async ({
+    page,
+  }) => {
+    await isolate(page);
+    if (on) {
+      await turnOnPreview(page);
+    }
+    await page.goto('mbb/npi.html');
+    await page.keyboard.press('ControlOrMeta+k');
+    await expect(
+      page.locator('.command-palette-item', { hasText: 'Composite Rankings' })
+    ).toBeVisible();
+    const item = page.locator('.command-palette-item', {
+      hasText: 'Bracket Builder',
+    });
+    await expect(item).toHaveCount(on ? 1 : 0);
+    if (on) {
+      await expect(item).toContainText('Your bracket with the projected field');
+      await item.click();
+      await expect(page).toHaveURL(/:\d+\/bracket_builder\.html$/);
+    }
+  });
+}
+
+test('Bracket Builder in the palette and the menu: both follow the switch without a reload', async ({
+  page,
+}) => {
+  await isolate(page);
+  await page.goto('preview.html');
+  const item = page.locator('.command-palette-item', {
+    hasText: 'Bracket Builder',
+  });
+  for (const on of [true, false]) {
+    await page.evaluate(value => window.sitePreview.set(value), on);
+    await page.keyboard.press('ControlOrMeta+k');
+    await expect(
+      page.locator('.command-palette-item', { hasText: 'Composite Rankings' })
+    ).toBeVisible();
+    await expect(item).toHaveCount(on ? 1 : 0);
+    await page.keyboard.press('Escape');
+    // The menu item follows the switch too.
+    expect(
+      await page
+        .locator('#navMenu [data-preview]')
+        .evaluateAll(items => items.map(li => li.hidden))
+    ).toEqual([!on]);
+  }
+});

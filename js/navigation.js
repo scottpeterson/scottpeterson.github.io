@@ -288,6 +288,10 @@ function showPreviewState() {
     label.textContent = 'Preview';
     logo.after(label);
   }
+  // Menu items of pages that are not released (previewOnly in config/pages.json)
+  document.querySelectorAll('#navMenu [data-preview]').forEach(function (item) {
+    item.hidden = !on;
+  });
   const input = document.getElementById('previewSwitch');
   if (input) {
     input.checked = on;

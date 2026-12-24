@@ -3341,6 +3341,17 @@ body > footer {
   display: block;
 }
 
+/* What changed in the projected field. It is news, not a fault, so it is blue. */
+.bb-message--info {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+  padding: var(--space-2);
+}
+
+.bb-message--info p {
+  max-width: 72ch;
+  margin-bottom: var(--space-1);
+}
+
 .bb-layout {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);

@@ -1476,3 +1476,68 @@ test('Rankings: the text of three or four sports each', t => {
   );
   assert.deepEqual(got, text);
 });
+
+test('projected field: both pages have its time and season, and the same teams', () => {
+  const field = data('bracket_builder');
+  const nearby = data('tournament_proximity');
+  assert.equal(field.teams.length, 64);
+  assert.deepEqual(
+    field.teams.map(t => [t.team, t.overall_seed]),
+    Object.entries(nearby).map(([team, t]) => [team, t.overall_seed])
+  );
+  // Data without the time gives a page without an "Updated" line.
+  const lines = [];
+  if (field.field_updated) {
+    const time = new Date(field.field_updated)
+      .toLocaleString('en-US', {
+        timeZone: 'America/New_York',
+        dateStyle: 'long',
+        timeStyle: 'short',
+      })
+      .replace(' at ', ', ')
+      .replace(/\s/g, ' ');
+    lines.push(`Updated ${time} ET`);
+  }
+  for (const page of ['bracket_builder', 'ryan']) {
+    const html = fs
+      .readFileSync(path.join(ROOT, `${page}.html`), 'utf8')
+      .replace(/\s+/g, ' ');
+    const shown = html.match(/class="last-updated">.*?<\/p>/g) || [];
+    assert.deepEqual(
+      shown.map(p => p.replace(/^[^>]*>|<[^>]*>/g, '').trim()),
+      lines,
+      page
+    );
+    assert.ok(
+      html.includes(
+        `class="page-year">${field.season - 1}-${field.season.slice(-2)}</span>`
+      ),
+      page
+    );
+    assert.ok(html.includes('projected from the season simulations'), page);
+  }
+});
+
+test('Bracket Builder is a hidden menu item of every page, and no page links to ryan.html', () => {
+  const bad = [];
+  const item =
+    /<li data-preview hidden>\s*<a href="\/?bracket_builder\.html">Bracket Builder<\/a>\s*<\/li>/;
+  for (const f of [
+    ...pageKeys.map(k => `${k}.html`),
+    ...reports.map(r => `reports/${r}`),
+  ]) {
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    if (!item.test(html)) {
+      bad.push(`${f}: no hidden menu item`);
+    }
+    // The item is the only link, so a visitor without the preview sees none.
+    if (html.replace(item, '').includes('bracket_builder.html')) {
+      bad.push(`${f}: another link to bracket_builder.html`);
+    }
+    if (/\bryan(\.html|["'#?])/.test(html)) {
+      bad.push(`${f}: a link to ryan.html`);
+    }
+  }
+  assert.deepEqual(bad, []);
+  assert.ok(config.bracket_builder.noIndex);
+});

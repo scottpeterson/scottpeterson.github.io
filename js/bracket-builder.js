@@ -8,6 +8,11 @@
 // committee checks for each first-round game, opening-weekend pod, and
 // quadrant.
 // The bracket saves to localStorage after every change and restores on load.
+//
+// The field changes on most days. A placed team that is no longer in the field
+// leaves its slot empty, and the page remembers the slot. If the team returns and
+// the slot is still empty, the page puts it back. A message names each team that
+// left, returned, or is new, until the visitor dismisses it.
 
 (function () {
   const FLIGHT_MILES = 500;
@@ -64,6 +69,7 @@
     tabs: document.getElementById('bb-tabs'),
     quadrants: document.getElementById('bb-quadrants'),
     message: document.getElementById('bb-message'),
+    change: document.getElementById('bb-change'),
     placed: document.getElementById('bb-count-placed'),
     flights: document.getElementById('bb-count-flights'),
     guaranteed: document.getElementById('bb-count-guaranteed'),
@@ -83,9 +89,15 @@
   let slots = {};
   // podId "q-p" -> host team name
   let hosts = {};
+  // team name -> { slot, host } of each placed team that is not in the field now
+  let left = {};
+  // The field that the visitor knows: the one at the last Dismiss, and each team
+  // placed since then
+  let seen = new Set();
   let selected = null; // { team, from: slotId | null }
   let activeQuadrant = 0;
   let season = '';
+  let fieldDate = ''; // such as December 24, 2026
   let show = 'all'; // field list chip: all, open, or placed
   let messageTimer = null;
 
@@ -240,6 +252,8 @@
       slots[from] = displaced;
     }
     slots[targetId] = teamName;
+    seen.add(teamName);
+    forgetFilledSlots();
     for (const id of [from, targetId]) {
       if (id) {
         const [q, p] = id.split('-').map(Number);
@@ -249,6 +263,16 @@
     showMessage('');
     selected = null;
     render();
+  }
+
+  // The visitor gave the slot of a team that left to another team.
+  function forgetFilledSlots() {
+    for (const team of Object.keys(left)) {
+      if (slots[left[team].slot]) {
+        delete left[team];
+        seen.delete(team);
+      }
+    }
   }
 
   function removeTeam(teamName) {
@@ -862,15 +886,19 @@
 
   function saveBracket() {
     try {
-      localStorage.setItem(storageKey(), JSON.stringify({ slots, hosts }));
+      localStorage.setItem(
+        storageKey(),
+        JSON.stringify({ slots, hosts, left, seen: [...seen] })
+      );
     } catch (err) {
       // Storage unavailable. The bracket still works for this visit.
     }
   }
 
-  // Restores a saved bracket, keeping only field teams in real slots and
-  // hosts who are in their pod.
+  // Restores a saved bracket: field teams in real slots, and hosts who are in
+  // their pod. A saved team that is not in the field goes to `left`.
   function loadBracket() {
+    seen = new Set(byName.keys());
     let saved;
     try {
       saved = JSON.parse(localStorage.getItem(storageKey()) || 'null');
@@ -882,10 +910,57 @@
     }
     const validSlot = /^[0-3]-[0-3]-[01]-[01]$/;
     const used = new Set();
+    const gone = [];
+    for (const [team, was] of Object.entries(saved.left || {})) {
+      if (validSlot.test(was?.slot)) {
+        left[team] = was;
+      }
+    }
     for (const [id, team] of Object.entries(saved.slots || {})) {
-      if (validSlot.test(id) && byName.has(team) && used.has(team) === false) {
+      if (
+        validSlot.test(id) === false ||
+        typeof team !== 'string' ||
+        used.has(team)
+      ) {
+        continue;
+      }
+      used.add(team);
+      if (byName.has(team)) {
         slots[id] = team;
-        used.add(team);
+      } else {
+        const pod = id.slice(0, 3);
+        left[team] = { slot: id, host: saved.hosts?.[pod] === team };
+        gone.push(team);
+      }
+    }
+    // A bracket from before 2026-12 has no `seen`. Its new teams are not known.
+    if (used.size || Object.keys(left).length) {
+      // The visitor saw each team of `gone` in the bracket, so the message names it.
+      seen = new Set(
+        Array.isArray(saved.seen)
+          ? [...saved.seen, ...gone]
+          : [...byName.keys(), ...used]
+      );
+    }
+    const back = Object.keys(left).filter(team => byName.has(team));
+    for (const team of back) {
+      const { slot, host } = left[team];
+      delete left[team];
+      if (
+        used.has(team) ||
+        slots[slot] ||
+        conferenceConflict(team, slot, null)
+      ) {
+        // The message says that the team is in the field and not in the bracket.
+        if (used.has(team) === false) {
+          seen.delete(team);
+        }
+        continue;
+      }
+      slots[slot] = team;
+      const pod = slot.slice(0, 3);
+      if (host && !saved.hosts?.[pod]) {
+        hosts[pod] = team;
       }
     }
     for (const [id, team] of Object.entries(saved.hosts || {})) {
@@ -896,8 +971,58 @@
     }
   }
 
+  // Says how the field differs from the one that the visitor knows.
+  function renderChange() {
+    // A browser can have the page from before this message for 10 minutes.
+    if (els.change === null) {
+      return;
+    }
+    const isNew = [...byName.keys()].filter(team => seen.has(team) === false);
+    const place = id => {
+      const [q, p, g, s] = id.split('-').map(Number);
+      return `${QUADRANTS[q]}, Pod ${PODS[p].name}, line ${PODS[p].games[g][s]}`;
+    };
+    const gone = Object.keys(left)
+      .filter(team => seen.has(team))
+      .map(team => `${team} (${place(left[team].slot)})`);
+    const lines = [
+      [
+        'No longer in the field',
+        gone,
+        ' Each slot is empty. If a team returns, the page puts it back, unless you filled its slot or its first opponent is from the same conference.',
+      ],
+      ['Back in the field and in the same slot', isNew.filter(slotOf), ''],
+      ['New in the field', isNew.filter(team => slotOf(team) === null), ''],
+    ].filter(([, names]) => names.length);
+    const box = document.createDocumentFragment();
+    if (lines.length) {
+      box.appendChild(
+        el('p', null, 'The projected field changed since you last checked it.')
+      );
+    }
+    for (const [heading, names, note] of lines) {
+      box.appendChild(el('p', null, `${heading}: ${names.join(', ')}.${note}`));
+    }
+    if (lines.length) {
+      const dismiss = el('button', 'btn btn--outline', 'Dismiss');
+      dismiss.type = 'button';
+      dismiss.addEventListener('click', () => {
+        seen = new Set(byName.keys());
+        render();
+      });
+      box.appendChild(dismiss);
+    }
+    // A screen reader reads this region after each change in it, so change it only
+    // when its text is new.
+    if (box.textContent !== els.change.textContent.trim()) {
+      els.change.classList.toggle('is-visible', lines.length > 0);
+      els.change.replaceChildren(box);
+    }
+  }
+
   function render() {
     saveBracket();
+    renderChange();
     const result = evaluate();
     els.placed.textContent = `${Object.keys(slots).length} / 64`;
     els.flights.textContent = String(result.flights);
@@ -959,7 +1084,7 @@
     ctx.font = `400 15px ${font}`;
     ctx.fillStyle = text3;
     ctx.fillText(
-      `Projected ${Number(season) - 1}-${String(season).slice(-2)} field · ${Object.keys(slots).length} of 64 placed · ${result.flights} flights · ${result.guaranteed} guaranteed Sweet 16 flights`,
+      `Projected ${Number(season) - 1}-${String(season).slice(-2)} field${fieldDate && ` of ${fieldDate}`} · ${Object.keys(slots).length} of 64 placed · ${result.flights} flights · ${result.guaranteed} guaranteed Sweet 16 flights`,
       width / 2,
       78
     );
@@ -1254,6 +1379,8 @@
       els.reset.textContent = 'Reset';
       slots = {};
       hosts = {};
+      left = {};
+      seen = new Set(byName.keys());
       selected = null;
       showMessage('');
       render();
@@ -1287,6 +1414,12 @@
       distances = data.distances;
       rematches = data.tournament_rematches;
       season = data.season;
+      if (data.field_updated) {
+        fieldDate = new Date(data.field_updated).toLocaleDateString('en-US', {
+          timeZone: 'America/New_York',
+          dateStyle: 'long',
+        });
+      }
       loadBracket();
       bindGlobal();
       render();
