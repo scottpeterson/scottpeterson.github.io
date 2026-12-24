@@ -1032,13 +1032,31 @@
       "dates": "March 18-20, 2027"
     },
     "sportPages": {
-      "field": "bracketBuilder",
+      "field": "bracketTeams",
       "finalSites": {
         "mbb": {
           "season": "2027",
           "arena": "UPMC Cooper Fieldhouse",
           "place": "Pittsburgh, Pennsylvania",
           "dates": "March 19-21, 2027"
+        }
+      },
+      "formats": {
+        "mih": {
+          "format": "games",
+          "description": "Place the NCAA Tournament field of {size}, projected from the season simulations, into a bracket and check each game against the committee's rules."
+        },
+        "wih": {
+          "format": "games",
+          "description": "Place the NCAA Tournament field of {size}, projected from the season simulations, into a bracket and check each game against the committee's rules."
+        },
+        "mten": {
+          "format": "sites",
+          "description": "Place the NCAA Tournament field of {size}, projected from the season simulations, into a bracket and check each match and site against the committee's rules."
+        },
+        "wten": {
+          "format": "sites",
+          "description": "Place the NCAA Tournament field of {size}, projected from the season simulations, into a bracket and check each match and site against the committee's rules."
         }
       }
     }

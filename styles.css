@@ -3728,6 +3728,10 @@ body > footer {
   cursor: pointer;
 }
 
+.bb-slot--bye {
+  cursor: default;
+}
+
 .bb-slot + .bb-slot {
   border-top: 1px solid var(--border);
 }

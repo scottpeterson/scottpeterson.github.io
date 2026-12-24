@@ -1,30 +1,44 @@
 <section class="table-section bb">
   <h2>{{SECTION_TITLE}}</h2>
 
+  {{#BRACKET_PODS}}
   <p class="bb-intro">
     Drag a team from the field into a first-round slot, or tap a team and then
     tap a slot. The seed line in each slot is the one the committee pattern
     expects. Pick a host once a pod has four teams. A flight is a team that
     travels 500 miles or more to its host.
   </p>
+  {{/BRACKET_PODS}} {{#BRACKET_SITES}}
   <p class="bb-intro">
-    {{FINAL_SITE}}Your bracket saves in this browser.
+    Drag a team from the field into a slot, or tap a team and then tap a slot.
+    {{BYES}} Pick a host for each site. A flight is a team that travels 500
+    miles or more to its host.
   </p>
+  {{/BRACKET_SITES}} {{#BRACKET_GAMES}}
+  <p class="bb-intro">
+    Drag a team from the field into a slot, or tap a team and then tap a slot.
+    {{BYES}} A flight is a team that travels 500 miles or more to a first-round
+    game. The better seed hosts.
+  </p>
+  {{/BRACKET_GAMES}}
+  <p class="bb-intro">{{FINAL_SITE}}Your bracket saves in this browser.</p>
 
   <div class="bb-toolbar">
     <dl class="bb-counts" aria-live="polite">
       <div>
         <dt>Placed</dt>
-        <dd id="bb-count-placed">0 / 64</dd>
+        <dd id="bb-count-placed">0 / {{FIELD_SIZE}}</dd>
       </div>
       <div>
         <dt>Flights</dt>
         <dd id="bb-count-flights">0</dd>
       </div>
+      {{#BRACKET_PODS}}
       <div>
         <dt>Guaranteed Sweet 16 flights</dt>
         <dd id="bb-count-guaranteed">0</dd>
       </div>
+      {{/BRACKET_PODS}}
       <div>
         <dt>Errors</dt>
         <dd id="bb-count-errors">0</dd>
@@ -56,9 +70,9 @@
   ></div>
 
   <div class="bb-layout">
-    <aside class="bb-field" aria-label="Field of 64">
+    <aside class="bb-field" aria-label="Field of {{FIELD_SIZE}}">
       <div class="bb-field-head">
-        <h3>Field of 64</h3>
+        <h3>Field of {{FIELD_SIZE}}</h3>
         <div
           class="bb-chips"
           id="bb-chips"
@@ -111,6 +125,7 @@
 
   <details class="bb-rules">
     <summary>How the checks work</summary>
+    {{#BRACKET_PODS}}
     <ul>
       <li>
         Conference opponents can't meet in the first round. The page refuses
@@ -162,5 +177,73 @@
         miles between campuses.
       </li>
     </ul>
+    {{/BRACKET_PODS}} {{#BRACKET_SITES}}
+    <ul>
+      <li>
+        Conference opponents can't meet in the first round. The page refuses
+        that drop.
+      </li>
+      <li>
+        An amber warning appears for:
+        <ul>
+          <li>A first-round rematch of a nonconference match</li>
+          <li>Seed lines that differ from the slot</li>
+          <li>
+            A host when a better seed at the site needs no more flights than it
+          </li>
+          <li>Two top-8 seeds at one site</li>
+          <li>
+            Possible second-round matches between conference opponents or teams
+            that already played
+          </li>
+        </ul>
+      </li>
+      <li>
+        A red error appears for:
+        <ul>
+          <li>A full site without a host</li>
+          <li>A team 500 miles or more from its host</li>
+        </ul>
+      </li>
+      <li>
+        Field: the favorite for each automatic bid and the best at-large teams
+        in the season simulations, seeded 1-{{FIELD_SIZE}} by median NPI.
+        Distances: driving miles between campuses.
+      </li>
+    </ul>
+    {{/BRACKET_SITES}} {{#BRACKET_GAMES}}
+    <ul>
+      {{#CONFERENCE_RULE}}
+      <li>
+        Conference opponents can't meet in the first round. The page refuses
+        that drop.
+      </li>
+      {{/CONFERENCE_RULE}}
+      <li>
+        An amber warning appears for:
+        <ul>
+          <li>A first-round rematch of a nonconference game</li>
+          <li>Seed lines that differ from the slot</li>
+          <li>Two top-4 seeds in one quarterfinal</li>
+          {{#CONFERENCE_RULE}}
+          <li>Possible quarterfinals between conference opponents</li>
+          {{/CONFERENCE_RULE}}
+          <li>
+            Possible quarterfinals that repeat a nonconference game of this
+            season, or a game of a recent NCAA Tournament
+          </li>
+        </ul>
+      </li>
+      <li>
+        A red error appears for a first-round game between teams that are 500
+        miles or more apart.
+      </li>
+      <li>
+        Field: the favorite for each automatic bid and the best at-large teams
+        in the season simulations, seeded 1-{{FIELD_SIZE}} by median NPI.
+        Distances: driving miles between campuses.
+      </li>
+    </ul>
+    {{/BRACKET_GAMES}}
   </details>
 </section>

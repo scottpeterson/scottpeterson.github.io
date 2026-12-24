@@ -777,6 +777,8 @@ ${cards}
       FINAL_SITE: data.finalSite
         ? `The ${data.finalSite.season} semifinals and final are at the ${data.finalSite.arena} in ${data.finalSite.place}, ${data.finalSite.dates}. `
         : '',
+      FIELD_SIZE: String(data.fieldSize || ''),
+      BYES: data.byes,
       SEARCH_PLACEHOLDER: data.searchPlaceholder,
       LAST_UPDATED: data.lastUpdated,
       TOP_FILTER_LABEL: data.topFilter ? data.topFilter.label : '',
@@ -900,6 +902,10 @@ ${cards}
       IS_DISTANCES_PAGE: data.isDistancesPage,
       IS_RYAN_PAGE: data.isRyanPage,
       IS_BRACKET_BUILDER_PAGE: data.isBracketBuilderPage,
+      BRACKET_PODS: data.bracketFormat === 'pods',
+      BRACKET_SITES: data.bracketFormat === 'sites',
+      BRACKET_GAMES: data.bracketFormat === 'games',
+      CONFERENCE_RULE: data.conferenceRule,
       SHOW_DEFAULT_HEADER: data.showDefaultHeader,
       SHOW_BUY_BUTTON: data.showBuyButton,
       COMMAND_PALETTE: data.commandPaletteEnabled,
@@ -1501,10 +1507,14 @@ ${cards.join('\n')}
           sectionTitle: pageConfig.sectionTitle,
         });
       } else if (pageConfig.isBracketBuilderPage) {
-        // Bracket builder: drag-and-drop field of 64 with committee checks
+        // Bracket builder: drag-and-drop field with committee checks
         tableContent = this.renderTemplate(this.templates.bracketBuilderPage, {
           sectionTitle: pageConfig.sectionTitle,
           finalSite,
+          bracketFormat: pageConfig.bracketFormat || 'pods',
+          fieldSize: field.teams.length,
+          byes: pageConfig.byes,
+          conferenceRule: field.no_conference_first_game !== false,
         });
       } else if (pageConfig.embedHtml) {
         // Embedded standalone HTML (for example, odac.html). The config
@@ -1604,6 +1614,7 @@ ${cards.join('\n')}
       if (pageConfig.isBracketBuilderPage) {
         runtimeConfig.sport = pageConfig.sport;
         runtimeConfig.finalSite = finalSite;
+        runtimeConfig.bracketFormat = pageConfig.bracketFormat;
       }
       if (pageConfig.columnMappings) {
         runtimeConfig.columnMappings = pageConfig.columnMappings;

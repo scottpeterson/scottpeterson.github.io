@@ -1536,6 +1536,66 @@ test('Bracket Builder: each sport has its own season and final site', () => {
   }
 });
 
+test('Bracket Builder: each sport of the dropdown has a page with the size and byes of its field', () => {
+  const { sportPages } = require('../lib/sport-pages');
+  const pages = sportPages(config, ROOT);
+  const sports = data('sports').flatMap(({ sports: list }) => list);
+  const listed = sports.filter(s => s.bracketTeams && s.code !== 'wbb');
+  assert.ok(listed.length >= 5);
+  const formats = {
+    mbb: undefined,
+    mih: 'games',
+    wih: 'games',
+    mten: 'sites',
+    wten: 'sites',
+  };
+  // The NCAA manual of men's ice hockey has no rule on conference opponents.
+  const rules = { mbb: true, mih: false, wih: true, mten: true, wten: true };
+  for (const { code, bracketTeams } of listed) {
+    const page = pages[`${code}/bracket_builder`];
+    assert.equal(page.bracketFormat, formats[code], code);
+    const html = fs
+      .readFileSync(path.join(ROOT, `${code}/bracket_builder.html`), 'utf8')
+      .replace(/\s+/g, ' ');
+    assert.ok(html.includes(`field of ${bracketTeams}`), code);
+    assert.ok(html.includes(`<h3>Field of ${bracketTeams}</h3>`), code);
+    assert.doesNotMatch(html, /{{|{size}|undefined/, code);
+    const field = data(`${code}/bracket_builder`);
+    assert.equal(field.no_conference_first_game !== false, rules[code], code);
+    assert.equal(
+      /opponents can.t meet in the first round/.test(html),
+      rules[code],
+      code
+    );
+    assert.equal(html.includes('Sweet 16'), code === 'mbb', code);
+  }
+});
+
+test('Bracket Builder: the sentence about byes', () => {
+  const { byeNote } = require('../lib/sport-pages');
+  const notes = [
+    ['games', 13, 'The top three seeds have byes.'],
+    ['games', 14, 'The top two seeds have byes.'],
+    ['games', 15, 'The top seed has a bye.'],
+    ['games', 16, ''],
+    ['sites', 44, 'Seed lines 12 to 16 are byes.'],
+    [
+      'sites',
+      49,
+      'Seed lines 14 to 16 are byes. Seed line 13 has one team and three byes.',
+    ],
+    [
+      'sites',
+      59,
+      'Seed line 16 is a bye. Seed line 15 has three teams and one bye.',
+    ],
+    ['sites', 64, ''],
+  ];
+  for (const [format, size, text] of notes) {
+    assert.equal(byeNote(format, size), text);
+  }
+});
+
 test('Bracket Builder is a hidden menu item of every page, and no page links to ryan.html', () => {
   const bad = [];
   const item =

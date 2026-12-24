@@ -21,21 +21,32 @@
     sportCode,
     sport = 'Women’s Basketball',
     finalSite,
+    bracketFormat = 'pods',
   } = window.__PAGE_CONFIG__ || {};
   const fileName = `d3-${sportCode || 'wbb'}-bracket`;
   const FLIGHT_MILES = 500;
   const TOP_HOST_SEED = 16;
 
+  // The three formats (config/pages.json has the format of each sport):
+  //   pods    Basketball: 4 quadrants of 4 pods. A pod has 4 teams and a host.
+  //   sites   Tennis: 4 quadrants of 2 sites. A site has 8 slots and a host.
+  //   games   Ice hockey: 4 quarterfinals. The better seed of each game is its host.
+  const isPods = bracketFormat === 'pods';
+  const isGames = bracketFormat === 'games';
+  const SLOTS = isGames ? 16 : 64;
+
   // Quadrants in bracket order. The semifinals pair the two left quadrants
   // and the two right quadrants.
-  const QUADRANTS = ['Top left', 'Bottom left', 'Top right', 'Bottom right'];
+  const QUADRANTS = isGames
+    ? ['Bracket']
+    : ['Top left', 'Bottom left', 'Top right', 'Bottom right'];
   // Tint per quadrant. Matches `.bb-quadrant--N` in styles.css.
   const QUADRANT_COLORS = ['--brand', '--accent', '--success', '--warning'];
 
   // A pod has two first-round games, listed as the seed lines the committee
   // pattern expects. Pods A and B are on one side of the quadrant. Pods C and
   // D are on the other side.
-  const PODS = [
+  const BASKETBALL_PODS = [
     {
       name: 'A',
       games: [
@@ -69,6 +80,21 @@
       half: 1,
     },
   ];
+  // `label` is the name of the group on the page.
+  const PODS = {
+    pods: BASKETBALL_PODS.map(pod => ({ ...pod, label: `Pod ${pod.name}` })),
+    sites: [0, 1].map(half => ({
+      label: `Site ${half + 1}`,
+      games: BASKETBALL_PODS.filter(pod => pod.half === half).flatMap(
+        pod => pod.games
+      ),
+      half,
+    })),
+    games: BASKETBALL_PODS.map((pod, i) => ({
+      ...pod,
+      label: `Quarterfinal ${i + 1}`,
+    })),
+  }[bracketFormat];
 
   const els = {
     list: document.getElementById('bb-field-list'),
@@ -92,12 +118,15 @@
   let byName = new Map();
   let distances = {};
   let rematches = {};
+  // Whether two teams of one conference cannot meet in the first round
+  let conferenceRule = true;
 
   // slotId "q-p-g-s" -> team name
   let slots = {};
   // podId "q-p" -> host team name
   let hosts = {};
-  // team name -> { slot, host } of each placed team that is not in the field now
+  // team name -> { slot, host } of each placed team that is not in the field now, or
+  // whose slot is now a bye
   let left = {};
   // The field that the visitor knows: the one at the last Dismiss, and each team
   // placed since then
@@ -121,7 +150,7 @@
     return d !== null && d >= FLIGHT_MILES;
   };
   const sameConference = (a, b) =>
-    byName.get(a).conference === byName.get(b).conference;
+    conferenceRule && byName.get(a).conference === byName.get(b).conference;
   const playedThisSeason = (a, b) =>
     byName.get(a).nonconference_opponents.includes(b);
   const priorMeetings = (a, b) => rematches[pairKey(a, b)] || [];
@@ -135,7 +164,7 @@
 
   function podTeams(q, p) {
     const out = [];
-    for (let g = 0; g < 2; g++) {
+    for (let g = 0; g < PODS[p].games.length; g++) {
       for (let s = 0; s < 2; s++) {
         const t = slots[slotId(q, p, g, s)];
         if (t) {
@@ -153,6 +182,50 @@
   function quadrantTeams(q) {
     return PODS.flatMap((_, p) => podTeams(q, p));
   }
+
+  // The seed line that the committee pattern expects in a slot. It is undefined for a
+  // saved slot that is not in the bracket.
+  function lineOf(id) {
+    const [q, p, g, s] = id.split('-').map(Number);
+    return id === slotId(q, p, g, s) && QUADRANTS[q]
+      ? PODS[p]?.games[g]?.[s]
+      : undefined;
+  }
+  const teamsOnLine = line => teams.filter(t => t.seed_line === line).length;
+
+  // An empty slot is a bye if the other slots of its line have all the teams of that
+  // line. In a field of 49, line 13 has one team, so three of its four slots are byes.
+  function isBye(id, teamName) {
+    const line = lineOf(id);
+    const filled = Object.keys(slots).filter(
+      other => slots[other] !== teamName && lineOf(other) === line
+    );
+    return slots[id] === undefined && filled.length >= teamsOnLine(line);
+  }
+
+  // The number of teams that a list of slots needs. Only a filled slot counts on a line
+  // that has both teams and byes.
+  const countNeeded = ids =>
+    ids.filter(id => slots[id] || teamsOnLine(lineOf(id)) === SLOTS / 16)
+      .length;
+  const podSlots = (q, p) =>
+    PODS[p].games.flatMap((_, g) => [slotId(q, p, g, 0), slotId(q, p, g, 1)]);
+  const podSize = (q, p) => countNeeded(podSlots(q, p));
+  const quadrantSize = q => PODS.reduce((sum, _, p) => sum + podSize(q, p), 0);
+
+  // The host of a slot's game: the host of its pod or site. In ice hockey, it is the
+  // better seed of the game.
+  function hostOf(q, p, g) {
+    if (isGames === false) {
+      return hosts[podId(q, p)];
+    }
+    const pair = gameTeams(q, p, g);
+    return pair[0] && pair[1]
+      ? pair.sort((a, b) => seedOf(a) - seedOf(b))[0]
+      : undefined;
+  }
+  const seedOf = teamName => byName.get(teamName).overall_seed;
+  const countOf = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
   // Airplane glyph (Material Icons "flight", Apache 2.0) on a 24x24 grid.
   const PLANE_PATH =
@@ -181,7 +254,8 @@
   }
 
   function teamMeta(t) {
-    return `Overall ${t.overall_seed} · ${t.conference} · R${t.region}`;
+    // The page checks the region only in basketball.
+    return `Overall ${t.overall_seed} · ${t.conference}${isPods ? ` · R${t.region}` : ''}`;
   }
 
   function label(teamName) {
@@ -243,6 +317,10 @@
     if (from === targetId) {
       return;
     }
+    if (isBye(targetId, teamName)) {
+      showMessage('That slot is a bye.');
+      return;
+    }
     const displaced = slots[targetId];
     const reason = conferenceConflict(
       teamName,
@@ -260,6 +338,7 @@
       slots[from] = displaced;
     }
     slots[targetId] = teamName;
+    delete left[teamName];
     seen.add(teamName);
     forgetFilledSlots();
     for (const id of [from, targetId]) {
@@ -273,12 +352,14 @@
     render();
   }
 
-  // The visitor gave the slot of a team that left to another team.
+  // The visitor gave the slot of a team that is in `left` to another team.
   function forgetFilledSlots() {
     for (const team of Object.keys(left)) {
       if (slots[left[team].slot]) {
         delete left[team];
-        seen.delete(team);
+        if (byName.has(team) === false) {
+          seen.delete(team);
+        }
       }
     }
   }
@@ -334,7 +415,16 @@
       if (playedThisSeason(a, b)) {
         issues.push(issue('warn', `${a} and ${b} already played this season.`));
       }
-      if (byName.get(a).region === byName.get(b).region) {
+      if (isGames && isFlight(a, b)) {
+        const host = hostOf(q, p, g);
+        issues.push(
+          issue(
+            'error',
+            `${a === host ? b : a} flies: ${distance(a, b)} miles to ${host}.`
+          )
+        );
+      }
+      if (isPods && byName.get(a).region === byName.get(b).region) {
         issues.push(
           issue('warn', `Both teams are in Region ${byName.get(a).region}.`)
         );
@@ -355,8 +445,29 @@
     const host = hosts[podId(q, p)];
     const flightTeams = [];
 
-    if (members.length === 4 && host === undefined) {
-      issues.push(issue('error', 'Pick a host for this pod.'));
+    if (isGames) {
+      PODS[p].games.forEach((_, g) => {
+        const gameHost = hostOf(q, p, g);
+        flightTeams.push(
+          ...gameTeams(q, p, g).filter(t => gameHost && isFlight(gameHost, t))
+        );
+      });
+      const top4 = members.filter(t => seedOf(t) <= 4);
+      top4.forEach((a, i) => {
+        for (const b of top4.slice(i + 1)) {
+          const oneGame = slotOf(a).slice(0, 5) === slotOf(b).slice(0, 5);
+          issues.push(
+            issue(
+              'warn',
+              `${a} and ${b} are both top-4 seeds and would meet in the ${oneGame ? 'first round' : 'quarterfinal'}.`
+            )
+          );
+        }
+      });
+    } else if (members.length === podSize(q, p) && host === undefined) {
+      issues.push(
+        issue('error', `Pick a host for this ${isPods ? 'pod' : 'site'}.`)
+      );
     }
 
     if (host) {
@@ -372,7 +483,23 @@
           issues.push(issue('error', `${t} flies: ${d} miles to ${host}.`));
         }
       }
-      if (byName.get(host).overall_seed > TOP_HOST_SEED) {
+      if (isPods === false) {
+        // The best seed hosts, unless that needs more flights.
+        const flightsTo = t => members.filter(o => isFlight(t, o)).length;
+        const better = members
+          .filter(
+            t => seedOf(t) < seedOf(host) && flightsTo(t) <= flightsTo(host)
+          )
+          .sort((a, b) => seedOf(a) - seedOf(b))[0];
+        if (better) {
+          issues.push(
+            issue(
+              'warn',
+              `${better} is a better seed than ${host} and would host with ${countOf(flightsTo(better), 'flight')}.`
+            )
+          );
+        }
+      } else if (byName.get(host).overall_seed > TOP_HOST_SEED) {
         const drivers = members.filter(
           t =>
             t !== host &&
@@ -392,9 +519,12 @@
 
     // Possible second-round games: either team in game 1 against either
     // team in game 2.
-    const [g1, g2] = [gameTeams(q, p, 0), gameTeams(q, p, 1)];
-    for (const a of g1) {
-      for (const b of g2) {
+    const nextRound = isGames ? 'quarterfinal' : 'second round';
+    const nextRoundOf = isGames ? 'quarterfinal' : 'second-round';
+    for (let g = 0; g < PODS[p].games.length; g += 2) {
+      for (const [a, b] of gameTeams(q, p, g).flatMap(x =>
+        gameTeams(q, p, g + 1).map(y => [x, y])
+      )) {
         if (a === undefined || b === undefined) {
           continue;
         }
@@ -402,14 +532,14 @@
           issues.push(
             issue(
               'warn',
-              `Possible second round between ${byName.get(a).conference} opponents ${a} and ${b}.`
+              `Possible ${nextRound} between ${byName.get(a).conference} opponents ${a} and ${b}.`
             )
           );
         } else if (playedThisSeason(a, b)) {
           issues.push(
             issue(
               'warn',
-              `Possible second-round rematch: ${a} and ${b} already played this season.`
+              `Possible ${nextRoundOf} rematch: ${a} and ${b} already played this season.`
             )
           );
         }
@@ -417,7 +547,7 @@
           issues.push(
             issue(
               'warn',
-              `Possible second-round NCAA Tournament rematch, ${a} and ${b}: ${meetingText(m)}.`
+              `Possible ${nextRoundOf} NCAA Tournament rematch, ${a} and ${b}: ${meetingText(m)}.`
             )
           );
         }
@@ -427,11 +557,30 @@
     return { issues, flightTeams };
   }
 
+  // Tennis has eight sites, so each of the top 8 seeds can host one.
+  function checkSites(q) {
+    return PODS.flatMap((site, p) => {
+      const top8 = podTeams(q, p).filter(t => seedOf(t) <= 8);
+      return top8.length > 1
+        ? [
+            issue(
+              'warn',
+              `${top8.map(label).join(', ')} are top-8 seeds at ${site.label}.`
+            ),
+          ]
+        : [];
+    });
+  }
+
   // Returns { issues, guaranteedPods: Set of pod indexes } for one quadrant.
   function checkQuadrant(q) {
     const issues = [];
     const guaranteedPods = new Set();
     const members = quadrantTeams(q);
+
+    if (isPods === false) {
+      return { issues: isGames ? [] : checkSites(q), guaranteedPods };
+    }
 
     // Top-8 seeds: at most two per quadrant, on opposite sides
     // of it.
@@ -604,7 +753,7 @@
       let meta = teamMeta(t);
       if (where) {
         const [q, p] = where.split('-').map(Number);
-        meta = `${QUADRANTS[q]} · Pod ${PODS[p].name}`;
+        meta = isGames ? PODS[p].label : `${QUADRANTS[q]} · ${PODS[p].label}`;
       }
       info.appendChild(el('span', 'bb-team-meta', meta));
       btn.appendChild(info);
@@ -625,6 +774,30 @@
     const slot = el('div', 'bb-slot');
     slot.dataset.slot = id;
 
+    // A drag does not select the team, so a bye takes a drop too: place() decides.
+    slot.addEventListener('dragover', e => {
+      e.preventDefault();
+      slot.classList.add('is-over');
+    });
+    slot.addEventListener('dragleave', () => slot.classList.remove('is-over'));
+    slot.addEventListener('drop', e => {
+      e.preventDefault();
+      slot.classList.remove('is-over');
+      const name = e.dataTransfer.getData('text/plain');
+      if (byName.has(name)) {
+        place(name, id);
+      }
+    });
+
+    if (isBye(id, selected?.team)) {
+      slot.classList.add('bb-slot--bye');
+      slot.append(
+        el('span', 'bb-seed bb-seed--empty', String(expectedLine)),
+        el('span', 'bb-slot-empty', 'Bye')
+      );
+      return slot;
+    }
+
     if (selected) {
       const reason = conferenceConflict(
         selected.team,
@@ -642,7 +815,7 @@
 
     if (team) {
       const t = byName.get(team);
-      const podHost = hosts[podId(q, p)];
+      const podHost = hostOf(q, p, g);
       const btn = el('button', 'bb-slot-team');
       btn.type = 'button';
       btn.draggable = true;
@@ -701,7 +874,9 @@
         }
         render();
       });
-      slot.appendChild(hostBtn);
+      if (isGames === false) {
+        slot.appendChild(hostBtn);
+      }
 
       const remove = el('button', 'bb-remove', '×');
       remove.type = 'button';
@@ -716,7 +891,11 @@
         el('span', 'bb-seed bb-seed--empty', String(expectedLine))
       );
       slot.appendChild(
-        el('span', 'bb-slot-empty', `Line ${expectedLine} slot`)
+        el(
+          'span',
+          'bb-slot-empty',
+          `Line ${expectedLine} slot${teamsOnLine(expectedLine) < SLOTS / 16 ? ' or bye' : ''}`
+        )
       );
     }
 
@@ -738,19 +917,6 @@
         if (selected) {
           place(selected.team, id);
         }
-      }
-    });
-    slot.addEventListener('dragover', e => {
-      e.preventDefault();
-      slot.classList.add('is-over');
-    });
-    slot.addEventListener('dragleave', () => slot.classList.remove('is-over'));
-    slot.addEventListener('drop', e => {
-      e.preventDefault();
-      slot.classList.remove('is-over');
-      const name = e.dataTransfer.getData('text/plain');
-      if (byName.has(name)) {
-        place(name, id);
       }
     });
     return slot;
@@ -780,7 +946,7 @@
       result.guaranteed += quad.guaranteedPods.size;
       const pods = PODS.map((_, p) => {
         const pod = checkPod(q, p);
-        const games = [0, 1].map(g => checkGame(q, p, g));
+        const games = PODS[p].games.map((__, g) => checkGame(q, p, g));
         tally(pod.issues);
         games.forEach(tally);
         result.flights += pod.flightTeams.length;
@@ -793,6 +959,9 @@
 
   function renderTabs(result) {
     els.tabs.innerHTML = '';
+    if (isGames) {
+      return;
+    }
     QUADRANTS.forEach((name, q) => {
       const tab = el('button', 'bb-tab');
       tab.type = 'button';
@@ -801,7 +970,11 @@
       tab.classList.add(`bb-tab--${q}`);
       tab.appendChild(el('span', null, name));
       tab.appendChild(
-        el('span', 'bb-tab-count', `${quadrantTeams(q).length}/16`)
+        el(
+          'span',
+          'bb-tab-count',
+          `${quadrantTeams(q).length}/${quadrantSize(q)}`
+        )
       );
       const hasError =
         result.quadrants[q].pods.some(pod =>
@@ -833,7 +1006,7 @@
         el(
           'span',
           'bb-quadrant-count',
-          `${quadrantTeams(q).length} of 16 placed`
+          `${quadrantTeams(q).length} of ${quadrantSize(q)} placed`
         )
       );
       card.appendChild(head);
@@ -846,14 +1019,14 @@
         const info = quad.pods[p];
         const box = el('div', 'bb-pod');
         const podHead = el('div', 'bb-pod-head');
-        podHead.appendChild(el('h4', null, `Pod ${pod.name}`));
+        podHead.appendChild(el('h4', null, pod.label));
         const host = hosts[podId(q, p)];
         const podMembers = podTeams(q, p);
         let flightText = 'Pick a host';
-        if (host) {
-          flightText = `${info.flightTeams.length} ${info.flightTeams.length === 1 ? 'flight' : 'flights'}`;
-        } else if (podMembers.length < 4) {
-          flightText = `${podMembers.length} of 4 placed`;
+        if (podMembers.length < podSize(q, p) && host === undefined) {
+          flightText = `${podMembers.length} of ${podSize(q, p)} placed`;
+        } else if (host || isGames) {
+          flightText = countOf(info.flightTeams.length, 'flight');
         }
         podHead.appendChild(el('span', 'bb-pod-flights', flightText));
         box.appendChild(podHead);
@@ -916,24 +1089,20 @@
     if (saved === null || typeof saved !== 'object') {
       return;
     }
-    const validSlot = /^[0-3]-[0-3]-[01]-[01]$/;
+    const isSlot = id => lineOf(String(id)) !== undefined;
     const used = new Set();
     const gone = [];
     for (const [team, was] of Object.entries(saved.left || {})) {
-      if (validSlot.test(was?.slot)) {
+      if (isSlot(was?.slot)) {
         left[team] = was;
       }
     }
     for (const [id, team] of Object.entries(saved.slots || {})) {
-      if (
-        validSlot.test(id) === false ||
-        typeof team !== 'string' ||
-        used.has(team)
-      ) {
+      if (isSlot(id) === false || typeof team !== 'string' || used.has(team)) {
         continue;
       }
       used.add(team);
-      if (byName.has(team)) {
+      if (byName.has(team) && isBye(id, team) === false) {
         slots[id] = team;
       } else {
         const pod = id.slice(0, 3);
@@ -953,6 +1122,9 @@
     const back = Object.keys(left).filter(team => byName.has(team));
     for (const team of back) {
       const { slot, host } = left[team];
+      if (isBye(slot, team) && slotOf(team) === null) {
+        continue;
+      }
       delete left[team];
       if (
         used.has(team) ||
@@ -973,7 +1145,7 @@
     }
     for (const [id, team] of Object.entries(saved.hosts || {})) {
       const [q, p] = id.split('-').map(Number);
-      if (/^[0-3]-[0-3]$/.test(id) && podTeams(q, p).includes(team)) {
+      if (id === podId(q, p) && PODS[p] && podTeams(q, p).includes(team)) {
         hosts[id] = team;
       }
     }
@@ -988,34 +1160,59 @@
     const isNew = [...byName.keys()].filter(team => seen.has(team) === false);
     const place = id => {
       const [q, p, g, s] = id.split('-').map(Number);
-      return `${QUADRANTS[q]}, Pod ${PODS[p].name}, line ${PODS[p].games[g][s]}`;
+      return `${QUADRANTS[q]}, ${PODS[p].label}, line ${PODS[p].games[g][s]}`;
     };
-    const gone = Object.keys(left)
-      .filter(team => seen.has(team))
-      .map(team => `${team} (${place(left[team].slot)})`);
+    const names = list =>
+      list.map(team => `${team} (${place(left[team].slot)})`);
+    const known = Object.keys(left).filter(team => seen.has(team));
+    const gone = names(known.filter(team => byName.has(team) === false));
+    const byes = names(
+      known.filter(team => byName.has(team) && isBye(left[team].slot, team))
+    );
+    const exceptions = [
+      'you filled its slot',
+      ...(teams.length < SLOTS ? ['its slot is a bye'] : []),
+      ...(conferenceRule
+        ? ['its first opponent is from the same conference']
+        : []),
+    ];
+    const unless =
+      exceptions.length > 2
+        ? `${exceptions.slice(0, -1).join(', ')}, or ${exceptions.at(-1)}`
+        : exceptions.join(' or ');
     const lines = [
       [
         'No longer in the field',
         gone,
-        ' Each slot is empty. If a team returns, the page puts it back, unless you filled its slot or its first opponent is from the same conference.',
+        ` Each slot is empty. If a team returns, the page puts it back, unless ${unless}.`,
+      ],
+      [
+        'In the field, but not in the bracket, because the slot is a bye',
+        byes,
+        '',
       ],
       ['Back in the field and in the same slot', isNew.filter(slotOf), ''],
       ['New in the field', isNew.filter(team => slotOf(team) === null), ''],
-    ].filter(([, names]) => names.length);
+    ].filter(([, list]) => list.length);
     const box = document.createDocumentFragment();
     if (lines.length) {
       box.appendChild(
         el('p', null, 'The projected field changed since you last checked it.')
       );
     }
-    for (const [heading, names, note] of lines) {
-      box.appendChild(el('p', null, `${heading}: ${names.join(', ')}.${note}`));
+    for (const [heading, list, note] of lines) {
+      box.appendChild(el('p', null, `${heading}: ${list.join(', ')}.${note}`));
     }
     if (lines.length) {
       const dismiss = el('button', 'btn btn--outline', 'Dismiss');
       dismiss.type = 'button';
       dismiss.addEventListener('click', () => {
         seen = new Set(byName.keys());
+        for (const team of Object.keys(left)) {
+          if (byName.has(team)) {
+            delete left[team];
+          }
+        }
         render();
       });
       box.appendChild(dismiss);
@@ -1032,9 +1229,12 @@
     saveBracket();
     renderChange();
     const result = evaluate();
-    els.placed.textContent = `${Object.keys(slots).length} / 64`;
+    els.placed.textContent = `${Object.keys(slots).length} / ${teams.length}`;
     els.flights.textContent = String(result.flights);
-    els.guaranteed.textContent = String(result.guaranteed);
+    // The box is only on the basketball pages.
+    if (els.guaranteed) {
+      els.guaranteed.textContent = String(result.guaranteed);
+    }
     els.errors.textContent = String(result.errors);
     els.warnings.textContent = String(result.warnings);
     renderField();
@@ -1064,8 +1264,17 @@
     const centerW = 300;
     const margin = 36;
     const top = 120;
-    const quadH = 4 * podGap + 16 * row;
-    const sideW = nameW + roundW * 4;
+    // The image has four blocks: the quadrants, or the quarterfinals of ice hockey.
+    const blocks = isGames
+      ? PODS.map((pod, p) => ({ q: 0, title: pod.label, pods: [p] }))
+      : QUADRANTS.map((title, q) => ({
+          q,
+          title,
+          pods: PODS.map((_, p) => p),
+        }));
+    const blockLines = SLOTS / 4;
+    const quadH = blocks[0].pods.length * podGap + blockLines * row;
+    const sideW = nameW + roundW * Math.log2(blockLines);
     const width = margin * 2 + sideW * 2 + centerW;
     const height = top + quadH * 2 + quadGap + 70;
 
@@ -1096,19 +1305,20 @@
     ctx.font = `400 15px ${font}`;
     ctx.fillStyle = text3;
     ctx.fillText(
-      `Projected ${Number(season) - 1}-${String(season).slice(-2)} field${fieldDate && ` of ${fieldDate}`} · ${Object.keys(slots).length} of 64 placed · ${result.flights} flights · ${result.guaranteed} guaranteed Sweet 16 flights`,
+      `Projected ${Number(season) - 1}-${String(season).slice(-2)} field${fieldDate && ` of ${fieldDate}`} · ${Object.keys(slots).length} of ${teams.length} placed · ${result.flights} flights${isPods ? ` · ${result.guaranteed} guaranteed Sweet 16 flights` : ''}`,
       width / 2,
       78
     );
 
     // Draws one quadrant. dir = 1 runs left to right, -1 mirrors it.
     // Returns the y of the quadrant winner's line.
-    function drawQuadrant(q, x0, y0, dir) {
+    function drawBlock(index, x0, y0, dir) {
+      const { q, title, pods } = blocks[index];
       const rx = x => (dir === 1 ? x0 + x : x0 - x);
       // Faint quadrant tint in this quadrant's color
       ctx.save();
       ctx.globalAlpha = 0.06;
-      ctx.fillStyle = cssVar(QUADRANT_COLORS[q]);
+      ctx.fillStyle = cssVar(QUADRANT_COLORS[index]);
       ctx.fillRect(
         dir === 1 ? x0 - 12 : x0 - sideW - 12,
         y0 - 30,
@@ -1119,25 +1329,27 @@
       ctx.fillStyle = blue;
       ctx.font = `700 15px ${font}`;
       ctx.textAlign = dir === 1 ? 'left' : 'right';
-      ctx.fillText(QUADRANTS[q].toUpperCase(), rx(0), y0 - 8);
+      ctx.fillText(title.toUpperCase(), rx(0), y0 - 8);
 
       // First-round lines
       let ys = [];
-      PODS.forEach((pod, p) => {
-        const podTop = y0 + p * (podGap + 4 * row) + podGap;
+      pods.forEach((p, i) => {
+        const pod = PODS[p];
+        const podRows = pod.games.length * 2;
+        const podTop = y0 + i * (podGap + podRows * row) + podGap;
         const host = hosts[podId(q, p)];
         const flights = result.quadrants[q].pods[p].flightTeams;
         ctx.textAlign = dir === 1 ? 'left' : 'right';
         ctx.font = `400 11px ${font}`;
         ctx.fillStyle = text3;
-        const flightText = host
-          ? ` · ${flights.length} ${flights.length === 1 ? 'flight' : 'flights'}`
-          : '';
+        const flightText = countOf(flights.length, 'flight');
         const guaranteed = result.quadrants[q].pods[p].guaranteed
           ? ' · guaranteed Sweet 16 flight'
           : '';
         ctx.fillText(
-          `Pod ${pod.name} · ${host ? `at ${host}` : 'no host'}${flightText}${guaranteed}`,
+          isGames
+            ? flightText
+            : `${pod.label} · ${host ? `at ${host} · ${flightText}` : 'no host'}${guaranteed}`,
           rx(0),
           podTop - 6
         );
@@ -1146,6 +1358,7 @@
             const y = podTop + (g * 2 + s + 1) * row - 6;
             ys.push(y);
             const team = slots[slotId(q, p, g, s)];
+            const gameHost = hostOf(q, p, g);
             ctx.strokeStyle = text4;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -1161,14 +1374,20 @@
               y - 5
             );
             if (team === undefined) {
+              if (isBye(slotId(q, p, g, s))) {
+                ctx.font = `400 12px ${font}`;
+                ctx.fillStyle = text3;
+                ctx.fillText('Bye', rx(22), y - 5);
+              }
               return;
             }
             const t = byName.get(team);
             const flies = flights.includes(team);
-            const d = host && team !== host ? distance(host, team) : null;
-            ctx.font = `${team === host ? 700 : 400} 12px ${font}`;
+            const d =
+              gameHost && team !== gameHost ? distance(gameHost, team) : null;
+            ctx.font = `${team === gameHost ? 700 : 400} 12px ${font}`;
             ctx.fillStyle = flies ? danger : text2;
-            const name = team === host ? `${t.team} (H)` : t.team;
+            const name = team === gameHost ? `${t.team} (H)` : t.team;
             ctx.fillText(name, rx(22), y - 5);
             if (flies) {
               // Airplane just past the name, 14px tall
@@ -1219,10 +1438,10 @@
     const leftX = margin;
     const rightX = width - margin;
     const winners = [
-      drawQuadrant(0, leftX, top, 1),
-      drawQuadrant(1, leftX, top + quadH + quadGap, 1),
-      drawQuadrant(2, rightX, top, -1),
-      drawQuadrant(3, rightX, top + quadH + quadGap, -1),
+      drawBlock(0, leftX, top, 1),
+      drawBlock(1, leftX, top + quadH + quadGap, 1),
+      drawBlock(2, rightX, top, -1),
+      drawBlock(3, rightX, top + quadH + quadGap, -1),
     ];
 
     // Final Four: each side's two quadrant winners meet in a semifinal. The
@@ -1252,7 +1471,7 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = navy;
     ctx.font = `700 18px ${font}`;
-    ctx.fillText('FINAL FOUR', cx, cy - 60);
+    ctx.fillText(isPods ? 'FINAL FOUR' : 'SEMIFINALS AND FINAL', cx, cy - 60);
     ctx.font = `400 13px ${font}`;
     ctx.fillStyle = text3;
     if (finalSite) {
@@ -1272,7 +1491,7 @@
     ctx.fillText('The D3 Stat Lab · thed3statlab.com', margin, height - 22);
     ctx.textAlign = 'center';
     ctx.fillText(
-      'Number = seed line · (H) = pod host · miles = drive to host · red = flight (500 miles or more)',
+      `Number = seed line · (H) = ${{ pods: 'pod host', sites: 'site host', games: 'host' }[bracketFormat]} · miles = drive to host · red = flight (500 miles or more)`,
       width / 2,
       height - 22
     );
@@ -1429,6 +1648,7 @@
       byName = new Map(teams.map(t => [t.team, t]));
       distances = data.distances;
       rematches = data.tournament_rematches;
+      conferenceRule = data.no_conference_first_game !== false;
       season = data.season;
       if (data.field_updated) {
         fieldDate = new Date(data.field_updated).toLocaleDateString('en-US', {

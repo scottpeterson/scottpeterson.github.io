@@ -1622,8 +1622,12 @@ test('bracket: each sport has its own field and its own saved bracket', async ({
   await openBracket(page, { slots: { '0-0-0-0': first }, hosts: {} });
   const sport = page.locator('#sportSelect');
   await expect(sport.locator('option')).toHaveText([
-    /^Men's Basketball( \d{4}-\d{2})?$/,
-    /^Women's Basketball( \d{4}-\d{2})?$/,
+    /^Men's Basketball/,
+    /^Men's Ice Hockey/,
+    /^Women's Basketball/,
+    /^Women's Ice Hockey/,
+    /^Men's Tennis/,
+    /^Women's Tennis/,
   ]);
   await sport.selectOption('mbb');
   await expect(page).toHaveURL(/\/mbb\/bracket_builder\.html$/);
@@ -1656,6 +1660,226 @@ test('bracket: with the preview off, only the page of womens basketball opens', 
   await expect(page.locator('#sportSelect')).toHaveCount(0);
 });
 
+// A bracket with byes. The page has the season's field, so each test makes its own of a
+// fixed size. `far` lists the pairs of teams that are 900 miles apart.
+const openByes = async (
+  page,
+  code,
+  size,
+  { far = [], rule = true, saved = null } = {}
+) => {
+  const perLine = size > 16 ? 4 : 1;
+  const teams = Array.from({ length: size }, (_, i) => ({
+    team: `Team ${i + 1}`,
+    overall_seed: i + 1,
+    seed_line: Math.ceil((i + 1) / perLine),
+    // Teams 1 and 2, 3 and 4, and so on are in one conference.
+    conference: `Conf ${Math.ceil((i + 1) / 2)}`,
+    // One region for all: these sports have no rule on it.
+    region: 1,
+    bid_type: 'AQ',
+    nonconference_opponents: [],
+    last_tournament: null,
+  }));
+  const distances = {};
+  for (const { team: a } of teams) {
+    for (const { team: b } of teams) {
+      if (a < b) {
+        distances[`${a}|${b}`] = far.some(
+          pair => pair.includes(a) && pair.includes(b)
+        )
+          ? 900
+          : 100;
+      }
+    }
+  }
+  await isolate(page);
+  await turnOnPreview(page);
+  await page.route(`**/data-encoded/${code}/bracket_builder.json`, route =>
+    route.fulfill({
+      json: {
+        season: '2027',
+        teams,
+        distances,
+        tournament_rematches: {},
+        no_conference_first_game: rule,
+      },
+    })
+  );
+  if (saved) {
+    await page.addInitScript(
+      ([key, value]) => localStorage.setItem(key, value),
+      [`bracket-builder-${code}-2027`, JSON.stringify(saved)]
+    );
+  }
+  await page.goto(`${code}/bracket_builder.html`);
+  await expect(page.locator('#bb-count-placed')).toHaveText(
+    `${saved ? saved.placed : 0} / ${size}`
+  );
+};
+const putTeam = async (page, seed, slot) => {
+  await page
+    .locator(`#bb-field-list li[data-team="Team ${seed}"] button`)
+    .click();
+  await page.locator(`[data-slot="${slot}"]`).click();
+};
+
+test('bracket: ice hockey has byes for the top seeds, and the better seed hosts', async ({
+  page,
+}) => {
+  await openByes(page, 'mih', 14, {
+    far: [['Team 4', 'Team 13']],
+    rule: false,
+  });
+  await expect(page.locator('.bb-pod h4')).toHaveText([
+    'Quarterfinal 1',
+    'Quarterfinal 2',
+    'Quarterfinal 3',
+    'Quarterfinal 4',
+  ]);
+  await expect(page.locator('.bb-tab')).toHaveCount(0);
+  await expect(page.locator('.bb-slot--bye')).toHaveText(['16Bye', '15Bye']);
+  await expect(page.locator('.bb-quadrant-count')).toHaveText('0 of 14 placed');
+  await putTeam(page, 13, '0-1-0-1');
+  await putTeam(page, 4, '0-1-0-0');
+  await expect(page.locator('.bb-issue--error')).toHaveText([
+    'Team 13 flies: 900 miles to Team 4.',
+  ]);
+  await expect(page.locator('#bb-count-flights')).toHaveText('1');
+  await expect(page.locator('.bb-host-btn')).toHaveCount(0);
+  // Two teams of one conference can meet, because the manual has no rule on it.
+  await putTeam(page, 3, '0-1-0-0');
+  await putTeam(page, 4, '0-1-0-1');
+  await expect(page.locator('.bb-issue--warn')).toContainText([
+    'Team 3 is a line 3 team in a line 4 slot',
+    'Team 4 is a line 4 team in a line 13 slot',
+    'Team 3 and Team 4 are both top-4 seeds and would meet in the first round.',
+  ]);
+  await putTeam(page, 4, '0-1-1-0');
+  await expect(
+    page.locator('.bb-issue', { hasText: 'both top-4 seeds' })
+  ).toHaveText(
+    'Team 3 and Team 4 are both top-4 seeds and would meet in the quarterfinal.'
+  );
+  await expect(page.locator('.bb-issue', { hasText: 'Region' })).toHaveCount(0);
+  await expect(page.locator('.bb-slot', { hasText: 'R1' })).toHaveCount(0);
+  await page.locator('#bb-field-list li').nth(4).locator('button').click();
+  await page.locator('[data-slot="0-0-0-1"]').click();
+  await expect(page.locator('#bb-count-placed')).toHaveText('2 / 14');
+});
+
+test('bracket: a sport with the conference rule refuses the game', async ({
+  page,
+}) => {
+  await openByes(page, 'wih', 13);
+  await expect(page.locator('.bb-slot--bye')).toHaveText([
+    '16Bye',
+    '14Bye',
+    '15Bye',
+  ]);
+  await putTeam(page, 3, '0-1-0-0');
+  await putTeam(page, 4, '0-1-0-1');
+  await expect(page.locator('#bb-message')).toContainText(
+    'Team 4 and Team 3 are both in the Conf 2'
+  );
+  await expect(page.locator('#bb-count-placed')).toHaveText('1 / 13');
+});
+
+test('bracket: a tennis line with one team has three byes after the team is placed', async ({
+  page,
+}) => {
+  await openByes(page, 'wten', 49, { far: [['Team 1', 'Team 49']] });
+  await expect(page.locator('.bb-pod h4')).toHaveText(
+    Array(4).fill(['Site 1', 'Site 2']).flat()
+  );
+  const byes = page.locator('.bb-slot--bye');
+  await expect(byes).toHaveCount(12);
+  const tabs = page.locator('.bb-tab-count');
+  await expect(tabs).toHaveText(['0/12', '0/12', '0/12', '0/12']);
+  await expect(page.locator('[data-slot="0-0-2-1"]')).toContainText(
+    'Line 13 slot or bye'
+  );
+  await putTeam(page, 49, '0-0-2-1');
+  await expect(byes).toHaveCount(15);
+  await expect(tabs).toHaveText(['1/13', '0/12', '0/12', '0/12']);
+  // While the visitor moves the team, the other slots of its line are open.
+  await page.locator('[data-slot="0-0-2-1"] .bb-slot-team').click();
+  await expect(byes).toHaveCount(12);
+  await page.keyboard.press('Escape');
+  await putTeam(page, 1, '0-0-0-0');
+  await page.locator('[data-slot="0-0-2-1"] .bb-host-btn').click();
+  await expect(page.locator('.bb-issue')).toHaveText([
+    'Team 1 flies: 900 miles to Team 49.',
+    'Team 1 is a better seed than Team 49 and would host with 1 flight.',
+  ]);
+  await page.reload();
+  await expect(page.locator('#bb-count-placed')).toHaveText('2 / 49');
+  await expect(page.locator('[data-slot="0-0-2-1"] .is-host')).toHaveCount(1);
+  // A drag moves the team to another slot of its line, and no team goes on a bye. The
+  // four parts of the bracket are visible together only in a wide window.
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page
+    .locator('[data-slot="0-0-2-1"] .bb-slot-team')
+    .dragTo(page.locator('[data-slot="1-0-2-1"]'));
+  await expect(page.locator('[data-slot="1-0-2-1"]')).toContainText('Team 49');
+  await page
+    .locator('#bb-field-list li[data-team="Team 2"] button')
+    .dragTo(page.locator('[data-slot="0-0-2-1"]'));
+  await expect(page.locator('#bb-message')).toHaveText('That slot is a bye.');
+  await expect(page.locator('#bb-count-placed')).toHaveText('2 / 49');
+});
+
+test('bracket: a team does not return to a slot that is a bye now', async ({
+  page,
+}) => {
+  await openByes(page, 'wten', 49, {
+    saved: {
+      placed: 1,
+      slots: { '1-0-2-1': 'Team 49', '0-0-2-1': 'Team 48' },
+      left: { 'Team 47': { slot: '2-0-2-1', host: false } },
+      hosts: {},
+    },
+  });
+  await expect(page.locator('.bb-slot-team')).toHaveCount(1);
+  await expect(page.locator('#bb-change')).toContainText(
+    'In the field, but not in the bracket, because the slot is a bye: Team 47 (Top right, Site 1, line 13), Team 48'
+  );
+  await page.locator('#bb-change button').click();
+  await expect(page.locator('#bb-change')).toHaveText('');
+});
+
+test('bracket: a full tennis site needs a host, with its byes', async ({
+  page,
+}) => {
+  await openByes(page, 'mten', 44);
+  // The five teams of Site 1: lines 1, 8, 9, 4, and 5
+  for (const [seed, slot] of [
+    [1, '0-0-0-0'],
+    [29, '0-0-1-0'],
+    [33, '0-0-1-1'],
+    [13, '0-0-2-0'],
+  ]) {
+    await putTeam(page, seed, slot);
+  }
+  await expect(page.locator('.bb-issue--error')).toHaveCount(0);
+  await putTeam(page, 17, '0-0-3-0');
+  await expect(page.locator('.bb-issue--error')).toHaveText([
+    'Pick a host for this site.',
+  ]);
+  await putTeam(page, 5, '0-0-2-0');
+  await expect(page.locator('.bb-issue--warn')).toContainText([
+    '1 Team 1, 5 Team 5 are top-8 seeds at Site 1.',
+  ]);
+  // The warning names the best seed, not the first team of the site.
+  await putTeam(page, 9, '0-0-0-0');
+  await page.locator('[data-slot="0-0-1-1"] .bb-host-btn').click();
+  await expect(
+    page.locator('.bb-issue', { hasText: 'better seed' })
+  ).toHaveText(
+    'Team 5 is a better seed than Team 33 and would host with 0 flights.'
+  );
+});
+
 for (const [url, dataFile, sport, file] of [
   [
     'bracket_builder.html',
@@ -1668,6 +1892,18 @@ for (const [url, dataFile, sport, file] of [
     'mbb/bracket_builder',
     'Men’s Basketball',
     'd3-mbb-bracket',
+  ],
+  [
+    'mih/bracket_builder.html',
+    'mih/bracket_builder',
+    'Men’s Ice Hockey',
+    'd3-mih-bracket',
+  ],
+  [
+    'wten/bracket_builder.html',
+    'wten/bracket_builder',
+    'Women’s Tennis',
+    'd3-wten-bracket',
   ],
 ]) {
   test(`bracket: the shared image and the PDF of ${url} name its sport`, async ({
@@ -1696,12 +1932,21 @@ for (const [url, dataFile, sport, file] of [
     await isolate(page);
     await turnOnPreview(page);
     await page.goto(url);
-    await expect(page.locator('#bb-count-placed')).toHaveText('0 / 64');
+    await expect(page.locator('#bb-count-placed')).toHaveText(
+      `0 / ${data(dataFile).teams.length}`
+    );
     const saved = page.waitForEvent('download');
     await page.click('#bb-share');
     expect((await saved).suggestedFilename()).toBe(`${file}.png`);
     const drawn = await page.evaluate(() => window.drawn);
     expect(drawn).toContain(`Division III ${sport} Bracket`);
+    expect(drawn.join('\n')).toContain(
+      ` · 0 of ${data(dataFile).teams.length} placed · 0 flights`
+    );
+    const size = data(dataFile).teams.length;
+    expect(drawn.filter(text => text === 'Bye')).toHaveLength(
+      size <= 16 ? 16 - size : 4 * (16 - Math.ceil(size / 4))
+    );
     // A new field does not have the site of last season's final.
     const sites = {
       'd3-wbb-bracket': [
@@ -1715,7 +1960,7 @@ for (const [url, dataFile, sport, file] of [
     };
     const known = Object.values(sites).flat();
     expect(drawn.filter(text => known.includes(text))).toEqual(
-      data(dataFile).season === '2027' ? sites[file] : []
+      data(dataFile).season === '2027' ? sites[file] || [] : []
     );
     await page.click('#bb-pdf');
     await expect
