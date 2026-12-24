@@ -1131,9 +1131,61 @@ test('Strength of Schedule: the text names Team Ratings only while the switch is
   expect(problems).toEqual([]);
 });
 
+// The text of each rankings cell, from the value in the data
+const rankingText = (name, value) => {
+  if (value === null) {
+    return '';
+  }
+  if (/( Rank|^Rank|^MEDIAN|^OVR_RANK)$/.test(name) && !/^Overall/.test(name)) {
+    return `#${value}`;
+  }
+  if (name === 'Win%') {
+    return `${(value * 100).toFixed(0)}%`;
+  }
+  if (/^(Value of Results|STAT|STDEV|\w+ Rating)$/.test(name)) {
+    return `${value > 0 ? '+' : ''}${value.toFixed(2)}`;
+  }
+  if (name === 'Eff') {
+    return `${value > 0 ? '+' : ''}${value.toFixed(1)}`;
+  }
+  return /^(Overall Wins .*|Stdev)$/.test(name)
+    ? value.toFixed(2)
+    : String(value);
+};
+for (const [page, field] of [
+  ['current_season_rankings', 'currentSeasonRankings'],
+  ['conference_rankings', 'conferenceRankings'],
+  ['composite_rankings', 'compositeRankings'],
+]) {
+  for (const code of sportsWith(field)) {
+    test(`${page} of ${code}: each cell has the value of its data`, async ({
+      page: tab,
+    }) => {
+      await isolate(tab);
+      await openPage(tab, `${code}/${page}.html`);
+      const rows = data(`${code}/${field}`);
+      const shown = await readTable(tab);
+      expect(shown.length).toBe(rows.length);
+      const wrong = shown.flatMap(({ color, ...row }, i) =>
+        Object.entries(rows[i])
+          .map(([name, value], j) => [
+            name,
+            Object.values(row)[j],
+            rankingText(name, value ?? null),
+          ])
+          .filter(([, got, want]) => got !== want || color)
+      );
+      expect(wrong.slice(0, 5)).toEqual([]);
+    });
+  }
+}
+
 for (const [name, field] of [
   ['npi', 'npi'],
   ['strength_of_schedule', 'strengthOfSchedule'],
+  ['current_season_rankings', 'currentSeasonRankings'],
+  ['conference_rankings', 'conferenceRankings'],
+  ['composite_rankings', 'compositeRankings'],
 ]) {
   test(`${name}: hidden from other visitors, with its own sports and its own last sport`, async ({
     page,

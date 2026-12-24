@@ -558,7 +558,7 @@ const legendOf = html =>
   Object.fromEntries(
     [
       ...html.matchAll(
-        /legend-column">(.*?)<\/strong>\s*<span class="legend-description"\s*>(.*?)<\/span/gs
+        /legend-column"\s*>(.*?)<\/strong\s*>\s*<span class="legend-description"\s*>(.*?)<\/span/gs
       ),
     ].map(m => [words(m[1]), words(m[2])])
   );
@@ -860,4 +860,195 @@ test('Strength of Schedule: a hidden page for each sport, with its own rating', 
     headerOf(readPage('strength_of_schedule.html')),
     /from the Efficiency Margin page\./
   );
+});
+
+const RANKINGS = {
+  currentSeasonRankings: 'current_season_rankings',
+  conferenceRankings: 'conference_rankings',
+  compositeRankings: 'composite_rankings',
+};
+for (const [field, page] of Object.entries(RANKINGS)) {
+  test(`${config[page].title}: a hidden page for each sport, with the columns of its data`, () => {
+    for (const { code, name } of assertBuilt(field, page)) {
+      const html = readPage(`${code}/${page}.html`);
+      assertHidden(html, `${page}.html`, name);
+      assert.ok(html.includes(`dataSource: '${code}/${field}'`), name);
+      const columns = tableColumns(html);
+      assert.deepEqual(
+        columns.map(c => c.replace(/TOP \d+/, 'TOP')),
+        Object.keys(data(`${code}/${field}`)[0]).map(c =>
+          c.replace(/TOP \d+/, 'TOP')
+        ),
+        name
+      );
+      const legend = legendOf(html);
+      assert.deepEqual(
+        Object.keys(legend),
+        columns.filter(c => !(c === 'Team' || c === 'Conf')),
+        name
+      );
+      const text = headerOf(html);
+      assert.match(
+        text,
+        new RegExp(
+          `(ranks|orders) D3 ${name.toLowerCase()} (teams|conferences)`
+        )
+      );
+      assert.equal(
+        /through selection day/.test(text),
+        SELECTION_DAY.includes(code),
+        name
+      );
+      assert.doesNotMatch(
+        [text, ...columns, ...Object.values(legend)].join(' '),
+        /[{}][A-Za-z]|undefined|NaN|WBB/,
+        name
+      );
+      // Only men\u0027s basketball has a Massey ranking.
+      assert.equal(
+        /Massey/.test(text + JSON.stringify(legend)),
+        code === 'mbb',
+        name
+      );
+    }
+  });
+}
+
+// The places of 1 to N teams on the scale of 411 teams, from the exporter in d3-bball-npi
+test('Current Season Rankings: the two top groups fit the number of teams', t => {
+  const groups = {
+    mbb: [402, 50, 30],
+    mih: [92, 11, 7],
+    wih: [82, 10, 6],
+    mten: [299, 36, 22],
+    wten: [329, 40, 24],
+    fh: [163, 20, 12],
+    fb: [242, 30, 18],
+    msoc: [402, 49, 29],
+    wsoc: [411, 50, 30],
+    wvb: [411, 50, 30],
+    mvb: [139, 17, 10],
+    sb: [389, 47, 28],
+  };
+  const codes = Object.keys(groups);
+  const row = { ...data('currentSeasonRankings')[0] };
+  const root = trialSite(
+    t,
+    codes.map(code => ({
+      code,
+      name: sportNames[code],
+      currentSeasonRankings: true,
+    })),
+    Object.fromEntries(
+      codes.flatMap(code => [
+        [`data/${code}/currentSeasonRankings.json`, [row]],
+        [
+          `data/${code}/teamRatings.json`,
+          Array(groups[code][0]).fill({ 'Goals For': 1 }),
+        ],
+      ])
+    )
+  );
+  const { current_season_rankings } = config;
+  const pages = sportPages({ current_season_rankings }, root);
+  for (const [code, [, win, loss]] of Object.entries(groups)) {
+    const { columns, columnMappings, legend } =
+      pages[`${code}/current_season_rankings`];
+    assert.deepEqual(
+      columns.filter(c => c.includes('TOP')),
+      [`TOP ${win} W`, `OUT OF TOP ${loss} L`],
+      code
+    );
+    assert.equal(columnMappings[`TOP ${win} W`], 'TOP 50 W');
+    assert.equal(columnMappings[`OUT OF TOP ${loss} L`], 'OUT OF TOP 30 L');
+    assert.ok(legend[`TOP ${win} W`].includes(` of ${win} or better.`), code);
+    assert.ok(
+      legend[`OUT OF TOP ${loss} L`].includes(` worse than ${loss}.`),
+      code
+    );
+    assert.ok(legend.STAT.includes(`TOP ${win} W counts 5.`), code);
+  }
+});
+
+test('Rankings: the text of three or four sports each', t => {
+  const text = JSON.parse(
+    fs.readFileSync(path.join(__dirname, 'rankings-text.json'), 'utf8')
+  );
+  const fill = names => Object.fromEntries(names.map(name => [name, 1]));
+  const current = (wins, rating) =>
+    fill([
+      ...['Team', 'Conf', 'Rank', 'Value of Results', 'TOP 50 W'],
+      ...['OUT OF TOP 30 L', wins, rating, 'STAT', 'STDEV'],
+    ]);
+  const conference = ties =>
+    fill([
+      ...['Conf', 'Rank', 'Region', 'Win', 'Loss', ...ties],
+      ...['Win%', 'Wins', 'STAT'],
+    ]);
+  const composite = ranks =>
+    fill([
+      ...['Team', 'Conf', 'Region', ...ranks],
+      ...['MEDIAN', 'OVR_RANK', 'Stdev'],
+    ]);
+  const own = ['NPI Rank', 'Curr Season Results Rank'];
+  const files = {
+    mbb: [
+      { AdjEM: 1 },
+      402,
+      current('Overall Wins Massey', 'Eff'),
+      conference([]),
+      composite(['Massey Rank', 'Eff Rank', ...own, 'Preseason Rank']),
+    ],
+    wih: [
+      { 'Goals For': 1 },
+      82,
+      current('Overall Wins Goal Rating Rank', 'Goal Rating'),
+      conference(['Tie']),
+      composite(['Goal Rating Rank', ...own]),
+    ],
+    fb: [
+      { 'Points For': 1 },
+      242,
+      current('Overall Wins Point Rating Rank', 'Point Rating'),
+      conference([]),
+      composite(['Point Rating Rank', ...own, 'Preseason Rank']),
+    ],
+    // Tennis has no composite table yet.
+    wten: [
+      { 'Points For': 1 },
+      329,
+      current('Overall Wins Point Rating Rank', 'Point Rating'),
+      conference(['Tie']),
+    ],
+  };
+  const root = trialSite(
+    t,
+    Object.entries(files).map(([code, tables]) => ({
+      code,
+      name: sportNames[code],
+      ...Object.fromEntries(
+        Object.keys(RANKINGS)
+          .slice(0, tables.length - 2)
+          .map(field => [field, true])
+      ),
+    })),
+    Object.fromEntries(
+      Object.entries(files).flatMap(([code, [rating, size, ...tables]]) => [
+        [`data/${code}/teamRatings.json`, Array(size).fill(rating)],
+        ...tables.map((row, i) => [
+          `data/${code}/${Object.keys(RANKINGS)[i]}.json`,
+          [row],
+        ]),
+      ])
+    )
+  );
+  const pages = Object.fromEntries(
+    Object.values(RANKINGS).map(page => [page, config[page]])
+  );
+  const got = Object.fromEntries(
+    Object.entries(sportPages(pages, root)).map(
+      ([key, { description, legend }]) => [key, { description, ...legend }]
+    )
+  );
+  assert.deepEqual(got, text);
 });

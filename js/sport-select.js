@@ -24,6 +24,9 @@
     'season_simulations.html': {},
     'npi.html': { field: 'npi' },
     'strength_of_schedule.html': { field: 'strengthOfSchedule' },
+    'current_season_rankings.html': { field: 'currentSeasonRankings' },
+    'conference_rankings.html': { field: 'conferenceRankings' },
+    'composite_rankings.html': { field: 'compositeRankings' },
     'team_ratings.html': {
       field: 'teamRatings',
       replaces: 'efficiency_margin.html',
