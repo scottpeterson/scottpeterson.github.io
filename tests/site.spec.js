@@ -996,7 +996,7 @@ for (const code of sportsWith('npi')) {
       const isBlue = place(bid) !== null && place(bid) <= bids;
       const color = isBlue ? BLUE : '';
       return (
-        row['Bid Type'] !== (bid ?? '') ||
+        (row['Bid Type'] ?? '') !== (bid ?? '') ||
         row.color !== (bid === 'AQ' ? GREEN : color) ||
         row['Qual Games'] !== rows[i]['Qual Games'].toFixed(1) ||
         row['Qual Wins'] !== rows[i]['Qual Wins'].toFixed(1) ||
@@ -1005,6 +1005,11 @@ for (const code of sportsWith('npi')) {
     });
     expect(wrong).toEqual([]);
 
+    // The final table of last season has no bids.
+    if (!rows.some(row => row['Bid Type'])) {
+      await expect(page.locator('th', { hasText: 'Bid Type' })).toHaveCount(0);
+      return;
+    }
     await page.locator('th', { hasText: 'Bid Type' }).click();
     const order = (await readTable(page)).map(row => row['Bid Type']);
     const value = bid => {

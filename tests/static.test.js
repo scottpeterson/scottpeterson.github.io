@@ -900,12 +900,13 @@ const NEXT_GAME = [
   'Next Game Loss NPI',
   'Rem Games < 50.00 NPI',
 ];
-const assertNpiText = (code, name, text, legend, bids) => {
+// The final 2026 NPI of a spring sport stops at selection day. It has no projected bids.
+const assertNpiText = (code, name, text, legend, bids, isFinal = false) => {
   const [, start, bonus] = NPI_FACTS[code];
   assert.ok(text.includes(`D3 ${name.toLowerCase()} teams`), name);
   assert.equal(
     /through selection day/.test(text),
-    SELECTION_DAY.includes(code),
+    SELECTION_DAY.includes(code) || isFinal,
     name
   );
   assert.doesNotMatch(
@@ -914,12 +915,16 @@ const assertNpiText = (code, name, text, legend, bids) => {
     name
   );
   const last = `AL-${String(bids).padStart(2, '0')}`;
-  assert.ok(
-    legend.Team.includes(
-      `has ${bids} at-large bids, so the names of AL-01 through ${last} are blue.`
-    ),
-    `${name}: ${legend.Team}`
-  );
+  if (isFinal) {
+    assert.doesNotMatch(JSON.stringify(legend), /bid is green|at-large/, name);
+  } else {
+    assert.ok(
+      legend.Team.includes(
+        `has ${bids} at-large bids, so the names of AL-01 through ${last} are blue.`
+      ),
+      `${name}: ${legend.Team}`
+    );
+  }
   assert.ok(legend.QWB.includes(`above ${start} earns`), name);
   assert.ok(legend.QWB.includes(`a 60.00 team earns ${bonus}.`), name);
   const isHockey = ['mih', 'wih'].includes(code);
@@ -942,7 +947,7 @@ const assertNpiText = (code, name, text, legend, bids) => {
 test('NPI: a hidden page for each sport with a result, with its own bids and rules', () => {
   const womens = tableColumns(readPage('npi.html'));
   assert.equal(womens.length, 17);
-  for (const { code, name } of assertBuilt('npi', 'npi')) {
+  for (const { code, name, years } of assertBuilt('npi', 'npi')) {
     const html = readPage(`${code}/npi.html`);
     assertHidden(html, 'npi.html', name);
     assert.ok(html.includes(`dataSource: '${code}/npi'`), name);
@@ -952,16 +957,22 @@ test('NPI: a hidden page for each sport with a result, with its own bids and rul
         .map(r => parseFloat(r['At-Large%']) / 100)
         .reduce((a, b) => a + b)
     );
-    assertNpiText(code, name, headerOf(html), legend, bids);
+    const isFinal =
+      years.npi === '2026' &&
+      ['bsb', 'sb', 'mlax', 'wlax', 'mvb'].includes(code);
+    assertNpiText(code, name, headerOf(html), legend, bids, isFinal);
     // The columns for the next game go away when the season is over.
     const rows = data(`${code}/npi`);
     const columns = womens.filter(
-      c => !NEXT_GAME.includes(c) || rows.some(r => r[c])
+      c => ![...NEXT_GAME, 'Bid Type'].includes(c) || rows.some(r => r[c])
     );
     assert.deepEqual(tableColumns(html), columns, name);
     assert.deepEqual(
       Object.keys(legend),
-      ['Team', ...columns.filter(c => !['Team', 'Conf'].includes(c))],
+      [
+        ...(isFinal ? [] : ['Team']),
+        ...columns.filter(c => !['Team', 'Conf'].includes(c)),
+      ],
       name
     );
   }
@@ -1002,14 +1013,16 @@ test('NPI: the page of each sport is right before its first result, too', t => {
     const page = pages[`${code}/npi`];
     const [bids] = NPI_FACTS[code];
     assertNpiText(code, sportNames[code], page.description, page.legend, bids);
+    assert.doesNotMatch(JSON.stringify(page.legend), /matchs/, code);
     assert.equal(page.atLargeBids, bids, code);
     assert.equal(
       page.legend['Qual Games'].includes(
         'A tie is half a win and half a loss.'
       ),
-      ['bsb', 'sb', 'mten', 'wten', 'mih', 'wih', 'msoc', 'wsoc'].includes(
-        code
-      ),
+      [
+        ...['bsb', 'sb', 'wlax', 'mten', 'wten'],
+        ...['mih', 'wih', 'msoc', 'wsoc'],
+      ].includes(code),
       code
     );
     assert.deepEqual(
@@ -1023,6 +1036,37 @@ test('NPI: the page of each sport is right before its first result, too', t => {
   const page = sportPages({ npi: config.npi }, root)['mih/npi'];
   assert.equal(page.atLargeBids, undefined);
   assert.doesNotMatch(page.legend.Team, /at-large|blue/);
+});
+
+test('NPI: the final table of last season has no bids and stops at selection day', t => {
+  const row = { ...data('npi')[0], 'Bid Type': null };
+  for (const column of NEXT_GAME) {
+    row[column] = null;
+  }
+  const page = (code, npi, next = '2027') => {
+    const years = { npi, teamRatings: npi, seasonSimulations: next };
+    const root = trialSite(
+      t,
+      [{ code, name: sportNames[code], npi: true, years }],
+      {
+        [`data/${code}/npi.json`]: [row],
+        [`data/${code}/seasonSimulations.json`]: chances(23),
+      }
+    );
+    return sportPages({ npi: config.npi }, root)[`${code}/npi`];
+  };
+  for (const code of ['bsb', 'sb', 'mlax', 'wlax', 'mvb']) {
+    const last = page(code, '2026');
+    assert.match(last.description, /through selection day/, code);
+    assert.equal(last.atLargeBids, undefined, code);
+    assert.ok(!last.columns.includes('Bid Type'), code);
+    assert.equal(last.legend.Team, undefined, code);
+    // The 2027 NPI has every game, also when it is the table of last season.
+    for (const next of ['2027', '2028']) {
+      const { description } = page(code, '2027', next);
+      assert.doesNotMatch(description, /selection day/, code);
+    }
+  }
 });
 
 test('NPI and Strength of Schedule: the text of four sports each', t => {

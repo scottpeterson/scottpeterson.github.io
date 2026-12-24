@@ -132,6 +132,7 @@
       "atLargeBids": true,
       "description": "The NCAA ranks D3 {sport} teams by the NCAA Power Index (NPI). A team is in the table after its first result.{through}",
       "optional": [
+        "Bid Type",
         "Next Game Win NPI",
         "Potential Increase",
         "Next Game Loss NPI",
@@ -142,7 +143,7 @@
         "Qual Wins": "fixed:1"
       },
       "legend": {
-        "Team": "The name of a team with a projected automatic bid is green.{atLarge}",
+        "Team": "{automatic}{atLarge}",
         "NPI Value": "NPI Value is the average Game NPI of the {games} that the NPI counts. The Game NPI of a {game} comes from its result and the opponent's NPI.",
         "Value Old": "Value Old is the team's NPI before the last day that has a result in this sport. It is blank if the team had no result before that day.",
         "Value Diff": "Value Diff is NPI Value minus Value Old.",
