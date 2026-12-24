@@ -398,6 +398,14 @@ body.home.nav-solid .home-hero::before {
   margin: 8px 0;
 }
 
+/* The sport above the report names. It is not a link. */
+.dropdown-heading {
+  padding: 8px 20px;
+  color: #ecf0f1;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
 /* Desktop hover behavior for dropdown */
 @media screen and (min-width: 769px) {
   .nav-dropdown:hover .dropdown-menu,
@@ -457,6 +465,11 @@ h1 {
   color: var(--chrome);
   margin-bottom: 8px;
   font-weight: 600;
+}
+
+/* The sport above the page name, in one heading. */
+.page-sport {
+  display: block;
 }
 
 h2 {
@@ -2008,6 +2021,11 @@ body > footer {
   }
 
   .dropdown-menu a {
+    padding: 12px 36px;
+    border-bottom: 1px solid var(--chrome);
+  }
+
+  .dropdown-heading {
     padding: 12px 36px;
     border-bottom: 1px solid var(--chrome);
   }

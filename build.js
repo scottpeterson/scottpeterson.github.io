@@ -521,6 +521,17 @@ ${links}
     }
   }
 
+  // Every report is about women's basketball. The menu and the Reports page
+  // name the sport once, above the list, so each name leaves it out.
+  shortReportTitles(reports) {
+    return reports
+      .map(r => ({
+        ...r,
+        title: r.title.replace(/^(D3 )?Women's Basketball /, ''),
+      }))
+      .sort((a, b) => a.title.localeCompare(b.title));
+  }
+
   // Generate Reports dropdown menu by reading reports directory.
   // `absolute` prefixes hrefs with / so the dropdown works from a subdirectory
   // page (reports/index.html) as well as the root pages.
@@ -528,7 +539,9 @@ ${links}
     // Callers may pass an explicit reports list to avoid a disk read while the
     // wrapped files are mid-write. The script wrap-reports.js does this, from
     // its in-memory set. Otherwise read the current reports/ directory.
-    const reportList = reports || (await this.getReportsList());
+    const reportList = this.shortReportTitles(
+      reports || (await this.getReportsList())
+    );
 
     if (reportList.length === 0) {
       return null;
@@ -549,6 +562,7 @@ ${links}
             <ul class="dropdown-menu">
               <li><a href="${pfx}reports/">All Reports</a></li>
               <li class="dropdown-divider"></li>
+              <li class="dropdown-heading">Women's Basketball</li>
 ${dropdownItems}
             </ul>
           </li>`;
@@ -557,7 +571,7 @@ ${dropdownItems}
   // Regenerate reports/index.html based on current reports directory contents
   // The rebuild keeps the reports index in sync when files are added or deleted
   async regenerateReportsIndex() {
-    const reports = await this.getReportsList();
+    const reports = this.shortReportTitles(await this.getReportsList());
 
     if (reports.length === 0) {
       console.log(
@@ -566,7 +580,6 @@ ${dropdownItems}
       return;
     }
 
-    // reports is already title-sorted by getReportsList (deterministic order).
     // Generate report cards
     const cards = reports
       .map(
@@ -592,7 +605,7 @@ ${dropdownItems}
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
-    <title>Reports - The D3 Stat Lab</title>
+    <title>Women's Basketball Reports - The D3 Stat Lab</title>
     <meta name="description" content="Standalone reports on Division III women's basketball from The D3 Stat Lab." />
     <!-- Abbreviations every reader of the site knows, as in templates/base.html. -->
     <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI" />
@@ -617,7 +630,9 @@ ${dropdownItems}
 
     <main>
       <header>
-        <h1>Reports</h1>
+        <h1>
+          <span class="page-sport">Women's Basketball</span> Reports
+        </h1>
       </header>
 
       <div class="reports-grid">
@@ -726,6 +741,7 @@ ${cards}
     const textMappings = {
       PAGE_TITLE: data.title,
       PAGE_HEADING: data.heading,
+      PAGE_SPORT: data.sport,
       PAGE_DESCRIPTION: data.description,
       SECTION_TITLE: data.sectionTitle,
       SEARCH_PLACEHOLDER: data.searchPlaceholder,
@@ -841,6 +857,7 @@ ${cards}
       SHOW_PROGRESS: data.showProgress,
       CONFERENCE_BIDS: data.conferenceBids,
       TOP_FILTER: data.topFilter,
+      PAGE_SPORT: data.sport,
       LAST_UPDATED: data.lastUpdated,
       LEGEND: data.legend,
       salesEnabled: data.salesEnabled,
@@ -1545,7 +1562,10 @@ ${cards.join('\n')}
       </script>`;
 
       const fullPage = this.renderTemplate(this.templates.base, {
-        title: pageConfig.title,
+        // A page about one sport has the sport, with the gender, in its config.
+        // The name comes first in the browser title and the heading.
+        title: [pageConfig.sport, pageConfig.title].filter(Boolean).join(' '),
+        sport: pageConfig.sport,
         heading: pageConfig.heading,
         description: pageConfig.description,
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above

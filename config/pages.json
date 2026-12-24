@@ -12,6 +12,7 @@
     "dataSource": null
   },
   "publishing_tracker": {
+    "sport": "Women's Basketball",
     "title": "Publishing Tracker",
     "heading": "Publishing Tracker",
     "description": "D3 WBB teams publish their 2026-27 schedules and rosters at different times.",
@@ -33,6 +34,7 @@
     }
   },
   "preseason_rankings": {
+    "sport": "Women's Basketball",
     "title": "26-27 Preseason Rankings",
     "heading": "26-27 Preseason Rankings",
     "description": "These are way-too-early D3 WBB preseason rankings for the 2026-27 season.",
@@ -79,6 +81,7 @@
     }
   },
   "returners": {
+    "sport": "Women's Basketball",
     "title": "Returning and Non-Returning",
     "heading": "Returning and Non-Returning",
     "description": "Returning minutes for each D3 WBB team with a published roster. The table also shows minutes lost to underclassmen who left, minutes added by D3 transfers, and minutes back from fifth-year players.",
@@ -116,6 +119,7 @@
     }
   },
   "npi": {
+    "sport": "Women's Basketball",
     "title": "NPI",
     "heading": "NPI",
     "description": "The D3 Stat Lab updates the NCAA Power Index (NPI) for each D3 WBB team every day.",
@@ -180,6 +184,7 @@
     }
   },
   "season_simulations": {
+    "sport": "Women's Basketball",
     "title": "Season Simulations",
     "heading": "Season Simulations",
     "description": "The simulations use efficiency ratings to project how often each D3 WBB team makes the NCAA Tournament.",
@@ -248,6 +253,7 @@
     }
   },
   "current_season_rankings": {
+    "sport": "Women's Basketball",
     "title": "Current Season Rankings",
     "heading": "Current Season Rankings",
     "steKeep": ["undefined-abbreviation OF = Fixed name"],
@@ -292,6 +298,7 @@
     }
   },
   "composite_rankings": {
+    "sport": "Women's Basketball",
     "title": "Composite Rankings",
     "heading": "Composite Rankings",
     "description": "OVR_RANK orders D3 WBB teams by the median of their Massey, Eff, NPI, Curr Season Results, Strength of Record, and Wins Above Bubble ranks.",
@@ -344,6 +351,7 @@
     }
   },
   "efficiency_margin": {
+    "sport": "Women's Basketball",
     "title": "Efficiency Margin",
     "heading": "Efficiency Margin",
     "steKeep": ["undefined-abbreviation EM = Fixed name"],
@@ -430,6 +438,7 @@
     }
   },
   "strength_of_schedule": {
+    "sport": "Women's Basketball",
     "title": "Strength of Schedule",
     "heading": "Strength of Schedule",
     "steKeep": ["undefined-abbreviation NC = Fixed name"],
@@ -508,6 +517,7 @@
     }
   },
   "conference_rankings": {
+    "sport": "Women's Basketball",
     "title": "Conference Rankings",
     "heading": "Conference Rankings",
     "description": "STAT ranks D3 WBB conferences by their teams' non-conference results.",
@@ -573,6 +583,7 @@
     "isReferencePage": true
   },
   "premium": {
+    "sport": "Women's Basketball",
     "title": "Premium",
     "heading": "Premium D3 Women's Basketball Single Team Report",
     "description": "Know where your team stands and which games decide its NCAA Tournament chance. A new report arrives in your inbox every Monday.",
@@ -750,8 +761,9 @@
     "isSimplePage": true
   },
   "ryan": {
-    "title": "Ryan",
-    "heading": "Division III Women's Basketball NCAA Tournament Bracketing Helper",
+    "sport": "Women's Basketball",
+    "title": "Bracketing Helper",
+    "heading": "NCAA Tournament Bracketing Helper",
     "description": "For a selected NCAA Tournament team, see the tournament teams within 499 driving miles, its nonconference tournament opponents, and its past NCAA Tournament opponents.",
     "sectionTitle": "Select a Tournament Team",
     "hasSearch": false,
@@ -760,8 +772,9 @@
     "isRyanPage": true
   },
   "bracket_builder": {
+    "sport": "Women's Basketball",
     "title": "Bracket Builder",
-    "heading": "Division III Women's Basketball Bracket Builder",
+    "heading": "Bracket Builder",
     "description": "Place the projected 2026-27 NCAA Tournament field of 64 into a bracket and check each game and pod against the committee's rules.",
     "sectionTitle": "Build the Bracket",
     "hasSearch": false,
@@ -770,7 +783,8 @@
     "isBracketBuilderPage": true
   },
   "bethany": {
-    "title": "Bethany",
+    "sport": "Women's Basketball",
+    "title": "NPI Proposal Comparison",
     "heading": "NPI Proposal Comparison",
     "description": "Compare the real NCAA Power Index at-large field and seeds with alternate quality win bonus settings and a top-8 re-seed for 2025 and 2026.",
     "sectionTitle": "NPI Proposal Comparison",

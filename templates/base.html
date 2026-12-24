@@ -10,7 +10,7 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
-    <title>Basketball Statistics - {{PAGE_TITLE}}</title>
+    <title>{{PAGE_TITLE}} - The D3 Stat Lab</title>
     <meta name="description" content="{{PAGE_DESCRIPTION}}" />
     <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
@@ -81,7 +81,10 @@
     <main>
       {{#SHOW_DEFAULT_HEADER}}
       <header>
-        <h1>{{PAGE_HEADING}}</h1>
+        <h1>
+          {{#PAGE_SPORT}}<span class="page-sport">{{PAGE_SPORT}}</span>
+          {{/PAGE_SPORT}}{{PAGE_HEADING}}
+        </h1>
         <p>{{PAGE_DESCRIPTION}}</p>
         {{#LAST_UPDATED}}
         <p class="last-updated"><em>Updated {{LAST_UPDATED}}</em></p>

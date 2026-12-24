@@ -108,6 +108,61 @@ for (const key of tablePages) {
   });
 }
 
+// These pages are not about one sport.
+const NO_SPORT = [
+  'index',
+  'distances',
+  'contact',
+  'reference',
+  'success',
+  'cancel',
+  'odac',
+];
+test('a page about one sport names it first in its title and heading', () => {
+  const bad = [];
+  for (const key of [...pageKeys, 'reports/index']) {
+    const html = fs
+      .readFileSync(path.join(ROOT, `${key}.html`), 'utf8')
+      .replace(/\s+/g, ' ');
+    const text = tag =>
+      (html.match(new RegExp(`<${tag}\\b[^>]*>(.*?)</${tag}>`)) || ['', ''])[1]
+        .replace(/<[^>]+>/g, '')
+        .trim();
+    const [title, heading] = [text('title'), text('h1')];
+    const sport = /^(Women's|Men's) [A-Z]\w+ (?!-)\S/;
+    const named = [title, heading].map(x =>
+      sport.test(x.replace(/&#39;|&#x27;/g, '\u0027'))
+    );
+    if (
+      !title.endsWith(' - The D3 Stat Lab') ||
+      named.some(n => n === NO_SPORT.includes(key))
+    ) {
+      bad.push(`${key}: ${title} | ${heading}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('the Reports menu names the sport once, above the reports', () => {
+  for (const f of ['npi.html', 'reports/index.html', `reports/${reports[0]}`]) {
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const menu = html
+      .split('<li class="dropdown-divider"></li>')[1]
+      .split('</ul>')[0];
+    const items = [...menu.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs)].map(m =>
+      m[1].replace(/<[^>]+>/g, '').trim()
+    );
+    assert.equal(items[0], 'Women\u0027s Basketball', f);
+    // The heading is in the menu, and index.html is not.
+    assert.equal(items.length, reports.length, f);
+    assert.deepEqual(
+      items.slice(1).filter(i => /^(D3 )?Women's Basketball/.test(i)),
+      [],
+      f
+    );
+  }
+});
+
 test('internal links and files resolve', () => {
   const bad = new Set();
   for (const f of [
