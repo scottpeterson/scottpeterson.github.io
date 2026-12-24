@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- data-theme="light": the site ships one light theme. An embedded report (bethany.html)
+<!-- data-theme="light": the site ships one light theme. An embedded report (odac.html)
      has its own dark theme keyed on :root:not([data-theme="light"]). -->
 <html lang="en" data-theme="light">
   <head>
@@ -10,10 +10,10 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
-    <title>Women's Basketball Bracket Builder - The D3 Stat Lab</title>
+    <title>Women's Basketball Bracket Builder 2026-27 - The D3 Stat Lab</title>
     <meta
       name="description"
-      content="Place the projected 2026-27 NCAA Tournament field of 64 into a bracket and check each game and pod against the committee's rules."
+      content="Place the NCAA Tournament field of 64, projected from the season simulations, into a bracket and check each game and pod against the committee's rules."
     />
     <!-- Abbreviations every reader of the site knows. The prose style checker
          (check_page.py) skips them. -->
@@ -64,6 +64,8 @@
     <meta name="robots" content="noai, noimageai" />
     <meta name="googlebot" content="noai, noimageai" />
 
+    <meta name="robots" content="noindex, nofollow" />
+
     <link rel="icon" type="image/png" href="/favicon.png" />
     <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -104,6 +106,9 @@
           <li><a href="/">Home</a></li>
           <li><a href="npi.html">NPI</a></li>
           <li><a href="season_simulations.html">Season Simulations</a></li>
+          <li data-preview hidden>
+            <a href="bracket_builder.html">Bracket Builder</a>
+          </li>
           <li>
             <a href="current_season_rankings.html">Current Season Rankings</a>
           </li>
@@ -204,11 +209,12 @@
       <header>
         <h1>
           <span class="page-sport">Women's Basketball</span>
-          Bracket Builder
+          Bracket Builder <span class="page-year">2026-27</span>
         </h1>
         <p>
-          Place the projected 2026-27 NCAA Tournament field of 64 into a bracket
-          and check each game and pod against the committee's rules.
+          Place the NCAA Tournament field of 64, projected from the season
+          simulations, into a bracket and check each game and pod against the
+          committee's rules.
         </p>
       </header>
       <section class="table-section bb">
@@ -268,6 +274,12 @@
           role="status"
           aria-live="polite"
         ></p>
+        <div
+          id="bb-change"
+          class="bb-message bb-message--info"
+          role="status"
+          aria-live="polite"
+        ></div>
 
         <div class="bb-layout">
           <aside class="bb-field" aria-label="Field of 64">
@@ -372,8 +384,9 @@
               winner hosts and the other three fly.
             </li>
             <li>
-              Field: projected 2026-27 NCAA Tournament field, seeded 1-64 by The
-              D3 Stat Lab projection. Distances: driving miles between campuses.
+              Field: the favorite for each automatic bid and the best at-large
+              teams in the season simulations, seeded 1-64 by median NPI.
+              Distances: driving miles between campuses.
             </li>
           </ul>
         </details>
