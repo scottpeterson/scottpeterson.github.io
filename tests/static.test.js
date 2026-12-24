@@ -117,6 +117,7 @@ const NO_SPORT = [
   'success',
   'cancel',
   'odac',
+  'preview',
 ];
 test('a page about one sport names it first in its title and heading', () => {
   const bad = [];
@@ -228,4 +229,29 @@ test('data files that other sites read keep their fields', () => {
       k
     );
   }
+});
+
+test('the preview page is hidden: no page or menu names it, and search engines skip it', () => {
+  const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const others = [
+    ...pageKeys.filter(k => k !== 'preview').map(k => `${k}.html`),
+    'reports/index.html',
+    ...reports.map(r => `reports/${r}`),
+  ];
+  const noIndex = /<meta name="robots" content="[^"]*noindex/;
+  // A report can have a name such as season_preview.html, or class="preview".
+  const link =
+    /href(=|: ?)["'](https:\/\/thed3statlab\.com)?(\.\.)?\/?preview(\.html)?["'#?]/;
+  assert.deepEqual(
+    others.filter(f => link.test(read(f))),
+    []
+  );
+  assert.deepEqual(
+    others.filter(
+      f => !config[f.replace('.html', '')]?.noIndex && noIndex.test(read(f))
+    ),
+    []
+  );
+  assert.doesNotMatch(read('robots.txt'), /\/preview/i);
+  assert.match(read('preview.html'), noIndex);
 });

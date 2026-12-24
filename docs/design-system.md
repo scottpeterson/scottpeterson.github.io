@@ -186,6 +186,12 @@ are context variants of one base. New markup should use `.eyebrow`.
 
 ---
 
+### Preview switch and label
+
+`.preview-switch` is the checkbox on `preview.html`. `.preview-label` is the link
+beside the site name while the switch is on. On a phone, it is beside the menu
+button, so the header keeps its height.
+
 ## 3. Foundations: list of inconsistencies
 
 > The line numbers from the original audit moved during the refactor, so this list omits

@@ -177,6 +177,10 @@ class TemplateEngine {
         'templates/simple-page.html',
         'utf8'
       );
+      this.templates.previewPage = await fs.readFile(
+        'templates/preview-page.html',
+        'utf8'
+      );
       this.templates.distancesPage = await fs.readFile(
         'templates/distances-page.html',
         'utf8'
@@ -868,6 +872,7 @@ ${cards}
       SHOW_DEFAULT_HEADER: data.showDefaultHeader,
       SHOW_BUY_BUTTON: data.showBuyButton,
       COMMAND_PALETTE: data.commandPaletteEnabled,
+      NO_INDEX: data.noIndex,
     };
 
     let result = template;
@@ -1436,6 +1441,9 @@ ${cards.join('\n')}
       } else if (pageConfig.isSimplePage) {
         // Use simple page template for success/cancel pages
         tableContent = this.templates.simplePage;
+      } else if (pageConfig.isPreviewPage) {
+        // Hidden page with the switch for work that is not released yet
+        tableContent = this.templates.previewPage;
       } else if (pageConfig.isDistancesPage) {
         // Use distances page template for the distance calculator
         tableContent = this.renderTemplate(this.templates.distancesPage, {
@@ -1510,6 +1518,7 @@ ${cards.join('\n')}
         premiumEnabled &&
         !pageConfig.isPremiumPage &&
         !pageConfig.isSimplePage &&
+        !pageConfig.isPreviewPage &&
         pageKey !== 'index';
 
       // The build always includes the command palette. The feature flag
@@ -1587,6 +1596,7 @@ ${cards.join('\n')}
         lastUpdated: lastUpdated,
         content: tableContent,
         legend: pageConfig.legend,
+        noIndex: pageConfig.noIndex || false,
         isPremiumPage: pageConfig.isPremiumPage || false,
         isDistancesPage: pageConfig.isDistancesPage || false,
         isRyanPage: pageConfig.isRyanPage || false,

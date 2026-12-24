@@ -178,3 +178,96 @@ for (const url of ['index.html', 'npi.html', 'reports/bubble_watch.html']) {
     });
   }
 }
+
+test('preview switch: labels every page in this browser until it is off', async ({
+  page,
+}) => {
+  await isolate(page);
+  const label = page.locator('.preview-label');
+  const isOn = () => page.evaluate(() => window.sitePreview.isOn());
+  await page.goto('npi.html');
+  await expect(label).toHaveCount(0);
+  expect(await isOn()).toBe(false);
+  await page.goto('preview.html');
+  await expect(page.locator('#previewSwitch')).not.toBeChecked();
+  await page.getByLabel('Show unreleased pages and sports').check();
+  await expect(label).toHaveText('Preview');
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
+    'd3statlab-preview': 'on',
+  });
+  for (const url of ['index.html', 'npi.html', 'reports/bubble_watch.html']) {
+    await page.goto(url);
+    await expect(label).toBeVisible();
+    expect(await isOn()).toBe(true);
+  }
+  await label.click();
+  await expect(page).toHaveURL(/\/preview\.html$/);
+  await expect(page.locator('#previewSwitch')).toBeChecked();
+  // A second tab has the switch on too. It changes when this tab clears it.
+  const tab = await page.context().newPage();
+  await isolate(tab);
+  await tab.goto('npi.html');
+  await expect(tab.locator('.preview-label')).toBeVisible();
+  await tab.evaluate(() =>
+    window.addEventListener('sitepreview', () => (window.heard = true))
+  );
+  await page.locator('#previewSwitch').uncheck();
+  await expect(label).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  await expect(tab.locator('.preview-label')).toHaveCount(0);
+  expect(await tab.evaluate(() => window.heard)).toBe(true);
+  await page.goto('npi.html');
+  await expect(label).toHaveCount(0);
+  // The Back button restores a page and sends pageshow.
+  await tab.evaluate(() => {
+    localStorage.setItem('d3statlab-preview', 'on');
+    window.dispatchEvent(new Event('pageshow'));
+  });
+  await expect(tab.locator('.preview-label')).toBeVisible();
+});
+test('preview switch: on a phone, the label covers nothing and the header keeps its height', async ({
+  page,
+}) => {
+  await isolate(page);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('preview.html');
+  const box = s => page.locator(s).boundingBox();
+  const before = await box('.main-nav');
+  await page.locator('#previewSwitch').check();
+  const label = await box('.preview-label');
+  expect((await box('.main-nav')).height).toBe(before.height);
+  for (const s of ['.logo a', '#menuToggle']) {
+    const o = await box(s);
+    expect(
+      label.x + label.width <= o.x ||
+        o.x + o.width <= label.x ||
+        label.y + label.height <= o.y ||
+        o.y + o.height <= label.y,
+      s
+    ).toBe(true);
+  }
+  await page.locator('#menuToggle').click();
+  await expect(page.locator('#navMenu')).toBeInViewport();
+});
+test('preview switch: stays off when the browser blocks saved settings', async ({
+  page,
+}) => {
+  const problems = await isolate(page);
+  await page.addInitScript(() =>
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('blocked');
+      },
+    })
+  );
+  await page.goto('preview.html');
+  // The message area is there before the message, for screen readers.
+  await expect(page.getByRole('status')).toHaveCount(1);
+  await page.locator('#previewSwitch').click();
+  await expect(page.locator('#previewStatus')).toHaveText(
+    'This browser blocks saved settings, so the switch stays off.'
+  );
+  await expect(page.locator('#previewSwitch')).not.toBeChecked();
+  await expect(page.locator('.preview-label')).toHaveCount(0);
+  expect(problems.filter(p => p.startsWith('page error'))).toEqual([]);
+});

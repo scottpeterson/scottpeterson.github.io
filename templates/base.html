@@ -29,6 +29,9 @@
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
     <meta name="googlebot" content="noai, noimageai" />
+    {{#NO_INDEX}}
+    <meta name="robots" content="noindex, nofollow" />
+    {{/NO_INDEX}}
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
