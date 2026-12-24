@@ -301,7 +301,7 @@ const SIMULATIONS = {
   bsb: [64, 41, []],
   fb: [40, 29, ['Bye%']],
   fh: [28, 18, ['Bye%']],
-  mbb: [64, 43, []],
+  mbb: [64, 42, []],
   mih: [14, 10, ['MedT', 'Bye%']],
   mlax: [40, 26, ['Bye%']],
   msoc: [64, 42, ['MedT']],
@@ -1633,6 +1633,18 @@ test('bracket: a first visit has no message about the field', async ({
   await expect(page.locator('#bb-count-placed')).toHaveText('0 / 64');
   await expect(page.locator('#bb-change')).toBeHidden();
 });
+
+for (const [size, viewport] of Object.entries(SIZES)) {
+  test(`bracket: the team buttons have a gap above the search box, ${size}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await openBracket(page, { slots: {}, hosts: {} });
+    const chips = await page.locator('#bb-chips').boundingBox();
+    const box = await page.locator('#bb-filter').boundingBox();
+    expect(box.y - chips.y - chips.height).toBeCloseTo(8, 0);
+  });
+}
 
 // Bracket Builder is not released. Only the preview switch shows its menu item.
 for (const url of ['npi.html', 'reports/bubble_watch.html']) {

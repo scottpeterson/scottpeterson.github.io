@@ -973,7 +973,7 @@ const assertHidden = (html, page, name) => {
 // quality win bonus starts, and the bonus for a win over a 60.00 team, from the NCAA's list
 // of dials.
 const NPI_FACTS = {
-  mbb: [21, '53.00', '4.67'],
+  mbb: [22, '53.00', '4.67'],
   mih: [4, '53.00', '3.50'],
   wih: [6, '53.00', '3.50'],
   bsb: [23, '53.50', '4.55'],
@@ -1529,6 +1529,13 @@ test('Bracket Builder is a hidden menu item of every page, and no page links to 
     const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
     if (!item.test(html)) {
       bad.push(`${f}: no hidden menu item`);
+    }
+    const links = [
+      ...html.matchAll(/<li[^>]*>\s*<a href="\/?([a-z_]+)\.html/g),
+    ];
+    const names = links.map(m => m[1]);
+    if (names[names.indexOf('bracket_builder') - 1] !== 'distances') {
+      bad.push(`${f}: Bracket Builder is not after Distances`);
     }
     // The item is the only link, so a visitor without the preview sees none.
     if (html.replace(item, '').includes('bracket_builder.html')) {

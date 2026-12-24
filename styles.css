@@ -3404,6 +3404,7 @@ body > footer {
   /* Size the group to its chips, so the row ends where the last chip ends. */
   width: fit-content;
   max-width: 100%;
+  margin-bottom: var(--space-1);
 }
 
 /* Chips share the quadrant tab look (see .bb-tab) at a smaller size. */

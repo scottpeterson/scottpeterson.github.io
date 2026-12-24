@@ -274,11 +274,6 @@ class TemplateEngine {
         href: 'season_simulations.html',
       },
       {
-        key: 'bracket_builder',
-        label: 'Bracket Builder',
-        href: 'bracket_builder.html',
-      },
-      {
         key: 'current_season_rankings',
         label: 'Current Season Rankings',
         href: 'current_season_rankings.html',
@@ -304,6 +299,11 @@ class TemplateEngine {
         href: 'strength_of_schedule.html',
       },
       { key: 'distances', label: 'Distances', href: 'distances.html' },
+      {
+        key: 'bracket_builder',
+        label: 'Bracket Builder',
+        href: 'bracket_builder.html',
+      },
       { key: 'reports', label: 'Reports', href: 'reports/', isDropdown: true },
       // A folder of pages that are out of season. The dropdown has no landing
       // page of its own, so its trigger only opens the menu. Move a page back
