@@ -1,0 +1,297 @@
+{
+  "season": "2027",
+  "teams": [
+    {
+      "team": "Hobart",
+      "overall_seed": 1,
+      "seed_line": 1,
+      "conference": "SUNYAC",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Utica"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Norwich",
+      "overall_seed": 2,
+      "seed_line": 2,
+      "conference": "LEC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["University of New England", "Utica"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Adrian",
+      "overall_seed": 3,
+      "seed_line": 3,
+      "conference": "NCHA",
+      "region": 7,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Utica"],
+      "last_tournament": 2024
+    },
+    {
+      "team": "University of New England",
+      "overall_seed": 4,
+      "seed_line": 4,
+      "conference": "CNE",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Gustavus Adolphus", "Norwich"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Endicott",
+      "overall_seed": 5,
+      "seed_line": 5,
+      "conference": "CNE",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Bowdoin"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Hamilton",
+      "overall_seed": 6,
+      "seed_line": 6,
+      "conference": "NESCAC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Bowdoin",
+      "overall_seed": 7,
+      "seed_line": 7,
+      "conference": "NESCAC",
+      "region": 1,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Endicott"],
+      "last_tournament": 2023
+    },
+    {
+      "team": "Suffolk",
+      "overall_seed": 8,
+      "seed_line": 8,
+      "conference": "CNE",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": [],
+      "last_tournament": null
+    },
+    {
+      "team": "Babson",
+      "overall_seed": 9,
+      "seed_line": 9,
+      "conference": "LEC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": [],
+      "last_tournament": 2022
+    },
+    {
+      "team": "Utica",
+      "overall_seed": 10,
+      "seed_line": 10,
+      "conference": "UCHC",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Adrian",
+        "Gustavus Adolphus",
+        "Hobart",
+        "Norwich"
+      ],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Fitchburg St.",
+      "overall_seed": 11,
+      "seed_line": 11,
+      "conference": "MASCAC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Alvernia",
+      "overall_seed": 12,
+      "seed_line": 12,
+      "conference": "MAC",
+      "region": 5,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["UW-Stout"],
+      "last_tournament": null
+    },
+    {
+      "team": "UW-Stout",
+      "overall_seed": 13,
+      "seed_line": 13,
+      "conference": "WIAC",
+      "region": 9,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Alvernia"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Gustavus Adolphus",
+      "overall_seed": 14,
+      "seed_line": 14,
+      "conference": "MIAC",
+      "region": 9,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["University of New England", "Utica"],
+      "last_tournament": 2025
+    }
+  ],
+  "distances": {
+    "Adrian|Alvernia": 526,
+    "Adrian|Babson": 786,
+    "Adrian|Bowdoin": 870,
+    "Adrian|Endicott": 811,
+    "Adrian|Fitchburg St.": 754,
+    "Adrian|Gustavus Adolphus": 631,
+    "Adrian|Hamilton": 537,
+    "Adrian|Hobart": 440,
+    "Adrian|Norwich": 714,
+    "Adrian|Suffolk": 798,
+    "Adrian|UW-Stout": 533,
+    "Adrian|University of New England": 838,
+    "Adrian|Utica": 548,
+    "Alvernia|Babson": 325,
+    "Alvernia|Bowdoin": 463,
+    "Alvernia|Endicott": 358,
+    "Alvernia|Fitchburg St.": 315,
+    "Alvernia|Gustavus Adolphus": 1153,
+    "Alvernia|Hamilton": 240,
+    "Alvernia|Hobart": 236,
+    "Alvernia|Norwich": 412,
+    "Alvernia|Suffolk": 336,
+    "Alvernia|UW-Stout": 1054,
+    "Alvernia|University of New England": 422,
+    "Alvernia|Utica": 246,
+    "Babson|Bowdoin": 149,
+    "Babson|Endicott": 41,
+    "Babson|Fitchburg St.": 43,
+    "Babson|Gustavus Adolphus": 1415,
+    "Babson|Hamilton": 264,
+    "Babson|Hobart": 349,
+    "Babson|Norwich": 180,
+    "Babson|Suffolk": 18,
+    "Babson|UW-Stout": 1313,
+    "Babson|University of New England": 111,
+    "Babson|Utica": 250,
+    "Bowdoin|Endicott": 129,
+    "Bowdoin|Fitchburg St.": 153,
+    "Bowdoin|Gustavus Adolphus": 1548,
+    "Bowdoin|Hamilton": 403,
+    "Bowdoin|Hobart": 488,
+    "Bowdoin|Norwich": 239,
+    "Bowdoin|Suffolk": 133,
+    "Bowdoin|UW-Stout": 1452,
+    "Bowdoin|University of New England": 48,
+    "Bowdoin|Utica": 385,
+    "Endicott|Fitchburg St.": 63,
+    "Endicott|Gustavus Adolphus": 1451,
+    "Endicott|Hamilton": 300,
+    "Endicott|Hobart": 381,
+    "Endicott|Norwich": 176,
+    "Endicott|Suffolk": 27,
+    "Endicott|UW-Stout": 1350,
+    "Endicott|University of New England": 91,
+    "Endicott|Utica": 282,
+    "Fitchburg St.|Gustavus Adolphus": 1425,
+    "Fitchburg St.|Hamilton": 264,
+    "Fitchburg St.|Hobart": 316,
+    "Fitchburg St.|Norwich": 151,
+    "Fitchburg St.|Suffolk": 48,
+    "Fitchburg St.|UW-Stout": 1324,
+    "Fitchburg St.|University of New England": 112,
+    "Fitchburg St.|Utica": 249,
+    "Gustavus Adolphus|Hamilton": 1160,
+    "Gustavus Adolphus|Hobart": 1079,
+    "Gustavus Adolphus|Norwich": 1405,
+    "Gustavus Adolphus|Suffolk": 1426,
+    "Gustavus Adolphus|UW-Stout": 134,
+    "Gustavus Adolphus|University of New England": 1511,
+    "Gustavus Adolphus|Utica": 1168,
+    "Hamilton|Hobart": 97,
+    "Hamilton|Norwich": 206,
+    "Hamilton|Suffolk": 276,
+    "Hamilton|UW-Stout": 1062,
+    "Hamilton|University of New England": 364,
+    "Hamilton|Utica": 10,
+    "Hobart|Norwich": 320,
+    "Hobart|Suffolk": 359,
+    "Hobart|UW-Stout": 980,
+    "Hobart|University of New England": 445,
+    "Hobart|Utica": 102,
+    "Norwich|Suffolk": 173,
+    "Norwich|UW-Stout": 1306,
+    "Norwich|University of New England": 198,
+    "Norwich|Utica": 222,
+    "Suffolk|UW-Stout": 1325,
+    "Suffolk|University of New England": 95,
+    "Suffolk|Utica": 260,
+    "UW-Stout|University of New England": 1413,
+    "UW-Stout|Utica": 1067,
+    "University of New England|Utica": 344
+  },
+  "tournament_rematches": {
+    "Fitchburg St.|Utica": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "Utica"
+      }
+    ],
+    "Hamilton|University of New England": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "Hamilton"
+      }
+    ],
+    "Hobart|Utica": [
+      {
+        "year": 2025,
+        "round": "Championship",
+        "winner": "Hobart"
+      }
+    ],
+    "Hamilton|Norwich": [
+      {
+        "year": 2026,
+        "round": "Quarterfinal",
+        "winner": "Hamilton"
+      }
+    ],
+    "UW-Stout|Utica": [
+      {
+        "year": 2026,
+        "round": "Quarterfinal",
+        "winner": "UW-Stout"
+      }
+    ],
+    "Hobart|UW-Stout": [
+      {
+        "year": 2026,
+        "round": "Semifinal",
+        "winner": "Hobart"
+      }
+    ],
+    "Hamilton|Hobart": [
+      {
+        "year": 2026,
+        "round": "Championship",
+        "winner": "Hamilton"
+      }
+    ]
+  },
+  "no_conference_first_game": false,
+  "site_size": null,
+  "field_updated": "2026-12-24T13:35:32Z"
+}

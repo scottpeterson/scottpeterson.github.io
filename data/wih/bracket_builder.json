@@ -1,0 +1,329 @@
+{
+  "season": "2027",
+  "teams": [
+    {
+      "team": "Amherst",
+      "overall_seed": 1,
+      "seed_line": 1,
+      "conference": "NESCAC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Norwich",
+      "overall_seed": 2,
+      "seed_line": 2,
+      "conference": "LEC",
+      "region": 1,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Middlebury", "Plattsburgh St."],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Middlebury",
+      "overall_seed": 3,
+      "seed_line": 3,
+      "conference": "NESCAC",
+      "region": 1,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Norwich", "Plattsburgh St."],
+      "last_tournament": 2025
+    },
+    {
+      "team": "UW-River Falls",
+      "overall_seed": 4,
+      "seed_line": 4,
+      "conference": "WIAC",
+      "region": 9,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Gustavus Adolphus", "St. Norbert"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Plattsburgh St.",
+      "overall_seed": 5,
+      "seed_line": 5,
+      "conference": "SUNYAC",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Middlebury",
+        "Nazareth",
+        "Norwich",
+        "Williams"
+      ],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Nazareth",
+      "overall_seed": 6,
+      "seed_line": 6,
+      "conference": "UCHC",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Plattsburgh St."],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Williams",
+      "overall_seed": 7,
+      "seed_line": 7,
+      "conference": "NESCAC",
+      "region": 1,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Plattsburgh St.", "Western New England"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Wilkes",
+      "overall_seed": 8,
+      "seed_line": 8,
+      "conference": "MAC",
+      "region": 5,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2026
+    },
+    {
+      "team": "UW-Eau Claire",
+      "overall_seed": 9,
+      "seed_line": 9,
+      "conference": "WIAC",
+      "region": 9,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Gustavus Adolphus", "St. Norbert"],
+      "last_tournament": 2022
+    },
+    {
+      "team": "Colby",
+      "overall_seed": 10,
+      "seed_line": 10,
+      "conference": "NESCAC",
+      "region": 1,
+      "bid_type": "At-large",
+      "nonconference_opponents": [],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Gustavus Adolphus",
+      "overall_seed": 11,
+      "seed_line": 11,
+      "conference": "MIAC",
+      "region": 9,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "St. Norbert",
+        "UW-Eau Claire",
+        "UW-River Falls"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Western New England",
+      "overall_seed": 12,
+      "seed_line": 12,
+      "conference": "CNE",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Williams"],
+      "last_tournament": 2024
+    },
+    {
+      "team": "St. Norbert",
+      "overall_seed": 13,
+      "seed_line": 13,
+      "conference": "NCHA",
+      "region": 8,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Gustavus Adolphus",
+        "UW-Eau Claire",
+        "UW-River Falls"
+      ],
+      "last_tournament": 2025
+    }
+  ],
+  "distances": {
+    "Amherst|Colby": 247,
+    "Amherst|Gustavus Adolphus": 1353,
+    "Amherst|Middlebury": 146,
+    "Amherst|Nazareth": 316,
+    "Amherst|Norwich": 148,
+    "Amherst|Plattsburgh St.": 262,
+    "Amherst|St. Norbert": 1121,
+    "Amherst|UW-Eau Claire": 1230,
+    "Amherst|UW-River Falls": 1295,
+    "Amherst|Western New England": 32,
+    "Amherst|Wilkes": 259,
+    "Amherst|Williams": 60,
+    "Colby|Gustavus Adolphus": 1606,
+    "Colby|Middlebury": 244,
+    "Colby|Nazareth": 557,
+    "Colby|Norwich": 206,
+    "Colby|Plattsburgh St.": 259,
+    "Colby|St. Norbert": 1148,
+    "Colby|UW-Eau Claire": 1484,
+    "Colby|UW-River Falls": 1545,
+    "Colby|Western New England": 261,
+    "Colby|Wilkes": 484,
+    "Colby|Williams": 289,
+    "Gustavus Adolphus|Middlebury": 1338,
+    "Gustavus Adolphus|Nazareth": 1051,
+    "Gustavus Adolphus|Norwich": 1405,
+    "Gustavus Adolphus|Plattsburgh St.": 1296,
+    "Gustavus Adolphus|St. Norbert": 346,
+    "Gustavus Adolphus|UW-Eau Claire": 158,
+    "Gustavus Adolphus|UW-River Falls": 101,
+    "Gustavus Adolphus|Western New England": 1348,
+    "Gustavus Adolphus|Wilkes": 1127,
+    "Gustavus Adolphus|Williams": 1296,
+    "Middlebury|Nazareth": 301,
+    "Middlebury|Norwich": 40,
+    "Middlebury|Plattsburgh St.": 76,
+    "Middlebury|St. Norbert": 1106,
+    "Middlebury|UW-Eau Claire": 1215,
+    "Middlebury|UW-River Falls": 1254,
+    "Middlebury|Western New England": 171,
+    "Middlebury|Wilkes": 306,
+    "Middlebury|Williams": 102,
+    "Nazareth|Norwich": 346,
+    "Nazareth|Plattsburgh St.": 308,
+    "Nazareth|St. Norbert": 812,
+    "Nazareth|UW-Eau Claire": 921,
+    "Nazareth|UW-River Falls": 986,
+    "Nazareth|Western New England": 308,
+    "Nazareth|Wilkes": 211,
+    "Nazareth|Williams": 256,
+    "Norwich|Plattsburgh St.": 80,
+    "Norwich|St. Norbert": 1047,
+    "Norwich|UW-Eau Claire": 1283,
+    "Norwich|UW-River Falls": 1344,
+    "Norwich|Western New England": 164,
+    "Norwich|Wilkes": 352,
+    "Norwich|Williams": 127,
+    "Plattsburgh St.|St. Norbert": 1064,
+    "Plattsburgh St.|UW-Eau Claire": 1180,
+    "Plattsburgh St.|UW-River Falls": 1240,
+    "Plattsburgh St.|Western New England": 248,
+    "Plattsburgh St.|Wilkes": 348,
+    "Plattsburgh St.|Williams": 186,
+    "St. Norbert|UW-Eau Claire": 200,
+    "St. Norbert|UW-River Falls": 252,
+    "St. Norbert|Western New England": 1110,
+    "St. Norbert|Wilkes": 889,
+    "St. Norbert|Williams": 1061,
+    "UW-Eau Claire|UW-River Falls": 64,
+    "UW-Eau Claire|Western New England": 1221,
+    "UW-Eau Claire|Wilkes": 1004,
+    "UW-Eau Claire|Williams": 1171,
+    "UW-River Falls|Western New England": 1279,
+    "UW-River Falls|Wilkes": 1065,
+    "UW-River Falls|Williams": 1232,
+    "Western New England|Wilkes": 237,
+    "Western New England|Williams": 79,
+    "Wilkes|Williams": 223
+  },
+  "tournament_rematches": {
+    "Gustavus Adolphus|UW-Eau Claire": [
+      {
+        "year": 2022,
+        "round": "First Round",
+        "winner": "Gustavus Adolphus"
+      }
+    ],
+    "Middlebury|Western New England": [
+      {
+        "year": 2024,
+        "round": "First Round",
+        "winner": "Middlebury"
+      }
+    ],
+    "Gustavus Adolphus|St. Norbert": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "St. Norbert"
+      }
+    ],
+    "Colby|Wilkes": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "Colby"
+      }
+    ],
+    "Amherst|Colby": [
+      {
+        "year": 2025,
+        "round": "Quarterfinal",
+        "winner": "Amherst"
+      }
+    ],
+    "Middlebury|Nazareth": [
+      {
+        "year": 2025,
+        "round": "Quarterfinal",
+        "winner": "Middlebury"
+      }
+    ],
+    "Amherst|Middlebury": [
+      {
+        "year": 2025,
+        "round": "Semifinal",
+        "winner": "Amherst"
+      }
+    ],
+    "Amherst|UW-River Falls": [
+      {
+        "year": 2026,
+        "round": "Semifinal",
+        "winner": "UW-River Falls"
+      },
+      {
+        "year": 2025,
+        "round": "Championship",
+        "winner": "UW-River Falls"
+      }
+    ],
+    "Plattsburgh St.|Williams": [
+      {
+        "year": 2026,
+        "round": "First Round",
+        "winner": "Williams"
+      }
+    ],
+    "UW-River Falls|Williams": [
+      {
+        "year": 2026,
+        "round": "Quarterfinal",
+        "winner": "UW-River Falls"
+      }
+    ],
+    "Nazareth|Wilkes": [
+      {
+        "year": 2026,
+        "round": "Quarterfinal",
+        "winner": "Nazareth"
+      }
+    ],
+    "Nazareth|Norwich": [
+      {
+        "year": 2026,
+        "round": "Semifinal",
+        "winner": "Nazareth"
+      }
+    ],
+    "Nazareth|UW-River Falls": [
+      {
+        "year": 2026,
+        "round": "Championship",
+        "winner": "UW-River Falls"
+      }
+    ]
+  },
+  "no_conference_first_game": true,
+  "site_size": null,
+  "field_updated": "2026-12-24T13:38:06Z"
+}
