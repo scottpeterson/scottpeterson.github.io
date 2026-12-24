@@ -467,6 +467,7 @@
       "title": "Team Ratings",
       "dataSource": "teamRatings",
       "field": "teamRatings",
+      "optional": ["Record"],
       "description": "The D3 Stat Lab rates each D3 {sport} team from its box scores every day. Until a team has 8 rated games, its ratings blend the preseason projection with this season's box scores.",
       "otherTable": {
         "description": "The D3 Stat Lab rates each D3 {sport} team from its scores, adjusted for opponents and home advantage. Last season's rating counts less after each new result.",

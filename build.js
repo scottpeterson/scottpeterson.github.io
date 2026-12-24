@@ -14,6 +14,11 @@ const { watch } = require('fs');
 const path = require('path');
 const prettier = require('prettier');
 const { sportPages } = require('./lib/sport-pages');
+const {
+  seasonYear,
+  seasonNote,
+  seasonDescription,
+} = require('./lib/season-year');
 
 // Obfuscation key - used for XOR encoding
 // This isn't cryptographic security, just obfuscation to deter casual scraping
@@ -755,6 +760,8 @@ ${cards}
       PAGE_HEADING: data.heading,
       PAGE_SPORT: data.sport,
       PAGE_DESCRIPTION: data.description,
+      PAGE_YEAR: data.year,
+      SEASON_NOTE: data.seasonNote,
       SECTION_TITLE: data.sectionTitle,
       SEARCH_PLACEHOLDER: data.searchPlaceholder,
       LAST_UPDATED: data.lastUpdated,
@@ -870,6 +877,8 @@ ${cards}
       CONFERENCE_BIDS: data.conferenceBids,
       TOP_FILTER: data.topFilter,
       PAGE_SPORT: data.sport,
+      PAGE_YEAR: data.year,
+      SEASON_NOTE: data.seasonNote,
       LAST_UPDATED: data.lastUpdated,
       LEGEND: data.legend,
       salesEnabled: data.salesEnabled,
@@ -1602,13 +1611,19 @@ ${cards.join('\n')}
         })();
       </script>`;
 
+      const year = seasonYear(pageConfig, '.');
       let fullPage = this.renderTemplate(this.templates.base, {
         // A page about one sport has the sport, with the gender, in its config.
-        // The name comes first in the browser title and the heading.
-        title: [pageConfig.sport, pageConfig.title].filter(Boolean).join(' '),
+        // The name comes first in the browser title and the heading. The year of the
+        // season comes last.
+        title: [pageConfig.sport, pageConfig.title, year]
+          .filter(Boolean)
+          .join(' '),
         sport: pageConfig.sport,
         heading: pageConfig.heading,
-        description: pageConfig.description,
+        year,
+        description: seasonDescription(pageConfig, '.'),
+        seasonNote: seasonNote(pageConfig, '.'),
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above
         // <main>) instead of the generic header.
         // An embedded document (bethany, odac) has its own h1 and intro, so

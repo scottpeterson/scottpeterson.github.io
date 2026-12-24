@@ -135,15 +135,40 @@
     }
   }
 
+  // The season of a sport's numbers on this page
+  const yearOf = ({ years }) =>
+    years?.[PAGES[pageName].field || 'seasonSimulations'];
+  // A heading has the year of most of its sports, or the newer one of two. A sport with
+  // another year has its own year after its name.
+  function headingYear(sports) {
+    const counts = new Map();
+    for (const year of sports.map(yearOf).filter(Boolean)) {
+      counts.set(year, (counts.get(year) || 0) + 1);
+    }
+    return [...counts.keys()]
+      .sort()
+      .reduce(
+        (best, year) =>
+          counts.get(year) >= (counts.get(best) || 0) ? year : best,
+        undefined
+      );
+  }
+
   function buildSelect(seasons) {
     const select = document.createElement('select');
     select.id = 'sportSelect';
     select.className = 'filter-select sport-select';
     select.setAttribute('aria-label', 'Sport');
     for (const { season, sports } of seasons) {
+      const year = headingYear(sports);
       const group = document.createElement('optgroup');
-      group.label = season;
-      group.append(...sports.map(({ code, name }) => new Option(name, code)));
+      group.label = [season, year].filter(Boolean).join(' ');
+      group.append(
+        ...sports.map(s => {
+          const own = yearOf(s) === year ? '' : yearOf(s);
+          return new Option([s.name, own].filter(Boolean).join(' '), s.code);
+        })
+      );
       select.append(group);
     }
     const open = () => {

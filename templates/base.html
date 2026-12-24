@@ -86,10 +86,14 @@
       <header>
         <h1>
           {{#PAGE_SPORT}}<span class="page-sport">{{PAGE_SPORT}}</span>
-          {{/PAGE_SPORT}}{{PAGE_HEADING}}
+          {{/PAGE_SPORT}}{{PAGE_HEADING}} {{#PAGE_YEAR}}<span class="page-year"
+            >{{PAGE_YEAR}}</span
+          >{{/PAGE_YEAR}}
         </h1>
         <p>{{PAGE_DESCRIPTION}}</p>
-        {{#LAST_UPDATED}}
+        {{#SEASON_NOTE}}
+        <p>{{SEASON_NOTE}}</p>
+        {{/SEASON_NOTE}} {{#LAST_UPDATED}}
         <p class="last-updated"><em>Updated {{LAST_UPDATED}}</em></p>
         {{/LAST_UPDATED}}
       </header>

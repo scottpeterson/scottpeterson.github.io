@@ -144,9 +144,9 @@ for (const key of tablePages) {
       }
       // Every column of the publishing tracker has text or blanks. Some sports have
       // only a rating and its rank.
-      const least = key === 'publishing_tracker' ? 0 : 3;
+      const least = p.columns.length <= 5 ? 2 : 3;
       expect(sorted.length).toBeGreaterThanOrEqual(
-        p.columns.length === 5 ? 2 : least
+        key === 'publishing_tracker' ? 0 : least
       );
     });
   });
@@ -389,13 +389,18 @@ test('sport dropdown: lists every sport by season and remembers the last one', a
   await menuLink.click();
   await expect(heading).toHaveText('Women\u0027s Basketball');
   await expect(select).toHaveValue('wbb');
+  // Another test checks which year each heading and sport has.
   expect(
-    await select.evaluate(s =>
-      [...s.children].map(g => ({
-        season: g.label,
-        sports: [...g.children].map(o => ({ code: o.value, name: o.text })),
-      }))
-    )
+    await select.evaluate(s => {
+      const noYear = text => text.replace(/ 20\d\d(-\d\d)?$/, '');
+      return [...s.children].map(g => ({
+        season: noYear(g.label),
+        sports: [...g.children].map(o => ({
+          code: o.value,
+          name: noYear(o.text),
+        })),
+      }));
+    })
   ).toEqual(
     data('sports').map(({ season, sports }) => ({
       season,
@@ -1231,3 +1236,75 @@ for (const [name, field] of [
     expect(problems).toEqual([]);
   });
 }
+
+test('sport dropdown: each sport is under its year on this page, or has its own', async ({
+  page,
+}) => {
+  await isolate(page);
+  await turnOnPreview(page);
+  const sport = (code, ratings, simulations = '2027') => ({
+    code,
+    name: code.toUpperCase(),
+    teamRatings: true,
+    years: { teamRatings: ratings, seasonSimulations: simulations },
+  });
+  const groups = () =>
+    page
+      .locator('#sportSelect optgroup')
+      .evaluateAll(all =>
+        all.map(g => [g.label, ...[...g.children].map(o => o.textContent)])
+      );
+  const show = async (name, spring) => {
+    await sendList(page, [
+      { season: 'Winter', sports: [sport('wbb', '2026-27', '2026-27')] },
+      { season: 'Spring', sports: spring },
+    ]);
+    await page.goto(name);
+    await page.locator('#sportSelect').waitFor();
+    return groups();
+  };
+  const winter = ['Winter 2026-27', 'WBB'];
+  const mten = sport('mten', '2026-27', '2026-27');
+  const before = [sport('bsb', '2026'), mten, sport('mvb', '2026')];
+  expect(await show('team_ratings.html', before)).toEqual([
+    winter,
+    ['Spring 2026', 'BSB', 'MTEN 2026-27', 'MVB'],
+  ]);
+  expect(await show('season_simulations.html', before)).toEqual([
+    winter,
+    ['Spring 2027', 'BSB', 'MTEN 2026-27', 'MVB'],
+  ]);
+  // Volleyball starts first. Then most of the sports have the new year.
+  const first = [
+    sport('bsb', '2026'),
+    sport('sb', '2026'),
+    sport('mvb', '2027'),
+  ];
+  expect((await show('team_ratings.html', first))[1]).toEqual([
+    'Spring 2026',
+    'BSB',
+    'SB',
+    'MVB 2027',
+  ]);
+  const tie = [sport('mvb', '2027'), sport('bsb', '2026')];
+  expect((await show('team_ratings.html', tie))[1]).toEqual([
+    'Spring 2027',
+    'MVB',
+    'BSB 2026',
+  ]);
+  // No year is better than a wrong one.
+  const none = [{ code: 'bsb', name: 'BSB', teamRatings: true }];
+  expect((await show('team_ratings.html', none))[1]).toEqual(['Spring', 'BSB']);
+});
+
+test('season: a line of the heading does not end inside the year', async ({
+  page,
+}) => {
+  await isolate(page);
+  await turnOnPreview(page);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('wih/season_simulations.html');
+  const year = page.locator('h1 .page-year');
+  await expect(year).toHaveText(/^20\d\d-\d\d$/);
+  expect(await year.evaluate(e => e.getClientRects().length)).toBe(1);
+});

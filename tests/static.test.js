@@ -14,6 +14,12 @@ const {
   data,
 } = require('./helpers');
 const { sportPages } = require('../lib/sport-pages');
+const {
+  TABLES,
+  seasonYear,
+  seasonNote,
+  seasonDescription,
+} = require('../lib/season-year');
 const KEY = 'D3StatLab2025';
 const decode = f => {
   const b = Buffer.from(
@@ -270,6 +276,280 @@ test('the preview page is hidden: no page or menu names it, and search engines s
   assert.match(read('preview.html'), noIndex);
 });
 
+// Prettier puts a long title on its own line.
+const hasTitle = (html, title) =>
+  html.replace(/<title>\s+/, '<title>').includes(`<title>${title}`);
+// A page of an unknown season has no year in its title.
+const withYear = (title, code, table) => {
+  const { years } = data('sports')
+    .flatMap(g => g.sports)
+    .find(s => s.code === code);
+  return years?.[table] ? `${title} ${years[table]}` : `${title} - `;
+};
+
+const pageOf = (code, table) =>
+  code === 'wbb'
+    ? { dataSource: table }
+    : { dataSource: `${code}/${table}`, sportCode: code };
+// One sport with its years, its ratings, and the games and chances that are left
+const seasonSite = (
+  t,
+  code,
+  years,
+  ratings = [],
+  left = [1],
+  chance = '5%'
+) => {
+  const folder = code === 'wbb' ? '' : `${code}/`;
+  const file = code === 'wbb' ? 'efficiencyMargin' : 'teamRatings';
+  return trialSite(t, [{ code, name: code, years }], {
+    [`data/${folder}${file}.json`]: ratings,
+    [`data/${folder}strengthOfSchedule.json`]: left.map(n => ({
+      'Games Left': n,
+    })),
+    [`data/${folder}seasonSimulations.json`]: [
+      { 'Tourn%': '100.0%' },
+      { 'Tourn%': chance },
+    ],
+  });
+};
+const statedOn = (code, root) =>
+  ['teamRatings', 'seasonSimulations', 'strengthOfSchedule'].map(table => {
+    const page = pageOf(
+      code,
+      code === 'wbb' && table === 'teamRatings' ? 'efficiencyMargin' : table
+    );
+    return [seasonYear(page, root), seasonNote(page, root)];
+  });
+const sameYear = year => ({
+  teamRatings: year,
+  seasonSimulations: year,
+  strengthOfSchedule: year,
+});
+
+test('season: before the first result, the ratings have the year of last season', t => {
+  const rated = [{ 'Run Rating': 1 }];
+  const years = { ...sameYear('2027'), teamRatings: '2026' };
+  const start = 'The 2027 season has no Division III results yet.';
+  assert.deepEqual(statedOn('bsb', seasonSite(t, 'bsb', years, rated)), [
+    ['2026', `${start} These are the final 2026 ratings.`],
+    ['2027', `${start} The simulations start from the 2026 ratings.`],
+    [
+      '2027',
+      `${start} The opponents are from the 2027 schedule, and their ratings are from 2026. An opponent with no 2026 rating counts as an average team.`,
+    ],
+  ]);
+  const tennis = { ...sameYear('2027-28'), teamRatings: '2026-27' };
+  assert.deepEqual(statedOn('mten', seasonSite(t, 'mten', tennis, rated))[0], [
+    '2026-27',
+    'The 2027-28 season has no Division III results yet. These are the final 2026-27 ratings.',
+  ]);
+  // A new list with last season's simulations: the ratings are the newer table.
+  const newer = { ...sameYear('2026'), teamRatings: '2027' };
+  assert.deepEqual(statedOn('fb', seasonSite(t, 'fb', newer, rated))[0], [
+    '2027',
+    undefined,
+  ]);
+});
+
+test('season: after a result, there is only the year', t => {
+  for (const records of [
+    ['0-0', '1-0'],
+    ['0-1', '0-0'],
+    ['0-0-0', '0-0-1'],
+    ['12-4', '9-7'],
+  ]) {
+    const rated = records.map(Record => ({ Record, AdjEM: 1 }));
+    for (const code of ['wbb', 'mbb', 'bsb']) {
+      assert.deepEqual(
+        statedOn(code, seasonSite(t, code, sameYear('2027'), rated)),
+        [
+          ['2027', undefined],
+          ['2027', undefined],
+          ['2027', undefined],
+        ],
+        records.join()
+      );
+    }
+  }
+});
+
+test('season: the projection of basketball before the first game is a preseason one', t => {
+  const rated = [{ Record: '0-0', AdjEM: 1 }];
+  const start = 'The 2027-28 season has no Division III results yet.';
+  for (const code of ['wbb', 'mbb']) {
+    const root = seasonSite(t, code, sameYear('2027-28'), rated);
+    assert.deepEqual(statedOn(code, root), [
+      [
+        '2027-28 Preseason',
+        `${start} These ratings are a preseason projection.`,
+      ],
+      [
+        '2027-28',
+        `${start} The simulations start from a preseason projection.`,
+      ],
+      [
+        '2027-28',
+        `${start} The ratings of the opponents are a preseason projection.`,
+      ],
+    ]);
+  }
+});
+
+test('season: results of last season say so until this season has some', t => {
+  const old = {
+    npi: '2026-27',
+    currentSeasonRankings: '2026-27',
+    conferenceRankings: '2026-27',
+    compositeRankings: '2026-27',
+  };
+  const read = (code, root) =>
+    Object.keys(old).map(table => {
+      const page = pageOf(code, table);
+      return [seasonYear(page, root), seasonNote(page, root)];
+    });
+  const four = pair => Object.keys(old).map(() => pair);
+  const none = four([
+    '2026-27',
+    'The 2027-28 season has no Division III results yet. This table has the final 2026-27 results.',
+  ]);
+  const site = (code, years, Record) =>
+    seasonSite(t, code, years, [{ Record, AdjEM: 1 }]);
+  const next = sameYear('2027-28');
+  assert.deepEqual(read('wbb', site('wbb', { ...old, ...next }, '0-0')), none);
+  const last = { ...old, ...next, teamRatings: '2026-27' };
+  assert.deepEqual(read('mten', site('mten', last, '9-1')), none);
+  // The season has results, but the table does not have them.
+  assert.deepEqual(
+    read('wbb', site('wbb', { ...old, ...next }, '1-0')),
+    four([
+      '2026-27',
+      'This table has the 2026-27 results. The 2027-28 table is not available yet.',
+    ])
+  );
+  const now = { ...old, ...sameYear('2026-27') };
+  assert.deepEqual(
+    read('wbb', site('wbb', now, '9-1')),
+    four(['2026-27', undefined])
+  );
+  assert.deepEqual(
+    read('wbb', site('wbb', next, '1-0')),
+    four([undefined, undefined])
+  );
+});
+
+test('season: the final ratings of last season do not say that they change', t => {
+  const page = config['bsb/team_ratings'];
+  const carry = 'Last season\u0027s rating counts less after each new result.';
+  assert.ok(page.description.endsWith(` ${carry}`));
+  const rated = [{ 'Run Rating': 1 }];
+  const last = { ...sameYear('2027'), teamRatings: '2026' };
+  assert.equal(
+    seasonDescription(page, seasonSite(t, 'bsb', last, rated)),
+    'The D3 Stat Lab rates each D3 baseball team from its scores, adjusted for opponents and home advantage.'
+  );
+  for (const years of [sameYear('2027'), undefined]) {
+    assert.equal(
+      seasonDescription(page, seasonSite(t, 'bsb', years, rated)),
+      page.description
+    );
+  }
+  for (const code of Object.keys(sportNames)) {
+    const file = code === 'wbb' ? 'efficiency_margin' : `${code}/team_ratings`;
+    const text = headerOf(readPage(`${file}.html`));
+    assert.ok(
+      !(text.includes('These are the final') && text.includes(carry)),
+      code
+    );
+  }
+});
+
+test('season: finished simulations say that no game is left', t => {
+  const rated = [{ Record: '9-1', 'Point Rating': 1 }];
+  const site = (left, chance) =>
+    seasonSite(t, 'fb', sameYear('2026'), rated, left, chance);
+  assert.deepEqual(statedOn('fb', site([0, 0], '0.0%')), [
+    ['2026', undefined],
+    ['2026', 'No 2026 games are left to simulate.'],
+    ['2026', undefined],
+  ]);
+  assert.equal(statedOn('fb', site([0, 1], '0.0%'))[1][1], undefined);
+  // A conference tournament that has no games on the schedule yet
+  assert.equal(statedOn('fb', site([0, 0], '40.0%'))[1][1], undefined);
+});
+
+test('season: a table that is not updated does not say that the season has no results', t => {
+  const old = { teamRatings: '2026', currentSeasonRankings: '2026' };
+  const years = { ...sameYear('2027'), ...old, npi: '2027' };
+  const root = seasonSite(t, 'mvb', years, [{ 'Set Rating': 1 }]);
+  assert.deepEqual(statedOn('mvb', root), [
+    [
+      '2026',
+      'These are the final 2026 ratings. The 2027 ratings are not available yet.',
+    ],
+    ['2027', undefined],
+    ['2027', undefined],
+  ]);
+  assert.equal(
+    seasonNote(pageOf('mvb', 'currentSeasonRankings'), root),
+    'This table has the 2026 results. The 2027 table is not available yet.'
+  );
+});
+
+test('season: a table with no year in the list has none', t => {
+  for (const years of [undefined, {}]) {
+    assert.deepEqual(statedOn('fb', seasonSite(t, 'fb', years)), [
+      [undefined, undefined],
+      [undefined, undefined],
+      [undefined, undefined],
+    ]);
+  }
+  const root = seasonSite(t, 'wbb', sameYear('2026-27'));
+  assert.equal(seasonYear({ dataSource: 'returners' }, root), undefined);
+  assert.equal(seasonYear({ dataSource: null }, root), undefined);
+});
+
+test('season: each table page has the year of its numbers in its title and heading', () => {
+  const pages = tablePages.filter(
+    k => config[k].dataSource.split('/').pop() in TABLES
+  );
+  assert.ok(pages.length > 7);
+  for (const key of pages) {
+    const page = config[key];
+    const year = seasonYear(page, ROOT);
+    // A table of an unknown season has no year. The export exits 3 and prints its name.
+    // It must not stop the publish of the other sports.
+    if (year) {
+      assert.match(year, /^20\d\d(-\d\d)?( Preseason)?$/, key);
+    }
+    const named = name => [name, year].filter(Boolean).join(' ');
+    const html = readPage(`${key}.html`)
+      .replace(/\s+/g, ' ')
+      .replaceAll(/&#39;|&#x27;/g, '\u0027');
+    assert.equal(
+      html.match(/<title> ?(.*?) ?<\/title>/)[1],
+      `${named(`${page.sport} ${page.title}`)} - The D3 Stat Lab`
+    );
+    const h1 = html.match(/<h1>(.*?)<\/h1>/)[1];
+    assert.equal(
+      h1
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+      named(`${page.sport} ${page.heading}`)
+    );
+    const note = seasonNote(page, ROOT);
+    assert.ok(!note || headerOf(html).includes(note), key);
+    assert.equal(
+      /no Division III results yet|left to simulate|is not available yet/.test(
+        headerOf(html)
+      ),
+      Boolean(note),
+      key
+    );
+  }
+});
+
 test('each sport with simulations has a hidden page with its own name and data', () => {
   const sports = data('sports')
     .flatMap(g => g.sports)
@@ -283,8 +563,9 @@ test('each sport with simulations has a hidden page with its own name and data',
       .readFileSync(path.join(ROOT, code, 'season_simulations.html'), 'utf8')
       .replace(/\s+/g, ' ');
     assert.ok(
-      html.includes(
-        `<title>${name} Season Simulations - The D3 Stat Lab</title>`
+      hasTitle(
+        html,
+        withYear(`${name} Season Simulations`, code, 'seasonSimulations')
       ),
       code
     );
@@ -374,7 +655,10 @@ test('Team Ratings: a hidden page for each sport, with the columns of its rating
   ]) {
     const html = read(path.join(code, 'team_ratings.html'));
     assert.ok(
-      html.includes(`<title>${name} Team Ratings - The D3 Stat Lab</title>`),
+      hasTitle(
+        html,
+        withYear(`${name} Team Ratings`, code || 'wbb', 'teamRatings')
+      ),
       name
     );
     assert.ok(
@@ -398,7 +682,8 @@ test('Team Ratings: a hidden page for each sport, with the columns of its rating
       want = [
         'Team',
         'Conf',
-        'Record',
+        // The ratings of last season have no record.
+        ...('Record' in data(`${code}/teamRatings`)[0] ? ['Record'] : []),
         `${unit} Rating`,
         `${unit} Rating Rank`,
       ];
@@ -584,7 +869,7 @@ const assertBuilt = (field, page) => {
 const SELECTION_DAY = ['fb', 'fh', 'msoc', 'wsoc', 'wvb', 'mten', 'wten'];
 const readPage = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const assertHidden = (html, page, name) => {
-  assert.ok(html.includes(`<title>${name} `), name);
+  assert.ok(hasTitle(html, `${name} `), name);
   assert.match(html, /name="robots" content="noindex, nofollow"/, name);
   assert.ok(html.includes(`location.replace('/${page}')`), name);
 };
