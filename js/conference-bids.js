@@ -13,10 +13,10 @@
 //
 // These rules remove the drift:
 //   1. A conference's AQ is a whole number: it has one automatic bid or none.
-//   2. The at-large column is multiplied so it sums to the at-large bids left
-//      in the field (FIELD_SIZE minus the automatic bids). It is then rounded
-//      with the largest remainder method, so the displayed cells add up to the
-//      displayed total.
+//   2. The at-large bids of a field are a whole number: 21 in women's
+//      basketball, 11 in football. The at-large column is multiplied so it sums
+//      to the nearest whole number. It is then rounded with the largest
+//      remainder method, so the displayed cells add up to the displayed total.
 //
 // The # and Cumulative At-Large columns follow the current sort order: row N
 // shows its position and the at-large bids of rows 1 through N together. That
@@ -24,12 +24,11 @@
 // either column gives back the order already on screen. So neither column has
 // a sort button.
 //
-// The raw at-large sum can differ from that count by more than
-// AT_LARGE_TOLERANCE. Then the data does not describe a FIELD_SIZE-team field.
+// The raw at-large sum can differ from that number by more than
+// AT_LARGE_TOLERANCE. Then the data does not describe a whole field.
 // The card then shows plain rounded sums instead.
 
 (function () {
-  const FIELD_SIZE = 64;
   const AT_LARGE_TOLERANCE = 0.25;
 
   // "82.1%" -> 0.821. "-" or blank -> 0
@@ -74,9 +73,8 @@
       aq: Math.round(sums.aq),
       atLarge: sums.atLarge,
     }));
-    const aqTotal = rows.reduce((sum, row) => sum + row.aq, 0);
     const rawAtLarge = rows.reduce((sum, row) => sum + row.atLarge, 0);
-    const atLargeTotal = FIELD_SIZE - aqTotal;
+    const atLargeTotal = Math.round(rawAtLarge);
 
     let atLarge;
     if (

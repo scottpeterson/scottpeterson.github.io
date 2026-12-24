@@ -202,6 +202,9 @@ function setActiveNavLink() {
     const currentPage =
       path.substring(path.lastIndexOf('/') + 1) || 'index.html';
 
+    // On the page of another sport, the links have a folder in front.
+    const inSportFolder = Boolean(window.__PAGE_CONFIG__?.sportCode);
+
     // Get all navigation links
     const navLinks = document.querySelectorAll('.nav-links a');
 
@@ -214,7 +217,12 @@ function setActiveNavLink() {
       const href = link.getAttribute('href');
 
       // Add active class if this is the current page
-      if (href === currentPage) {
+      if (
+        href === currentPage ||
+        (inSportFolder &&
+          href.split('/').pop() ===
+            `${currentPage.replace(/\.html$/, '')}.html`)
+      ) {
         link.classList.add('active');
       }
     });
@@ -283,6 +291,13 @@ function showPreviewState() {
   const input = document.getElementById('previewSwitch');
   if (input) {
     input.checked = on;
+  }
+  // The sport dropdown is not released yet, so other visitors do not load it.
+  if (on && !document.getElementById('sportSelectScript')) {
+    const script = document.createElement('script');
+    script.id = 'sportSelectScript';
+    script.src = '/js/sport-select.js';
+    document.head.append(script);
   }
   // Code that shows unreleased work listens for this event and draws again.
   window.dispatchEvent(new Event('sitepreview'));

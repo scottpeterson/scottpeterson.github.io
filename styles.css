@@ -1349,6 +1349,31 @@ body > footer {
   color: #fff;
 }
 
+/* The sport dropdown sits at the right of the page header, and below its text on
+   a narrow screen. */
+.sport-select {
+  margin-top: 16px;
+}
+
+@media (width >= 769px) {
+  header:has(.sport-select) {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    column-gap: 24px;
+  }
+
+  header:has(.sport-select) > :not(.sport-select) {
+    grid-column: 1;
+  }
+
+  .sport-select {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
 /* Hide rows that don't match search/filter */
 .stats-table tr.hidden {
   display: none;

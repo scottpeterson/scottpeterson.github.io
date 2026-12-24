@@ -553,8 +553,9 @@
     }
 
     if (item.href) {
-      // Navigation item - go to the page
-      window.location.href = item.href;
+      // Navigation item - go to the page. Its address starts from the main
+      // folder, and this page can be in the folder of a sport.
+      window.location.href = new URL(item.href, window.location.origin).href;
     } else if (item.action === 'searchTeam') {
       // Switch to team search mode
       enterTeamSearchMode();

@@ -1,0 +1,505 @@
+<!doctype html>
+<!-- data-theme="light": the site ships one light theme. An embedded report (bethany.html)
+     has its own dark theme keyed on :root:not([data-theme="light"]). -->
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- One light theme. These stop Firefox for iOS "Website Dark Mode" (Dark
+         Reader) and similar overlays from recoloring the page. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#2c3e50" />
+    <meta name="darkreader-lock" />
+    <title>Men's Soccer Season Simulations - The D3 Stat Lab</title>
+    <meta
+      name="description"
+      content="The simulations project how often each D3 men's soccer team makes the NCAA Tournament."
+    />
+    <!-- Abbreviations every reader of the site knows. The prose style checker
+         (check_page.py) skips them. -->
+    <meta
+      name="ste-allow"
+      content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
+    />
+
+    <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
+         client does not fetch config/pages.json on every navigation. The data
+         download starts here, during head parse, instead of after
+         DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
+    <script>
+      (function () {
+        var on = false;
+        try {
+          on = localStorage.getItem('d3statlab-preview') === 'on';
+        } catch (error) {}
+        if (!on) {
+          document.documentElement.hidden = true;
+          location.replace('/season_simulations.html');
+        }
+      })();
+    </script>
+    <script>
+      window.__PAGE_CONFIG__ = {
+        dataSource: 'msoc/seasonSimulations',
+        sportCode: 'msoc',
+        columnMappings: {
+          Team: 'Team',
+          Conf: 'Conf',
+          MedW: 'MedW',
+          MedL: 'MedL',
+          'Tourn%': 'Tourn%',
+          'AQ%': 'AQ%',
+          'At-Large%': 'At-Large%',
+          ALWYNI: 'ALWYNI%',
+          'F-AL%': 'F-AL%',
+          'SF-AL%': 'SF-AL%',
+          'QF-AL%': 'QF-AL%',
+          'Top4%': 'Top4%',
+          'Top8%': 'Top8%',
+          'Top16%': 'Top16%',
+          'Med-NPI': 'Med-NPI',
+          Min: 'Min',
+          Max: 'Max',
+          Rank: 'Rank',
+          MedT: 'MedT',
+        },
+      };
+      window.__NAV_ITEMS__ = [
+        { title: 'Home', href: '/' },
+        { title: 'NPI', href: 'npi.html' },
+        { title: 'Season Simulations', href: 'season_simulations.html' },
+        {
+          title: 'Current Season Rankings',
+          href: 'current_season_rankings.html',
+        },
+        { title: 'Conference Rankings', href: 'conference_rankings.html' },
+        { title: 'Composite Rankings', href: 'composite_rankings.html' },
+        { title: 'Efficiency Margin', href: 'efficiency_margin.html' },
+        { title: 'Strength of Schedule', href: 'strength_of_schedule.html' },
+        { title: 'Distances', href: 'distances.html' },
+        { title: 'Reports', href: 'reports/' },
+        { title: '26-27 Preseason Rankings', href: 'preseason_rankings.html' },
+        { title: 'Returning and Non-Returning', href: 'returners.html' },
+        { title: 'Publishing Tracker', href: 'publishing_tracker.html' },
+        { title: 'Premium', href: 'premium.html' },
+        { title: 'Contact & About', href: 'contact.html' },
+        { title: 'Reference', href: 'reference.html' },
+      ];
+      (function () {
+        var ds = window.__PAGE_CONFIG__.dataSource;
+        if (ds) {
+          window.__DATA_PREFETCH__ = {
+            source: ds,
+            promise: fetch('/data-encoded/' + ds + '.json'),
+          };
+        }
+      })();
+    </script>
+
+    <!-- Block AI/LLM crawlers from using content for training -->
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="googlebot" content="noai, noimageai" />
+
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
+    <link rel="stylesheet" href="/css/command-palette.css" />
+
+    <!-- GoatCounter Analytics -->
+    <script
+      data-goatcounter="https://thed3statlab.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </head>
+  <body class="">
+    <nav class="main-nav">
+      <div class="nav-container">
+        <div class="logo"><a href="/">The D3 Stat Lab</a></div>
+
+        <!-- Hamburger Menu Toggle (only appears on mobile) -->
+        <div class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navMenu">
+          <!-- Close button placed separately at the top of the menu -->
+          <div class="menu-close" id="menuClose"></div>
+
+          <li><a href="/">Home</a></li>
+          <li><a href="/npi.html">NPI</a></li>
+          <li><a href="/season_simulations.html">Season Simulations</a></li>
+          <li>
+            <a href="/current_season_rankings.html">Current Season Rankings</a>
+          </li>
+          <li><a href="/conference_rankings.html">Conference Rankings</a></li>
+          <li><a href="/composite_rankings.html">Composite Rankings</a></li>
+          <li><a href="/efficiency_margin.html">Efficiency Margin</a></li>
+          <li><a href="/strength_of_schedule.html">Strength of Schedule</a></li>
+          <li><a href="/distances.html">Distances</a></li>
+          <li class="nav-dropdown">
+            <a href="/reports/" class="dropdown-trigger"
+              >Reports <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu">
+              <li><a href="/reports/">All Reports</a></li>
+              <li class="dropdown-divider"></li>
+              <li class="dropdown-heading">Women's Basketball</li>
+              <li>
+                <a href="/reports/16th_win_countdown.html"
+                  >16th Win Countdown</a
+                >
+              </li>
+              <li>
+                <a href="/reports/best_nonconference_games.html"
+                  >2026-27 Best Non-Conference Games</a
+                >
+              </li>
+              <li>
+                <a href="/reports/alwyni_comparison.html"
+                  >At Large When You Need It (ALWYNI) changes</a
+                >
+              </li>
+              <li>
+                <a href="/reports/bubble_watch.html">At-Large Bubble Watch</a>
+              </li>
+              <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
+              <li>
+                <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
+              </li>
+              <li>
+                <a href="/reports/d3hoops_schedule_report.html"
+                  >Daily D3 Women's Basketball Schedule</a
+                >
+              </li>
+              <li>
+                <a href="/reports/host_projections.html">Host Projections</a>
+              </li>
+              <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
+              <li>
+                <a href="/reports/schedule_builder.html"
+                  >Schedule Builder: 2026-27</a
+                >
+              </li>
+              <li>
+                <a href="/reports/top25_schedule_quality.html"
+                  >Schedule Quality by Team</a
+                >
+              </li>
+              <li>
+                <a href="/reports/tournament_field_infographic.html"
+                  >Tournament Field</a
+                >
+              </li>
+              <li>
+                <a href="/reports/transfer_report.html">Transfer Report</a>
+              </li>
+              <li>
+                <a href="/reports/undefeated_watch.html"
+                  >Undefeated Teams Watch</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <a
+              href="#"
+              class="dropdown-trigger"
+              data-folder
+              aria-haspopup="true"
+              >Hibernating <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu dropdown-menu--single">
+              <li>
+                <a href="/preseason_rankings.html">26-27 Preseason Rankings</a>
+              </li>
+              <li><a href="/returners.html">Returning and Non-Returning</a></li>
+              <li><a href="/publishing_tracker.html">Publishing Tracker</a></li>
+            </ul>
+          </li>
+          <li><a href="/premium.html">Premium</a></li>
+          <li><a href="/contact.html">Contact &amp; About</a></li>
+          <li><a href="/reference.html">Reference</a></li>
+        </ul>
+      </div>
+
+      <!-- Overlay for mobile -->
+      <div class="nav-overlay" id="navOverlay"></div>
+    </nav>
+
+    <main>
+      <header>
+        <h1>
+          <span class="page-sport">Men's Soccer</span>
+          Season Simulations
+        </h1>
+        <p>
+          The simulations project how often each D3 men's soccer team makes the
+          NCAA Tournament.
+        </p>
+
+        <p class="last-updated">
+          <em>Updated December 24, 2026, 12:09 AM ET</em>
+        </p>
+      </header>
+      <section class="table-section">
+        <h2>Season Simulations</h2>
+
+        <!-- Search and Filter Controls -->
+        <div class="table-controls">
+          <div class="search-container">
+            <input
+              type="text"
+              id="teamSearch"
+              aria-label="Search teams"
+              placeholder="Search teams"
+              class="search-input"
+            />
+          </div>
+          <div class="filter-container">
+            <select
+              id="conferenceFilter"
+              class="filter-select"
+              aria-label="Filter by conference"
+            >
+              <option value="">All Conferences</option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          class="table-container"
+          tabindex="0"
+          role="region"
+          aria-label="Season Simulations table"
+        >
+          <!-- is-loading hides the table until JS populates it. The data loads and
+         decodes client-side. The first visible paint then has content-sized
+         columns, with no blip from narrow to wide. TableController.revealTable()
+         fades the table in. -->
+          <table class="stats-table is-loading" id="statsTable">
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>Conf</th>
+                <th>MedW</th>
+                <th>MedL</th>
+                <th>MedT</th>
+                <th>Tourn%</th>
+                <th>AQ%</th>
+                <th>At-Large%</th>
+                <th>ALWYNI</th>
+                <th>F-AL%</th>
+                <th>SF-AL%</th>
+                <th>QF-AL%</th>
+                <th>Top4%</th>
+                <th>Top8%</th>
+                <th>Top16%</th>
+                <th>Med-NPI</th>
+                <th>Min</th>
+                <th>Max</th>
+                <th>Rank</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Data will be loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Average bids per simulation by conference. js/conference-bids.js fills the
+     rows from the same data as the table above, so no second data file. -->
+      <section class="table-section conference-bids" id="conferenceBids" hidden>
+        <h2>Conference Bids</h2>
+        <p class="conference-bids-note">
+          The AQ, At-Large, and Total columns give a conference's average bids
+          per simulation. Total is its automatic bid (AQ) plus its at-large
+          bids. Cumulative At-Large adds up the at-large bids from the first row
+          through each row, in the current sort order.
+        </p>
+        <div class="conference-bids-wrap">
+          <table
+            class="stats-table conference-bids-table"
+            id="conferenceBidsTable"
+          >
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col" data-key="conf">Conference</th>
+                <th scope="col" data-key="aq">AQ</th>
+                <th scope="col" data-key="atLarge">At-Large</th>
+                <th scope="col" data-key="total">Total</th>
+                <th scope="col">Cumulative At-Large</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </section>
+      <script src="/js/conference-bids.js"></script>
+
+      <div class="table-section">
+        <section class="legend-section">
+          <h2>Column Legend</h2>
+          <div class="legend-grid">
+            <div class="legend-item">
+              <strong class="legend-column">MedW</strong>
+              <span class="legend-description"
+                >MedW is the team's median number of wins across the
+                simulations.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">MedL</strong>
+              <span class="legend-description"
+                >MedL is the team's median number of losses across the
+                simulations.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">MedT</strong>
+              <span class="legend-description"
+                >MedT is the team's median number of ties across the
+                simulations.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Tourn%</strong>
+              <span class="legend-description"
+                >Tourn% is the share of simulations in which the team makes the
+                NCAA Tournament.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">AQ%</strong>
+              <span class="legend-description"
+                >AQ% is the share of simulations in which the team wins its
+                conference's automatic bid.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">At-Large%</strong>
+              <span class="legend-description"
+                >At-Large% is the share of simulations in which the team gets an
+                at-large bid.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">ALWYNI</strong>
+              <span class="legend-description"
+                >ALWYNI (At Large When You Need It) is the share of simulations
+                without the automatic bid in which the team gets an at-large
+                bid.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">F-AL%</strong>
+              <span class="legend-description"
+                >F-AL% is the share of at-large bids in the simulations where
+                the team loses in its conference tournament final.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">SF-AL%</strong>
+              <span class="legend-description"
+                >SF-AL% is the share of at-large bids in the simulations where
+                the team loses in its conference tournament semifinal.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">QF-AL%</strong>
+              <span class="legend-description"
+                >QF-AL% is the share of at-large bids in the simulations where
+                the team loses in its conference tournament quarterfinal.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Top4%</strong>
+              <span class="legend-description"
+                >Top4% is the share of simulations in which the team finishes in
+                the top 4 of NPI.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Top8%</strong>
+              <span class="legend-description"
+                >Top8% is the share of simulations in which the team finishes in
+                the top 8 of NPI.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Top16%</strong>
+              <span class="legend-description"
+                >Top16% is the share of simulations in which the team finishes
+                in the top 16 of NPI.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Med-NPI</strong>
+              <span class="legend-description"
+                >Med-NPI is the team's median final NPI across the
+                simulations.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Min</strong>
+              <span class="legend-description"
+                >Min is the team's lowest final NPI in any simulation.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Max</strong>
+              <span class="legend-description"
+                >Max is the team's highest final NPI in any simulation.</span
+              >
+            </div>
+            <div class="legend-item">
+              <strong class="legend-column">Rank</strong>
+              <span class="legend-description"
+                >Rank orders teams by ALWYNI.</span
+              >
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        &copy; <span id="currentYear">2026</span> The D3 Stat Lab. All rights
+        reserved.
+      </p>
+    </footer>
+    <script>
+      document.getElementById('currentYear').textContent =
+        new Date().getFullYear();
+    </script>
+
+    <!-- JavaScript for search, filter and active page functionality -->
+    <script src="/js/navigation.js"></script>
+    <script src="/js/reports-nav.js"></script>
+    <script src="/js/formats.js"></script>
+    <script src="/js/table-controls.js"></script>
+    <script src="/js/data-loader.js"></script>
+    <script src="/js/main.js"></script>
+
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
+    <script src="/js/team-summary.js"></script>
+    <script src="/js/command-palette.js"></script>
+  </body>
+</html>

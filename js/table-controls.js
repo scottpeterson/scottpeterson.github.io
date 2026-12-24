@@ -401,6 +401,7 @@ class TableController {
       'f-al%',
       'sf-al%',
       'qf-al%',
+      'bye%',
       'top4%',
       'top8%',
       'top16%',

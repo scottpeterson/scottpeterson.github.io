@@ -193,6 +193,24 @@
     "searchPlaceholder": "Search teams",
     "dataSource": "seasonSimulations",
     "conferenceBids": true,
+    "sportPages": {
+      "description": "The simulations project how often each D3 {sport} team makes the NCAA Tournament.",
+      "columns": [
+        {
+          "name": "MedT",
+          "field": "MedT",
+          "after": "MedL",
+          "sports": ["mih", "wih", "msoc", "wsoc"],
+          "legend": "MedT is the team's median number of ties across the simulations."
+        },
+        {
+          "name": "Bye%",
+          "field": "Bye%",
+          "after": "QF-AL%",
+          "legend": "Bye% is the share of simulations in which the team gets a first-round bye in the NCAA Tournament."
+        }
+      ]
+    },
     "columns": [
       "Team",
       "Conf",

@@ -192,6 +192,14 @@ are context variants of one base. New markup should use `.eyebrow`.
 beside the site name while the switch is on. On a phone, it is beside the menu
 button, so the header keeps its height.
 
+### Sport dropdown
+
+`.sport-select` is a `.filter-select` in the page header, on each page with more than one
+sport. It is at the right of the heading, and below the update date on a phone. The headings
+in the list are the seasons. A mouse choice opens the page of that sport at once. After a key
+press, the page opens on Enter or when the dropdown loses focus, because each arrow key on a
+closed dropdown in Windows changes the choice.
+
 ## 3. Foundations: list of inconsistencies
 
 > The line numbers from the original audit moved during the refactor, so this list omits

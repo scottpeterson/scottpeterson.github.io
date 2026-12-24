@@ -86,7 +86,7 @@ class DataLoader {
         window.__DATA_PREFETCH__ = null;
         response = await prefetch.promise;
       } else {
-        response = await fetch(`data-encoded/${dataSource}.json`);
+        response = await fetch(`/data-encoded/${dataSource}.json`);
       }
 
       if (!response.ok) {

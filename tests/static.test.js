@@ -8,6 +8,7 @@ const {
   ROOT,
   config,
   pageKeys,
+  sportKeys,
   tablePages,
   reports,
   data,
@@ -75,7 +76,12 @@ test('committed pages match a fresh build', t => {
       stale.push(f);
     }
   }
-  for (const f of fs.readdirSync(path.join(tmp, 'data-encoded'))) {
+  const encoded = root =>
+    fs
+      .readdirSync(path.join(root, 'data-encoded'), { recursive: true })
+      .filter(f => f.endsWith('.json'))
+      .sort();
+  for (const f of encoded(tmp)) {
     if (
       JSON.stringify(decode(path.join(ROOT, 'data-encoded', f))) !==
       JSON.stringify(decode(path.join(tmp, 'data-encoded', f)))
@@ -121,6 +127,7 @@ const NO_SPORT = [
 ];
 test('a page about one sport names it first in its title and heading', () => {
   const bad = [];
+  const names = data('sports').flatMap(g => g.sports.map(s => s.name));
   for (const key of [...pageKeys, 'reports/index']) {
     const html = fs
       .readFileSync(path.join(ROOT, `${key}.html`), 'utf8')
@@ -131,9 +138,15 @@ test('a page about one sport names it first in its title and heading', () => {
         .trim();
     const [title, heading] = [text('title'), text('h1')];
     const sport = /^(Women's|Men's) [A-Z]\w+ (?!-)\S/;
-    const named = [title, heading].map(x =>
-      sport.test(x.replace(/&#39;|&#x27;/g, '\u0027'))
-    );
+    const named = [title, heading]
+      .map(x => x.replace(/&#39;|&#x27;/g, '\u0027'))
+      .map(
+        x =>
+          sport.test(x) ||
+          names.some(
+            n => x.startsWith(`${n} `) && /^\w/.test(x.slice(n.length + 1))
+          )
+      );
     if (
       !title.endsWith(' - The D3 Stat Lab') ||
       named.some(n => n === NO_SPORT.includes(key))
@@ -254,4 +267,60 @@ test('the preview page is hidden: no page or menu names it, and search engines s
   );
   assert.doesNotMatch(read('robots.txt'), /\/preview/i);
   assert.match(read('preview.html'), noIndex);
+});
+
+test('each sport with simulations has a hidden page with its own name and data', () => {
+  const sports = data('sports')
+    .flatMap(g => g.sports)
+    .filter(s => s.code !== 'wbb');
+  for (const { code, name } of sports) {
+    assert.ok(
+      fs.existsSync(path.join(ROOT, `data/${code}/seasonSimulations.json`)),
+      code
+    );
+    const html = fs
+      .readFileSync(path.join(ROOT, code, 'season_simulations.html'), 'utf8')
+      .replace(/\s+/g, ' ');
+    assert.ok(
+      html.includes(
+        `<title>${name} Season Simulations - The D3 Stat Lab</title>`
+      ),
+      code
+    );
+    assert.ok(html.includes(`each D3 ${name.toLowerCase()} team makes`), code);
+    assert.ok(
+      html.includes('<meta name="robots" content="noindex, nofollow" />'),
+      code
+    );
+    assert.ok(
+      html.includes(
+        `dataSource: '${code}/seasonSimulations', sportCode: '${code}',`
+      ),
+      code
+    );
+    const file = `${code}/seasonSimulations.json`;
+    const read = dir =>
+      JSON.parse(fs.readFileSync(path.join(ROOT, dir, file), 'utf8'));
+    assert.deepEqual(
+      decode(path.join(ROOT, 'data-encoded', file))[0],
+      read('data')[0],
+      code
+    );
+    // The premium report is about women's basketball.
+    assert.ok(!html.includes('premium-cta-banner'), code);
+  }
+  const open = [
+    ...pageKeys.filter(k => !sportKeys.includes(k)).map(k => `${k}.html`),
+    'reports/index.html',
+    ...reports.map(r => `reports/${r}`),
+    'robots.txt',
+  ];
+  assert.deepEqual(
+    open.filter(f =>
+      sportKeys.some(k =>
+        fs.readFileSync(path.join(ROOT, f), 'utf8').includes(k)
+      )
+    ),
+    []
+  );
 });

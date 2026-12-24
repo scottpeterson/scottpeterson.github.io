@@ -13,6 +13,7 @@ const fs = require('fs').promises;
 const { watch } = require('fs');
 const path = require('path');
 const prettier = require('prettier');
+const { sportPages } = require('./lib/sport-pages');
 
 // Obfuscation key - used for XOR encoding
 // This isn't cryptographic security, just obfuscation to deter casual scraping
@@ -40,6 +41,7 @@ class TemplateEngine {
   async writeHtml(filepath, html) {
     const options = await prettier.resolveConfig(filepath);
     const formatted = await prettier.format(html, { ...options, filepath });
+    await fs.mkdir(path.dirname(filepath), { recursive: true });
     await fs.writeFile(filepath, formatted, 'utf8');
   }
 
@@ -103,7 +105,8 @@ class TemplateEngine {
     );
   }
 
-  // Encode all JSON files from /data/ to /data-encoded/
+  // Encode all JSON files from /data/ to /data-encoded/. The files of one sport
+  // are in a folder, for example data/mbb/seasonSimulations.json.
   async encodeDataFiles() {
     const dataDir = 'data';
     const encodedDir = 'data-encoded';
@@ -113,7 +116,7 @@ class TemplateEngine {
       await fs.mkdir(encodedDir, { recursive: true });
 
       // Read all JSON files from data directory
-      const files = await fs.readdir(dataDir);
+      const files = await fs.readdir(dataDir, { recursive: true });
       const jsonFiles = files.filter(f => f.endsWith('.json'));
 
       console.log(`\n🔐 Encoding ${jsonFiles.length} data files...`);
@@ -127,6 +130,8 @@ class TemplateEngine {
 
         // Encode the data
         const encodedData = this.encodeData(rawData);
+
+        await fs.mkdir(path.dirname(destPath), { recursive: true });
 
         // Write encoded version (wrapped in JSON for consistent fetch handling)
         await fs.writeFile(
@@ -213,6 +218,8 @@ class TemplateEngine {
     try {
       const configData = await fs.readFile('config/pages.json', 'utf8');
       this.config = JSON.parse(configData);
+      // The pages of the other sports, for example 'mbb/season_simulations'
+      Object.assign(this.config, sportPages(this.config, '.'));
       console.log('✓ Configuration loaded');
     } catch (error) {
       console.error('Error loading configuration:', error);
@@ -1519,6 +1526,8 @@ ${cards.join('\n')}
         !pageConfig.isPremiumPage &&
         !pageConfig.isSimplePage &&
         !pageConfig.isPreviewPage &&
+        // The premium report is about women's basketball.
+        !pageConfig.sportCode &&
         pageKey !== 'index';
 
       // The build always includes the command palette. The feature flag
@@ -1536,6 +1545,9 @@ ${cards.join('\n')}
       const runtimeConfig = {};
       if (pageConfig.dataSource) {
         runtimeConfig.dataSource = pageConfig.dataSource;
+      }
+      if (pageConfig.sportCode) {
+        runtimeConfig.sportCode = pageConfig.sportCode;
       }
       if (pageConfig.columnMappings) {
         runtimeConfig.columnMappings = pageConfig.columnMappings;
@@ -1556,7 +1568,24 @@ ${cards.join('\n')}
       // source of truth on the server instead of in a hand-maintained
       // client-side copy.
       const paletteNavItems = await this.getPaletteNavItems();
-      const headPreload = `<script>
+      // While the preview switch is off, the page of another sport sends the
+      // visitor to the women's basketball page. The key is PREVIEW_KEY in
+      // js/navigation.js.
+      const previewOnly = pageConfig.sportCode
+        ? `<script>
+        (function () {
+          var on = false;
+          try {
+            on = localStorage.getItem('d3statlab-preview') === 'on';
+          } catch (error) {}
+          if (!on) {
+            document.documentElement.hidden = true;
+            location.replace('/${pageKey.split('/').pop()}.html');
+          }
+        })();
+      </script>`
+        : '';
+      const headPreload = `${previewOnly}<script>
         window.__PAGE_CONFIG__ = ${JSON.stringify(runtimeConfig)};
         window.__NAV_ITEMS__ = ${JSON.stringify(paletteNavItems)};
         (function () {
@@ -1564,13 +1593,13 @@ ${cards.join('\n')}
           if (ds) {
             window.__DATA_PREFETCH__ = {
               source: ds,
-              promise: fetch('data-encoded/' + ds + '.json'),
+              promise: fetch('${pageConfig.sportCode ? '/' : ''}data-encoded/' + ds + '.json'),
             };
           }
         })();
       </script>`;
 
-      const fullPage = this.renderTemplate(this.templates.base, {
+      let fullPage = this.renderTemplate(this.templates.base, {
         // A page about one sport has the sport, with the gender, in its config.
         // The name comes first in the browser title and the heading.
         title: [pageConfig.sport, pageConfig.title].filter(Boolean).join(' '),
@@ -1618,6 +1647,15 @@ ${cards.join('\n')}
             : []),
         ].join('\n    '),
       });
+
+      // The templates and the menu have links from the main folder. The page of
+      // a sport is in its own folder, so its links start with /.
+      if (pageConfig.sportCode) {
+        fullPage = fullPage.replace(
+          /(\s(?:href|src)=")(?![a-z]+:|[/#])/g,
+          '$1/'
+        );
+      }
 
       // Determine output filename
       const filename = `${pageKey}.html`;
@@ -1675,7 +1713,7 @@ ${cards.join('\n')}
 
   // Delete every file the build generates, so the next build starts clean. This
   // function is the exact inverse of generateAll's outputs. Those are one
-  // <pageKey>.html per config page, reports/index.html, the whole data-encoded/
+  // <pageKey>.html per config page and sport, reports/index.html, the whole data-encoded/
   // dir, and the generated data/distances.json. It never touches source files
   // (templates, config, styles, js, raw data, hand-authored reports/*.html).
   // Missing files are ignored, so clean is safe to run repeatedly.
@@ -1707,8 +1745,8 @@ ${cards.join('\n')}
 
     // The entire data-encoded/ dir is build output. Clear it.
     try {
-      const encoded = await fs.readdir('data-encoded');
-      for (const file of encoded) {
+      const encoded = await fs.readdir('data-encoded', { recursive: true });
+      for (const file of encoded.filter(f => f.endsWith('.json'))) {
         await tryUnlink(path.join('data-encoded', file));
       }
     } catch (error) {
