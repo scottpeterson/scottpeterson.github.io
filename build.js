@@ -1477,7 +1477,7 @@ ${cards.join('\n')}
           sectionTitle: pageConfig.sectionTitle,
         });
       } else if (pageConfig.embedHtml) {
-        // Embedded standalone HTML (for example, bethany.html). The config
+        // Embedded standalone HTML (for example, odac.html). The config
         // points at a self-contained document under data/embedded_html/. The
         // build pulls its <style>, <body>, and scripts apart and puts them
         // into the site shell. This code path is the hidden-page twin of
@@ -1626,7 +1626,7 @@ ${cards.join('\n')}
         seasonNote: seasonNote(pageConfig, '.'),
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above
         // <main>) instead of the generic header.
-        // An embedded document (bethany, odac) has its own h1 and intro, so
+        // An embedded document (odac) has its own h1 and intro, so
         // the site header would repeat the title.
         showDefaultHeader: pageKey !== 'index' && !pageConfig.embedHtml,
         // The home page body has the class home, for the transparent-over-hero
