@@ -542,3 +542,322 @@ test('Team Ratings: the text of five sports', t => {
       'Point Rating is about how many points per match the team is better than an average D3 team at a neutral site. A team wins at most 7 points in a match, but the rating has no limit, so a team can be above 7.',
   });
 });
+
+// The words of a page, with no tags
+const words = html =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&#39;', '\u0027')
+    .replace(/\s+/g, ' ')
+    .trim();
+const tableColumns = html =>
+  [...html.matchAll(/<th\b[^>]*>(.*?)<\/th>/gs)].map(m => words(m[1]));
+// The text of each entry in the legend, by its name
+const legendOf = html =>
+  Object.fromEntries(
+    [
+      ...html.matchAll(
+        /legend-column">(.*?)<\/strong>\s*<span class="legend-description"\s*>(.*?)<\/span/gs
+      ),
+    ].map(m => [words(m[1]), words(m[2])])
+  );
+const headerOf = html => words(html.match(/<main>.*?<\/header>/s)[0]);
+const sportsWith = field =>
+  data('sports')
+    .flatMap(g => g.sports)
+    .filter(s => s[field] && s.code !== 'wbb');
+// Each sport of the list has a page in this build. The page of an earlier build stays
+// in the folder. A file with no teams makes no page.
+const assertBuilt = (field, page) => {
+  const sports = sportsWith(field).filter(
+    ({ code }) =>
+      !fs.existsSync(path.join(ROOT, `data/${code}/${field}.json`)) ||
+      data(`${code}/${field}`).length > 0
+  );
+  assert.deepEqual(
+    sports.map(s => `${s.code}/${page}`).filter(k => !sportKeys.includes(k)),
+    []
+  );
+  return sports;
+};
+const SELECTION_DAY = ['fb', 'fh', 'msoc', 'wsoc', 'wvb', 'mten', 'wten'];
+const readPage = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const assertHidden = (html, page, name) => {
+  assert.ok(html.includes(`<title>${name} `), name);
+  assert.match(html, /name="robots" content="noindex, nofollow"/, name);
+  assert.ok(html.includes(`location.replace('/${page}')`), name);
+};
+
+// For each sport: the at-large bids of the 2026-27 NCAA Tournament, the NPI where the
+// quality win bonus starts, and the bonus for a win over a 60.00 team, from the NCAA's list
+// of dials.
+const NPI_FACTS = {
+  mbb: [21, '53.00', '4.67'],
+  mih: [4, '53.00', '3.50'],
+  wih: [6, '53.00', '3.50'],
+  bsb: [23, '53.50', '4.55'],
+  sb: [22, '54.00', '3.00'],
+  mlax: [14, '52.00', '4.00'],
+  wlax: [17, '57.00', '1.50'],
+  mvb: [8, '54.00', '3.00'],
+  mten: [9, '53.00', '3.50'],
+  wten: [12, '54.00', '3.00'],
+  fh: [10, '52.50', '3.75'],
+  fb: [11, '54.00', '1.50'],
+  msoc: [22, '54.00', '4.50'],
+  wsoc: [21, '54.00', '3.00'],
+  wvb: [21, '55.50', '2.70'],
+};
+const NEXT_GAME = [
+  'Next Game Win NPI',
+  'Potential Increase',
+  'Next Game Loss NPI',
+  'Rem Games < 50.00 NPI',
+];
+const assertNpiText = (code, name, text, legend, bids) => {
+  const [, start, bonus] = NPI_FACTS[code];
+  assert.ok(text.includes(`D3 ${name.toLowerCase()} teams`), name);
+  assert.equal(
+    /through selection day/.test(text),
+    SELECTION_DAY.includes(code),
+    name
+  );
+  assert.doesNotMatch(
+    text + JSON.stringify(legend),
+    /[{}][A-Za-z]|undefined|NaN|WBB/,
+    name
+  );
+  const last = `AL-${String(bids).padStart(2, '0')}`;
+  assert.ok(
+    legend.Team.includes(
+      `has ${bids} at-large bids, so the names of AL-01 through ${last} are blue.`
+    ),
+    `${name}: ${legend.Team}`
+  );
+  assert.ok(legend.QWB.includes(`above ${start} earns`), name);
+  assert.ok(legend.QWB.includes(`a 60.00 team earns ${bonus}.`), name);
+  const isHockey = ['mih', 'wih'].includes(code);
+  const hasShootout = isHockey || ['msoc', 'wsoc'].includes(code);
+  const lowest = legend['Lowest Counting Win'];
+  assert.equal(/A shootout is a tie/.test(lowest), hasShootout, name);
+  assert.equal(/An overtime win counts/.test(lowest), hasShootout, name);
+  assert.equal(/overtime loss/.test(lowest), isHockey, name);
+  assert.equal(/one third/.test(legend.QWB), isHockey, name);
+  const weights = legend['Qual Games'].match(/\d\.\d/g) || [];
+  let want = [];
+  if (code === 'mbb') {
+    want = ['1.2', '0.8', '1.1', '0.9'];
+  } else if (['mih', 'wih', 'mvb', 'fh', 'fb'].includes(code)) {
+    want = ['1.1', '0.9'];
+  }
+  assert.deepEqual(weights, want, name);
+};
+
+test('NPI: a hidden page for each sport with a result, with its own bids and rules', () => {
+  const womens = tableColumns(readPage('npi.html'));
+  assert.equal(womens.length, 17);
+  for (const { code, name } of assertBuilt('npi', 'npi')) {
+    const html = readPage(`${code}/npi.html`);
+    assertHidden(html, 'npi.html', name);
+    assert.ok(html.includes(`dataSource: '${code}/npi'`), name);
+    const legend = legendOf(html);
+    const bids = Math.round(
+      data(`${code}/seasonSimulations`)
+        .map(r => parseFloat(r['At-Large%']) / 100)
+        .reduce((a, b) => a + b)
+    );
+    assertNpiText(code, name, headerOf(html), legend, bids);
+    // The columns for the next game go away when the season is over.
+    const rows = data(`${code}/npi`);
+    const columns = womens.filter(
+      c => !NEXT_GAME.includes(c) || rows.some(r => r[c])
+    );
+    assert.deepEqual(tableColumns(html), columns, name);
+    assert.deepEqual(
+      Object.keys(legend),
+      ['Team', ...columns.filter(c => !['Team', 'Conf'].includes(c))],
+      name
+    );
+  }
+});
+
+const sportNames = Object.fromEntries(
+  data('sports')
+    .flatMap(g => g.sports)
+    .map(s => [s.code, s.name])
+);
+// The number of bids of each sport is the sum of its rounded chances.
+const chances = bids => [
+  { 'At-Large%': '99.6%' },
+  { 'At-Large%': `${(bids - 1) * 100 + 0.1}%` },
+];
+test('NPI: the page of each sport is right before its first result, too', t => {
+  const codes = Object.keys(NPI_FACTS);
+  const row = {
+    ...data('npi')[0],
+    'Next Game Win NPI': null,
+    'Potential Increase': 0,
+    'Next Game Loss NPI': 41.5,
+    'Rem Games < 50.00 NPI': 3,
+  };
+  const root = trialSite(
+    t,
+    codes.map(code => ({ code, name: sportNames[code], npi: true })),
+    Object.fromEntries(
+      codes.flatMap(code => [
+        [`data/${code}/npi.json`, [row]],
+        [`data/${code}/seasonSimulations.json`, chances(NPI_FACTS[code][0])],
+      ])
+    )
+  );
+  const pages = sportPages({ npi: config.npi }, root);
+  assert.equal(Object.keys(pages).length, 15);
+  for (const code of codes) {
+    const page = pages[`${code}/npi`];
+    const [bids] = NPI_FACTS[code];
+    assertNpiText(code, sportNames[code], page.description, page.legend, bids);
+    assert.equal(page.atLargeBids, bids, code);
+    assert.equal(
+      page.legend['Qual Games'].includes(
+        'A tie is half a win and half a loss.'
+      ),
+      ['bsb', 'sb', 'mten', 'wten', 'mih', 'wih', 'msoc', 'wsoc'].includes(
+        code
+      ),
+      code
+    );
+    assert.deepEqual(
+      NEXT_GAME.filter(c => page.columns.includes(c)),
+      ['Next Game Loss NPI', 'Rem Games < 50.00 NPI'],
+      code
+    );
+  }
+  // With no simulations, the page does not say or color anything about at-large bids.
+  fs.rmSync(path.join(root, 'data/mih/seasonSimulations.json'));
+  const page = sportPages({ npi: config.npi }, root)['mih/npi'];
+  assert.equal(page.atLargeBids, undefined);
+  assert.doesNotMatch(page.legend.Team, /at-large|blue/);
+});
+
+test('NPI and Strength of Schedule: the text of four sports each', t => {
+  const text = JSON.parse(
+    fs.readFileSync(path.join(__dirname, 'sport-text.json'), 'utf8')
+  );
+  const npiRow = Object.fromEntries(config.npi.columns.map(c => [c, 1]));
+  const schedule = parts => ({
+    ...Object.fromEntries(
+      config.strength_of_schedule.columns
+        .filter(c => !/^Opp /.test(c))
+        .map(c => [c, 1])
+    ),
+    Record: parts.record,
+    [parts.for]: 1,
+    [parts.against]: 1,
+  });
+  const score = (unit, record) =>
+    schedule({
+      for: `Opp ${unit}s For`,
+      against: `Opp ${unit}s Against`,
+      record,
+    });
+  const root = trialSite(
+    t,
+    ['mbb', 'mih', 'msoc', 'wvb', 'fb', 'wih'].map(code => ({
+      code,
+      name: sportNames[code],
+      npi: true,
+      strengthOfSchedule: true,
+    })),
+    {
+      ...Object.fromEntries(
+        ['mbb', 'mih', 'msoc', 'fb'].flatMap(code => [
+          [`data/${code}/npi.json`, [npiRow]],
+          [`data/${code}/seasonSimulations.json`, chances(NPI_FACTS[code][0])],
+        ])
+      ),
+      'data/mbb/strengthOfSchedule.json': [
+        schedule({ for: 'Opp AdjO', against: 'Opp AdjD', record: '9-0' }),
+      ],
+      'data/wih/strengthOfSchedule.json': [score('Goal', '5-3-1')],
+      'data/wvb/strengthOfSchedule.json': [score('Set', '9-0')],
+      'data/fb/strengthOfSchedule.json': [score('Point', '9-0')],
+    }
+  );
+  const { npi, strength_of_schedule } = config;
+  const got = Object.fromEntries(
+    Object.entries(sportPages({ npi, strength_of_schedule }, root)).map(
+      ([key, { description, legend }]) => [key, { description, ...legend }]
+    )
+  );
+  assert.deepEqual(got, text);
+});
+
+test('Strength of Schedule: a hidden page for each sport, with its own rating', () => {
+  for (const { code, name } of assertBuilt(
+    'strengthOfSchedule',
+    'strength_of_schedule'
+  )) {
+    const html = readPage(`${code}/strength_of_schedule.html`);
+    assertHidden(html, 'strength_of_schedule.html', name);
+    assert.ok(html.includes(`dataSource: '${code}/strengthOfSchedule'`), name);
+    const [unit, hasBoth] = RATING_UNITS[code] || [];
+    const rating = unit ? `${unit} Rating` : 'AdjEM';
+    const text = headerOf(html);
+    assert.ok(
+      text.includes(
+        `is the average ${rating} of a D3 ${name.toLowerCase()} team\u0027s opponents, from the Team Ratings page.`
+      ),
+      `${name}: ${text}`
+    );
+    assert.equal(
+      /through selection day/.test(text),
+      SELECTION_DAY.includes(code),
+      name
+    );
+    const parts = unit
+      ? [`Opp ${unit}s For`, `Opp ${unit}s Against`]
+      : ['Opp AdjO', 'Opp AdjD'];
+    const rows = data(`${code}/strengthOfSchedule`);
+    const columns = [
+      'SOS',
+      'SOS Rank',
+      ...(unit && !hasBoth ? [] : parts),
+      'NC SOS',
+      'NC SOS Rank',
+      'Conf SOS',
+      'Conf SOS Rank',
+      'Future SOS',
+      'Future SOS Rank',
+      'Games Left',
+    ].filter(c => rows.some(r => r[c]));
+    assert.deepEqual(
+      tableColumns(html),
+      [
+        ...['Team', 'Conf', 'Record'],
+        ...columns,
+        ...['Season SOS', 'Season SOS Rank'],
+      ],
+      name
+    );
+    const legend = legendOf(html);
+    assert.deepEqual(
+      Object.keys(legend),
+      ['Record', ...columns, 'Season SOS'].filter(c => !c.endsWith(' Rank')),
+      name
+    );
+    const all = Object.values(legend).join(' ');
+    assert.doesNotMatch(all, /[{}]|undefined/, name);
+    assert.ok(legend['Season SOS'].includes(`average ${rating} of`), name);
+    assert.equal(
+      /\bmatch/.test(all),
+      ['mvb', 'wvb', 'mten', 'wten', 'msoc', 'wsoc'].includes(code),
+      name
+    );
+  }
+  // The released page changes its text only while the preview switch is on.
+  assert.match(
+    headerOf(readPage('strength_of_schedule.html')),
+    /from the Efficiency Margin page\./
+  );
+});

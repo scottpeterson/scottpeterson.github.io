@@ -127,6 +127,39 @@
     "hasSearch": true,
     "searchPlaceholder": "Search teams",
     "dataSource": "npi",
+    "sportPages": {
+      "field": "npi",
+      "atLargeBids": true,
+      "description": "The NCAA ranks D3 {sport} teams by the NCAA Power Index (NPI). A team is in the table after its first result.{through}",
+      "optional": [
+        "Next Game Win NPI",
+        "Potential Increase",
+        "Next Game Loss NPI",
+        "Rem Games < 50.00 NPI"
+      ],
+      "columnFormats": {
+        "Qual Games": "fixed:1",
+        "Qual Wins": "fixed:1"
+      },
+      "legend": {
+        "Team": "The name of a team with a projected automatic bid is green.{atLarge}",
+        "NPI Value": "NPI Value is the average Game NPI of the {games} that the NPI counts. The Game NPI of a {game} comes from its result and the opponent's NPI.",
+        "Value Old": "Value Old is the team's NPI before the last day that has a result in this sport. It is blank if the team had no result before that day.",
+        "Value Diff": "Value Diff is NPI Value minus Value Old.",
+        "NPI Rank": "NPI Rank places the team with the highest NPI at 1.",
+        "Rank Old": "Rank Old is the team's rank by Value Old.",
+        "Rank Diff": "Rank Diff is Rank Old minus NPI Rank. A positive number means that the rank got better.",
+        "Bid Type": "Bid Type is AQ for a projected automatic bid. Otherwise it is AL with the team's place in the at-large order, for example AL-05. Teams with the same chance share a place. It is blank for a team with no projected automatic bid and no chance of an at-large bid.",
+        "Qual Games": "Qual Games is the number of {games} that the NPI counts.{weights}{split}",
+        "Qual Wins": "Qual Wins is the number of wins in Qual Games.",
+        "QWB": "A win over a team with an NPI above {qwbStart} earns a Quality Win Bonus (QWB), which is part of the Game NPI. The bonus is {qwbShare} of the opponent's NPI above {qwbStart}, so a win over a 60.00 team earns {qwbExample}.{bonusPart} QWB is the sum of the team's bonuses.",
+        "Lowest Counting Win": "Lowest Counting Win is the lowest Game NPI of a win that the NPI counts.{winRule} It is blank for a team with no win.",
+        "Next Game Win NPI": "Next Game Win NPI is the Game NPI the team earns by beating its next opponent. An opponent with no result yet has an NPI of 50.00. The columns for the next {game} are blank if the team has no {game} left, or two opponents on its next day.",
+        "Potential Increase": "Potential Increase is how much the team's NPI rises if it wins its next {game}. It is 0 if a win does not raise the NPI.",
+        "Next Game Loss NPI": "Next Game Loss NPI is the Game NPI the team earns by losing to its next opponent.",
+        "Rem Games < 50.00 NPI": "Rem Games < 50.00 NPI is the number of remaining {games} against teams with an NPI below 50.00."
+      }
+    },
     "columns": [
       "Team",
       "Conf",
@@ -393,15 +426,17 @@
       "description": "The D3 Stat Lab rates each D3 {sport} team from its box scores every day. Until a team has 8 rated games, its ratings blend the preseason projection with this season's box scores.",
       "otherTable": {
         "description": "The D3 Stat Lab rates each D3 {sport} team from its scores, adjusted for opponents and home advantage. Last season's rating counts less after each new result.",
-        "omit": {
-          "sports": ["mvb", "wvb", "mten", "wten", "msoc", "wsoc"],
-          "columns": [
-            "{Unit}s For",
-            "{Unit}s For Rank",
-            "{Unit}s Against",
-            "{Unit}s Against Rank"
-          ]
-        },
+        "omit": [
+          {
+            "sports": ["mvb", "wvb", "mten", "wten", "msoc", "wsoc"],
+            "columns": [
+              "{Unit}s For",
+              "{Unit}s For Rank",
+              "{Unit}s Against",
+              "{Unit}s Against Rank"
+            ]
+          }
+        ],
         "columns": [
           "Team",
           "Conf",
@@ -427,7 +462,6 @@
           "{Unit}s For": "{Unit}s For is about how many {unit}s the team scores per {game} against an average D3 team at a neutral site.",
           "{Unit}s Against": "{Unit}s Against is about how many {unit}s the team allows per {game} against an average D3 team at a neutral site. The lowest possible value is 0. A lower value is better, so {Unit}s Against Rank #1 is the lowest. {Unit} Rating has its own formula, so it can differ from {Unit}s For minus {Unit}s Against."
         },
-        "matches": ["mvb", "wvb", "mten", "wten", "msoc", "wsoc"],
         "limits": {
           "mvb": " A team wins at most 3 sets in a match, but the rating has no limit, so a team can be above 3.",
           "wvb": " A team wins at most 3 sets in a match, but the rating has no limit, so a team can be above 3.",
@@ -522,6 +556,75 @@
       "sizes": [4, 8, 16, 32, 64, 128],
       "label": "Limit to the top teams by median NPI",
       "option": "Top N by median NPI"
+    },
+    "sportPages": {
+      "field": "strengthOfSchedule",
+      "description": "Each SOS value is the average AdjEM of a D3 {sport} team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.",
+      "optional": [
+        "SOS",
+        "SOS Rank",
+        "Opp {Unit}s For",
+        "Opp {Unit}s Against",
+        "NC SOS",
+        "NC SOS Rank",
+        "Conf SOS",
+        "Conf SOS Rank",
+        "Future SOS",
+        "Future SOS Rank",
+        "Games Left"
+      ],
+      "otherTable": {
+        "description": "Each SOS value is the average {Unit} Rating of a D3 {sport} team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.{through}",
+        "omit": [
+          {
+            "sports": ["mvb", "wvb", "mten", "wten", "msoc", "wsoc"],
+            "columns": ["Opp {Unit}s For", "Opp {Unit}s Against"]
+          }
+        ],
+        "columns": [
+          "Team",
+          "Conf",
+          "Record",
+          "SOS",
+          "SOS Rank",
+          "Opp {Unit}s For",
+          "Opp {Unit}s Against",
+          "NC SOS",
+          "NC SOS Rank",
+          "Conf SOS",
+          "Conf SOS Rank",
+          "Future SOS",
+          "Future SOS Rank",
+          "Games Left",
+          "Season SOS",
+          "Season SOS Rank"
+        ],
+        "columnFormats": {
+          "SOS": "signed:2",
+          "SOS Rank": "rank",
+          "Opp {Unit}s For": "fixed:2",
+          "Opp {Unit}s Against": "fixed:2",
+          "NC SOS": "signed:2",
+          "NC SOS Rank": "rank",
+          "Conf SOS": "signed:2",
+          "Conf SOS Rank": "rank",
+          "Future SOS": "signed:2",
+          "Future SOS Rank": "rank",
+          "Season SOS": "signed:2",
+          "Season SOS Rank": "rank"
+        },
+        "legend": {
+          "Record": "Record is the team's {record} against Division III opponents.",
+          "SOS": "SOS is the average {Unit} Rating of the opponents the team played. An opponent met twice counts twice.",
+          "Opp {Unit}s For": "Opp {Unit}s For is the average {Unit}s For of the opponents the team played.",
+          "Opp {Unit}s Against": "Opp {Unit}s Against is the average {Unit}s Against of the opponents the team played. A lower value means that the opponents allow fewer {unit}s.",
+          "NC SOS": "NC SOS is SOS for the non-conference (NC) {games} played.",
+          "Conf SOS": "Conf SOS is SOS for the conference {games} played. It is blank until the team plays a conference {game}.",
+          "Future SOS": "Future SOS is the average {Unit} Rating of the opponents left on the team's schedule.",
+          "Games Left": "Games Left is the number of {games} left on the team's schedule against Division III opponents.",
+          "Season SOS": "Season SOS is the average {Unit} Rating of every opponent on the team's schedule, played and left to play."
+        }
+      }
     },
     "columns": [
       "Team",

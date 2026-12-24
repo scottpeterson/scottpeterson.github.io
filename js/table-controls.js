@@ -528,7 +528,8 @@ class TableController {
   }
 
   // Apply bid type coloring to team name on NPI page
-  // Green for "A" (automatic qualifier), Blue for "C-01" through "C-21" (pool C bids)
+  // Green is an automatic bid, and blue is a projected at-large bid. Orange is for the
+  // next 15 teams in women's basketball. The other sports have no such group.
   applyBidTypeColoring(td, row, headerText) {
     // Clean header text
     const cleanHeader = headerText.replace(/[↕↑↓]/g, '').toLowerCase().trim();
@@ -561,11 +562,16 @@ class TableController {
       td.style.fontWeight = 'bold';
     } else if (/^AL-\d{2}$/.test(bidType)) {
       const bidNumber = parseInt(bidType.split('-')[1], 10);
-      if (bidNumber >= 1 && bidNumber <= 21) {
-        // Blue for at-large bids AL-01 through AL-21
+      // The build counts the at-large bids of each other sport. A sport with no
+      // count has no blue names.
+      const { sportCode, atLargeBids = 0 } = window.__PAGE_CONFIG__ || {};
+      const lastBid = sportCode ? atLargeBids : 21;
+      const lastOrange = sportCode ? 0 : 36;
+      if (bidNumber >= 1 && bidNumber <= lastBid) {
+        // Blue for the projected at-large bids
         td.style.color = '#1259A8';
         td.style.fontWeight = 'bold';
-      } else if (bidNumber >= 22 && bidNumber <= 36) {
+      } else if (bidNumber > lastBid && bidNumber <= lastOrange) {
         // Orange for at-large bids AL-22 through AL-36
         td.style.color = '#9C4D00';
         td.style.fontWeight = 'bold';
@@ -950,8 +956,11 @@ class TableController {
       return 0;
     }
 
-    // AL-XX values sort by their numeric portion
-    const alMatch = trimmed.match(/^AL-(\d{2})$/);
+    // AL-XX values sort by their numeric portion. In the other sports, a place can
+    // have three digits.
+    const alMatch = trimmed.match(
+      window.__PAGE_CONFIG__?.sportCode ? /^AL-(\d+)$/ : /^AL-(\d{2})$/
+    );
     if (alMatch) {
       return parseInt(alMatch[1], 10);
     }

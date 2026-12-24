@@ -116,8 +116,14 @@ for (const key of tablePages) {
       };
       const sorted = [];
       for (const [i, c] of p.columns.entries()) {
-        const vals = rows.map(r => num(r[p.columnMappings[c]]));
-        if (vals.includes(undefined) || vals.includes(null)) {
+        const raw = rows.map(r => r[p.columnMappings[c]]);
+        const vals = raw.map(num);
+        const isBlank = v => (v ?? '') === '';
+        if (
+          vals.includes(undefined) ||
+          raw.every(isBlank) ||
+          raw.some((v, j) => vals[j] === null && !isBlank(v))
+        ) {
           continue;
         }
         sorted.push(c);
@@ -129,9 +135,11 @@ for (const key of tablePages) {
               .locator(`#statsTable tbody tr td:nth-child(${i + 1})`)
               .evaluateAll(t => t.map(x => x.dataset.sort))
           ).map(num);
-          expect(got, `${c} ${dir}`).toEqual(
-            [...vals].sort((a, b) => dir * (a - b))
-          );
+          // A blank cell is last in both directions.
+          expect(got, `${c} ${dir}`).toEqual([
+            ...vals.filter(v => v !== null).sort((a, b) => dir * (a - b)),
+            ...vals.filter(v => v === null),
+          ]);
         }
       }
       // Every column of the publishing tracker has text or blanks. Some sports have
@@ -223,7 +231,10 @@ test('preview switch: labels every page in this browser until it is off', async 
   );
   await page.locator('#previewSwitch').uncheck();
   await expect(label).toHaveCount(0);
-  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  // The NPI page also saved its sport.
+  expect(
+    await page.evaluate(() => localStorage.getItem('d3statlab-preview'))
+  ).toBe(null);
   await expect(tab.locator('.preview-label')).toHaveCount(0);
   expect(await tab.evaluate(() => window.heard)).toBe(true);
   await page.goto('npi.html');
@@ -373,7 +384,7 @@ test('sport dropdown: lists every sport by season and remembers the last one', a
   const menuLink = page
     .locator('#navMenu a')
     .getByText('Season Simulations', { exact: true });
-  await page.goto('npi.html');
+  await page.goto('distances.html');
   await expect(page.locator('#sportSelect')).toHaveCount(0);
   await menuLink.click();
   await expect(heading).toHaveText('Women\u0027s Basketball');
@@ -937,3 +948,234 @@ test('Team Ratings: the palette entry opens the new page', async ({ page }) => {
     .click();
   await expect(page).toHaveURL(renamed);
 });
+
+const sportsWith = field =>
+  data('sports')
+    .flatMap(g => g.sports)
+    .filter(s => s[field] && s.code !== 'wbb')
+    .map(s => s.code);
+const GREEN = 'rgb(26, 112, 26)';
+const BLUE = 'rgb(18, 89, 168)';
+const ORANGE = 'rgb(156, 77, 0)';
+// Each row of the table: the raw value and the text of each cell, and the team's color
+const readTable = page =>
+  page.locator('#statsTable').evaluate(table => {
+    const names = [...table.querySelectorAll('thead th')].map(th =>
+      th.textContent.replace(/[↕↑↓]/g, '').trim()
+    );
+    return [...table.querySelectorAll('tbody tr')].map(tr => ({
+      color: tr.cells[0].style.color,
+      ...Object.fromEntries(
+        names.map((name, i) => [name, tr.cells[i].textContent.trim()])
+      ),
+    }));
+  });
+const place = bid => (/^AL-\d+$/.test(bid) ? Number(bid.slice(3)) : null);
+
+for (const code of sportsWith('npi')) {
+  test(`NPI of ${code}: bid colors, decimals, and the order of the bids`, async ({
+    page,
+  }) => {
+    await isolate(page);
+    await openPage(page, `${code}/npi.html`);
+    const bids = Math.round(
+      data(`${code}/seasonSimulations`)
+        .map(r => parseFloat(r['At-Large%']) / 100)
+        .reduce((a, b) => a + b)
+    );
+    const shown = await readTable(page);
+    const rows = data(`${code}/npi`);
+    expect(shown.length).toBe(rows.length);
+    const wrong = shown.filter((row, i) => {
+      const bid = rows[i]['Bid Type'];
+      const isBlue = place(bid) !== null && place(bid) <= bids;
+      const color = isBlue ? BLUE : '';
+      return (
+        row['Bid Type'] !== (bid ?? '') ||
+        row.color !== (bid === 'AQ' ? GREEN : color) ||
+        row['Qual Games'] !== rows[i]['Qual Games'].toFixed(1) ||
+        row['Qual Wins'] !== rows[i]['Qual Wins'].toFixed(1) ||
+        row['NPI Value'] !== rows[i]['NPI Value'].toFixed(3)
+      );
+    });
+    expect(wrong).toEqual([]);
+
+    await page.locator('th', { hasText: 'Bid Type' }).click();
+    const order = (await readTable(page)).map(row => row['Bid Type']);
+    const value = bid => {
+      if (bid === '') {
+        return 1e6;
+      }
+      return bid === 'AQ' ? 0 : place(bid);
+    };
+    expect(order.map(value)).toEqual(order.map(value).sort((a, b) => a - b));
+  });
+}
+
+test('NPI: places with three digits sort in order, and blue stops at the last bid', async ({
+  page,
+}) => {
+  await isolate(page);
+  const row = data('mih/npi')[0];
+  const bids = ['AL-101', null, 'AL-05', 'AL-22', 'AQ', 'AL-04', 'AL-100'];
+  await page.route('**/data-encoded/mih/npi.json*', r => r.abort());
+  await openPage(page, 'mih/season_simulations.html');
+  await page.goto('mih/npi.html');
+  await page.waitForFunction(() => window.tableController);
+  await page.evaluate(
+    rows => window.tableController.populateTable(rows),
+    bids.map((bid, i) => ({ ...row, Team: `Team ${i}`, 'Bid Type': bid }))
+  );
+  const colors = Object.fromEntries(
+    (await readTable(page)).map(r => [r['Bid Type'], r.color])
+  );
+  expect(colors).toEqual({
+    AQ: GREEN,
+    'AL-04': BLUE,
+    'AL-05': '',
+    'AL-22': '',
+    'AL-100': '',
+    'AL-101': '',
+    '': '',
+  });
+  await page
+    .locator('th', { hasText: 'Bid Type' })
+    .evaluate(th => window.tableController.sortTable(th.cellIndex, th));
+  expect((await readTable(page)).map(r => r['Bid Type'])).toEqual([
+    ...['AQ', 'AL-04', 'AL-05', 'AL-22', 'AL-100', 'AL-101', ''],
+  ]);
+});
+
+test('NPI: women\u0027s basketball keeps its three colors, with the switch on and off', async ({
+  page,
+}) => {
+  await isolate(page);
+  const check = async () => {
+    await page.locator('#statsTable.is-loaded').waitFor();
+    const wrong = (await readTable(page)).filter(row => {
+      const n = place(row['Bid Type']);
+      let color = '';
+      if (row['Bid Type'] === 'AQ') {
+        color = GREEN;
+      } else if (n && n <= 21) {
+        color = BLUE;
+      } else if (n && n <= 36) {
+        color = ORANGE;
+      }
+      return row.color !== color;
+    });
+    expect(wrong).toEqual([]);
+  };
+  await page.goto('npi.html');
+  await check();
+  await expect(page.locator('#sportSelect')).toHaveCount(0);
+  await turnOnPreview(page);
+  await page.goto('npi.html');
+  await check();
+  await expect(page.locator('#sportSelect')).toHaveValue('wbb');
+});
+
+for (const code of sportsWith('strengthOfSchedule')) {
+  test(`schedule of ${code}: signs, decimals, ranks, and blanks`, async ({
+    page,
+  }) => {
+    await isolate(page);
+    await openPage(page, `${code}/strength_of_schedule.html`);
+    const rows = data(`${code}/strengthOfSchedule`);
+    const shown = await readTable(page);
+    expect(shown.length).toBe(rows.length);
+    const text = (name, value) => {
+      if (value === null) {
+        return '';
+      }
+      if (name.endsWith(' Rank')) {
+        return `#${value}`;
+      }
+      if (name.startsWith('Opp ')) {
+        return value.toFixed(2);
+      }
+      return name.endsWith('SOS')
+        ? `${value > 0 ? '+' : ''}${value.toFixed(2)}`
+        : String(value);
+    };
+    const wrong = shown.flatMap(({ color, ...row }, i) =>
+      Object.entries(row).filter(
+        ([name, value]) => value !== text(name, rows[i][name]) || color
+      )
+    );
+    expect(wrong).toEqual([]);
+    const sizes = await page
+      .locator('select', { hasText: 'Top 4 by median NPI' })
+      .locator('option')
+      .evaluateAll(o => o.map(x => +x.value));
+    expect(Math.max(...sizes)).toBeLessThan(rows.length);
+  });
+}
+
+test('Strength of Schedule: the text names Team Ratings only while the switch is on', async ({
+  page,
+}) => {
+  const problems = await isolate(page);
+  const description = page.locator('main > header p').first();
+  await page.goto('strength_of_schedule.html');
+  await expect(description).toContainText('from the Efficiency Margin page.');
+  const before = await description.textContent();
+  await page.evaluate(() => window.sitePreview.set(true));
+  await expect(description).toHaveText(
+    'Each SOS value is the average AdjEM of a team\u0027s opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.'
+  );
+  await expect(page.locator('#sportSelect')).toHaveValue('wbb');
+  await page.evaluate(() => window.sitePreview.set(false));
+  await expect(page.locator('#sportSelect')).toHaveCount(0);
+  expect(await description.textContent()).toBe(before);
+  expect(problems).toEqual([]);
+});
+
+for (const [name, field] of [
+  ['npi', 'npi'],
+  ['strength_of_schedule', 'strengthOfSchedule'],
+]) {
+  test(`${name}: hidden from other visitors, with its own sports and its own last sport`, async ({
+    page,
+  }) => {
+    const problems = await isolate(page);
+    const main = new RegExp(`127\\.0\\.0\\.1:\\d+/${name}\\.html$`);
+    await page.goto(`mih/${name}.html`);
+    await expect(page).toHaveURL(main);
+    await expect(page.locator('#sportSelect')).toHaveCount(0);
+    await turnOnPreview(page);
+    await page.goto(`${name}.html`);
+    const select = page.locator('#sportSelect');
+    await expect(select).toHaveValue('wbb');
+    expect(
+      await select
+        .locator('option')
+        .evaluateAll(o => o.map(x => x.value).filter(c => c !== 'wbb'))
+    ).toEqual(sportsWith(field));
+    await select.selectOption('mih');
+    await expect(page).toHaveURL(new RegExp(`/mih/${name}\\.html$`));
+    await expect(page.locator('.page-sport')).toHaveText(
+      'Men\u0027s Ice Hockey'
+    );
+    await expect(select).toHaveValue('mih');
+    await page.goto('index.html');
+    await expect(
+      page.locator(`#navMenu a[href="/mih/${name}.html"]`)
+    ).toHaveCount(1);
+    await page.goto('season_simulations.html');
+    await expect(select).toHaveValue('wbb');
+    // A sport that left the list
+    await sendList(page, [
+      {
+        season: 'Winter',
+        sports: [
+          { code: 'mih', name: 'Men\u0027s Ice Hockey' },
+          { code: 'wbb', name: 'Women\u0027s Basketball', [field]: true },
+        ],
+      },
+    ]);
+    await page.goto(`mih/${name}.html`);
+    await expect(page).toHaveURL(main);
+    expect(problems).toEqual([]);
+  });
+}

@@ -22,6 +22,8 @@
   //              A page that keeps its name needs none of these three.
   const PAGES = {
     'season_simulations.html': {},
+    'npi.html': { field: 'npi' },
+    'strength_of_schedule.html': { field: 'strengthOfSchedule' },
     'team_ratings.html': {
       field: 'teamRatings',
       replaces: 'efficiency_margin.html',
@@ -113,6 +115,23 @@
     }
   }
 
+  // The description of a released page can name a page that gets a new name.
+  function setDescription() {
+    for (const { oldTitle, title } of Object.values(PAGES)) {
+      const name =
+        oldTitle && new RegExp(`${oldTitle} page`.replaceAll(' ', '\\s+'));
+      document.querySelectorAll('main > header p').forEach(element => {
+        if (name?.test(element.textContent)) {
+          firstTitles.set(element, element.textContent);
+          element.textContent = element.textContent.replace(
+            name,
+            `${title} page`
+          );
+        }
+      });
+    }
+  }
+
   function buildSelect(seasons) {
     const select = document.createElement('select');
     select.id = 'sportSelect';
@@ -166,6 +185,7 @@
       window.location.replace(address(newName, HOME_SPORT));
       return;
     }
+    setDescription();
     // A page with sports sets its links after it saves its own sport. Before that,
     // its menu item can go to another sport, and it then loses the highlight.
     if (!hasSports) {

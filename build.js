@@ -1537,9 +1537,9 @@ ${cards.join('\n')}
       const commandPaletteEnabled = true;
 
       // Per-page runtime config inlined into <head>. The client only reads
-      // dataSource, columnMappings, columnFormats, and topFilter (main.js and
-      // table-controls.js). So we
-      // inline only those, and do not ship or fetch the whole multi-page config.
+      // dataSource, columnMappings, columnFormats, topFilter, sportCode, and
+      // atLargeBids. So we inline only those, and do not ship or fetch the whole
+      // multi-page config.
       // When a dataSource exists, we also start its (cacheable) fetch here. The
       // download then overlaps document parsing instead of starting after
       // DOMContentLoaded. The script data-loader.js consumes both globals.
@@ -1549,6 +1549,8 @@ ${cards.join('\n')}
       }
       if (pageConfig.sportCode) {
         runtimeConfig.sportCode = pageConfig.sportCode;
+        // The NPI page colors the names of the projected at-large bids.
+        runtimeConfig.atLargeBids = pageConfig.atLargeBids;
       }
       if (pageConfig.columnMappings) {
         runtimeConfig.columnMappings = pageConfig.columnMappings;
