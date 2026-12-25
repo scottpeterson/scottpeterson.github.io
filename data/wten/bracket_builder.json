@@ -62,18 +62,8 @@
       "last_tournament": 2026
     },
     {
-      "team": "UW-La Crosse",
-      "overall_seed": 7,
-      "seed_line": 2,
-      "conference": "WIAC",
-      "region": 9,
-      "bid_type": "AQ",
-      "nonconference_opponents": [],
-      "last_tournament": 2026
-    },
-    {
       "team": "Middlebury",
-      "overall_seed": 8,
+      "overall_seed": 7,
       "seed_line": 2,
       "conference": "NESCAC",
       "region": 1,
@@ -83,10 +73,20 @@
     },
     {
       "team": "Trinity (TX)",
-      "overall_seed": 9,
-      "seed_line": 3,
+      "overall_seed": 8,
+      "seed_line": 2,
       "conference": "SAA",
       "region": 6,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2026
+    },
+    {
+      "team": "UW-La Crosse",
+      "overall_seed": 9,
+      "seed_line": 3,
+      "conference": "WIAC",
+      "region": 9,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
@@ -242,8 +242,18 @@
       "last_tournament": 2026
     },
     {
-      "team": "Hope",
+      "team": "Wheaton (IL)",
       "overall_seed": 25,
+      "seed_line": 7,
+      "conference": "CCIW",
+      "region": 8,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Hope",
+      "overall_seed": 26,
       "seed_line": 7,
       "conference": "MIAA",
       "region": 7,
@@ -253,20 +263,10 @@
     },
     {
       "team": "Colorado College",
-      "overall_seed": 26,
+      "overall_seed": 27,
       "seed_line": 7,
       "conference": "SCAC",
       "region": 10,
-      "bid_type": "AQ",
-      "nonconference_opponents": [],
-      "last_tournament": 2026
-    },
-    {
-      "team": "Wheaton (IL)",
-      "overall_seed": 27,
-      "seed_line": 7,
-      "conference": "CCIW",
-      "region": 8,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
@@ -302,18 +302,8 @@
       "last_tournament": 2026
     },
     {
-      "team": "Coe",
-      "overall_seed": 31,
-      "seed_line": 8,
-      "conference": "ARC",
-      "region": 9,
-      "bid_type": "AQ",
-      "nonconference_opponents": ["Grinnell"],
-      "last_tournament": 2025
-    },
-    {
       "team": "Stevens",
-      "overall_seed": 32,
+      "overall_seed": 31,
       "seed_line": 8,
       "conference": "MACF",
       "region": 4,
@@ -323,8 +313,8 @@
     },
     {
       "team": "Hunter",
-      "overall_seed": 33,
-      "seed_line": 9,
+      "overall_seed": 32,
+      "seed_line": 8,
       "conference": "CUNYAC",
       "region": 4,
       "bid_type": "AQ",
@@ -333,7 +323,7 @@
     },
     {
       "team": "Allegheny",
-      "overall_seed": 34,
+      "overall_seed": 33,
       "seed_line": 9,
       "conference": "PAC",
       "region": 7,
@@ -343,13 +333,23 @@
     },
     {
       "team": "Moravian",
-      "overall_seed": 35,
+      "overall_seed": 34,
       "seed_line": 9,
       "conference": "LAND",
       "region": 5,
       "bid_type": "AQ",
       "nonconference_opponents": ["Stevens"],
       "last_tournament": 2026
+    },
+    {
+      "team": "Coe",
+      "overall_seed": 35,
+      "seed_line": 9,
+      "conference": "ARC",
+      "region": 9,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Grinnell"],
+      "last_tournament": 2025
     },
     {
       "team": "Whitman",
@@ -362,24 +362,24 @@
       "last_tournament": 2026
     },
     {
-      "team": "Manhattanville",
-      "overall_seed": 37,
-      "seed_line": 10,
-      "conference": "SKY",
-      "region": 3,
-      "bid_type": "AQ",
-      "nonconference_opponents": [],
-      "last_tournament": 2026
-    },
-    {
       "team": "Messiah",
-      "overall_seed": 38,
+      "overall_seed": 37,
       "seed_line": 10,
       "conference": "MACC",
       "region": 5,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2019
+    },
+    {
+      "team": "Manhattanville",
+      "overall_seed": 38,
+      "seed_line": 10,
+      "conference": "SKY",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2026
     },
     {
       "team": "SUNY Geneseo",
@@ -452,24 +452,24 @@
       "last_tournament": 2026
     },
     {
-      "team": "St. Mary's (MD)",
-      "overall_seed": 46,
-      "seed_line": 12,
-      "conference": "UEC",
-      "region": 4,
-      "bid_type": "AQ",
-      "nonconference_opponents": [],
-      "last_tournament": 2026
-    },
-    {
       "team": "Transylvania",
-      "overall_seed": 47,
+      "overall_seed": 46,
       "seed_line": 12,
       "conference": "HCAC",
       "region": 8,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2025
+    },
+    {
+      "team": "St. Mary's (MD)",
+      "overall_seed": 47,
+      "seed_line": 12,
+      "conference": "UEC",
+      "region": 4,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2026
     },
     {
       "team": "UW-Superior",
@@ -2070,5 +2070,5 @@
   },
   "no_conference_first_game": true,
   "site_size": 8,
-  "field_updated": "2026-12-24T22:10:05Z"
+  "field_updated": "2026-12-25T00:41:44Z"
 }
