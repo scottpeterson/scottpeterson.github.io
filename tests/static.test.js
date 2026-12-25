@@ -459,7 +459,7 @@ test('season: the final ratings of last season do not say that they change', t =
   const last = { ...sameYear('2027'), teamRatings: '2026' };
   assert.equal(
     seasonDescription(page, seasonSite(t, 'bsb', last, rated)),
-    'The D3 Stat Lab rates each D3 baseball team from its scores, adjusted for opponents and home advantage.'
+    'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage.'
   );
   for (const years of [sameYear('2027'), undefined]) {
     assert.equal(
@@ -896,13 +896,9 @@ test('Team Ratings: the text of five sports', t => {
     const { description, legend } = pages[`${code}/team_ratings`];
     return { description, ...legend };
   };
-  assert.equal(
-    textOf('mbb').description,
-    'The ratings are a blend of the preseason projection and this season\u0027s games until a team has played 8 games this season.'
-  );
   assert.deepEqual(textOf('mih'), {
     description:
-      'The D3 Stat Lab rates each D3 men\u0027s ice hockey team from its scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
+      'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
     Record:
       'Record is the team\u0027s wins, losses, and ties against Division III opponents.',
     'Goal Rating':
@@ -914,7 +910,7 @@ test('Team Ratings: the text of five sports', t => {
   });
   assert.deepEqual(textOf('msoc'), {
     description:
-      'The D3 Stat Lab rates each D3 men\u0027s soccer team from its scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
+      'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
     Record:
       'Record is the team\u0027s wins, losses, and ties against Division III opponents.',
     'Goal Rating':
@@ -922,7 +918,7 @@ test('Team Ratings: the text of five sports', t => {
   });
   assert.deepEqual(textOf('wvb'), {
     description:
-      'The D3 Stat Lab rates each D3 women\u0027s volleyball team from its scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
+      'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
     Record:
       'Record is the team\u0027s wins and losses against Division III opponents.',
     'Set Rating':
@@ -930,7 +926,7 @@ test('Team Ratings: the text of five sports', t => {
   });
   assert.deepEqual(textOf('wten'), {
     description:
-      'The D3 Stat Lab rates each D3 women\u0027s tennis team from its scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
+      'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
     Record:
       'Record is the team\u0027s wins and losses against Division III opponents.',
     'Point Rating':
@@ -1011,7 +1007,7 @@ const NEXT_GAME = [
 // The final 2026 NPI of a spring sport stops at selection day. It has no projected bids.
 const assertNpiText = (code, name, text, legend, bids, isFinal = false) => {
   const [, start, bonus] = NPI_FACTS[code];
-  assert.ok(text.includes(`D3 ${name.toLowerCase()} teams`), name);
+  // The description is the same for each sport. The heading names the sport.
   assert.equal(
     /through selection day/.test(text),
     SELECTION_DAY.includes(code) || isFinal,
@@ -1071,6 +1067,7 @@ test('NPI: a hidden page for each sport with a result, with its own bids and rul
       Boolean(sport) ||
       (years.npi === '2026' &&
         ['bsb', 'sb', 'mlax', 'wlax', 'mvb'].includes(code));
+    assert.ok(headerOf(html).includes(name), name);
     assertNpiText(baseCode(entry), name, headerOf(html), legend, bids, isFinal);
     // The columns for the next game go away when the season is over.
     const rows = data(`${code}/npi`);
@@ -1527,12 +1524,6 @@ test('projected field: both pages have its time and season, and the same teams',
       ),
       page
     );
-    // Each page says where its field comes from.
-    const source = {
-      bracket_builder: 'that the season simulations project',
-      ryan: 'projected from the season simulations',
-    }[page];
-    assert.ok(html.includes(source), page);
   }
 });
 

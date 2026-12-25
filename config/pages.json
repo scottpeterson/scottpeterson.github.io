@@ -122,7 +122,7 @@
     "sport": "Women's Basketball",
     "title": "NPI",
     "heading": "NPI",
-    "description": "The D3 Stat Lab updates the NCAA Power Index (NPI) for each D3 WBB team every day.",
+    "description": "The NCAA Power Index (NPI) is the rating the NCAA uses to choose at-large teams and seed the Division III tournament.",
     "sectionTitle": "NPI",
     "hasSearch": true,
     "searchPlaceholder": "Search teams",
@@ -130,7 +130,7 @@
     "sportPages": {
       "field": "npi",
       "atLargeBids": true,
-      "description": "The NCAA ranks D3 {sport} teams by the NCAA Power Index (NPI). A team is in the table after its first result.{through}",
+      "description": "The NCAA Power Index (NPI) is the rating the NCAA uses to choose at-large teams and seed the Division III tournament. A team is in the table after its first result.{through}",
       "optional": [
         "Bid Type",
         "Next Game Win NPI",
@@ -471,7 +471,7 @@
       "optional": ["Record"],
       "description": "The ratings are a blend of the preseason projection and this season's games until a team has played 8 games this season.",
       "otherTable": {
-        "description": "The D3 Stat Lab rates each D3 {sport} team from its scores, adjusted for opponents and home advantage. Last season's rating counts less after each new result.",
+        "description": "The ratings come from each team's scores, adjusted for opponents and home advantage. Last season's rating counts less after each new result.",
         "omit": [
           {
             "sports": ["mvb", "wvb", "mten", "wten", "msoc", "wsoc"],
@@ -582,7 +582,7 @@
       "Pre AdjEM": "Pre AdjEM is the team's preseason projection, from last season's rating and its roster and coaching changes.",
       "EM Change": "EM Change is AdjEM minus Pre AdjEM.",
       "Rank Change": "Rank Change is Pre Rank minus AdjEM Rank. A positive number means the team moved up.",
-      "Season Weight": "Season Weight is the share of AdjEM, AdjO, AdjD, and Tempo that comes from this season's box scores. Each rated game adds 12.5%, up to 100% after 8 rated games.",
+      "Season Weight": "Season Weight is the share of AdjEM, AdjO, AdjD, and Tempo that comes from this season's box scores. Each game with a box score adds 12.5%, up to 100% after 8 games.",
       "Preseason Weight": "Preseason Weight is the share that still comes from the preseason projection (Pre AdjEM)."
     }
   },
