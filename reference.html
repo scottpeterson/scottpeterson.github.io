@@ -11,6 +11,7 @@
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
     <title>Reference - The D3 Stat Lab</title>
+    <link rel="canonical" href="https://thed3statlab.com/reference.html" />
     <meta
       name="description"
       content="Notes on provisional members and on how The D3 Stat Lab calculates the NPI."
@@ -38,9 +39,11 @@
         },
         { title: 'Conference Rankings', href: 'conference_rankings.html' },
         { title: 'Composite Rankings', href: 'composite_rankings.html' },
-        { title: 'Efficiency Margin', href: 'efficiency_margin.html' },
+        { title: 'Team Ratings', href: 'team_ratings.html' },
         { title: 'Strength of Schedule', href: 'strength_of_schedule.html' },
+        { title: 'Transfers', href: 'transfers.html' },
         { title: 'Distances', href: 'distances.html' },
+        { title: 'Bracket Builder', href: 'bracket_builder.html' },
         { title: 'Reports', href: 'reports/' },
         { title: '26-27 Preseason Rankings', href: 'preseason_rankings.html' },
         { title: 'Returning and Non-Returning', href: 'returners.html' },
@@ -109,13 +112,11 @@
           </li>
           <li><a href="conference_rankings.html">Conference Rankings</a></li>
           <li><a href="composite_rankings.html">Composite Rankings</a></li>
-          <li><a href="efficiency_margin.html">Efficiency Margin</a></li>
+          <li><a href="team_ratings.html">Team Ratings</a></li>
           <li><a href="strength_of_schedule.html">Strength of Schedule</a></li>
-          <li data-preview hidden><a href="transfers.html">Transfers</a></li>
+          <li><a href="transfers.html">Transfers</a></li>
           <li><a href="distances.html">Distances</a></li>
-          <li data-preview hidden>
-            <a href="bracket_builder.html">Bracket Builder</a>
-          </li>
+          <li><a href="bracket_builder.html">Bracket Builder</a></li>
           <li class="nav-dropdown">
             <a href="reports/" class="dropdown-trigger"
               >Reports <span class="dropdown-arrow">▾</span></a
@@ -341,6 +342,12 @@
           from the previous pass.
         </p>
         <p>
+          In men's basketball, football, field hockey, men's volleyball, and ice
+          hockey, the average is weighted by where each game was played. A road
+          win counts more than a home win, and a home loss counts more than a
+          road loss.
+        </p>
+        <p>
           Because every rating depends on opponents' ratings, there is no closed
           form. Each pass recalculates the rating of every team. The passes
           repeat until the ratings stabilize. "Settling" means the iteration
@@ -355,10 +362,14 @@
         <p><strong>The D3 Stat Lab's implementation:</strong></p>
         <ul>
           <li>
-            This site stops iterating once the average per-team change between
-            passes falls below 0.0001.
+            For women's basketball, this site stops iterating once the average
+            per-team change between passes falls below 0.0001. It runs at least
+            10 passes and at most 80.
           </li>
-          <li>It runs at least 10 passes and at most 80.</li>
+          <li>
+            For the other sports, it stops once that change falls below
+            0.000000001. It runs at least 10 passes and at most 2,000.
+          </li>
         </ul>
         <p>
           The NCAA does not publish how many iterations its official NPI runs.
@@ -472,8 +483,8 @@
         <h3>Single Team Report</h3>
         <p>
           <!-- ste-keep: word-choice leverage = Fixed name -->
-          A weekly PDF report on your team gives its NCAA Tournament chance and
-          the Leverage of each game.
+          A weekly PDF report on your women's basketball team gives its NCAA
+          Tournament chance and the Leverage of each game.
         </p>
         <a href="premium.html" class="cta-button btn--arrow"
           >Get Premium Access</a
@@ -498,6 +509,7 @@
     <script src="js/formats.js"></script>
     <script src="js/table-controls.js"></script>
     <script src="js/data-loader.js"></script>
+    <script src="js/sport-dropdown.js"></script>
     <script src="js/main.js"></script>
 
     <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->

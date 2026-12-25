@@ -11,6 +11,10 @@
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
     <title>Football Team Ratings 2026 - The D3 Stat Lab</title>
+    <link
+      rel="canonical"
+      href="https://thed3statlab.com/fb/team_ratings.html"
+    />
     <meta
       name="description"
       content="The ratings come from each team's scores, adjusted for opponents and home advantage. Last season's rating counts less after each new result."
@@ -27,18 +31,6 @@
          client does not fetch config/pages.json on every navigation. The data
          download starts here, during head parse, instead of after
          DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
-    <script>
-      (function () {
-        var on = false;
-        try {
-          on = localStorage.getItem('d3statlab-preview') === 'on';
-        } catch (error) {}
-        if (!on) {
-          document.documentElement.hidden = true;
-          location.replace('/efficiency_margin.html');
-        }
-      })();
-    </script>
     <script>
       window.__PAGE_CONFIG__ = {
         dataSource: 'fb/teamRatings',
@@ -74,9 +66,11 @@
         },
         { title: 'Conference Rankings', href: 'conference_rankings.html' },
         { title: 'Composite Rankings', href: 'composite_rankings.html' },
-        { title: 'Efficiency Margin', href: 'efficiency_margin.html' },
+        { title: 'Team Ratings', href: 'team_ratings.html' },
         { title: 'Strength of Schedule', href: 'strength_of_schedule.html' },
+        { title: 'Transfers', href: 'transfers.html' },
         { title: 'Distances', href: 'distances.html' },
+        { title: 'Bracket Builder', href: 'bracket_builder.html' },
         { title: 'Reports', href: 'reports/' },
         { title: '26-27 Preseason Rankings', href: 'preseason_rankings.html' },
         { title: 'Returning and Non-Returning', href: 'returners.html' },
@@ -99,8 +93,6 @@
     <!-- Block AI/LLM crawlers from using content for training -->
     <meta name="robots" content="noai, noimageai" />
     <meta name="googlebot" content="noai, noimageai" />
-
-    <meta name="robots" content="noindex, nofollow" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
@@ -147,13 +139,11 @@
           </li>
           <li><a href="/conference_rankings.html">Conference Rankings</a></li>
           <li><a href="/composite_rankings.html">Composite Rankings</a></li>
-          <li><a href="/efficiency_margin.html">Efficiency Margin</a></li>
+          <li><a href="/team_ratings.html">Team Ratings</a></li>
           <li><a href="/strength_of_schedule.html">Strength of Schedule</a></li>
-          <li data-preview hidden><a href="/transfers.html">Transfers</a></li>
+          <li><a href="/transfers.html">Transfers</a></li>
           <li><a href="/distances.html">Distances</a></li>
-          <li data-preview hidden>
-            <a href="/bracket_builder.html">Bracket Builder</a>
-          </li>
+          <li><a href="/bracket_builder.html">Bracket Builder</a></li>
           <li class="nav-dropdown">
             <a href="/reports/" class="dropdown-trigger"
               >Reports <span class="dropdown-arrow">▾</span></a
@@ -256,6 +246,15 @@
         <p class="last-updated">
           <em>Updated December 24, 2026, 12:09 AM ET</em>
         </p>
+
+        <!-- js/sport-dropdown.js adds the other sports. -->
+        <select
+          id="sportSelect"
+          class="filter-select sport-select"
+          aria-label="Sport"
+        >
+          <option value="fb">Football</option>
+        </select>
       </header>
       <section class="table-section">
         <h2>Team Ratings</h2>
@@ -390,6 +389,7 @@
     <script src="/js/formats.js"></script>
     <script src="/js/table-controls.js"></script>
     <script src="/js/data-loader.js"></script>
+    <script src="/js/sport-dropdown.js"></script>
     <script src="/js/main.js"></script>
 
     <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
