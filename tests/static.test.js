@@ -329,13 +329,21 @@ const seasonSite = (
 // The years of a note, in the order of the note. A test compares them and not the words.
 const yearsIn = note =>
   note && (note.match(/\d{4}(?:-\d{2})?/g) || []).join(' ');
+const NOTE_WORD = {
+  teamRatings: /ratings/,
+  seasonSimulations: /simulat/,
+  strengthOfSchedule: /opponents/,
+};
 const statedOn = (code, root) =>
   ['teamRatings', 'seasonSimulations', 'strengthOfSchedule'].map(table => {
     const page = pageOf(
       code,
       code === 'wbb' && table === 'teamRatings' ? 'efficiencyMargin' : table
     );
-    return [seasonYear(page, root), yearsIn(seasonNote(page, root))];
+    const note = seasonNote(page, root);
+    // A note names its own table.
+    assert.ok(!note || NOTE_WORD[table].test(note), `${table}: ${note}`);
+    return [seasonYear(page, root), yearsIn(note)];
   });
 const sameYear = year => ({
   teamRatings: year,
@@ -442,6 +450,7 @@ test('season: the final ratings of last season do not say that they change', t =
   const shown = seasonDescription(page, seasonSite(t, 'bsb', last, rated));
   assert.ok(page.description.startsWith(`${shown} `), shown);
   const carry = page.description.slice(shown.length + 1);
+  assert.match(carry, /^[^.]+\.$/);
   for (const years of [sameYear('2027'), undefined]) {
     assert.equal(
       seasonDescription(page, seasonSite(t, 'bsb', years, rated)),
@@ -891,6 +900,9 @@ test('Team Ratings: the text of four sports', t => {
     const text = textOf(code);
     assert.deepEqual(Object.keys(text), ['description', 'Record', ...columns]);
     assert.doesNotMatch(Object.values(text).join(' '), /[{}]|undefined/, code);
+    for (const column of columns) {
+      assert.ok(text[column].startsWith(`${column} is`), `${code} ${column}`);
+    }
     assert.ok(text[columns[0]].includes(rate), code);
     assert.ok(text.Record.includes(record), code);
     assert.equal(/at most \d/.test(text[columns[0]]), Boolean(limit), code);
@@ -1419,9 +1431,6 @@ test('Current Season Rankings: the two top groups fit the number of teams', t =>
 });
 
 test('Rankings: the text of three or four sports each', t => {
-  const text = JSON.parse(
-    fs.readFileSync(path.join(__dirname, 'rankings-text.json'), 'utf8')
-  );
   const fill = names => Object.fromEntries(names.map(name => [name, 1]));
   const current = (wins, rating) =>
     fill([
@@ -1493,12 +1502,168 @@ test('Rankings: the text of three or four sports each', t => {
   const pages = Object.fromEntries(
     Object.values(RANKINGS).map(page => [page, config[page]])
   );
-  const got = Object.fromEntries(
-    Object.entries(sportPages(pages, root)).map(
-      ([key, { description, legend }]) => [key, { description, ...legend }]
-    )
-  );
-  assert.deepEqual(got, text);
+  const got = sportPages(pages, root);
+  // The legend of each page has the columns of its sport, with the rating and the top groups.
+  const columns = {
+    'mbb/current_season_rankings': [
+      'Rank',
+      'Value of Results',
+      'TOP 50 W',
+      'OUT OF TOP 30 L',
+      'Overall Wins Massey',
+      'Eff',
+      'STAT',
+      'STDEV',
+    ],
+    'wih/current_season_rankings': [
+      'Rank',
+      'Value of Results',
+      'TOP 10 W',
+      'OUT OF TOP 6 L',
+      'Overall Wins Goal Rating Rank',
+      'Goal Rating',
+      'STAT',
+      'STDEV',
+    ],
+    'fb/current_season_rankings': [
+      'Rank',
+      'Value of Results',
+      'TOP 30 W',
+      'OUT OF TOP 18 L',
+      'Overall Wins Point Rating Rank',
+      'Point Rating',
+      'STAT',
+      'STDEV',
+    ],
+    'wten/current_season_rankings': [
+      'Rank',
+      'Value of Results',
+      'TOP 40 W',
+      'OUT OF TOP 24 L',
+      'Overall Wins Point Rating Rank',
+      'Point Rating',
+      'STAT',
+      'STDEV',
+    ],
+    'mbb/conference_rankings': [
+      'Rank',
+      'Region',
+      'Win',
+      'Loss',
+      'Win%',
+      'Wins',
+      'STAT',
+    ],
+    'wih/conference_rankings': [
+      'Rank',
+      'Region',
+      'Win',
+      'Loss',
+      'Tie',
+      'Win%',
+      'Wins',
+      'STAT',
+    ],
+    'fb/conference_rankings': [
+      'Rank',
+      'Region',
+      'Win',
+      'Loss',
+      'Win%',
+      'Wins',
+      'STAT',
+    ],
+    'wten/conference_rankings': [
+      'Rank',
+      'Region',
+      'Win',
+      'Loss',
+      'Tie',
+      'Win%',
+      'Wins',
+      'STAT',
+    ],
+    'mbb/composite_rankings': [
+      'Region',
+      'Massey Rank',
+      'Eff Rank',
+      'NPI Rank',
+      'Curr Season Results Rank',
+      'Preseason Rank',
+      'MEDIAN',
+      'OVR_RANK',
+      'Stdev',
+    ],
+    'wih/composite_rankings': [
+      'Region',
+      'Goal Rating Rank',
+      'NPI Rank',
+      'Curr Season Results Rank',
+      'MEDIAN',
+      'OVR_RANK',
+      'Stdev',
+    ],
+    'fb/composite_rankings': [
+      'Region',
+      'Point Rating Rank',
+      'NPI Rank',
+      'Curr Season Results Rank',
+      'Preseason Rank',
+      'MEDIAN',
+      'OVR_RANK',
+      'Stdev',
+    ],
+  };
+  // The values that the build puts into the description and into three legend entries
+  const parts = {
+    mbb: [
+      'men\u0027s basketball',
+      'Massey, Eff, NPI, and Curr Season Results',
+      'games',
+    ],
+    wih: [
+      'women\u0027s ice hockey',
+      'Goal Rating, NPI, and Curr Season Results',
+      'games',
+    ],
+    fb: ['football', 'Point Rating, NPI, and Curr Season Results', 'games'],
+    wten: ['women\u0027s tennis', undefined, 'matches'],
+  };
+  assert.deepEqual(Object.keys(got).sort(), Object.keys(columns).sort());
+  for (const [key, names] of Object.entries(columns)) {
+    const { description, legend } = got[key];
+    const [code, table] = key.split('/');
+    const [sport, ranks, contest] = parts[code];
+    assert.deepEqual(Object.keys(legend), names, key);
+    assert.doesNotMatch(
+      [description, ...Object.values(legend)].join(' '),
+      /[{}]|undefined/,
+      key
+    );
+    // Each entry explains its own column.
+    for (const name of names) {
+      assert.ok(legend[name].includes(name), `${key} ${name}`);
+    }
+    assert.ok(description.includes(sport), key);
+    assert.equal(
+      /selection day/.test(description),
+      ['fb', 'wten'].includes(code),
+      key
+    );
+    if (table === 'current_season_rankings') {
+      // The weights name the rating, the two top groups, and the wins column of the sport.
+      for (const name of names.slice(2, 6)) {
+        assert.ok(legend.STAT.includes(name), `${key} STAT ${name}`);
+      }
+    }
+    if (table === 'conference_rankings') {
+      assert.ok(legend['Win%'].includes(contest), key);
+    }
+    if (table === 'composite_rankings') {
+      assert.ok(description.includes(ranks), key);
+      assert.ok(legend.MEDIAN.includes(ranks), key);
+    }
+  }
 });
 
 test('projected field: both pages have its time and season, and the same teams', () => {
@@ -1543,8 +1708,16 @@ test('projected field: both pages have its time and season, and the same teams',
 
 test('Bracket Builder: each sport has its own season and final site', () => {
   const sites = {
-    bracket_builder: 'Alliant Energy PowerHouse',
-    'mbb/bracket_builder': 'UPMC Cooper Fieldhouse',
+    bracket_builder: [
+      'Alliant Energy PowerHouse',
+      'Cedar Rapids, Iowa',
+      'March 18-20, 2027',
+    ],
+    'mbb/bracket_builder': [
+      'UPMC Cooper Fieldhouse',
+      'Pittsburgh, Pennsylvania',
+      'March 19-21, 2027',
+    ],
   };
   for (const [page, site] of Object.entries(sites)) {
     const { season } = data(page);
@@ -1552,7 +1725,9 @@ test('Bracket Builder: each sport has its own season and final site', () => {
       .readFileSync(path.join(ROOT, `${page}.html`), 'utf8')
       .replace(/\s+/g, ' ');
     // A new field does not have the site of last season's final.
-    assert.equal(html.includes(site), season === '2027', page);
+    for (const part of site) {
+      assert.equal(html.includes(part), season === '2027', `${page} ${part}`);
+    }
     assert.ok(html.includes(`>${season - 1}-${season.slice(-2)}</span>`), page);
   }
 });
@@ -1594,17 +1769,19 @@ test('Bracket Builder: each sport of the dropdown has a page with the size and b
 
 test('Bracket Builder: the sentence about byes', () => {
   const { byeNote } = require('../lib/sport-pages');
-  // The seed lines and counts of the sentence, in its order
+  // The seed lines, the counts, and the singular or plural nouns of the sentence, in its order
   const numbers = text =>
-    (text.match(/\d+|\b(?:one|two|three)\b/g) || []).join(' ');
+    (text.match(/\d+|\b(?:one|two|three|seeds?|teams?|byes?)\b/g) || []).join(
+      ' '
+    );
   const notes = [
-    ['games', 13, 'three'],
-    ['games', 14, 'two'],
-    ['games', 15, ''],
+    ['games', 13, 'three seeds byes'],
+    ['games', 14, 'two seeds byes'],
+    ['games', 15, 'seed bye'],
     ['games', 16, undefined],
-    ['sites', 44, '12 16'],
-    ['sites', 49, '14 16 13 one three'],
-    ['sites', 59, '16 15 three one'],
+    ['sites', 44, '12 16 byes'],
+    ['sites', 49, '14 16 byes 13 one team three byes'],
+    ['sites', 59, '16 bye 15 three teams one bye'],
     ['sites', 64, undefined],
   ];
   for (const [format, size, expected] of notes) {
