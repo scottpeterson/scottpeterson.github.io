@@ -183,7 +183,7 @@
     return PODS.flatMap((_, p) => podTeams(q, p));
   }
 
-  // The seed line that the committee pattern expects in a slot. It is undefined for a
+  // The seed line of a slot in a bracket that follows the seeds. It is undefined for a
   // saved slot that is not in the bracket.
   function lineOf(id) {
     const [q, p, g, s] = id.split('-').map(Number);

@@ -898,7 +898,7 @@ test('Team Ratings: the text of five sports', t => {
   };
   assert.equal(
     textOf('mbb').description,
-    'The D3 Stat Lab rates each D3 men\u0027s basketball team from its box scores every day. Until a team has 8 rated games, its ratings blend the preseason projection with this season\u0027s box scores.'
+    'The ratings are a blend of the preseason projection and this season\u0027s games until a team has played 8 games this season.'
   );
   assert.deepEqual(textOf('mih'), {
     description:
@@ -1527,7 +1527,12 @@ test('projected field: both pages have its time and season, and the same teams',
       ),
       page
     );
-    assert.ok(html.includes('projected from the season simulations'), page);
+    // Each page says where its field comes from.
+    const source = {
+      bracket_builder: 'that the season simulations project',
+      ryan: 'projected from the season simulations',
+    }[page];
+    assert.ok(html.includes(source), page);
   }
 });
 

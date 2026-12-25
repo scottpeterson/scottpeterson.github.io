@@ -451,7 +451,7 @@
     "title": "Efficiency Margin",
     "heading": "Efficiency Margin",
     "steKeep": ["undefined-abbreviation EM = Fixed name"],
-    "description": "The D3 Stat Lab rates each D3 WBB team from its box scores every day. Until a team has 8 rated games, its ratings blend the preseason projection with this season's box scores.",
+    "description": "The ratings are a blend of the preseason projection and this season's games until a team has played 8 games this season.",
     "sectionTitle": "Efficiency Margin",
     "hasSearch": true,
     "searchPlaceholder": "Search teams",
@@ -469,7 +469,7 @@
       "dataSource": "teamRatings",
       "field": "teamRatings",
       "optional": ["Record"],
-      "description": "The D3 Stat Lab rates each D3 {sport} team from its box scores every day. Until a team has 8 rated games, its ratings blend the preseason projection with this season's box scores.",
+      "description": "The ratings are a blend of the preseason projection and this season's games until a team has played 8 games this season.",
       "otherTable": {
         "description": "The D3 Stat Lab rates each D3 {sport} team from its scores, adjusted for opponents and home advantage. Last season's rating counts less after each new result.",
         "omit": [
@@ -1181,7 +1181,7 @@
     "sport": "Women's Basketball",
     "title": "Bracket Builder",
     "heading": "Bracket Builder",
-    "description": "Place the NCAA Tournament field of 64, projected from the season simulations, into a bracket and check each game and pod against the committee's rules.",
+    "description": "Build an NCAA Tournament bracket from the field of 64 that the season simulations project. The page checks each game and pod against the committee's rules.",
     "sectionTitle": "Build the Bracket",
     "hasSearch": false,
     "dataSource": null,
@@ -1208,19 +1208,19 @@
       "formats": {
         "mih": {
           "format": "games",
-          "description": "Place the NCAA Tournament field of {size}, projected from the season simulations, into a bracket and check each game against the committee's rules."
+          "description": "Build an NCAA Tournament bracket from the field of {size} that the season simulations project. The page checks each game against the committee's rules."
         },
         "wih": {
           "format": "games",
-          "description": "Place the NCAA Tournament field of {size}, projected from the season simulations, into a bracket and check each game against the committee's rules."
+          "description": "Build an NCAA Tournament bracket from the field of {size} that the season simulations project. The page checks each game against the committee's rules."
         },
         "mten": {
           "format": "sites",
-          "description": "Place the NCAA Tournament field of {size}, projected from the season simulations, into a bracket and check each match and site against the committee's rules."
+          "description": "Build an NCAA Tournament bracket from the field of {size} that the season simulations project. The page checks each match and site against the committee's rules."
         },
         "wten": {
           "format": "sites",
-          "description": "Place the NCAA Tournament field of {size}, projected from the season simulations, into a bracket and check each match and site against the committee's rules."
+          "description": "Build an NCAA Tournament bracket from the field of {size} that the season simulations project. The page checks each match and site against the committee's rules."
         }
       }
     }
