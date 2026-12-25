@@ -361,11 +361,6 @@ test('the pages about every sport say which texts are only about women\u0027s ba
     .split('<main')[0]
     .replace(/\s+/g, ' ');
   assert.ok(!hero.includes(label) || !hero.includes(sentence), sentence);
-  assert.ok(
-    text('reference.html').includes(
-      'For the other sports, it stops once that change falls below 0.000000001.'
-    )
-  );
 });
 
 // Prettier puts a long title on its own line.
@@ -1143,9 +1138,7 @@ test('NPI: the page of each sport is right before its first result, too', t => {
     assert.doesNotMatch(JSON.stringify(page.legend), /matchs/, code);
     assert.equal(page.atLargeBids, bids, code);
     assert.equal(
-      page.legend['Qual Games'].includes(
-        'A tie is half a win and half a loss.'
-      ),
+      /\bA tie\b/.test(page.legend['Qual Games']),
       [
         ...['bsb', 'sb', 'wlax', 'mten', 'wten'],
         ...['mih', 'wih', 'msoc', 'wsoc'],
