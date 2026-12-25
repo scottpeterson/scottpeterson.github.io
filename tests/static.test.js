@@ -329,11 +329,17 @@ const seasonSite = (
 // The years of a note, in the order of the note. A test compares them and not the words.
 const yearsIn = note =>
   note && (note.match(/\d{4}(?:-\d{2})?/g) || []).join(' ');
+// A note names its own table, and not one of the other two tables.
 const NOTE_WORD = {
-  teamRatings: /ratings/,
-  seasonSimulations: /simulat/,
-  strengthOfSchedule: /opponents/,
+  teamRatings: 'ratings',
+  seasonSimulations: 'simulat',
+  strengthOfSchedule: 'opponents',
 };
+const namesTable = (table, note) =>
+  note.includes(NOTE_WORD[table]) &&
+  !['simulat', 'opponents'].some(
+    word => word !== NOTE_WORD[table] && note.includes(word)
+  );
 const statedOn = (code, root) =>
   ['teamRatings', 'seasonSimulations', 'strengthOfSchedule'].map(table => {
     const page = pageOf(
@@ -341,8 +347,7 @@ const statedOn = (code, root) =>
       code === 'wbb' && table === 'teamRatings' ? 'efficiencyMargin' : table
     );
     const note = seasonNote(page, root);
-    // A note names its own table.
-    assert.ok(!note || NOTE_WORD[table].test(note), `${table}: ${note}`);
+    assert.ok(!note || namesTable(table, note), `${table}: ${note}`);
     return [seasonYear(page, root), yearsIn(note)];
   });
 const sameYear = year => ({
@@ -1651,6 +1656,15 @@ test('Rankings: the text of three or four sports each', t => {
       key
     );
     if (table === 'current_season_rankings') {
+      // The two top groups use the rank of the sport, and a tie has a value where ties exist.
+      const rank = code === 'mbb' ? 'Massey rank' : `${names[5]} Rank`;
+      assert.ok(legend[names[2]].includes(rank), `${key} ${rank}`);
+      assert.ok(legend[names[3]].includes(rank), `${key} ${rank}`);
+      assert.equal(
+        /\btie\b/i.test(legend['Value of Results']),
+        ['wih', 'wten'].includes(code),
+        key
+      );
       // The weights name the rating, the two top groups, and the wins column of the sport.
       for (const name of names.slice(2, 6)) {
         assert.ok(legend.STAT.includes(name), `${key} STAT ${name}`);
