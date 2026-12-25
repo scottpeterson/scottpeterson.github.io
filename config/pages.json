@@ -818,6 +818,7 @@
     "textColumns": ["Player", "Class", "From", "From Level", "To", "To Level"],
     "dataSource": "transfers",
     "previewOnly": true,
+    "releasedPage": "index.html",
     "noIndex": true,
     "columns": [
       "Player",
@@ -867,10 +868,10 @@
       "AST/30": "fixed:1"
     },
     "legend": {
-      "Class": "Class is the player's class on the roster of the new Division III school. It is blank for a player who left Division III.",
+      "Class": "Class is the player's class on the roster of the new Division III school. It is blank if no Division III roster of the season has the player.",
       "From Level": "From Level is the level of the old school: D1, D2, D3, NAIA, or another association. CC is a junior or community college.",
       "To Level": "To Level is the level of the new school.",
-      "MIN Share": "MIN Share is the player's share of the minutes in the new team's games this season.",
+      "MIN Share": "MIN Share is the player's share of the new team's minutes. A player who plays every minute has 100%.",
       "PTS/30": "PTS/30, REB/30, and AST/30 are the points, rebounds, and assists for each 30 minutes at the new school.",
       "Last MIN": "A column that starts with Last has the total of the season before, at the old school. It is blank if there is no total for the player."
     },
@@ -941,10 +942,10 @@
         "Last INT"
       ],
       "legend": {
-        "Class": "Class is the player's class on the roster of the new Division III school. It is blank for a player who left Division III.",
+        "Class": "Class is the player's class on the roster of the new Division III school. It is blank if no Division III roster of the season has the player.",
         "From Level": "From Level is the level of the old school: D1, D2, D3, NAIA, or another association. CC is a junior or community college.",
         "To Level": "To Level is the level of the new school.",
-        "MIN Share": "MIN Share is the player's share of the minutes in the new team's games this season.",
+        "MIN Share": "MIN Share is the player's share of the new team's minutes. A player who plays every minute has 100%.",
         "PTS/30": "PTS/30, REB/30, and AST/30 are the points, rebounds, and assists for each 30 minutes at the new school.",
         "Last GP": "A column that starts with Last has the total of the season before, at the old school. It is blank if there is no total for the player.",
         "Last MIN": "A column that starts with Last has the total of the season before, at the old school. It is blank if there is no total for the player."

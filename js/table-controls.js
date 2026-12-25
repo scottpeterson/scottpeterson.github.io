@@ -819,6 +819,7 @@ class TableController {
       const season = this.selects?.find(s => s.dataset.field === 'Season');
       const year = document.querySelector('.page-year');
       if (season && year) {
+        document.title = document.title.replace(year.textContent, season.value);
         year.textContent = season.value;
       }
 

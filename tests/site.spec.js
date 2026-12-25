@@ -22,11 +22,12 @@ const SIZES = {
 const turnOnPreview = page =>
   page.addInitScript(() => localStorage.setItem('d3statlab-preview', 'on'));
 const openPage = async (page, url) => {
-  if (sportKeys.includes(url.replace('.html', ''))) {
+  const key = url.replace('.html', '');
+  if (sportKeys.includes(key) || config[key]?.releasedPage) {
     await turnOnPreview(page);
   }
   await page.goto(url, { waitUntil: 'load' });
-  if (config[url.replace('.html', '')]?.dataSource) {
+  if (config[key]?.dataSource) {
     await page.locator('#statsTable.is-loaded').waitFor();
   }
 };
@@ -1218,8 +1219,12 @@ for (const [name, field] of [
   }) => {
     const problems = await isolate(page);
     const main = new RegExp(`127\\.0\\.0\\.1:\\d+/${name}\\.html$`);
-    await page.goto(`mih/${name}.html`);
-    await expect(page).toHaveURL(main);
+    // No released page has the transfers, so the visitor gets the home page.
+    const released = name === 'transfers' ? /\/index\.html$/ : main;
+    for (const address of [`${name}.html`, `mih/${name}.html`]) {
+      await page.goto(address);
+      await expect(page).toHaveURL(released);
+    }
     await expect(page.locator('#sportSelect')).toHaveCount(0);
     await turnOnPreview(page);
     await page.goto(`${name}.html`);
@@ -1304,9 +1309,21 @@ test('transfers: the search, the levels, and the season choose the rows', async 
   await page.getByLabel('Season', { exact: true }).selectOption(last);
   expect(await shown()).toEqual(rows(r => r.Season === last));
   await expect(page.locator('h1 .page-year')).toHaveText(last);
+  await expect(page).toHaveTitle(new RegExp(`Transfers ${last} -`));
   // The rows of the other season are in order after a sort too.
   await page.locator('#statsTable th', { hasText: 'Player' }).click();
   await page.getByLabel('Season', { exact: true }).selectOption(now);
+  // Text is on the left and numbers are on the right, in the heading and in the rows.
+  for (const [column, side] of [
+    [3, 'left'],
+    [7, 'right'],
+  ]) {
+    for (const part of ['th', 'tbody tr:visible td']) {
+      await expect(
+        page.locator(`#statsTable ${part}:nth-child(${column})`).first()
+      ).toHaveCSS('text-align', side);
+    }
+  }
   const names = await page
     .locator('#statsTable tbody tr:visible td:first-child')
     .allInnerTexts();
@@ -2124,27 +2141,36 @@ for (const url of ['npi.html', 'reports/bubble_watch.html']) {
   }
 }
 
-for (const on of [false, true]) {
-  test(`Bracket Builder in the palette: preview ${on ? 'on' : 'off'}`, async ({
+for (const [title, name, description] of [
+  [
+    'Bracket Builder',
+    'bracket_builder',
+    'Your bracket with the projected field',
+  ],
+  ['Transfers', 'transfers', 'Players who changed schools'],
+]) {
+  test(`${title} in the palette: only with the preview switch`, async ({
     page,
   }) => {
     await isolate(page);
-    if (on) {
-      await turnOnPreview(page);
-    }
-    await page.goto('mbb/npi.html');
-    await page.keyboard.press('ControlOrMeta+k');
-    await expect(
-      page.locator('.command-palette-item', { hasText: 'Composite Rankings' })
-    ).toBeVisible();
-    const item = page.locator('.command-palette-item', {
-      hasText: 'Bracket Builder',
-    });
-    await expect(item).toHaveCount(on ? 1 : 0);
-    if (on) {
-      await expect(item).toContainText('Your bracket with the projected field');
-      await item.click();
-      await expect(page).toHaveURL(/:\d+\/bracket_builder\.html$/);
+    for (const on of [false, true]) {
+      if (on) {
+        await turnOnPreview(page);
+      }
+      await page.goto('mbb/npi.html');
+      await page.keyboard.press('ControlOrMeta+k');
+      await expect(
+        page.locator('.command-palette-item', { hasText: 'Composite Rankings' })
+      ).toBeVisible();
+      const item = page.locator('.command-palette-item', {
+        hasText: title,
+      });
+      await expect(item).toHaveCount(on ? 1 : 0);
+      if (on) {
+        await expect(item).toContainText(description);
+        await item.click();
+        await expect(page).toHaveURL(new RegExp(`:\\d+/${name}\\.html$`));
+      }
     }
   });
 }
