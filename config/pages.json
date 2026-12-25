@@ -590,6 +590,7 @@
     "redirectTo": "team_ratings",
     "showInNav": false
   },
+
   "strength_of_schedule": {
     "sport": "Women's Basketball",
     "title": "Strength of Schedule",
@@ -1233,7 +1234,8 @@
         },
         "mvb": {
           "format": "sites",
-          "slots": 32
+          "slots": 32,
+          "contest": "match"
         },
         "fb": {
           "format": "games",
@@ -1252,16 +1254,17 @@
           "siteSize": 4
         },
         "wvb": {
-          "format": "sites"
+          "format": "sites",
+          "contest": "match"
         }
       },
       "descriptions": {
-        "sites": "Build an NCAA Tournament bracket from the field of {size} that the season simulations project. The page checks each game and site against the committee's rules.",
+        "sites": "Build an NCAA Tournament bracket from the field of {size} that the season simulations project. The page checks each {contest} and site against the committee's rules.",
         "games": "Build an NCAA Tournament bracket from the field of {size} that the season simulations project. The page checks each game against the committee's rules."
       },
       "finalDescriptions": {
         "pods": "Build a bracket from the {size} teams of the {year} NCAA Tournament, in the order of their NPI on the selection day. The page checks each game and pod against the committee's rules.",
-        "sites": "Build a bracket from the {size} teams of the {year} NCAA Tournament, in the order of their NPI on the selection day. The page checks each game and site against the committee's rules.",
+        "sites": "Build a bracket from the {size} teams of the {year} NCAA Tournament, in the order of their NPI on the selection day. The page checks each {contest} and site against the committee's rules.",
         "games": "Build a bracket from the {size} teams of the {year} NCAA Tournament, in the order of their NPI on the selection day. The page checks each game against the committee's rules."
       }
     }

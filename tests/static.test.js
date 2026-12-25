@@ -1862,7 +1862,14 @@ test('Bracket Builder: each sport of the dropdown has a page with the size and b
     if (topSeeds) {
       assert.ok(html.includes(`Two top-${topSeeds} seeds`), code);
     }
-    assert.doesNotMatch(html, /{{|{size}|undefined/, code);
+    if (format === 'sites') {
+      // Tennis and volleyball play matches.
+      const contest = ['mten', 'wten', 'mvb', 'wvb'].includes(code)
+        ? 'match'
+        : 'game';
+      assert.ok(html.includes(`each ${contest} and site`), code);
+    }
+    assert.doesNotMatch(html, /{{|{size}|{contest}|undefined/, code);
     assert.equal(field.no_conference_first_game !== false, rules[code], code);
     assert.equal(
       /opponents can.t meet in the first round/.test(html),
