@@ -822,9 +822,6 @@
     ],
     "textColumns": ["Player", "Class", "From", "From Level", "To", "To Level"],
     "dataSource": "transfers",
-    "previewOnly": true,
-    "releasedPage": "index.html",
-    "noIndex": true,
     "columns": [
       "Player",
       "Class",
@@ -1162,14 +1159,6 @@
     "showInNav": false,
     "isSimplePage": true
   },
-  "preview": {
-    "title": "Preview",
-    "heading": "Preview",
-    "description": "This switch changes the site only in this browser.",
-    "showInNav": false,
-    "noIndex": true,
-    "isPreviewPage": true
-  },
   "ryan": {
     "sport": "Women's Basketball",
     "title": "Bracketing Helper",
@@ -1191,8 +1180,6 @@
     "hasSearch": false,
     "dataSource": null,
     "fieldSource": "bracket_builder",
-    "previewOnly": true,
-    "noIndex": true,
     "isBracketBuilderPage": true,
     "finalSite": {
       "season": "2027",

@@ -245,86 +245,6 @@ function setActiveNavLink() {
   }
 }
 
-// The preview switch. Work that is not released yet asks window.sitePreview.isOn()
-// before it shows. The hidden page preview.html turns it on and off. The browser
-// remembers it, so it changes nothing for other visitors. It lives in this file
-// because every page loads it, the wrapped reports included.
-const PREVIEW_KEY = 'd3statlab-preview';
-
-const sitePreview = {
-  isOn: function () {
-    try {
-      return window.localStorage.getItem(PREVIEW_KEY) === 'on';
-    } catch {
-      return false; // The browser blocks storage: show the released site.
-    }
-  },
-  set: function (on) {
-    try {
-      if (on) {
-        window.localStorage.setItem(PREVIEW_KEY, 'on');
-      } else {
-        window.localStorage.removeItem(PREVIEW_KEY);
-      }
-    } catch (error) {
-      console.error('Error in sitePreview.set:', error);
-    }
-    showPreviewState();
-  },
-};
-
-// While the switch is on, each page has a Preview label beside the site name. It
-// links to the switch.
-function showPreviewState() {
-  const on = sitePreview.isOn();
-  const logo = document.querySelector('.main-nav .logo');
-  let label = document.querySelector('.preview-label');
-  if (label && !on) {
-    label.remove();
-  } else if (on && !label && logo) {
-    label = document.createElement('a');
-    label.className = 'preview-label';
-    label.href = '/preview.html';
-    label.textContent = 'Preview';
-    logo.after(label);
-  }
-  // Menu items of pages that are not released (previewOnly in config/pages.json)
-  document.querySelectorAll('#navMenu [data-preview]').forEach(function (item) {
-    item.hidden = !on;
-  });
-  const input = document.getElementById('previewSwitch');
-  if (input) {
-    input.checked = on;
-  }
-  // Code that shows unreleased work listens for this event and draws again.
-  window.dispatchEvent(new Event('sitepreview'));
-}
-
-function initPreviewSwitch() {
-  const input = document.getElementById('previewSwitch');
-  if (input) {
-    input.addEventListener('change', function () {
-      const wanted = input.checked;
-      sitePreview.set(wanted);
-      document.getElementById('previewStatus').textContent =
-        sitePreview.isOn() === wanted
-          ? ''
-          : 'This browser blocks saved settings, so the switch stays off.';
-    });
-  }
-  showPreviewState();
-  // The Back button can restore a page from before the switch changed.
-  window.addEventListener('pageshow', showPreviewState);
-  // Another tab changed the switch. The key is null when a person clears all data.
-  window.addEventListener('storage', function (event) {
-    if (event.key === PREVIEW_KEY || event.key === null) {
-      showPreviewState();
-    }
-  });
-}
-
-initPreviewSwitch();
-
 // Expose the page-init helpers on window. The other modules also publish their
 // globals on window (window.dataLoader, window.tableController). main.js calls
 // these from its DOMContentLoaded handler. The explicit exports make the
@@ -334,4 +254,3 @@ window.initMobileNav = initMobileNav;
 window.syncNavScrollOffset = syncNavScrollOffset;
 window.initHomeNavScrim = initHomeNavScrim;
 window.setActiveNavLink = setActiveNavLink;
-window.sitePreview = sitePreview;

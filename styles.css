@@ -2763,54 +2763,6 @@ body > footer {
 
 /* The .button / .button-primary styles are in the BUTTON SYSTEM block. */
 
-/* Preview switch (preview.html), and the label that each page has while it is on */
-.preview-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: var(--control-h);
-  cursor: pointer;
-}
-
-.preview-switch input {
-  width: 24px;
-  height: 24px;
-  accent-color: var(--brand);
-}
-
-/* It stays in the page while it is empty, so that a screen reader reads it when it changes. */
-.preview-panel p:empty {
-  margin: 0;
-}
-
-.preview-label {
-  flex-shrink: 0;
-  margin-right: auto;
-  padding: 4px 8px;
-  border-radius: var(--r-sm);
-  corner-shape: squircle;
-  background: var(--text-on-dark);
-  color: var(--chrome);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-@media (width <= 768px) {
-  /* Beside the menu button, so the header keeps its height. */
-  .preview-label {
-    position: absolute;
-    bottom: 16px;
-    left: 16px;
-    margin: 0;
-  }
-}
-
-.preview-label:focus-visible {
-  outline: 3px solid var(--text-on-dark);
-  outline-offset: 2px;
-}
-
 /* Premium Honor Section */
 .premium-honor {
   background: #fef9e7;

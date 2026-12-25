@@ -129,10 +129,13 @@ for (const key of tablePages) {
   });
 }
 
-test('the menu has Transfers just before Distances, hidden without the preview switch', () => {
+test('the menu has Transfers just before Distances', () => {
   const items =
-    /<li data-preview hidden>\s*<a href="\/?transfers\.html">Transfers<\/a>\s*<\/li>\s*<li>\s*<a href="\/?distances\.html"/g;
-  const bad = [...pageKeys, ...reports.map(r => `reports/${r.slice(0, -5)}`)]
+    /<li>\s*<a href="\/?transfers\.html">Transfers<\/a>\s*<\/li>\s*<li>\s*<a href="\/?distances\.html"/g;
+  const bad = [
+    ...pageKeys.filter(k => !config[k].redirectTo),
+    ...reports.map(r => `reports/${r.slice(0, -5)}`),
+  ]
     .map(key => [
       key,
       fs.readFileSync(path.join(ROOT, `${key}.html`), 'utf8').match(items),
@@ -151,7 +154,6 @@ const NO_SPORT = [
   'success',
   'cancel',
   'odac',
-  'preview',
 ];
 test('a page about one sport names it first in its title and heading', () => {
   const bad = [];
@@ -275,31 +277,6 @@ test('data files that other sites read keep their fields', () => {
   }
 });
 
-test('the preview page is hidden: no page or menu names it, and search engines skip it', () => {
-  const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-  const others = [
-    ...pageKeys.filter(k => k !== 'preview').map(k => `${k}.html`),
-    'reports/index.html',
-    ...reports.map(r => `reports/${r}`),
-  ];
-  const noIndex = /<meta name="robots" content="[^"]*noindex/;
-  // A report can have a name such as season_preview.html, or class="preview".
-  const link =
-    /href(=|: ?)["'](https:\/\/thed3statlab\.com)?(\.\.)?\/?preview(\.html)?["'#?]/;
-  assert.deepEqual(
-    others.filter(f => link.test(read(f))),
-    []
-  );
-  assert.deepEqual(
-    others.filter(
-      f => !config[f.replace('.html', '')]?.noIndex && noIndex.test(read(f))
-    ),
-    []
-  );
-  assert.doesNotMatch(read('robots.txt'), /\/preview/i);
-  assert.match(read('preview.html'), noIndex);
-});
-
 test('no page links to the old address of Team Ratings or has its old name', () => {
   const files = [
     ...pageKeys.filter(k => k !== 'efficiency_margin').map(k => `${k}.html`),
@@ -330,7 +307,9 @@ test('the sitemap has each page of the menu and of each sport, and no other page
     'composite_rankings.html',
     'team_ratings.html',
     'strength_of_schedule.html',
+    'transfers.html',
     'distances.html',
+    'bracket_builder.html',
     'reports/',
     'preseason_rankings.html',
     'returners.html',
@@ -1870,10 +1849,10 @@ test('Bracket Builder: the sentence about byes', () => {
   }
 });
 
-test('Bracket Builder is a hidden menu item of every page, and no page links to ryan.html', () => {
+test('Bracket Builder is a menu item of every page, and no page links to ryan.html', () => {
   const bad = [];
   const item =
-    /<li data-preview hidden>\s*<a href="\/?bracket_builder\.html">Bracket Builder<\/a>\s*<\/li>/;
+    /<li>\s*<a href="\/?bracket_builder\.html">Bracket Builder<\/a>\s*<\/li>/;
   for (const f of [
     ...pageKeys.filter(k => !config[k].redirectTo).map(k => `${k}.html`),
     ...reports.map(r => `reports/${r}`),
@@ -1883,7 +1862,7 @@ test('Bracket Builder is a hidden menu item of every page, and no page links to 
       .readFileSync(path.join(ROOT, f), 'utf8')
       .replace(/<link\s+rel="canonical"[^>]*>/, '');
     if (!item.test(html)) {
-      bad.push(`${f}: no hidden menu item`);
+      bad.push(`${f}: no menu item`);
     }
     const links = [
       ...html.matchAll(/<li[^>]*>\s*<a href="\/?([a-z_]+)\.html/g),
@@ -1892,18 +1871,9 @@ test('Bracket Builder is a hidden menu item of every page, and no page links to 
     if (names[names.indexOf('bracket_builder') - 1] !== 'distances') {
       bad.push(`${f}: Bracket Builder is not after Distances`);
     }
-    // The item is the only link, so a visitor without the preview sees none. The page of
-    // another sport also sends that visitor to the women's page.
-    const rest = html
-      .replace(item, '')
-      .replace(/location\.replace\('\/bracket_builder\.html'\)/, '');
-    if (rest.includes('bracket_builder.html')) {
-      bad.push(`${f}: another link to bracket_builder.html`);
-    }
     if (/\bryan(\.html|["'#?])/.test(html)) {
       bad.push(`${f}: a link to ryan.html`);
     }
   }
   assert.deepEqual(bad, []);
-  assert.ok(config.bracket_builder.noIndex);
 });

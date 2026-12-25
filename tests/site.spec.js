@@ -20,13 +20,8 @@ const SIZES = {
   desktop: { width: 1280, height: 900 },
   phone: { width: 390, height: 844 },
 };
-const turnOnPreview = page =>
-  page.addInitScript(() => localStorage.setItem('d3statlab-preview', 'on'));
 const openPage = async (page, url) => {
   const key = url.replace('.html', '');
-  if (config[key]?.releasedPage) {
-    await turnOnPreview(page);
-  }
   await page.goto(url, { waitUntil: 'load' });
   if (config[key]?.dataSource) {
     await page.locator('#statsTable.is-loaded').waitFor();
@@ -209,97 +204,6 @@ for (const url of ['index.html', 'npi.html', 'reports/bubble_watch.html']) {
     });
   }
 }
-
-test('preview switch: labels every page in this browser until it is off', async ({
-  page,
-}) => {
-  await isolate(page);
-  const label = page.locator('.preview-label');
-  const isOn = () => page.evaluate(() => window.sitePreview.isOn());
-  await page.goto('npi.html');
-  await expect(label).toHaveCount(0);
-  expect(await isOn()).toBe(false);
-  await page.goto('preview.html');
-  await expect(page.locator('#previewSwitch')).not.toBeChecked();
-  await page.getByLabel('Show unreleased pages and sports').check();
-  await expect(label).toHaveText('Preview');
-  for (const url of ['index.html', 'npi.html', 'reports/bubble_watch.html']) {
-    await page.goto(url);
-    await expect(label).toBeVisible();
-    expect(await isOn()).toBe(true);
-  }
-  await label.click();
-  await expect(page).toHaveURL(/\/preview\.html$/);
-  await expect(page.locator('#previewSwitch')).toBeChecked();
-  // A second tab has the switch on too. It changes when this tab clears it.
-  const tab = await page.context().newPage();
-  await isolate(tab);
-  await tab.goto('npi.html');
-  await expect(tab.locator('.preview-label')).toBeVisible();
-  await tab.evaluate(() =>
-    window.addEventListener('sitepreview', () => (window.heard = true))
-  );
-  await page.locator('#previewSwitch').uncheck();
-  await expect(label).toHaveCount(0);
-  // The NPI page saved its sport.
-  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual({
-    'd3statlab-sport-npi': 'wbb',
-  });
-  await expect(tab.locator('.preview-label')).toHaveCount(0);
-  expect(await tab.evaluate(() => window.heard)).toBe(true);
-  await page.goto('npi.html');
-  await expect(label).toHaveCount(0);
-  // The Back button restores a page and sends pageshow.
-  await tab.evaluate(() => {
-    localStorage.setItem('d3statlab-preview', 'on');
-    window.dispatchEvent(new Event('pageshow'));
-  });
-  await expect(tab.locator('.preview-label')).toBeVisible();
-});
-test('preview switch: on a phone, the label covers nothing and the header keeps its height', async ({
-  page,
-}) => {
-  await isolate(page);
-  await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto('preview.html');
-  const box = s => page.locator(s).boundingBox();
-  const before = await box('.main-nav');
-  await page.locator('#previewSwitch').check();
-  const label = await box('.preview-label');
-  expect((await box('.main-nav')).height).toBe(before.height);
-  for (const s of ['.logo a', '#menuToggle']) {
-    const o = await box(s);
-    expect(
-      label.x + label.width <= o.x ||
-        o.x + o.width <= label.x ||
-        label.y + label.height <= o.y ||
-        o.y + o.height <= label.y,
-      s
-    ).toBe(true);
-  }
-  await page.locator('#menuToggle').click();
-  await expect(page.locator('#navMenu')).toBeInViewport();
-});
-test('preview switch: stays off when the browser blocks saved settings', async ({
-  page,
-}) => {
-  const problems = await isolate(page);
-  await page.addInitScript(() =>
-    Object.defineProperty(window, 'localStorage', {
-      get() {
-        throw new Error('blocked');
-      },
-    })
-  );
-  await page.goto('preview.html');
-  // The message area is there before the message, for screen readers.
-  await expect(page.getByRole('status')).toHaveCount(1);
-  await page.locator('#previewSwitch').click();
-  await expect(page.locator('#previewStatus')).not.toBeEmpty();
-  await expect(page.locator('#previewSwitch')).not.toBeChecked();
-  await expect(page.locator('.preview-label')).toHaveCount(0);
-  expect(problems.filter(p => p.startsWith('page error'))).toEqual([]);
-});
 
 // The size of each NCAA tournament in 2026-27 and its automatic bids. The other
 // columns are the ones that women's basketball does not have.
@@ -492,24 +396,6 @@ test('sport dropdown: lists every sport by season and remembers the last one', a
     'href',
     /^\/?season_simulations\.html$/
   );
-  expect(problems).toEqual([]);
-});
-
-test('sport dropdown: the preview switch does not change it', async ({
-  page,
-}) => {
-  const problems = await isolate(page);
-  await page.goto('mbb/team_ratings.html');
-  const select = page.locator('#sportSelect');
-  const options = () => select.locator('option').allTextContents();
-  await hasList(select);
-  const before = await options();
-  for (const on of [true, false]) {
-    await page.evaluate(v => window.sitePreview.set(v), on);
-    await expect(page.locator('.preview-label')).toHaveCount(on ? 1 : 0);
-    expect(await options()).toEqual(before);
-  }
-  await expect(page).toHaveURL(/\/mbb\/team_ratings\.html$/);
   expect(problems).toEqual([]);
 });
 
@@ -1256,15 +1142,6 @@ for (const [name, field] of [
   }) => {
     const problems = await isolate(page);
     const main = new RegExp(`127\\.0\\.0\\.1:\\d+/${name}\\.html$`);
-    if (config[name].previewOnly) {
-      // No released page has the transfers, so the visitor gets the home page.
-      for (const address of [`${name}.html`, `mih/${name}.html`]) {
-        await page.goto(address);
-        await expect(page).toHaveURL(/\/index\.html$/);
-      }
-      await expect(page.locator('#sportSelect')).toHaveCount(0);
-      await turnOnPreview(page);
-    }
     await page.goto(`${name}.html`);
     const select = page.locator('#sportSelect');
     await expect(select).toHaveValue('wbb');
@@ -1307,7 +1184,6 @@ test('transfers: the search, the levels, and the season choose the rows', async 
   page,
 }) => {
   const problems = await isolate(page);
-  await turnOnPreview(page);
   await openPage(page, 'transfers.html');
   const all = data('transfers');
   const shown = () =>
@@ -1376,11 +1252,13 @@ test('transfers: a sport with one season has no season dropdown, and its own tot
   page,
 }) => {
   await isolate(page);
-  await turnOnPreview(page);
   await openPage(page, 'fb/transfers.html');
   await expect(page.locator('select[data-field="Season"]')).toBeHidden();
-  // Each new school is in Division III, so that dropdown has nothing to choose.
-  await expect(page.locator('select[data-field="To Level"]')).toBeHidden();
+  // A dropdown with one level has nothing to choose.
+  const levels = new Set(data('fb/transfers').map(row => row['To Level']));
+  await expect(page.locator('select[data-field="To Level"]')).toBeVisible({
+    visible: levels.size > 1,
+  });
   await expect(page.locator('select[data-field="From Level"]')).toBeVisible();
   await expect(page.locator('#statsTable tbody tr')).toHaveCount(
     data('fb/transfers').length
@@ -1766,7 +1644,6 @@ test('bracket: each sport has its own field and its own saved bracket', async ({
   page,
 }) => {
   const [mens] = data('mbb/bracket_builder').teams;
-  await turnOnPreview(page);
   await openBracket(page, { slots: { '0-0-0-0': first }, hosts: {} });
   const sport = page.locator('#sportSelect');
   await expect(sport.locator('option')).toHaveText([
@@ -1793,19 +1670,6 @@ test('bracket: each sport has its own field and its own saved bracket', async ({
   await expect(page).toHaveURL(/:\d+\/bracket_builder\.html$/);
   await expect(page.locator('[data-slot="0-0-0-0"]')).toContainText(first);
   await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
-});
-
-test('bracket: with the preview off, only the page of womens basketball opens', async ({
-  page,
-}) => {
-  await isolate(page);
-  await page.goto('mbb/bracket_builder.html');
-  await expect(page).toHaveURL(/:\d+\/bracket_builder\.html$/);
-  await expect(page.locator('#bb-field-list li').first()).toHaveAttribute(
-    'data-team',
-    first
-  );
-  await expect(page.locator('#sportSelect')).toHaveCount(0);
 });
 
 // A bracket with byes. The page has the season's field, so each test makes its own of a
@@ -1842,7 +1706,6 @@ const openByes = async (
     }
   }
   await isolate(page);
-  await turnOnPreview(page);
   await page.route(`**/data-encoded/${code}/bracket_builder.json`, route =>
     route.fulfill({
       json: {
@@ -2078,7 +1941,6 @@ for (const [url, dataFile, sport, file] of [
       };
     });
     await isolate(page);
-    await turnOnPreview(page);
     await page.goto(url);
     await expect(page.locator('#bb-count-placed')).toHaveText(
       `0 / ${data(dataFile).teams.length}`
@@ -2149,39 +2011,21 @@ for (const [size, viewport] of Object.entries(SIZES)) {
   });
 }
 
-// Bracket Builder is not released. Only the preview switch shows its menu item.
 for (const url of ['npi.html', 'reports/bubble_watch.html']) {
   for (const [size, viewport] of Object.entries(SIZES)) {
-    for (const on of [false, true]) {
-      test(`Bracket Builder in the menu: ${url} ${size}, preview ${on ? 'on' : 'off'}`, async ({
-        page,
-      }) => {
-        await isolate(page);
-        await page.setViewportSize(viewport);
-        if (on) {
-          await turnOnPreview(page);
-        }
-        await page.goto(url);
-        if (size === 'phone') {
-          await page.click('#menuToggle');
-          await expect(page.locator('#navMenu')).toHaveClass(/active/);
-        }
-        const item = page.locator('#navMenu a[href$="bracket_builder.html"]');
-        await expect(item).toBeVisible({ visible: on });
-        const { shown, inTabOrder } = await item.evaluate(a => {
-          a.focus();
-          return {
-            shown: a.parentElement.getClientRects().length > 0,
-            inTabOrder: document.activeElement === a,
-          };
-        });
-        expect({ shown, inTabOrder }).toEqual({ shown: on, inTabOrder: on });
-        if (on) {
-          await item.click();
-          await expect(page).toHaveURL(/\/bracket_builder\.html$/);
-        }
-      });
-    }
+    test(`Bracket Builder in the menu: ${url} ${size}`, async ({ page }) => {
+      await isolate(page);
+      await page.setViewportSize(viewport);
+      await page.goto(url);
+      if (size === 'phone') {
+        await page.click('#menuToggle');
+        await expect(page.locator('#navMenu')).toHaveClass(/active/);
+      }
+      const item = page.locator('#navMenu a[href$="bracket_builder.html"]');
+      await expect(item).toBeVisible();
+      await item.click();
+      await expect(page).toHaveURL(/\/bracket_builder\.html$/);
+    });
   }
 }
 
@@ -2193,53 +2037,13 @@ for (const [title, name, description] of [
   ],
   ['Transfers', 'transfers', 'Players who changed schools'],
 ]) {
-  test(`${title} in the palette: only with the preview switch`, async ({
-    page,
-  }) => {
+  test(`${title} in the palette`, async ({ page }) => {
     await isolate(page);
-    for (const on of [false, true]) {
-      if (on) {
-        await turnOnPreview(page);
-      }
-      await page.goto('mbb/npi.html');
-      await page.keyboard.press('ControlOrMeta+k');
-      await expect(
-        page.locator('.command-palette-item', { hasText: 'Composite Rankings' })
-      ).toBeVisible();
-      const item = page.locator('.command-palette-item', {
-        hasText: title,
-      });
-      await expect(item).toHaveCount(on ? 1 : 0);
-      if (on) {
-        await expect(item).toContainText(description);
-        await item.click();
-        await expect(page).toHaveURL(new RegExp(`:\\d+/${name}\\.html$`));
-      }
-    }
+    await page.goto('mbb/npi.html');
+    await page.keyboard.press('ControlOrMeta+k');
+    const item = page.locator('.command-palette-item', { hasText: title });
+    await expect(item).toContainText(description);
+    await item.click();
+    await expect(page).toHaveURL(new RegExp(`:\\d+/${name}\\.html$`));
   });
 }
-
-test('Bracket Builder in the palette and the menu: both follow the switch without a reload', async ({
-  page,
-}) => {
-  await isolate(page);
-  await page.goto('preview.html');
-  const item = page.locator('.command-palette-item', {
-    hasText: 'Bracket Builder',
-  });
-  for (const on of [true, false]) {
-    await page.evaluate(value => window.sitePreview.set(value), on);
-    await page.keyboard.press('ControlOrMeta+k');
-    await expect(
-      page.locator('.command-palette-item', { hasText: 'Composite Rankings' })
-    ).toBeVisible();
-    await expect(item).toHaveCount(on ? 1 : 0);
-    await page.keyboard.press('Escape');
-    // Transfers and Bracket Builder follow the switch in the menu too.
-    expect(
-      await page
-        .locator('#navMenu [data-preview]')
-        .evaluateAll(items => items.map(li => li.hidden))
-    ).toEqual([!on, !on]);
-  }
-});

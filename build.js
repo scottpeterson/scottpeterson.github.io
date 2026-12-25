@@ -193,10 +193,6 @@ class TemplateEngine {
         'templates/simple-page.html',
         'utf8'
       );
-      this.templates.previewPage = await fs.readFile(
-        'templates/preview-page.html',
-        'utf8'
-      );
       this.templates.distancesPage = await fs.readFile(
         'templates/distances-page.html',
         'utf8'
@@ -365,8 +361,7 @@ class TemplateEngine {
       // A folder's pages are palette destinations of their own. The folder
       // has no page to open, so it gets no entry.
       for (const page of item.children || [item]) {
-        // js/command-palette.js reads the previewOnly pages from the menu.
-        if (this.isNavPageVisible(page) && !this.config[page.key].previewOnly) {
+        if (this.isNavPageVisible(page)) {
           items.push({ title: page.label, href: page.href });
         }
       }
@@ -412,13 +407,8 @@ class TemplateEngine {
         continue;
       }
 
-      // A page that is not released has a hidden item. js/navigation.js shows it
-      // while the preview switch is on.
-      const preview = this.config[item.key].previewOnly
-        ? ' data-preview hidden'
-        : '';
       navItems.push(
-        `<li${preview}><a href="${href(item.href)}">${this.escapeHtml(item.label)}</a></li>`
+        `<li><a href="${href(item.href)}">${this.escapeHtml(item.label)}</a></li>`
       );
     }
 
@@ -939,7 +929,6 @@ ${cards}
       SHOW_DEFAULT_HEADER: data.showDefaultHeader,
       SHOW_BUY_BUTTON: data.showBuyButton,
       COMMAND_PALETTE: data.commandPaletteEnabled,
-      NO_INDEX: data.noIndex,
     };
 
     let result = template;
@@ -1530,9 +1519,6 @@ ${cards.join('\n')}
       } else if (pageConfig.isSimplePage) {
         // Use simple page template for success/cancel pages
         tableContent = this.templates.simplePage;
-      } else if (pageConfig.isPreviewPage) {
-        // Hidden page with the switch for work that is not released yet
-        tableContent = this.templates.previewPage;
       } else if (pageConfig.isDistancesPage) {
         // Use distances page template for the distance calculator
         tableContent = this.renderTemplate(this.templates.distancesPage, {
@@ -1623,7 +1609,6 @@ ${cards.join('\n')}
         premiumEnabled &&
         !pageConfig.isPremiumPage &&
         !pageConfig.isSimplePage &&
-        !pageConfig.isPreviewPage &&
         // The premium report is about women's basketball.
         !pageConfig.sportCode &&
         pageKey !== 'index';
@@ -1678,24 +1663,7 @@ ${cards.join('\n')}
       // source of truth on the server instead of in a hand-maintained
       // client-side copy.
       const paletteNavItems = await this.getPaletteNavItems();
-      // While the preview switch is off, a page that is not released sends the
-      // visitor to the released one (see lib/sport-pages.js). The key is
-      // PREVIEW_KEY in js/navigation.js.
-      const previewOnly = pageConfig.releasedPage
-        ? `<script>
-        (function () {
-          var on = false;
-          try {
-            on = localStorage.getItem('d3statlab-preview') === 'on';
-          } catch (error) {}
-          if (!on) {
-            document.documentElement.hidden = true;
-            location.replace('/${pageConfig.releasedPage}');
-          }
-        })();
-      </script>`
-        : '';
-      const headPreload = `${previewOnly}<script>
+      const headPreload = `<script>
         window.__PAGE_CONFIG__ = ${JSON.stringify(runtimeConfig)};
         window.__NAV_ITEMS__ = ${JSON.stringify(paletteNavItems)};
         (function () {
@@ -1745,7 +1713,6 @@ ${cards.join('\n')}
         lastUpdated: lastUpdated,
         content: tableContent,
         legend: pageConfig.legend,
-        noIndex: pageConfig.noIndex || false,
         isPremiumPage: pageConfig.isPremiumPage || false,
         isDistancesPage: pageConfig.isDistancesPage || false,
         isRyanPage: pageConfig.isRyanPage || false,
@@ -1846,10 +1813,7 @@ ${cards.join('\n')}
   // sport. No page links to every sport, because the dropdown is not a set of links.
   async generateSitemap(pages) {
     const addresses = pages
-      .filter(key => {
-        const { noIndex, showInNav } = this.config[key];
-        return !noIndex && showInNav !== false;
-      })
+      .filter(key => this.config[key].showInNav !== false)
       .map(pageAddress);
     const entries = [...addresses, `${SITE_URL}/reports/`]
       .sort()

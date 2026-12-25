@@ -129,16 +129,7 @@
         'Command palette: window.__NAV_ITEMS__ missing; navigation unavailable.'
       );
     }
-    // The menu has the pages that are not released, and only the preview switch
-    // shows them.
-    const preview = window.sitePreview.isOn()
-      ? [...document.querySelectorAll('#navMenu [data-preview] a')].map(a => ({
-          title: a.textContent,
-          // A page in a sport folder has a menu link with a slash in front.
-          href: a.getAttribute('href').replace(/^\//, ''),
-        }))
-      : [];
-    return [...injected, ...preview].map(navItem => {
+    return injected.map(navItem => {
       const extra = NAV_ENRICHMENT[navItem.href] || {};
       return {
         title: navItem.title,
@@ -177,7 +168,7 @@
   let results = null;
 
   // Pre-computed default items list (actions first, then navigation)
-  let defaultItems = [...ACTION_ITEMS, ...buildNavigationItems()];
+  const defaultItems = [...ACTION_ITEMS, ...buildNavigationItems()];
 
   // Pre-rendered default HTML (computed once at init for instant open)
   let defaultResultsHTML = '';
@@ -852,21 +843,6 @@
     // Attach event listeners
     document.addEventListener('keydown', handleKeyDown);
     overlay.addEventListener('click', handleOverlayClick);
-
-    // js/navigation.js sends this event when the preview switch changes, also in
-    // another tab. The menu then shows other pages.
-    window.addEventListener('sitepreview', () => {
-      defaultItems = [...ACTION_ITEMS, ...buildNavigationItems()];
-      // The team search keeps its own results.
-      if (mode === 'default') {
-        preRenderDefaults();
-        if (isOpen) {
-          showDefaultItems();
-        }
-      } else {
-        defaultResultsHTML = '';
-      }
-    });
 
     console.log('Command Palette: initialized (press CMD+K or Ctrl+K to open)');
   }

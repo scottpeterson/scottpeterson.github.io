@@ -186,12 +186,6 @@ are context variants of one base. New markup should use `.eyebrow`.
 
 ---
 
-### Preview switch and label
-
-`.preview-switch` is the checkbox on `preview.html`. `.preview-label` is the link
-beside the site name while the switch is on. On a phone, it is beside the menu
-button, so the header keeps its height.
-
 ### Sport dropdown
 
 `.sport-select` is a `.filter-select` in the page header, on each page with more than one
