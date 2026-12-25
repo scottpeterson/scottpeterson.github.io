@@ -166,6 +166,66 @@
     });
   }
 
+  // Load the sport list one time. It is false if the list did not load.
+  let loading = null;
+  function loadList() {
+    loading ??= (async () => {
+      const loaded = await window.dataLoader.loadData('sports');
+      // A list that did not load is not in the cache of the data loader.
+      if (!window.dataLoader.cache.has('sports')) {
+        loading = null;
+        return false;
+      }
+      // lib/sports.js does the same for the build.
+      list = loaded.map(({ season, sports }) => ({
+        season,
+        sports: sports.flatMap(s =>
+          s.lastSeason
+            ? [{ name: s.name, sport: s.code, ...s.lastSeason }, s]
+            : [s]
+        ),
+      }));
+      return true;
+    })();
+    return loading;
+  }
+
+  // The address that a menu item of the command palette opens. An item for a page
+  // with sports opens the sport of this page. If this page has no sport, or its
+  // sport does not have that page, the item opens the sport that the visitor saw
+  // last there, as the menu links do.
+  function addressOf(href) {
+    const name = href.replace(/^\//, '');
+    if (!(name in PAGES)) {
+      return href;
+    }
+    if (hasSports && list && codesOf(name).includes(sport)) {
+      return address(name, sport);
+    }
+    const code = savedSport(name);
+    return address(name, code && isSport(name, code) ? code : HOME_SPORT);
+  }
+
+  // The sports for the action Switch Sport of the command palette, by season. A
+  // sport opens the page that the visitor is on, or its NPI page if the sport does
+  // not have that page. The result is null if the list did not load.
+  async function switchList() {
+    if (!(await loadList())) {
+      return null;
+    }
+    const here = hasSports ? codesOf(pageName) : [];
+    return list.map(({ season, sports }) => ({
+      season,
+      sports: sports
+        .filter(s => !s.sport)
+        .map(({ name, code }) => ({
+          name,
+          href: address(here.includes(code) ? pageName : 'npi.html', code),
+        })),
+    }));
+  }
+  window.sportPages = { addressOf, switchList };
+
   async function start() {
     // A page with sports sets its links after it saves its own sport. Before that,
     // its menu item can go to another sport, and it then loses the highlight.
@@ -173,21 +233,11 @@
       setLinks();
       return;
     }
-    const loaded = await window.dataLoader.loadData('sports');
-    // A list that did not load is not in the cache of the data loader. The dropdown then
-    // keeps the sport of the page as its only choice.
-    if (!window.dataLoader.cache.has('sports')) {
+    // If the list did not load, the dropdown keeps the sport of the page as its
+    // only choice.
+    if (!(await loadList())) {
       return;
     }
-    // lib/sports.js does the same for the build.
-    list = loaded.map(({ season, sports }) => ({
-      season,
-      sports: sports.flatMap(s =>
-        s.lastSeason
-          ? [{ name: s.name, sport: s.code, ...s.lastSeason }, s]
-          : [s]
-      ),
-    }));
     if (!isSport(pageName, sport)) {
       // The page of a sport that is no longer in the list
       window.location.replace(address(pageName, HOME_SPORT));

@@ -151,6 +151,12 @@
       action: 'searchTeam',
       description: 'View team summary across all pages',
     },
+    {
+      title: 'Switch Sport',
+      icon: 'refresh',
+      action: 'switchSport',
+      description: 'Open this page for another sport',
+    },
   ];
 
   // ==========================================================================
@@ -160,7 +166,7 @@
   let isOpen = false;
   let selectedIndex = 0;
   let filteredItems = [];
-  let mode = 'default'; // 'default' or 'teamSearch'
+  let mode = 'default'; // 'default', 'teamSearch', or 'switchSport'
 
   // DOM element references (populated in init)
   let overlay = null;
@@ -276,7 +282,6 @@
       renderTeamSearchMode();
       return;
     }
-
     if (filteredItems.length === 0) {
       results.innerHTML =
         '<div class="command-palette-empty">No results found</div>';
@@ -560,8 +565,16 @@
 
     if (item.href) {
       // Navigation item - go to the page. Its address starts from the main
-      // folder, and this page can be in the folder of a sport.
-      window.location.href = new URL(item.href, window.location.origin).href;
+      // folder, and this page can be in the folder of a sport. A page with
+      // sports opens for the sport of this page (js/sport-dropdown.js). An item
+      // of Switch Sport already has the address of its sport.
+      const href =
+        item.sport || !window.sportPages
+          ? item.href
+          : window.sportPages.addressOf(item.href);
+      window.location.href = new URL(href, window.location.origin).href;
+    } else if (item.action === 'switchSport') {
+      enterSwitchSportMode();
     } else if (item.action === 'searchTeam') {
       // Switch to team search mode
       enterTeamSearchMode();
@@ -586,11 +599,52 @@
   }
 
   /**
-   * Exits team search mode and returns to default.
+   * Exits team search mode or the sport list and returns to default.
    */
   function exitTeamSearchMode() {
     mode = 'default';
     showDefaultItems();
+  }
+
+  /**
+   * Shows the sports by season. js/sport-dropdown.js gives the list, with the
+   * address that each sport opens.
+   */
+  async function enterSwitchSportMode() {
+    mode = 'switchSport';
+    filteredItems = [];
+    selectedIndex = 0;
+    results.innerHTML = '';
+    const seasons = await window.sportPages?.switchList();
+    if (mode !== 'switchSport') {
+      return; // The visitor left the list before it loaded.
+    }
+    if (!seasons) {
+      results.innerHTML =
+        '<div class="command-palette-empty">The sport list did not load</div>';
+      return;
+    }
+    // A new list each time: the visitor can open the list twice before it loads.
+    filteredItems = [];
+    let html = '';
+    for (const { season, sports } of seasons) {
+      html += `<div class="command-palette-section">${season}</div>`;
+      for (const { name, href } of sports) {
+        filteredItems.push({
+          title: name,
+          href,
+          icon: 'navigate',
+          sport: true,
+        });
+        html += renderItem(
+          filteredItems.at(-1),
+          filteredItems.length - 1,
+          false
+        );
+      }
+    }
+    results.innerHTML = html;
+    attachResultsHandlers();
   }
 
   // ==========================================================================
@@ -717,10 +771,10 @@
           }
         }
         e.preventDefault();
-        if (mode === 'teamSearch') {
-          exitTeamSearchMode();
-        } else {
+        if (mode === 'default') {
           closePalette();
+        } else {
+          exitTeamSearchMode();
         }
         break;
 
@@ -736,7 +790,10 @@
 
       case 'Enter':
         e.preventDefault();
-        selectItem();
+        // A key that stays down does not also choose from the list that it opened.
+        if (!e.repeat) {
+          selectItem();
+        }
         break;
 
       default:
@@ -752,11 +809,15 @@
             const itemEl = results.querySelector(
               `[data-index="${targetIndex}"]`
             );
+            const item = filteredItems[targetIndex];
             if (itemEl) {
               itemEl.classList.add('flash');
               // Small delay to let the flash animation be visible before navigation
               setTimeout(() => {
-                selectItem(targetIndex);
+                // A second key can open another list before the delay ends.
+                if (filteredItems[targetIndex] === item) {
+                  selectItem(targetIndex);
+                }
               }, 150);
             } else {
               selectItem(targetIndex);

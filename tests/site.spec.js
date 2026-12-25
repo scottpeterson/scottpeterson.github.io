@@ -429,20 +429,137 @@ test('sport dropdown: every kind of link opens the last sport, and a bad code do
   await expect(page.locator('#navMenu a[href*="example"]')).toHaveCount(0);
 });
 
-test('sport dropdown: the palette opens main pages from a sport folder', async ({
+// The dropdown starts with the sport of the page as its only choice.
+const hasList = select => expect(select.locator('option')).not.toHaveCount(1);
+// Open the command palette on a page, after the page has its sport list.
+async function openPalette(page, url) {
+  await isolate(page);
+  await openPage(page, url);
+  if (await page.locator('#sportSelect').count()) {
+    await hasList(page.locator('#sportSelect'));
+  }
+  await page.keyboard.press('ControlOrMeta+k');
+}
+const paletteItem = (page, title) =>
+  page
+    .locator('.command-palette-item')
+    .filter({ has: page.getByText(title, { exact: true }) });
+const address = path => new RegExp(`127\\.0\\.0\\.1:\\d+${path}$`);
+
+for (const [from, title, to] of [
+  // A page with sports opens for the sport of this page.
+  [
+    'mbb/season_simulations.html',
+    'Composite Rankings',
+    '/mbb/composite_rankings\\.html',
+  ],
+  ['composite_rankings.html', 'NPI', '/npi\\.html'],
+  // Last season of tennis has its own folder.
+  [
+    'mten-last/npi.html',
+    'Composite Rankings',
+    '/mten-last/composite_rankings\\.html',
+  ],
+  // A page without sports has one address.
+  ['mbb/season_simulations.html', 'Distances', '/distances\\.html'],
+  ['sb/npi.html', 'Home', '/'],
+  // Men's tennis has no Transfers page.
+  ['mten/npi.html', 'Transfers', '/transfers\\.html'],
+  // Last season has no simulations.
+  ['mten-last/npi.html', 'Season Simulations', '/season_simulations\\.html'],
+]) {
+  test(`palette: ${title} from ${from}`, async ({ page }) => {
+    await openPalette(page, from);
+    await paletteItem(page, title).click();
+    await expect(page).toHaveURL(address(to));
+  });
+}
+
+test('palette: a page without a sport opens the sport that the visitor saw last', async ({
   page,
 }) => {
   await isolate(page);
-  await openPage(page, 'mbb/season_simulations.html');
-  await page.keyboard.press('Control+k');
-  await page
-    .locator('.command-palette-item', { hasText: 'Composite Rankings' })
-    .click();
-  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/composite_rankings\.html$/);
+  await page.goto('contact.html');
+  await page.evaluate(() => localStorage.setItem('d3statlab-sport-npi', 'sb'));
+  await page.keyboard.press('ControlOrMeta+k');
+  await paletteItem(page, 'NPI').click();
+  await expect(page).toHaveURL(address('/sb/npi\\.html'));
 });
 
-// The dropdown starts with the sport of the page as its only choice.
-const hasList = select => expect(select.locator('option')).not.toHaveCount(1);
+test('palette: the number keys do nothing in Switch Sport', async ({
+  page,
+}) => {
+  await openPalette(page, 'mbb/npi.html');
+  // The second 2 comes before the first one opens the list.
+  await page.keyboard.press('2');
+  await page.keyboard.press('2');
+  await expect(page.locator('.command-palette-section').first()).toBeVisible();
+  await page.keyboard.press('3');
+  await page.waitForTimeout(400);
+  await expect(page).toHaveURL(address('/mbb/npi\\.html'));
+});
+
+test('palette: Switch Sport lists each sport by season', async ({ page }) => {
+  await openPalette(page, 'mbb/conference_rankings.html');
+  await paletteItem(page, 'Switch Sport').click();
+  const seasons = data('sports');
+  await expect(page.locator('.command-palette-section')).toHaveText(
+    seasons.map(s => s.season)
+  );
+  await expect(page.locator('.command-palette-item-title')).toHaveText(
+    seasons.flatMap(s => s.sports.map(sport => sport.name))
+  );
+  // Escape returns to the first list, and a second Escape closes the palette.
+  await page.keyboard.press('Escape');
+  await expect(paletteItem(page, 'Search Team')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.command-palette.active')).toHaveCount(0);
+});
+
+for (const [from, code, to] of [
+  ['mbb/conference_rankings.html', 'sb', '/sb/conference_rankings\\.html'],
+  ['sb/npi.html', 'wbb', '/npi\\.html'],
+  // Men's tennis has no Transfers page, so its NPI page opens.
+  ['mbb/transfers.html', 'mten', '/mten/npi\\.html'],
+  // A page without sports
+  ['contact.html', 'bsb', '/bsb/npi\\.html'],
+  ['mten-last/npi.html', 'mten', '/mten/npi\\.html'],
+]) {
+  const sport = allSports().find(s => s.code === code).name;
+  test(`palette: Switch Sport opens ${sport} from ${from}`, async ({
+    page,
+  }) => {
+    await openPalette(page, from);
+    await paletteItem(page, 'Switch Sport').click();
+    await paletteItem(page, sport).click();
+    await expect(page).toHaveURL(address(to));
+  });
+}
+
+test('palette: the keys choose a sport in Switch Sport', async ({ page }) => {
+  await openPalette(page, 'npi.html');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  const second = data('sports')[0].sports[1];
+  await expect(page.locator('.command-palette-item.selected')).toHaveText(
+    data('sports')[0].sports[0].name
+  );
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(address(`/${second.code}/npi\\.html`));
+});
+
+test('palette: Switch Sport says when the sport list did not load', async ({
+  page,
+}) => {
+  await isolate(page);
+  await page.route('**/data-encoded/sports.json', r => r.abort());
+  await page.goto('contact.html');
+  await page.keyboard.press('ControlOrMeta+k');
+  await paletteItem(page, 'Switch Sport').click();
+  await expect(page.locator('.command-palette-empty')).toBeVisible();
+  await expect(page.locator('.command-palette-item')).toHaveCount(0);
+});
 // A key on the dropdown, and then a new choice
 async function chooseWithKey(select, key, code, altKey = false) {
   await hasList(select);
@@ -904,7 +1021,7 @@ test('Team Ratings: the dropdown has only the sports with ratings', async ({
 
 test('Team Ratings: the palette entry opens the new page', async ({ page }) => {
   await isolate(page);
-  await openPage(page, 'mbb/team_ratings.html');
+  await openPage(page, 'contact.html');
   await page.keyboard.press('Control+k');
   await page
     .locator('.command-palette-item', { hasText: 'Team Ratings' })
@@ -2227,7 +2344,7 @@ for (const [title, name, description] of [
 ]) {
   test(`${title} in the palette`, async ({ page }) => {
     await isolate(page);
-    await page.goto('mbb/npi.html');
+    await page.goto('contact.html');
     await page.keyboard.press('ControlOrMeta+k');
     const item = page.locator('.command-palette-item', { hasText: title });
     await expect(item).toContainText(description);
