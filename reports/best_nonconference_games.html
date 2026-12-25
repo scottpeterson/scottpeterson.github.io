@@ -300,6 +300,24 @@
       .report-best_nonconference_games td.date {
         white-space: nowrap;
       }
+      .report-best_nonconference_games .logo-edge {
+        filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.5));
+      }
+      :root[data-theme='dark'] .report-best_nonconference_games .logo-edge {
+        filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.85))
+          drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.55));
+      }
+      @media (prefers-color-scheme: dark) {
+        .report-best_nonconference_games :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        :root:not([data-theme='light'])
+          .report-best_nonconference_games
+          .logo-edge {
+          filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.85))
+            drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.55));
+        }
+      }
       .report-best_nonconference_games .team-logo {
         width: 24px;
         height: 24px;
@@ -603,8 +621,7 @@
           </p>
           <p class="subtitle">
             Leverage measures what a game puts at stake. It ignores win
-            probability.
-            <a href="#about-leverage">How to read leverage</a>
+            probability. <a href="#about-leverage">How to read leverage</a>
           </p>
 
           <div class="controls">
@@ -757,7 +774,7 @@
             </p>
           </div>
           <p class="footer">
-            Updated December 24, 2026, 8:14 AM ET<br /><a
+            Updated December 25, 2026, 8:58 AM ET<br /><a
               href="https://thed3statlab.com"
               target="_blank"
               rel="noopener"
@@ -1834,7 +1851,7 @@
         td.className = 'team';
         if (t[4] >= 0) {
           const img = document.createElement('img');
-          img.className = 'team-logo';
+          img.className = 'team-logo logo-edge';
           img.src = LOGOS[t[4]];
           img.alt = '';
           img.loading = 'lazy';
