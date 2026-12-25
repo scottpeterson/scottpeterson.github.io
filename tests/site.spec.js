@@ -1876,14 +1876,14 @@ test('bracket: a full tennis site needs a host, with its byes', async ({
   await expect(page.locator('.bb-issue--error')).toHaveText([/\bsite\b/]);
   await putTeam(page, 5, '0-0-2-0');
   await expect(page.locator('.bb-issue--warn')).toContainText([
-    /1 Team 1, 5 Team 5\b.*\bSite 1\b/,
+    /1 Team 1, 5 Team 5(?!,).*\bSite 1\b/,
   ]);
   // The warning names the best seed, not the first team of the site.
   await putTeam(page, 9, '0-0-0-0');
   await page.locator('[data-slot="0-0-1-1"] .bb-host-btn').click();
   await expect(
-    page.locator('.bb-issue', { hasText: /Team 5\b.*\bTeam 33\b/ })
-  ).toHaveText(/\b0 flights\b/);
+    page.locator('.bb-issue--warn', { hasText: /\bTeam 33\b/ })
+  ).toHaveText(/Team 5\b.*\b0 flights\b/);
 });
 
 for (const [url, dataFile, sport, file] of [
