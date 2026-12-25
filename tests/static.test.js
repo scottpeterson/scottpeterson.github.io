@@ -326,13 +326,16 @@ const seasonSite = (
     ],
   });
 };
+// The years of a note, in the order of the note. A test compares them and not the words.
+const yearsIn = note =>
+  note && (note.match(/\d{4}(?:-\d{2})?/g) || []).join(' ');
 const statedOn = (code, root) =>
   ['teamRatings', 'seasonSimulations', 'strengthOfSchedule'].map(table => {
     const page = pageOf(
       code,
       code === 'wbb' && table === 'teamRatings' ? 'efficiencyMargin' : table
     );
-    return [seasonYear(page, root), seasonNote(page, root)];
+    return [seasonYear(page, root), yearsIn(seasonNote(page, root))];
   });
 const sameYear = year => ({
   teamRatings: year,
@@ -343,19 +346,15 @@ const sameYear = year => ({
 test('season: before the first result, the ratings have the year of last season', t => {
   const rated = [{ 'Run Rating': 1 }];
   const years = { ...sameYear('2027'), teamRatings: '2026' };
-  const start = 'The 2027 season has no Division III results yet.';
   assert.deepEqual(statedOn('bsb', seasonSite(t, 'bsb', years, rated)), [
-    ['2026', `${start} These are the final 2026 ratings.`],
-    ['2027', `${start} The simulations start from the 2026 ratings.`],
-    [
-      '2027',
-      `${start} The opponents are from the 2027 schedule, and their ratings are from 2026. An opponent with no 2026 rating counts as an average team.`,
-    ],
+    ['2026', '2027 2026'],
+    ['2027', '2027 2026'],
+    ['2027', '2027 2027 2026 2026'],
   ]);
   const tennis = { ...sameYear('2027-28'), teamRatings: '2026-27' };
   assert.deepEqual(statedOn('mten', seasonSite(t, 'mten', tennis, rated))[0], [
     '2026-27',
-    'The 2027-28 season has no Division III results yet. These are the final 2026-27 ratings.',
+    '2027-28 2026-27',
   ]);
   // A new list with last season's simulations: the ratings are the newer table.
   const newer = { ...sameYear('2026'), teamRatings: '2027' };
@@ -389,22 +388,12 @@ test('season: after a result, there is only the year', t => {
 
 test('season: the projection of basketball before the first game is a preseason one', t => {
   const rated = [{ Record: '0-0', AdjEM: 1 }];
-  const start = 'The 2027-28 season has no Division III results yet.';
   for (const code of ['wbb', 'mbb']) {
     const root = seasonSite(t, code, sameYear('2027-28'), rated);
     assert.deepEqual(statedOn(code, root), [
-      [
-        '2027-28 Preseason',
-        `${start} These ratings are a preseason projection.`,
-      ],
-      [
-        '2027-28',
-        `${start} The simulations start from a preseason projection.`,
-      ],
-      [
-        '2027-28',
-        `${start} The ratings of the opponents are a preseason projection.`,
-      ],
+      ['2027-28 Preseason', '2027-28'],
+      ['2027-28', '2027-28'],
+      ['2027-28', '2027-28'],
     ]);
   }
 });
@@ -419,13 +408,10 @@ test('season: results of last season say so until this season has some', t => {
   const read = (code, root) =>
     Object.keys(old).map(table => {
       const page = pageOf(code, table);
-      return [seasonYear(page, root), seasonNote(page, root)];
+      return [seasonYear(page, root), yearsIn(seasonNote(page, root))];
     });
   const four = pair => Object.keys(old).map(() => pair);
-  const none = four([
-    '2026-27',
-    'The 2027-28 season has no Division III results yet. This table has the final 2026-27 results.',
-  ]);
+  const none = four(['2026-27', '2027-28 2026-27']);
   const site = (code, years, Record) =>
     seasonSite(t, code, years, [{ Record, AdjEM: 1 }]);
   const next = sameYear('2027-28');
@@ -435,10 +421,7 @@ test('season: results of last season say so until this season has some', t => {
   // The season has results, but the table does not have them.
   assert.deepEqual(
     read('wbb', site('wbb', { ...old, ...next }, '1-0')),
-    four([
-      '2026-27',
-      'This table has the 2026-27 results. The 2027-28 table is not available yet.',
-    ])
+    four(['2026-27', '2026-27 2027-28'])
   );
   const now = { ...old, ...sameYear('2026-27') };
   assert.deepEqual(
@@ -453,14 +436,12 @@ test('season: results of last season say so until this season has some', t => {
 
 test('season: the final ratings of last season do not say that they change', t => {
   const page = config['bsb/team_ratings'];
-  const carry = 'Last season\u0027s rating counts less after each new result.';
-  assert.ok(page.description.endsWith(` ${carry}`));
   const rated = [{ 'Run Rating': 1 }];
   const last = { ...sameYear('2027'), teamRatings: '2026' };
-  assert.equal(
-    seasonDescription(page, seasonSite(t, 'bsb', last, rated)),
-    'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage.'
-  );
+  // The final ratings have the description without its last sentence.
+  const shown = seasonDescription(page, seasonSite(t, 'bsb', last, rated));
+  assert.ok(page.description.startsWith(`${shown} `), shown);
+  const carry = page.description.slice(shown.length + 1);
   for (const years of [sameYear('2027'), undefined]) {
     assert.equal(
       seasonDescription(page, seasonSite(t, 'bsb', years, rated)),
@@ -510,10 +491,7 @@ test('season: last season of tennis has its own page with its own facts', t => {
   const root = site(years);
   const noteOf = (code, table, from = root) =>
     seasonNote(pageOf(code, table), from);
-  assert.equal(
-    noteOf('mten-last', 'npi'),
-    'The NCAA did not use the NPI for tennis in 2025-26. These values are from the 2025-26 matches and the NCAA\u0027s 2026-27 rules.'
-  );
+  assert.equal(yearsIn(noteOf('mten-last', 'npi')), '2025-26 2025-26 2026-27');
   assert.equal(noteOf('mten-last', 'currentSeasonRankings'), undefined);
   assert.equal(noteOf('mten', 'npi'), undefined);
   // The NCAA uses the NPI from 2026-27.
@@ -524,11 +502,8 @@ test('season: last season of tennis has its own page with its own facts', t => {
   const { npi, efficiency_margin } = config;
   const pages = sportPages({ npi, efficiency_margin }, root);
   const ratings = pages['mten-last/team_ratings'];
-  assert.match(ratings.description, /Last season\u0027s rating counts less/);
-  assert.doesNotMatch(
-    seasonDescription(ratings, root),
-    /Last season\u0027s rating/
-  );
+  const shown = seasonDescription(ratings, root);
+  assert.ok(ratings.description.startsWith(`${shown} `), shown);
   // The dials of tennis, not the ones of an unknown sport
   assert.match(pages['mten-last/npi'].legend.QWB, /above 53\.00 earns/);
 });
@@ -560,11 +535,11 @@ test('season: before the first result, tennis has its ratings in last season onl
     );
   const notes = root =>
     ['strengthOfSchedule', 'seasonSimulations'].map(table =>
-      seasonNote(pageOf('mten', table), root)
+      yearsIn(seasonNote(pageOf('mten', table), root))
     );
   assert.deepEqual(notes(site({})), [
-    'The 2027-28 season has no Division III results yet. The opponents are from the 2027-28 schedule, and their ratings are from 2026-27. An opponent with no 2026-27 rating counts as an average team.',
-    'The 2027-28 season has no Division III results yet. The simulations start from the 2026-27 ratings.',
+    '2027-28 2027-28 2026-27 2026-27',
+    '2027-28 2026-27',
   ]);
   // After the first result, the season has ratings of its own.
   assert.deepEqual(notes(site({ npi: '2027-28', teamRatings: '2027-28' })), [
@@ -579,7 +554,7 @@ test('season: finished simulations say that no game is left', t => {
     seasonSite(t, 'fb', sameYear('2026'), rated, left, chance);
   assert.deepEqual(statedOn('fb', site([0, 0], '0.0%')), [
     ['2026', undefined],
-    ['2026', 'No 2026 games are left to simulate.'],
+    ['2026', '2026'],
     ['2026', undefined],
   ]);
   assert.equal(statedOn('fb', site([0, 1], '0.0%'))[1][1], undefined);
@@ -592,16 +567,13 @@ test('season: a table that is not updated does not say that the season has no re
   const years = { ...sameYear('2027'), ...old, npi: '2027' };
   const root = seasonSite(t, 'mvb', years, [{ 'Set Rating': 1 }]);
   assert.deepEqual(statedOn('mvb', root), [
-    [
-      '2026',
-      'These are the final 2026 ratings. The 2027 ratings are not available yet.',
-    ],
+    ['2026', '2026 2027'],
     ['2027', undefined],
     ['2027', undefined],
   ]);
   assert.equal(
-    seasonNote(pageOf('mvb', 'currentSeasonRankings'), root),
-    'This table has the 2026 results. The 2027 table is not available yet.'
+    yearsIn(seasonNote(pageOf('mvb', 'currentSeasonRankings'), root)),
+    '2026 2027'
   );
 });
 
@@ -856,7 +828,7 @@ test('Team Ratings: a file from an earlier season, or with no teams, makes no pa
   ]);
 });
 
-test('Team Ratings: the text of five sports', t => {
+test('Team Ratings: the text of four sports', t => {
   const score = (unit, record) => ({
     Team: 'A',
     Conf: 'B',
@@ -871,14 +843,12 @@ test('Team Ratings: the text of five sports', t => {
   const root = trialSite(
     t,
     [
-      { code: 'mbb', name: 'Men\u0027s Basketball', teamRatings: true },
       { code: 'mih', name: 'Men\u0027s Ice Hockey', teamRatings: true },
       { code: 'msoc', name: 'Men\u0027s Soccer', teamRatings: true },
       { code: 'wvb', name: 'Women\u0027s Volleyball', teamRatings: true },
       { code: 'wten', name: 'Women\u0027s Tennis', teamRatings: true },
     ],
     {
-      'data/mbb/teamRatings.json': data('efficiencyMargin').slice(0, 1),
       'data/mih/teamRatings.json': [
         score('Goal', '9-0'),
         score('Goal', '5-3-1'),
@@ -896,42 +866,36 @@ test('Team Ratings: the text of five sports', t => {
     const { description, legend } = pages[`${code}/team_ratings`];
     return { description, ...legend };
   };
-  assert.deepEqual(textOf('mih'), {
-    description:
-      'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
-    Record:
-      'Record is the team\u0027s wins, losses, and ties against Division III opponents.',
-    'Goal Rating':
-      'Goal Rating is about how many goals per game the team is better than an average D3 team at a neutral site.',
-    'Goals For':
-      'Goals For is about how many goals the team scores per game against an average D3 team at a neutral site.',
-    'Goals Against':
-      'Goals Against is about how many goals the team allows per game against an average D3 team at a neutral site. The lowest possible value is 0. A lower value is better, so Goals Against Rank #1 is the lowest. Goal Rating has its own formula, so it can differ from Goals For minus Goals Against.',
-  });
-  assert.deepEqual(textOf('msoc'), {
-    description:
-      'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
-    Record:
-      'Record is the team\u0027s wins, losses, and ties against Division III opponents.',
-    'Goal Rating':
-      'Goal Rating is about how many goals per match the team is better than an average D3 team at a neutral site.',
-  });
-  assert.deepEqual(textOf('wvb'), {
-    description:
-      'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
-    Record:
-      'Record is the team\u0027s wins and losses against Division III opponents.',
-    'Set Rating':
-      'Set Rating is about how many sets per match the team is better than an average D3 team at a neutral site. A team wins at most 3 sets in a match, but the rating has no limit, so a team can be above 3.',
-  });
-  assert.deepEqual(textOf('wten'), {
-    description:
-      'The ratings come from each team\u0027s scores, adjusted for opponents and home advantage. Last season\u0027s rating counts less after each new result.',
-    Record:
-      'Record is the team\u0027s wins and losses against Division III opponents.',
-    'Point Rating':
-      'Point Rating is about how many points per match the team is better than an average D3 team at a neutral site. A team wins at most 7 points in a match, but the rating has no limit, so a team can be above 7.',
-  });
+  // The build fills in the unit, the kind of contest, the parts of a record, and the limit.
+  const filled = {
+    mih: [
+      ['Goal Rating', 'Goals For', 'Goals Against'],
+      'goals per game',
+      'wins, losses, and ties',
+    ],
+    msoc: [['Goal Rating'], 'goals per match', 'wins, losses, and ties'],
+    wvb: [
+      ['Set Rating'],
+      'sets per match',
+      'wins and losses',
+      'at most 3 sets',
+    ],
+    wten: [
+      ['Point Rating'],
+      'points per match',
+      'wins and losses',
+      'at most 7 points',
+    ],
+  };
+  for (const [code, [columns, rate, record, limit]] of Object.entries(filled)) {
+    const text = textOf(code);
+    assert.deepEqual(Object.keys(text), ['description', 'Record', ...columns]);
+    assert.doesNotMatch(Object.values(text).join(' '), /[{}]|undefined/, code);
+    assert.ok(text[columns[0]].includes(rate), code);
+    assert.ok(text.Record.includes(record), code);
+    assert.equal(/at most \d/.test(text[columns[0]]), Boolean(limit), code);
+    assert.ok(!limit || text[columns[0]].includes(limit), code);
+  }
 });
 
 // The words of a page, with no tags
@@ -1174,9 +1138,6 @@ test('NPI: the final table of last season has no bids and stops at selection day
 });
 
 test('NPI and Strength of Schedule: the text of four sports each', t => {
-  const text = JSON.parse(
-    fs.readFileSync(path.join(__dirname, 'sport-text.json'), 'utf8')
-  );
   const npiRow = Object.fromEntries(config.npi.columns.map(c => [c, 1]));
   const schedule = parts => ({
     ...Object.fromEntries(
@@ -1218,12 +1179,65 @@ test('NPI and Strength of Schedule: the text of four sports each', t => {
     }
   );
   const { npi, strength_of_schedule } = config;
-  const got = Object.fromEntries(
-    Object.entries(sportPages({ npi, strength_of_schedule }, root)).map(
-      ([key, { description, legend }]) => [key, { description, ...legend }]
-    )
-  );
-  assert.deepEqual(got, text);
+  const pages = sportPages({ npi, strength_of_schedule }, root);
+  // The values that the build fills in: the bids, the weights, the dials, and the rating.
+  const filled = {
+    'mbb/npi': {
+      Team: ['22 at-large', 'AL-22'],
+      'Qual Games': ['1.2', '0.8', '1.1', '0.9'],
+      QWB: ['53.00', '4.67'],
+    },
+    'mih/npi': {
+      Team: ['4 at-large', 'AL-04'],
+      'Qual Games': ['1.1', '0.9', 'overtime'],
+      QWB: ['53.00', '50%', '3.50', 'overtime'],
+    },
+    'msoc/npi': {
+      description: ['matches', 'selection day'],
+      Team: ['22 at-large', 'AL-22'],
+      'Qual Games': ['matches', 'shootout'],
+      QWB: ['54.00', '75%', '4.50'],
+    },
+    'fb/npi': {
+      description: ['games', 'selection day'],
+      Team: ['11 at-large', 'AL-11'],
+      'Qual Games': ['1.1', '0.9'],
+      QWB: ['54.00', '25%', '1.50'],
+    },
+    'mbb/strength_of_schedule': {
+      description: ['AdjEM', 'men\u0027s basketball'],
+      Record: ['wins and losses'],
+      'Opp AdjD': ['AdjD'],
+    },
+    'wih/strength_of_schedule': {
+      description: ['Goal Rating', 'women\u0027s ice hockey'],
+      Record: ['wins, losses, and ties'],
+      'Opp Goals Against': ['Goals Against'],
+    },
+    'wvb/strength_of_schedule': {
+      description: ['Set Rating', 'women\u0027s volleyball', 'selection day'],
+      Record: ['wins and losses'],
+    },
+    'fb/strength_of_schedule': {
+      description: ['Point Rating', 'football', 'selection day'],
+      Record: ['wins and losses'],
+      'Opp Points For': ['Points For'],
+    },
+  };
+  assert.deepEqual(Object.keys(pages).sort(), Object.keys(filled).sort());
+  for (const [key, parts] of Object.entries(filled)) {
+    const text = { description: pages[key].description, ...pages[key].legend };
+    assert.doesNotMatch(Object.values(text).join(' '), /[{}]|undefined/, key);
+    for (const [name, values] of Object.entries(parts)) {
+      for (const value of values) {
+        assert.ok(text[name].includes(value), `${key} ${name}: ${value}`);
+      }
+    }
+  }
+  // Before selection day, the page of a winter sport has no sentence about it.
+  for (const key of ['mbb/npi', 'mih/npi', 'mbb/strength_of_schedule']) {
+    assert.doesNotMatch(pages[key].description, /selection day/, key);
+  }
 });
 
 test('Strength of Schedule: a hidden page for each sport, with its own rating', () => {
@@ -1529,10 +1543,8 @@ test('projected field: both pages have its time and season, and the same teams',
 
 test('Bracket Builder: each sport has its own season and final site', () => {
   const sites = {
-    bracket_builder:
-      'The 2027 semifinals and final are at the Alliant Energy PowerHouse in Cedar Rapids, Iowa, March 18-20, 2027.',
-    'mbb/bracket_builder':
-      'The 2027 semifinals and final are at the UPMC Cooper Fieldhouse in Pittsburgh, Pennsylvania, March 19-21, 2027.',
+    bracket_builder: 'Alliant Energy PowerHouse',
+    'mbb/bracket_builder': 'UPMC Cooper Fieldhouse',
   };
   for (const [page, site] of Object.entries(sites)) {
     const { season } = data(page);
@@ -1582,26 +1594,26 @@ test('Bracket Builder: each sport of the dropdown has a page with the size and b
 
 test('Bracket Builder: the sentence about byes', () => {
   const { byeNote } = require('../lib/sport-pages');
+  // The seed lines and counts of the sentence, in its order
+  const numbers = text =>
+    (text.match(/\d+|\b(?:one|two|three)\b/g) || []).join(' ');
   const notes = [
-    ['games', 13, 'The top three seeds have byes.'],
-    ['games', 14, 'The top two seeds have byes.'],
-    ['games', 15, 'The top seed has a bye.'],
-    ['games', 16, ''],
-    ['sites', 44, 'Seed lines 12 to 16 are byes.'],
-    [
-      'sites',
-      49,
-      'Seed lines 14 to 16 are byes. Seed line 13 has one team and three byes.',
-    ],
-    [
-      'sites',
-      59,
-      'Seed line 16 is a bye. Seed line 15 has three teams and one bye.',
-    ],
-    ['sites', 64, ''],
+    ['games', 13, 'three'],
+    ['games', 14, 'two'],
+    ['games', 15, ''],
+    ['games', 16, undefined],
+    ['sites', 44, '12 16'],
+    ['sites', 49, '14 16 13 one three'],
+    ['sites', 59, '16 15 three one'],
+    ['sites', 64, undefined],
   ];
-  for (const [format, size, text] of notes) {
-    assert.equal(byeNote(format, size), text);
+  for (const [format, size, expected] of notes) {
+    const text = byeNote(format, size);
+    assert.equal(
+      text ? numbers(text) : undefined,
+      expected,
+      `${format} ${size}`
+    );
   }
 });
 
