@@ -1,0 +1,912 @@
+{
+  "season": "2027",
+  "teams": [
+    {
+      "team": "Tufts",
+      "overall_seed": 1,
+      "seed_line": 1,
+      "conference": "NESCAC",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Babson"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Middlebury",
+      "overall_seed": 2,
+      "seed_line": 1,
+      "conference": "NESCAC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Babson",
+        "Christopher Newport",
+        "Endicott",
+        "Union"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Bowdoin",
+      "overall_seed": 3,
+      "seed_line": 1,
+      "conference": "NESCAC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Babson", "Southern Maine"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Christopher Newport",
+      "overall_seed": 4,
+      "seed_line": 1,
+      "conference": "IND",
+      "region": 6,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Babson",
+        "Endicott",
+        "Middlebury",
+        "Salisbury",
+        "Washington & Lee"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Williams",
+      "overall_seed": 5,
+      "seed_line": 2,
+      "conference": "NESCAC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Babson", "Johns Hopkins", "Union"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Salisbury",
+      "overall_seed": 6,
+      "seed_line": 2,
+      "conference": "SUNYAC",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Christopher Newport",
+        "Johns Hopkins",
+        "Rowan",
+        "Stevenson",
+        "Swarthmore",
+        "York (PA)"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Hamilton",
+      "overall_seed": 7,
+      "seed_line": 2,
+      "conference": "NESCAC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": [],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Stevenson",
+      "overall_seed": 8,
+      "seed_line": 2,
+      "conference": "MACC",
+      "region": 5,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Penn St. Harrisburg",
+        "Salisbury",
+        "Stevens",
+        "Ursinus"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Johns Hopkins",
+      "overall_seed": 9,
+      "seed_line": 3,
+      "conference": "CC",
+      "region": 5,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Rowan",
+        "Salisbury",
+        "Washington & Lee",
+        "Williams",
+        "York (PA)"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Wesleyan (CT)",
+      "overall_seed": 10,
+      "seed_line": 3,
+      "conference": "NESCAC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Union"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "York (PA)",
+      "overall_seed": 11,
+      "seed_line": 3,
+      "conference": "MACC",
+      "region": 5,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Johns Hopkins",
+        "Penn St. Harrisburg",
+        "Salisbury",
+        "Scranton",
+        "Stevens",
+        "Swarthmore"
+      ],
+      "last_tournament": 2024
+    },
+    {
+      "team": "Rowan",
+      "overall_seed": 12,
+      "seed_line": 3,
+      "conference": "NJAC",
+      "region": 4,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Johns Hopkins",
+        "Salisbury",
+        "Stevens",
+        "Swarthmore",
+        "Ursinus",
+        "Washington & Lee"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Amherst",
+      "overall_seed": 13,
+      "seed_line": 4,
+      "conference": "NESCAC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": [],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Babson",
+      "overall_seed": 14,
+      "seed_line": 4,
+      "conference": "NEWMAC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Bowdoin",
+        "Christopher Newport",
+        "Endicott",
+        "Middlebury",
+        "Tufts",
+        "Williams"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Ursinus",
+      "overall_seed": 15,
+      "seed_line": 4,
+      "conference": "CC",
+      "region": 5,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Rowan", "Stevenson"],
+      "last_tournament": 2024
+    },
+    {
+      "team": "Swarthmore",
+      "overall_seed": 16,
+      "seed_line": 4,
+      "conference": "CC",
+      "region": 5,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Rowan",
+        "Salisbury",
+        "Scranton",
+        "Stevens",
+        "York (PA)"
+      ],
+      "last_tournament": 1996
+    },
+    {
+      "team": "Scranton",
+      "overall_seed": 17,
+      "seed_line": 5,
+      "conference": "LAND",
+      "region": 5,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Stevens", "Swarthmore", "York (PA)"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Stevens",
+      "overall_seed": 18,
+      "seed_line": 5,
+      "conference": "MACF",
+      "region": 4,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Rowan",
+        "Scranton",
+        "Stevenson",
+        "Swarthmore",
+        "York (PA)"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Union",
+      "overall_seed": 19,
+      "seed_line": 5,
+      "conference": "LL",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Middlebury", "Wesleyan (CT)", "Williams"],
+      "last_tournament": null
+    },
+    {
+      "team": "Washington & Lee",
+      "overall_seed": 20,
+      "seed_line": 5,
+      "conference": "ODAC",
+      "region": 6,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Christopher Newport",
+        "Johns Hopkins",
+        "Rowan"
+      ],
+      "last_tournament": 2022
+    },
+    {
+      "team": "Endicott",
+      "overall_seed": 21,
+      "seed_line": 6,
+      "conference": "CNE",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Babson",
+        "Christopher Newport",
+        "Middlebury",
+        "Southern Maine"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "SUNY Geneseo",
+      "overall_seed": 22,
+      "seed_line": 6,
+      "conference": "E8",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Rhodes",
+      "overall_seed": 23,
+      "seed_line": 6,
+      "conference": "CFHC",
+      "region": 6,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2018
+    },
+    {
+      "team": "Denison",
+      "overall_seed": 24,
+      "seed_line": 6,
+      "conference": "NCAC",
+      "region": 6,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Colby-Sawyer",
+      "overall_seed": 25,
+      "seed_line": 7,
+      "conference": "GNAC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": null
+    },
+    {
+      "team": "Southern Maine",
+      "overall_seed": 26,
+      "seed_line": 7,
+      "conference": "LEC",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Bowdoin", "Endicott"],
+      "last_tournament": 2023
+    },
+    {
+      "team": "Penn St. Harrisburg",
+      "overall_seed": 27,
+      "seed_line": 7,
+      "conference": "UEC",
+      "region": 4,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Stevenson", "York (PA)"],
+      "last_tournament": null
+    },
+    {
+      "team": "Bridgewater St.",
+      "overall_seed": 28,
+      "seed_line": 7,
+      "conference": "MASCAC",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 1988
+    }
+  ],
+  "distances": {
+    "Amherst|Babson": 98,
+    "Amherst|Bowdoin": 202,
+    "Amherst|Bridgewater St.": 125,
+    "Amherst|Christopher Newport": 562,
+    "Amherst|Colby-Sawyer": 92,
+    "Amherst|Denison": 683,
+    "Amherst|Endicott": 113,
+    "Amherst|Hamilton": 206,
+    "Amherst|Johns Hopkins": 359,
+    "Amherst|Middlebury": 146,
+    "Amherst|Penn St. Harrisburg": 343,
+    "Amherst|Rhodes": 1255,
+    "Amherst|Rowan": 272,
+    "Amherst|SUNY Geneseo": 341,
+    "Amherst|Salisbury": 386,
+    "Amherst|Scranton": 243,
+    "Amherst|Southern Maine": 180,
+    "Amherst|Stevens": 169,
+    "Amherst|Stevenson": 363,
+    "Amherst|Swarthmore": 280,
+    "Amherst|Tufts": 85,
+    "Amherst|Union": 116,
+    "Amherst|Ursinus": 275,
+    "Amherst|Washington & Lee": 581,
+    "Amherst|Wesleyan (CT)": 67,
+    "Amherst|Williams": 60,
+    "Amherst|York (PA)": 358,
+    "Babson|Bowdoin": 149,
+    "Babson|Bridgewater St.": 34,
+    "Babson|Christopher Newport": 598,
+    "Babson|Colby-Sawyer": 101,
+    "Babson|Denison": 723,
+    "Babson|Endicott": 41,
+    "Babson|Hamilton": 264,
+    "Babson|Johns Hopkins": 396,
+    "Babson|Middlebury": 203,
+    "Babson|Penn St. Harrisburg": 381,
+    "Babson|Rhodes": 1292,
+    "Babson|Rowan": 310,
+    "Babson|SUNY Geneseo": 400,
+    "Babson|Salisbury": 423,
+    "Babson|Scranton": 281,
+    "Babson|Southern Maine": 119,
+    "Babson|Stevens": 208,
+    "Babson|Stevenson": 399,
+    "Babson|Swarthmore": 316,
+    "Babson|Tufts": 22,
+    "Babson|Union": 174,
+    "Babson|Ursinus": 312,
+    "Babson|Washington & Lee": 614,
+    "Babson|Wesleyan (CT)": 104,
+    "Babson|Williams": 146,
+    "Babson|York (PA)": 389,
+    "Bowdoin|Bridgewater St.": 165,
+    "Bowdoin|Christopher Newport": 738,
+    "Bowdoin|Colby-Sawyer": 127,
+    "Bowdoin|Denison": 856,
+    "Bowdoin|Endicott": 129,
+    "Bowdoin|Hamilton": 403,
+    "Bowdoin|Johns Hopkins": 535,
+    "Bowdoin|Middlebury": 261,
+    "Bowdoin|Penn St. Harrisburg": 516,
+    "Bowdoin|Rhodes": 1427,
+    "Bowdoin|Rowan": 445,
+    "Bowdoin|SUNY Geneseo": 536,
+    "Bowdoin|Salisbury": 558,
+    "Bowdoin|Scranton": 418,
+    "Bowdoin|Southern Maine": 37,
+    "Bowdoin|Stevens": 341,
+    "Bowdoin|Stevenson": 534,
+    "Bowdoin|Swarthmore": 451,
+    "Bowdoin|Tufts": 134,
+    "Bowdoin|Union": 309,
+    "Bowdoin|Ursinus": 451,
+    "Bowdoin|Washington & Lee": 748,
+    "Bowdoin|Wesleyan (CT)": 240,
+    "Bowdoin|Williams": 243,
+    "Bowdoin|York (PA)": 528,
+    "Bridgewater St.|Christopher Newport": 611,
+    "Bridgewater St.|Colby-Sawyer": 131,
+    "Bridgewater St.|Denison": 736,
+    "Bridgewater St.|Endicott": 59,
+    "Bridgewater St.|Hamilton": 290,
+    "Bridgewater St.|Johns Hopkins": 409,
+    "Bridgewater St.|Middlebury": 225,
+    "Bridgewater St.|Penn St. Harrisburg": 393,
+    "Bridgewater St.|Rhodes": 1305,
+    "Bridgewater St.|Rowan": 323,
+    "Bridgewater St.|SUNY Geneseo": 425,
+    "Bridgewater St.|Salisbury": 436,
+    "Bridgewater St.|Scranton": 308,
+    "Bridgewater St.|Southern Maine": 143,
+    "Bridgewater St.|Stevens": 219,
+    "Bridgewater St.|Stevenson": 412,
+    "Bridgewater St.|Swarthmore": 329,
+    "Bridgewater St.|Tufts": 38,
+    "Bridgewater St.|Union": 201,
+    "Bridgewater St.|Ursinus": 324,
+    "Bridgewater St.|Washington & Lee": 627,
+    "Bridgewater St.|Wesleyan (CT)": 110,
+    "Bridgewater St.|Williams": 172,
+    "Bridgewater St.|York (PA)": 402,
+    "Christopher Newport|Colby-Sawyer": 598,
+    "Christopher Newport|Denison": 542,
+    "Christopher Newport|Endicott": 637,
+    "Christopher Newport|Hamilton": 548,
+    "Christopher Newport|Johns Hopkins": 212,
+    "Christopher Newport|Middlebury": 659,
+    "Christopher Newport|Penn St. Harrisburg": 295,
+    "Christopher Newport|Rhodes": 888,
+    "Christopher Newport|Rowan": 306,
+    "Christopher Newport|SUNY Geneseo": 509,
+    "Christopher Newport|Salisbury": 151,
+    "Christopher Newport|Scranton": 404,
+    "Christopher Newport|Southern Maine": 717,
+    "Christopher Newport|Stevens": 396,
+    "Christopher Newport|Stevenson": 227,
+    "Christopher Newport|Swarthmore": 296,
+    "Christopher Newport|Tufts": 619,
+    "Christopher Newport|Union": 549,
+    "Christopher Newport|Ursinus": 327,
+    "Christopher Newport|Washington & Lee": 208,
+    "Christopher Newport|Wesleyan (CT)": 501,
+    "Christopher Newport|Williams": 577,
+    "Christopher Newport|York (PA)": 269,
+    "Colby-Sawyer|Denison": 707,
+    "Colby-Sawyer|Endicott": 97,
+    "Colby-Sawyer|Hamilton": 209,
+    "Colby-Sawyer|Johns Hopkins": 444,
+    "Colby-Sawyer|Middlebury": 87,
+    "Colby-Sawyer|Penn St. Harrisburg": 396,
+    "Colby-Sawyer|Rhodes": 1338,
+    "Colby-Sawyer|Rowan": 363,
+    "Colby-Sawyer|SUNY Geneseo": 357,
+    "Colby-Sawyer|Salisbury": 475,
+    "Colby-Sawyer|Scranton": 280,
+    "Colby-Sawyer|Southern Maine": 103,
+    "Colby-Sawyer|Stevens": 254,
+    "Colby-Sawyer|Stevenson": 444,
+    "Colby-Sawyer|Swarthmore": 357,
+    "Colby-Sawyer|Tufts": 98,
+    "Colby-Sawyer|Union": 127,
+    "Colby-Sawyer|Ursinus": 342,
+    "Colby-Sawyer|Washington & Lee": 661,
+    "Colby-Sawyer|Wesleyan (CT)": 159,
+    "Colby-Sawyer|Williams": 94,
+    "Colby-Sawyer|York (PA)": 410,
+    "Denison|Endicott": 755,
+    "Denison|Hamilton": 499,
+    "Denison|Johns Hopkins": 384,
+    "Denison|Middlebury": 677,
+    "Denison|Penn St. Harrisburg": 359,
+    "Denison|Rhodes": 611,
+    "Denison|Rowan": 474,
+    "Denison|SUNY Geneseo": 364,
+    "Denison|Salisbury": 486,
+    "Denison|Scranton": 452,
+    "Denison|Southern Maine": 849,
+    "Denison|Stevens": 517,
+    "Denison|Stevenson": 402,
+    "Denison|Swarthmore": 452,
+    "Denison|Tufts": 740,
+    "Denison|Union": 579,
+    "Denison|Ursinus": 446,
+    "Denison|Washington & Lee": 339,
+    "Denison|Wesleyan (CT)": 642,
+    "Denison|Williams": 631,
+    "Denison|York (PA)": 369,
+    "Endicott|Hamilton": 300,
+    "Endicott|Johns Hopkins": 431,
+    "Endicott|Middlebury": 202,
+    "Endicott|Penn St. Harrisburg": 415,
+    "Endicott|Rhodes": 1325,
+    "Endicott|Rowan": 344,
+    "Endicott|SUNY Geneseo": 435,
+    "Endicott|Salisbury": 456,
+    "Endicott|Scranton": 317,
+    "Endicott|Southern Maine": 107,
+    "Endicott|Stevens": 241,
+    "Endicott|Stevenson": 431,
+    "Endicott|Swarthmore": 348,
+    "Endicott|Tufts": 26,
+    "Endicott|Union": 210,
+    "Endicott|Ursinus": 345,
+    "Endicott|Washington & Lee": 650,
+    "Endicott|Wesleyan (CT)": 137,
+    "Endicott|Williams": 154,
+    "Endicott|York (PA)": 422,
+    "Hamilton|Johns Hopkins": 345,
+    "Hamilton|Middlebury": 191,
+    "Hamilton|Penn St. Harrisburg": 271,
+    "Hamilton|Rhodes": 1094,
+    "Hamilton|Rowan": 288,
+    "Hamilton|SUNY Geneseo": 149,
+    "Hamilton|Salisbury": 386,
+    "Hamilton|Scranton": 142,
+    "Hamilton|Southern Maine": 370,
+    "Hamilton|Stevens": 252,
+    "Hamilton|Stevenson": 333,
+    "Hamilton|Swarthmore": 262,
+    "Hamilton|Tufts": 282,
+    "Hamilton|Union": 88,
+    "Hamilton|Ursinus": 244,
+    "Hamilton|Washington & Lee": 504,
+    "Hamilton|Wesleyan (CT)": 230,
+    "Hamilton|Williams": 145,
+    "Hamilton|York (PA)": 292,
+    "Johns Hopkins|Middlebury": 453,
+    "Johns Hopkins|Penn St. Harrisburg": 84,
+    "Johns Hopkins|Rhodes": 902,
+    "Johns Hopkins|Rowan": 100,
+    "Johns Hopkins|SUNY Geneseo": 306,
+    "Johns Hopkins|Salisbury": 111,
+    "Johns Hopkins|Scranton": 201,
+    "Johns Hopkins|Southern Maine": 509,
+    "Johns Hopkins|Stevens": 190,
+    "Johns Hopkins|Stevenson": 17,
+    "Johns Hopkins|Swarthmore": 88,
+    "Johns Hopkins|Tufts": 414,
+    "Johns Hopkins|Union": 341,
+    "Johns Hopkins|Ursinus": 122,
+    "Johns Hopkins|Washington & Lee": 228,
+    "Johns Hopkins|Wesleyan (CT)": 291,
+    "Johns Hopkins|Williams": 375,
+    "Johns Hopkins|York (PA)": 52,
+    "Middlebury|Penn St. Harrisburg": 418,
+    "Middlebury|Rhodes": 1247,
+    "Middlebury|Rowan": 368,
+    "Middlebury|SUNY Geneseo": 327,
+    "Middlebury|Salisbury": 485,
+    "Middlebury|Scranton": 298,
+    "Middlebury|Southern Maine": 233,
+    "Middlebury|Stevens": 269,
+    "Middlebury|Stevenson": 451,
+    "Middlebury|Swarthmore": 356,
+    "Middlebury|Tufts": 188,
+    "Middlebury|Union": 107,
+    "Middlebury|Ursinus": 346,
+    "Middlebury|Washington & Lee": 650,
+    "Middlebury|Wesleyan (CT)": 206,
+    "Middlebury|Williams": 102,
+    "Middlebury|York (PA)": 420,
+    "Penn St. Harrisburg|Rhodes": 930,
+    "Penn St. Harrisburg|Rowan": 125,
+    "Penn St. Harrisburg|SUNY Geneseo": 240,
+    "Penn St. Harrisburg|Salisbury": 174,
+    "Penn St. Harrisburg|Scranton": 128,
+    "Penn St. Harrisburg|Southern Maine": 494,
+    "Penn St. Harrisburg|Stevens": 175,
+    "Penn St. Harrisburg|Stevenson": 64,
+    "Penn St. Harrisburg|Swarthmore": 102,
+    "Penn St. Harrisburg|Tufts": 397,
+    "Penn St. Harrisburg|Union": 315,
+    "Penn St. Harrisburg|Ursinus": 91,
+    "Penn St. Harrisburg|Washington & Lee": 253,
+    "Penn St. Harrisburg|Wesleyan (CT)": 286,
+    "Penn St. Harrisburg|Williams": 341,
+    "Penn St. Harrisburg|York (PA)": 32,
+    "Rhodes|Rowan": 1002,
+    "Rhodes|SUNY Geneseo": 960,
+    "Rhodes|Salisbury": 986,
+    "Rhodes|Scranton": 1040,
+    "Rhodes|Southern Maine": 1401,
+    "Rhodes|Stevens": 1089,
+    "Rhodes|Stevenson": 938,
+    "Rhodes|Swarthmore": 995,
+    "Rhodes|Tufts": 1302,
+    "Rhodes|Union": 1176,
+    "Rhodes|Ursinus": 1010,
+    "Rhodes|Washington & Lee": 685,
+    "Rhodes|Wesleyan (CT)": 1193,
+    "Rhodes|Williams": 1228,
+    "Rhodes|York (PA)": 919,
+    "Rowan|SUNY Geneseo": 347,
+    "Rowan|Salisbury": 128,
+    "Rowan|Scranton": 147,
+    "Rowan|Southern Maine": 424,
+    "Rowan|Stevens": 106,
+    "Rowan|Stevenson": 104,
+    "Rowan|Swarthmore": 24,
+    "Rowan|Tufts": 328,
+    "Rowan|Union": 265,
+    "Rowan|Ursinus": 53,
+    "Rowan|Washington & Lee": 323,
+    "Rowan|Wesleyan (CT)": 202,
+    "Rowan|Williams": 291,
+    "Rowan|York (PA)": 129,
+    "SUNY Geneseo|Salisbury": 408,
+    "SUNY Geneseo|Scranton": 202,
+    "SUNY Geneseo|Southern Maine": 515,
+    "SUNY Geneseo|Stevens": 317,
+    "SUNY Geneseo|Stevenson": 301,
+    "SUNY Geneseo|Swarthmore": 320,
+    "SUNY Geneseo|Tufts": 418,
+    "SUNY Geneseo|Union": 229,
+    "SUNY Geneseo|Ursinus": 304,
+    "SUNY Geneseo|Washington & Lee": 466,
+    "SUNY Geneseo|Wesleyan (CT)": 370,
+    "SUNY Geneseo|Williams": 281,
+    "SUNY Geneseo|York (PA)": 261,
+    "Salisbury|Scranton": 247,
+    "Salisbury|Southern Maine": 544,
+    "Salisbury|Stevens": 219,
+    "Salisbury|Stevenson": 122,
+    "Salisbury|Swarthmore": 124,
+    "Salisbury|Tufts": 430,
+    "Salisbury|Union": 374,
+    "Salisbury|Ursinus": 142,
+    "Salisbury|Washington & Lee": 306,
+    "Salisbury|Wesleyan (CT)": 321,
+    "Salisbury|Williams": 394,
+    "Salisbury|York (PA)": 164,
+    "Scranton|Southern Maine": 396,
+    "Scranton|Stevens": 120,
+    "Scranton|Stevenson": 193,
+    "Scranton|Swarthmore": 123,
+    "Scranton|Tufts": 299,
+    "Scranton|Union": 178,
+    "Scranton|Ursinus": 109,
+    "Scranton|Washington & Lee": 361,
+    "Scranton|Wesleyan (CT)": 184,
+    "Scranton|Williams": 219,
+    "Scranton|York (PA)": 148,
+    "Southern Maine|Stevens": 321,
+    "Southern Maine|Stevenson": 507,
+    "Southern Maine|Swarthmore": 424,
+    "Southern Maine|Tufts": 112,
+    "Southern Maine|Union": 291,
+    "Southern Maine|Ursinus": 418,
+    "Southern Maine|Washington & Lee": 727,
+    "Southern Maine|Wesleyan (CT)": 213,
+    "Southern Maine|Williams": 215,
+    "Southern Maine|York (PA)": 502,
+    "Stevens|Stevenson": 195,
+    "Stevens|Swarthmore": 113,
+    "Stevens|Tufts": 225,
+    "Stevens|Union": 159,
+    "Stevens|Ursinus": 106,
+    "Stevens|Washington & Lee": 407,
+    "Stevens|Wesleyan (CT)": 105,
+    "Stevens|Williams": 186,
+    "Stevens|York (PA)": 189,
+    "Stevenson|Swarthmore": 97,
+    "Stevenson|Tufts": 406,
+    "Stevenson|Union": 350,
+    "Stevenson|Ursinus": 115,
+    "Stevenson|Washington & Lee": 224,
+    "Stevenson|Wesleyan (CT)": 313,
+    "Stevenson|Williams": 370,
+    "Stevenson|York (PA)": 45,
+    "Swarthmore|Tufts": 323,
+    "Swarthmore|Union": 252,
+    "Swarthmore|Ursinus": 27,
+    "Swarthmore|Washington & Lee": 314,
+    "Swarthmore|Wesleyan (CT)": 214,
+    "Swarthmore|Williams": 273,
+    "Swarthmore|York (PA)": 94,
+    "Tufts|Union": 192,
+    "Tufts|Ursinus": 329,
+    "Tufts|Washington & Lee": 630,
+    "Tufts|Wesleyan (CT)": 114,
+    "Tufts|Williams": 145,
+    "Tufts|York (PA)": 407,
+    "Union|Ursinus": 240,
+    "Union|Washington & Lee": 539,
+    "Union|Wesleyan (CT)": 143,
+    "Union|Williams": 46,
+    "Union|York (PA)": 316,
+    "Ursinus|Washington & Lee": 342,
+    "Ursinus|Wesleyan (CT)": 207,
+    "Ursinus|Williams": 269,
+    "Ursinus|York (PA)": 89,
+    "Washington & Lee|Wesleyan (CT)": 515,
+    "Washington & Lee|Williams": 572,
+    "Washington & Lee|York (PA)": 263,
+    "Wesleyan (CT)|Williams": 116,
+    "Wesleyan (CT)|York (PA)": 290,
+    "Williams|York (PA)": 342
+  },
+  "tournament_rematches": {
+    "Washington & Lee|Williams": [
+      {
+        "year": 2022,
+        "round": "Second Round",
+        "winner": "Williams"
+      }
+    ],
+    "Southern Maine|Tufts": [
+      {
+        "year": 2023,
+        "round": "First Round",
+        "winner": "Tufts"
+      }
+    ],
+    "Rowan|Ursinus": [
+      {
+        "year": 2024,
+        "round": "First Round",
+        "winner": "Rowan"
+      }
+    ],
+    "Rowan|Tufts": [
+      {
+        "year": 2024,
+        "round": "Second Round",
+        "winner": "Tufts"
+      }
+    ],
+    "Wesleyan (CT)|Williams": [
+      {
+        "year": 2024,
+        "round": "Second Round",
+        "winner": "Williams"
+      }
+    ],
+    "Christopher Newport|York (PA)": [
+      {
+        "year": 2024,
+        "round": "Second Round",
+        "winner": "Christopher Newport"
+      }
+    ],
+    "Christopher Newport|Salisbury": [
+      {
+        "year": 2025,
+        "round": "Quarterfinal",
+        "winner": "Christopher Newport"
+      },
+      {
+        "year": 2024,
+        "round": "Quarterfinal",
+        "winner": "Salisbury"
+      }
+    ],
+    "Johns Hopkins|Middlebury": [
+      {
+        "year": 2025,
+        "round": "Quarterfinal",
+        "winner": "Johns Hopkins"
+      },
+      {
+        "year": 2024,
+        "round": "Quarterfinal",
+        "winner": "Middlebury"
+      }
+    ],
+    "Tufts|Williams": [
+      {
+        "year": 2025,
+        "round": "Second Round",
+        "winner": "Tufts"
+      },
+      {
+        "year": 2024,
+        "round": "Semifinal",
+        "winner": "Tufts"
+      }
+    ],
+    "Middlebury|Salisbury": [
+      {
+        "year": 2024,
+        "round": "Semifinal",
+        "winner": "Middlebury"
+      }
+    ],
+    "Middlebury|Tufts": [
+      {
+        "year": 2024,
+        "round": "Championship",
+        "winner": "Middlebury"
+      }
+    ],
+    "Denison|Salisbury": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "Salisbury"
+      }
+    ],
+    "Amherst|Stevens": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "Amherst"
+      }
+    ],
+    "Bowdoin|Scranton": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "Bowdoin"
+      }
+    ],
+    "Hamilton|SUNY Geneseo": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "Hamilton"
+      }
+    ],
+    "Endicott|Middlebury": [
+      {
+        "year": 2025,
+        "round": "Second Round",
+        "winner": "Middlebury"
+      }
+    ],
+    "Babson|Bowdoin": [
+      {
+        "year": 2025,
+        "round": "Second Round",
+        "winner": "Babson"
+      }
+    ],
+    "Hamilton|Wesleyan (CT)": [
+      {
+        "year": 2025,
+        "round": "Second Round",
+        "winner": "Wesleyan (CT)"
+      }
+    ],
+    "Babson|Wesleyan (CT)": [
+      {
+        "year": 2025,
+        "round": "Quarterfinal",
+        "winner": "Babson"
+      }
+    ],
+    "Christopher Newport|Tufts": [
+      {
+        "year": 2025,
+        "round": "Semifinal",
+        "winner": "Tufts"
+      }
+    ],
+    "Babson|Johns Hopkins": [
+      {
+        "year": 2025,
+        "round": "Semifinal",
+        "winner": "Johns Hopkins"
+      }
+    ],
+    "Johns Hopkins|Tufts": [
+      {
+        "year": 2025,
+        "round": "Championship",
+        "winner": "Tufts"
+      }
+    ]
+  },
+  "no_conference_first_game": true,
+  "site_size": 2,
+  "final": true,
+  "selection_day": "20261108",
+  "field_updated": "2026-12-25T18:31:21Z"
+}

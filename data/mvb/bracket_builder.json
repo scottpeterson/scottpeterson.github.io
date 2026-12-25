@@ -1,0 +1,677 @@
+{
+  "season": "2026",
+  "teams": [
+    {
+      "team": "Springfield",
+      "overall_seed": 1,
+      "seed_line": 1,
+      "conference": "IND",
+      "region": 1,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "MIT",
+        "NYU",
+        "SUNY New Paltz",
+        "St. Joseph's Long Island",
+        "Stevens",
+        "Wentworth"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Juniata",
+      "overall_seed": 2,
+      "seed_line": 1,
+      "conference": "CVC",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Buffalo St.",
+        "Messiah",
+        "SUNY New Paltz",
+        "Stevens"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Carthage",
+      "overall_seed": 3,
+      "seed_line": 1,
+      "conference": "CCIW",
+      "region": 4,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Cal Lutheran", "Dominican", "Stevens"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Stevens",
+      "overall_seed": 4,
+      "seed_line": 1,
+      "conference": "MAC",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Carthage",
+        "Juniata",
+        "NYU",
+        "SUNY New Paltz",
+        "Southern Virginia",
+        "Springfield",
+        "St. Joseph's Long Island",
+        "Wentworth"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Cal Lutheran",
+      "overall_seed": 5,
+      "seed_line": 2,
+      "conference": "IND",
+      "region": 4,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Carthage", "Dominican", "NYU", "Wentworth"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Southern Virginia",
+      "overall_seed": 6,
+      "seed_line": 2,
+      "conference": "CVC",
+      "region": 3,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Lancaster Bible",
+        "Loras",
+        "Messiah",
+        "NJ City",
+        "Randolph-Macon",
+        "Stevens",
+        "Wittenberg"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Messiah",
+      "overall_seed": 7,
+      "seed_line": 2,
+      "conference": "MAC",
+      "region": 3,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Juniata",
+        "Lancaster Bible",
+        "Randolph-Macon",
+        "Southern Virginia",
+        "Thiel",
+        "Wentworth"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "SUNY New Paltz",
+      "overall_seed": 8,
+      "seed_line": 2,
+      "conference": "UVC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Endicott",
+        "Juniata",
+        "NJ City",
+        "Springfield",
+        "St. Joseph's Long Island",
+        "Stevens",
+        "Wentworth"
+      ],
+      "last_tournament": 2022
+    },
+    {
+      "team": "NYU",
+      "overall_seed": 9,
+      "seed_line": 3,
+      "conference": "UVC",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Cal Lutheran",
+        "NJ City",
+        "Springfield",
+        "St. Joseph's Long Island",
+        "Stevens"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Randolph-Macon",
+      "overall_seed": 10,
+      "seed_line": 3,
+      "conference": "ODAC",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Lancaster Bible",
+        "Messiah",
+        "Southern Virginia"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Loras",
+      "overall_seed": 11,
+      "seed_line": 3,
+      "conference": "CCIW",
+      "region": 4,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Dominican",
+        "Southern Virginia",
+        "Wittenberg"
+      ],
+      "last_tournament": 2024
+    },
+    {
+      "team": "Endicott",
+      "overall_seed": 12,
+      "seed_line": 3,
+      "conference": "NEVC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "MIT",
+        "SUNY New Paltz",
+        "Thiel",
+        "Wentworth"
+      ],
+      "last_tournament": 2022
+    },
+    {
+      "team": "Dominican",
+      "overall_seed": 13,
+      "seed_line": 4,
+      "conference": "NACC",
+      "region": 4,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Cal Lutheran", "Carthage", "Loras"],
+      "last_tournament": 2024
+    },
+    {
+      "team": "MIT",
+      "overall_seed": 14,
+      "seed_line": 4,
+      "conference": "UVC",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Endicott",
+        "Springfield",
+        "St. Joseph's Long Island",
+        "Wentworth"
+      ],
+      "last_tournament": 2014
+    },
+    {
+      "team": "Wentworth",
+      "overall_seed": 15,
+      "seed_line": 4,
+      "conference": "GNAC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Cal Lutheran",
+        "Endicott",
+        "MIT",
+        "Messiah",
+        "SUNY New Paltz",
+        "Springfield",
+        "Stevens"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Buffalo St.",
+      "overall_seed": 16,
+      "seed_line": 4,
+      "conference": "AMCC",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Juniata", "Thiel"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Wittenberg",
+      "overall_seed": 17,
+      "seed_line": 5,
+      "conference": "MCVL",
+      "region": 4,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Loras", "Southern Virginia", "Thiel"],
+      "last_tournament": null
+    },
+    {
+      "team": "Thiel",
+      "overall_seed": 18,
+      "seed_line": 5,
+      "conference": "PAC",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Buffalo St.",
+        "Endicott",
+        "Messiah",
+        "Wittenberg"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "NJ City",
+      "overall_seed": 19,
+      "seed_line": 5,
+      "conference": "CUNYAC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["NYU", "SUNY New Paltz", "Southern Virginia"],
+      "last_tournament": 2021
+    },
+    {
+      "team": "St. Joseph's Long Island",
+      "overall_seed": 20,
+      "seed_line": 5,
+      "conference": "SKY",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "MIT",
+        "NYU",
+        "SUNY New Paltz",
+        "Springfield",
+        "Stevens"
+      ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Lancaster Bible",
+      "overall_seed": 21,
+      "seed_line": 6,
+      "conference": "UEC",
+      "region": 2,
+      "bid_type": "AQ",
+      "nonconference_opponents": [
+        "Messiah",
+        "Randolph-Macon",
+        "Southern Virginia"
+      ],
+      "last_tournament": 2025
+    }
+  ],
+  "distances": {
+    "Buffalo St.|Cal Lutheran": 2661,
+    "Buffalo St.|Carthage": 543,
+    "Buffalo St.|Dominican": 553,
+    "Buffalo St.|Endicott": 489,
+    "Buffalo St.|Juniata": 208,
+    "Buffalo St.|Lancaster Bible": 286,
+    "Buffalo St.|Loras": 718,
+    "Buffalo St.|MIT": 476,
+    "Buffalo St.|Messiah": 257,
+    "Buffalo St.|NJ City": 348,
+    "Buffalo St.|NYU": 352,
+    "Buffalo St.|Randolph-Macon": 437,
+    "Buffalo St.|SUNY New Paltz": 309,
+    "Buffalo St.|Southern Virginia": 431,
+    "Buffalo St.|Springfield": 390,
+    "Buffalo St.|St. Joseph's Long Island": 403,
+    "Buffalo St.|Stevens": 350,
+    "Buffalo St.|Thiel": 156,
+    "Buffalo St.|Wentworth": 477,
+    "Buffalo St.|Wittenberg": 394,
+    "Cal Lutheran|Carthage": 2098,
+    "Cal Lutheran|Dominican": 2051,
+    "Cal Lutheran|Endicott": 3049,
+    "Cal Lutheran|Juniata": 2715,
+    "Cal Lutheran|Lancaster Bible": 2684,
+    "Cal Lutheran|Loras": 1928,
+    "Cal Lutheran|MIT": 3024,
+    "Cal Lutheran|Messiah": 2647,
+    "Cal Lutheran|NJ City": 2961,
+    "Cal Lutheran|NYU": 2816,
+    "Cal Lutheran|Randolph-Macon": 2663,
+    "Cal Lutheran|SUNY New Paltz": 2856,
+    "Cal Lutheran|Southern Virginia": 2526,
+    "Cal Lutheran|Springfield": 2947,
+    "Cal Lutheran|St. Joseph's Long Island": 2890,
+    "Cal Lutheran|Stevens": 2816,
+    "Cal Lutheran|Thiel": 2566,
+    "Cal Lutheran|Wentworth": 3137,
+    "Cal Lutheran|Wittenberg": 2240,
+    "Carthage|Dominican": 61,
+    "Carthage|Endicott": 1076,
+    "Carthage|Juniata": 631,
+    "Carthage|Lancaster Bible": 761,
+    "Carthage|Loras": 168,
+    "Carthage|MIT": 1054,
+    "Carthage|Messiah": 723,
+    "Carthage|NJ City": 863,
+    "Carthage|NYU": 859,
+    "Carthage|Randolph-Macon": 852,
+    "Carthage|SUNY New Paltz": 883,
+    "Carthage|Southern Virginia": 749,
+    "Carthage|Springfield": 971,
+    "Carthage|St. Joseph's Long Island": 917,
+    "Carthage|Stevens": 857,
+    "Carthage|Thiel": 468,
+    "Carthage|Wentworth": 1020,
+    "Carthage|Wittenberg": 379,
+    "Dominican|Endicott": 1026,
+    "Dominican|Juniata": 621,
+    "Dominican|Lancaster Bible": 736,
+    "Dominican|Loras": 182,
+    "Dominican|MIT": 1026,
+    "Dominican|Messiah": 665,
+    "Dominican|NJ City": 859,
+    "Dominican|NYU": 801,
+    "Dominican|Randolph-Macon": 764,
+    "Dominican|SUNY New Paltz": 847,
+    "Dominican|Southern Virginia": 639,
+    "Dominican|Springfield": 937,
+    "Dominican|St. Joseph's Long Island": 858,
+    "Dominican|Stevens": 802,
+    "Dominican|Thiel": 462,
+    "Dominican|Wentworth": 1027,
+    "Dominican|Wittenberg": 299,
+    "Endicott|Juniata": 475,
+    "Endicott|Lancaster Bible": 400,
+    "Endicott|Loras": 1187,
+    "Endicott|MIT": 20,
+    "Endicott|Messiah": 421,
+    "Endicott|NJ City": 251,
+    "Endicott|NYU": 241,
+    "Endicott|Randolph-Macon": 557,
+    "Endicott|SUNY New Paltz": 245,
+    "Endicott|Southern Virginia": 653,
+    "Endicott|Springfield": 114,
+    "Endicott|St. Joseph's Long Island": 273,
+    "Endicott|Stevens": 241,
+    "Endicott|Thiel": 593,
+    "Endicott|Wentworth": 23,
+    "Endicott|Wittenberg": 831,
+    "Juniata|Lancaster Bible": 114,
+    "Juniata|Loras": 802,
+    "Juniata|MIT": 456,
+    "Juniata|Messiah": 69,
+    "Juniata|NJ City": 247,
+    "Juniata|NYU": 253,
+    "Juniata|Randolph-Macon": 229,
+    "Juniata|SUNY New Paltz": 266,
+    "Juniata|Southern Virginia": 244,
+    "Juniata|Springfield": 363,
+    "Juniata|St. Joseph's Long Island": 315,
+    "Juniata|Stevens": 251,
+    "Juniata|Thiel": 166,
+    "Juniata|Wentworth": 456,
+    "Juniata|Wittenberg": 369,
+    "Lancaster Bible|Loras": 870,
+    "Lancaster Bible|MIT": 367,
+    "Lancaster Bible|Messiah": 46,
+    "Lancaster Bible|NJ City": 148,
+    "Lancaster Bible|NYU": 160,
+    "Lancaster Bible|Randolph-Macon": 216,
+    "Lancaster Bible|SUNY New Paltz": 210,
+    "Lancaster Bible|Southern Virginia": 283,
+    "Lancaster Bible|Springfield": 303,
+    "Lancaster Bible|St. Joseph's Long Island": 215,
+    "Lancaster Bible|Stevens": 159,
+    "Lancaster Bible|Thiel": 279,
+    "Lancaster Bible|Wentworth": 373,
+    "Lancaster Bible|Wittenberg": 447,
+    "Loras|MIT": 1161,
+    "Loras|Messiah": 834,
+    "Loras|NJ City": 1036,
+    "Loras|NYU": 970,
+    "Loras|Randolph-Macon": 963,
+    "Loras|SUNY New Paltz": 994,
+    "Loras|Southern Virginia": 878,
+    "Loras|Springfield": 1082,
+    "Loras|St. Joseph's Long Island": 1028,
+    "Loras|Stevens": 968,
+    "Loras|Thiel": 640,
+    "Loras|Wentworth": 1195,
+    "Loras|Wittenberg": 509,
+    "MIT|Messiah": 393,
+    "MIT|NJ City": 230,
+    "MIT|NYU": 215,
+    "MIT|Randolph-Macon": 532,
+    "MIT|SUNY New Paltz": 220,
+    "MIT|Southern Virginia": 625,
+    "MIT|Springfield": 88,
+    "MIT|St. Joseph's Long Island": 247,
+    "MIT|Stevens": 215,
+    "MIT|Thiel": 578,
+    "MIT|Wentworth": 1,
+    "MIT|Wittenberg": 805,
+    "Messiah|NJ City": 190,
+    "Messiah|NYU": 180,
+    "Messiah|Randolph-Macon": 198,
+    "Messiah|SUNY New Paltz": 238,
+    "Messiah|Southern Virginia": 235,
+    "Messiah|Springfield": 323,
+    "Messiah|St. Joseph's Long Island": 239,
+    "Messiah|Stevens": 179,
+    "Messiah|Thiel": 235,
+    "Messiah|Wentworth": 393,
+    "Messiah|Wittenberg": 409,
+    "NJ City|NYU": 5,
+    "NJ City|Randolph-Macon": 326,
+    "NJ City|SUNY New Paltz": 85,
+    "NJ City|Southern Virginia": 418,
+    "NJ City|Springfield": 148,
+    "NJ City|St. Joseph's Long Island": 67,
+    "NJ City|Stevens": 4,
+    "NJ City|Thiel": 397,
+    "NJ City|Wentworth": 229,
+    "NJ City|Wittenberg": 617,
+    "NYU|Randolph-Macon": 321,
+    "NYU|SUNY New Paltz": 88,
+    "NYU|Southern Virginia": 413,
+    "NYU|Springfield": 145,
+    "NYU|St. Joseph's Long Island": 59,
+    "NYU|Stevens": 4,
+    "NYU|Thiel": 402,
+    "NYU|Wentworth": 210,
+    "NYU|Wittenberg": 579,
+    "Randolph-Macon|SUNY New Paltz": 397,
+    "Randolph-Macon|Southern Virginia": 146,
+    "Randolph-Macon|Springfield": 461,
+    "Randolph-Macon|St. Joseph's Long Island": 377,
+    "Randolph-Macon|Stevens": 319,
+    "Randolph-Macon|Thiel": 354,
+    "Randolph-Macon|Wentworth": 527,
+    "Randolph-Macon|Wittenberg": 507,
+    "SUNY New Paltz|Southern Virginia": 470,
+    "SUNY New Paltz|Springfield": 141,
+    "SUNY New Paltz|St. Joseph's Long Island": 136,
+    "SUNY New Paltz|Stevens": 85,
+    "SUNY New Paltz|Thiel": 391,
+    "SUNY New Paltz|Wentworth": 190,
+    "SUNY New Paltz|Wittenberg": 631,
+    "Southern Virginia|Springfield": 555,
+    "Southern Virginia|St. Joseph's Long Island": 471,
+    "Southern Virginia|Stevens": 411,
+    "Southern Virginia|Thiel": 311,
+    "Southern Virginia|Wentworth": 647,
+    "Southern Virginia|Wittenberg": 375,
+    "Springfield|St. Joseph's Long Island": 177,
+    "Springfield|Stevens": 144,
+    "Springfield|Thiel": 485,
+    "Springfield|Wentworth": 93,
+    "Springfield|Wittenberg": 739,
+    "St. Joseph's Long Island|Stevens": 61,
+    "St. Joseph's Long Island|Thiel": 462,
+    "St. Joseph's Long Island|Wentworth": 246,
+    "St. Joseph's Long Island|Wittenberg": 639,
+    "Stevens|Thiel": 400,
+    "Stevens|Wentworth": 224,
+    "Stevens|Wittenberg": 579,
+    "Thiel|Wentworth": 577,
+    "Thiel|Wittenberg": 247,
+    "Wentworth|Wittenberg": 817
+  },
+  "tournament_rematches": {
+    "Endicott|MIT": [
+      {
+        "year": 2014,
+        "round": "First Round",
+        "winner": "Endicott"
+      }
+    ],
+    "NJ City|Wentworth": [
+      {
+        "year": 2021,
+        "round": "First Round",
+        "winner": "Wentworth"
+      }
+    ],
+    "Endicott|Stevens": [
+      {
+        "year": 2022,
+        "round": "First Round",
+        "winner": "Stevens"
+      }
+    ],
+    "SUNY New Paltz|Springfield": [
+      {
+        "year": 2022,
+        "round": "Quarterfinal",
+        "winner": "Springfield"
+      }
+    ],
+    "Juniata|Springfield": [
+      {
+        "year": 2024,
+        "round": "First Round",
+        "winner": "Juniata"
+      }
+    ],
+    "Cal Lutheran|Dominican": [
+      {
+        "year": 2024,
+        "round": "First Round",
+        "winner": "Cal Lutheran"
+      }
+    ],
+    "Lancaster Bible|Wentworth": [
+      {
+        "year": 2024,
+        "round": "First Round",
+        "winner": "Wentworth"
+      }
+    ],
+    "Southern Virginia|St. Joseph's Long Island": [
+      {
+        "year": 2025,
+        "round": "Second Round",
+        "winner": "Southern Virginia"
+      },
+      {
+        "year": 2024,
+        "round": "First Round",
+        "winner": "Southern Virginia"
+      }
+    ],
+    "Juniata|Stevens": [
+      {
+        "year": 2024,
+        "round": "Quarterfinal",
+        "winner": "Stevens"
+      }
+    ],
+    "Cal Lutheran|Loras": [
+      {
+        "year": 2024,
+        "round": "Quarterfinal",
+        "winner": "Cal Lutheran"
+      }
+    ],
+    "NYU|Southern Virginia": [
+      {
+        "year": 2024,
+        "round": "Quarterfinal",
+        "winner": "NYU"
+      }
+    ],
+    "Cal Lutheran|Stevens": [
+      {
+        "year": 2024,
+        "round": "Semifinal",
+        "winner": "Cal Lutheran"
+      }
+    ],
+    "St. Joseph's Long Island|Thiel": [
+      {
+        "year": 2025,
+        "round": "First Round",
+        "winner": "St. Joseph's Long Island"
+      }
+    ],
+    "Juniata|Wentworth": [
+      {
+        "year": 2025,
+        "round": "Second Round",
+        "winner": "Juniata"
+      }
+    ],
+    "Lancaster Bible|Messiah": [
+      {
+        "year": 2025,
+        "round": "Second Round",
+        "winner": "Messiah"
+      }
+    ],
+    "Cal Lutheran|NYU": [
+      {
+        "year": 2025,
+        "round": "Quarterfinal",
+        "winner": "Cal Lutheran"
+      }
+    ],
+    "Carthage|Springfield": [
+      {
+        "year": 2025,
+        "round": "Quarterfinal",
+        "winner": "Springfield"
+      }
+    ],
+    "Messiah|Southern Virginia": [
+      {
+        "year": 2025,
+        "round": "Quarterfinal",
+        "winner": "Southern Virginia"
+      }
+    ],
+    "Cal Lutheran|Springfield": [
+      {
+        "year": 2025,
+        "round": "Semifinal",
+        "winner": "Springfield"
+      }
+    ],
+    "Juniata|Southern Virginia": [
+      {
+        "year": 2025,
+        "round": "Semifinal",
+        "winner": "Southern Virginia"
+      }
+    ],
+    "Southern Virginia|Springfield": [
+      {
+        "year": 2025,
+        "round": "Championship",
+        "winner": "Southern Virginia"
+      }
+    ]
+  },
+  "no_conference_first_game": false,
+  "site_size": 8,
+  "final": true,
+  "selection_day": "20260412",
+  "field_updated": "2026-12-25T18:31:21Z"
+}
