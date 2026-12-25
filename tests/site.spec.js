@@ -1763,7 +1763,8 @@ test('bracket: ice hockey has byes for the top seeds, and the better seed hosts'
     'Quarterfinal 4',
   ]);
   await expect(page.locator('.bb-tab')).toHaveCount(0);
-  await expect(page.locator('.bb-slot--bye')).toHaveText(['16Bye', '15Bye']);
+  await expect(page.locator('.bb-slot--bye')).toHaveText(['Bye', 'Bye']);
+  await expect(page.locator('.bb-slot--bye .bb-seed')).toHaveCount(0);
   await expect(page.locator('.bb-quadrant-count')).toHaveText('0 of 14 placed');
   await putTeam(page, 13, '0-1-0-1');
   await putTeam(page, 4, '0-1-0-0');
@@ -1808,7 +1809,7 @@ test('bracket: a bracket of 32 with games has byes on line 8, and the better see
   // The line 1 slot of each quadrant plays a bye: 4 byes in all.
   await expect(page.locator('.bb-slot--bye')).toHaveCount(4);
   await expect(page.locator('.bb-quadrant.is-active .bb-slot--bye')).toHaveText(
-    ['8Bye']
+    ['Bye']
   );
   await expect(
     page.locator('.bb-quadrant.is-active .bb-quadrant-count')
@@ -1936,6 +1937,9 @@ test('bracket: the shared image of a finished season names the NCAA Tournament f
     '2026 NCAA Tournament field · 0 of 28 placed · 0 flights'
   );
   expect(drawn.filter(text => text === 'Bye')).toHaveLength(4);
+  // The four byes are the slots of line 8, and a bye has no seed number.
+  expect(drawn).not.toContain('8');
+  expect(drawn).toContain('7');
   expect(
     drawn.filter(text => /^(Top|Bottom) (left|right)$/i.test(text))
   ).toHaveLength(4);
@@ -1945,11 +1949,7 @@ test('bracket: a sport with the conference rule refuses the game', async ({
   page,
 }) => {
   await openByes(page, 'wih', 13);
-  await expect(page.locator('.bb-slot--bye')).toHaveText([
-    '16Bye',
-    '14Bye',
-    '15Bye',
-  ]);
+  await expect(page.locator('.bb-slot--bye')).toHaveText(['Bye', 'Bye', 'Bye']);
   await putTeam(page, 3, '0-1-0-0');
   await putTeam(page, 4, '0-1-0-1');
   await expect(page.locator('#bb-message')).toHaveText(
@@ -1996,9 +1996,38 @@ test('bracket: a tennis line with one team has three byes after the team is plac
     .locator('[data-slot="0-0-2-1"] .bb-slot-team')
     .dragTo(page.locator('[data-slot="1-0-2-1"]'));
   await expect(page.locator('[data-slot="1-0-2-1"]')).toContainText('Team 49');
-  await page
-    .locator('#bb-field-list li[data-team="Team 2"] button')
-    .dragTo(page.locator('[data-slot="0-0-2-1"]'));
+  // During the drag, an open slot has the highlight, and a bye has none.
+  const team2 = page.locator('#bb-field-list li[data-team="Team 2"] button');
+  const overSlot = async (slot, team = team2) => {
+    const data = await page.evaluateHandle(() => new DataTransfer());
+    await team.dispatchEvent('dragstart', { dataTransfer: data });
+    await page
+      .locator(`[data-slot="${slot}"]`)
+      .dispatchEvent('dragover', { dataTransfer: data });
+    const has = await page
+      .locator(`[data-slot="${slot}"]`)
+      .evaluate(el => el.classList.contains('is-over'));
+    await page
+      .locator(`[data-slot="${slot}"]`)
+      .dispatchEvent('dragleave', { dataTransfer: data });
+    await team.dispatchEvent('dragend', { dataTransfer: data });
+    return has;
+  };
+  expect(await overSlot('0-0-2-1')).toBe(false);
+  expect(await overSlot('1-0-0-0')).toBe(true);
+  // The team of line 13 can move to another slot of its line.
+  expect(
+    await overSlot(
+      '2-0-2-1',
+      page.locator('[data-slot="1-0-2-1"] .bb-slot-team')
+    )
+  ).toBe(true);
+  // A tap on a bye with a selected team shows the message.
+  await team2.click();
+  await page.locator('[data-slot="0-0-2-1"]').click();
+  await expect(page.locator('#bb-message')).toHaveText('That slot is a bye.');
+  await page.keyboard.press('Escape');
+  await team2.dragTo(page.locator('[data-slot="0-0-2-1"]'));
   await expect(page.locator('#bb-message')).toHaveClass(/is-visible/);
   await expect(page.locator('#bb-count-placed')).toHaveText('2 / 49');
 });

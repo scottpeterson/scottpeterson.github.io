@@ -3694,7 +3694,14 @@ body > footer {
 }
 
 .bb-slot--bye {
+  background: color-mix(in srgb, var(--text-1) 10%, transparent);
   cursor: default;
+}
+
+.bb-slot-bye {
+  color: var(--text-3);
+  font-size: var(--fs-small);
+  padding-left: 6px;
 }
 
 .bb-slot + .bb-slot {

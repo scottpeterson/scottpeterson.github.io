@@ -238,6 +238,8 @@
       : undefined;
   }
   const teamsOnLine = line => teams.filter(t => t.seed_line === line).length;
+  // The team that the visitor drags now
+  let dragged;
 
   // An empty slot is a bye if the other slots of its line have all the teams of that
   // line. In a field of 49, line 13 has one team, so three of its four slots are byes.
@@ -806,8 +808,12 @@
       btn.appendChild(info);
       btn.addEventListener('click', () => select(t.team));
       btn.addEventListener('dragstart', e => {
+        dragged = t.team;
         e.dataTransfer.setData('text/plain', t.team);
         e.dataTransfer.effectAllowed = 'move';
+      });
+      btn.addEventListener('dragend', () => {
+        dragged = undefined;
       });
       li.appendChild(btn);
       els.list.appendChild(li);
@@ -821,10 +827,14 @@
     const slot = el('div', 'bb-slot');
     slot.dataset.slot = id;
 
-    // A drag does not select the team, so a bye takes a drop too: place() decides.
+    // A bye takes a drop too, so that place() can say why no team goes there. It gets
+    // no highlight. A slot is a bye for one team and open for another: a team can move
+    // to an empty slot of its own line. `dragged` is the team of the drag.
     slot.addEventListener('dragover', e => {
       e.preventDefault();
-      slot.classList.add('is-over');
+      if (isBye(id, dragged) === false) {
+        slot.classList.add('is-over');
+      }
     });
     slot.addEventListener('dragleave', () => slot.classList.remove('is-over'));
     slot.addEventListener('drop', e => {
@@ -836,12 +846,16 @@
       }
     });
 
+    // A bye has no seed number, because no team of the field goes there.
     if (isBye(id, selected?.team)) {
       slot.classList.add('bb-slot--bye');
-      slot.append(
-        el('span', 'bb-seed bb-seed--empty', String(expectedLine)),
-        el('span', 'bb-slot-empty', 'Bye')
-      );
+      slot.append(el('span', 'bb-slot-bye', 'Bye'));
+      // A tap with a selected team gets the same message as a drop.
+      slot.addEventListener('click', () => {
+        if (selected) {
+          place(selected.team, id);
+        }
+      });
       return slot;
     }
 
@@ -897,8 +911,12 @@
         }
       });
       btn.addEventListener('dragstart', e => {
+        dragged = team;
         e.dataTransfer.setData('text/plain', team);
         e.dataTransfer.effectAllowed = 'move';
+      });
+      btn.addEventListener('dragend', () => {
+        dragged = undefined;
       });
       slot.appendChild(btn);
 
@@ -1430,17 +1448,18 @@
             ctx.textAlign = dir === 1 ? 'left' : 'right';
             ctx.font = `700 13px ${font}`;
             ctx.fillStyle = navy;
+            if (team === undefined && isBye(slotId(q, p, g, s))) {
+              ctx.font = `400 12px ${font}`;
+              ctx.fillStyle = text3;
+              ctx.fillText('Bye', rx(2), y - 5);
+              return;
+            }
             ctx.fillText(
               String(team ? byName.get(team).seed_line : lines[s]),
               rx(2),
               y - 5
             );
             if (team === undefined) {
-              if (isBye(slotId(q, p, g, s))) {
-                ctx.font = `400 12px ${font}`;
-                ctx.fillStyle = text3;
-                ctx.fillText('Bye', rx(22), y - 5);
-              }
               return;
             }
             const t = byName.get(team);
