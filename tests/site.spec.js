@@ -1646,14 +1646,14 @@ test('bracket: each sport has its own field and its own saved bracket', async ({
   const [mens] = data('mbb/bracket_builder').teams;
   await openBracket(page, { slots: { '0-0-0-0': first }, hosts: {} });
   const sport = page.locator('#sportSelect');
-  await expect(sport.locator('option')).toHaveText([
-    /^Men's Basketball/,
-    /^Men's Ice Hockey/,
-    /^Women's Basketball/,
-    /^Women's Ice Hockey/,
-    /^Men's Tennis/,
-    /^Women's Tennis/,
-  ]);
+  // The dropdown has each sport that has a field.
+  const listed = data('sports')
+    .flatMap(({ sports }) => sports)
+    .filter(({ bracketTeams }) => bracketTeams);
+  await expect(sport.locator('option')).toHaveCount(listed.length);
+  await expect(
+    sport.locator('option', { hasText: /^Men's Basketball/ })
+  ).toHaveCount(1);
   await sport.selectOption('mbb');
   await expect(page).toHaveURL(/\/mbb\/bracket_builder\.html$/);
   await expect(page.locator('h1')).toContainText(/Men's Basketball/);
@@ -1674,12 +1674,25 @@ test('bracket: each sport has its own field and its own saved bracket', async ({
 
 // A bracket with byes. The page has the season's field, so each test makes its own of a
 // fixed size. `far` lists the pairs of teams that are 900 miles apart.
+// `format` replaces the format of the page, so that a test does not need the page of a
+// sport that has no field yet: { bracketFormat, bracketSlots, siteSize }.
 const openByes = async (
   page,
   code,
   size,
-  { far = [], rule = true, saved = null } = {}
+  { far = [], rule = true, saved = null, format = null, final = false } = {}
 ) => {
+  if (format) {
+    await page.addInitScript(values => {
+      let config;
+      Object.defineProperty(window, '__PAGE_CONFIG__', {
+        get: () => config,
+        set: value => {
+          config = { ...value, ...values };
+        },
+      });
+    }, format);
+  }
   const perLine = size > 16 ? 4 : 1;
   const teams = Array.from({ length: size }, (_, i) => ({
     team: `Team ${i + 1}`,
@@ -1714,6 +1727,7 @@ const openByes = async (
         distances,
         tournament_rematches: {},
         no_conference_first_game: rule,
+        ...(final && { final: true }),
       },
     })
   );
@@ -1775,6 +1789,156 @@ test('bracket: ice hockey has byes for the top seeds, and the better seed hosts'
   await page.locator('#bb-field-list li').nth(4).locator('button').click();
   await page.locator('[data-slot="0-0-0-1"]').click();
   await expect(page.locator('#bb-count-placed')).toHaveText('2 / 14');
+});
+
+test('bracket: a bracket of 32 with games has byes on line 8, and the better seed hosts', async ({
+  page,
+}) => {
+  // Field hockey: 28 teams
+  await openByes(page, 'mih', 28, {
+    far: [['Team 13', 'Team 20']],
+    rule: false,
+    format: { bracketFormat: 'games', bracketSlots: 32 },
+  });
+  await expect(page.locator('.bb-tab')).toHaveCount(4);
+  await expect(page.locator('.bb-quadrant.is-active .bb-pod h4')).toHaveText([
+    'Second round 1',
+    'Second round 2',
+  ]);
+  // The line 1 slot of each quadrant plays a bye: 4 byes in all.
+  await expect(page.locator('.bb-slot--bye')).toHaveCount(4);
+  await expect(page.locator('.bb-quadrant.is-active .bb-slot--bye')).toHaveText(
+    ['8Bye']
+  );
+  await expect(
+    page.locator('.bb-quadrant.is-active .bb-quadrant-count')
+  ).toHaveText('0 of 7 placed');
+  // Lines 4 and 5: the line 4 team hosts, and the other team flies.
+  await putTeam(page, 13, '0-0-1-0');
+  await putTeam(page, 20, '0-0-1-1');
+  await expect(page.locator('.bb-issue--error')).toHaveText([
+    /Team 20\b.*\b900\b.*\bTeam 13\b/,
+  ]);
+  await expect(page.locator('#bb-count-flights')).toHaveText('1');
+  await expect(page.locator('.bb-host-btn')).toHaveCount(0);
+  // Teams 1 and 5 are among the best 8, one for each second-round game.
+  await putTeam(page, 1, '0-0-0-0');
+  await putTeam(page, 5, '0-0-1-0');
+  await expect(
+    page.locator('.bb-issue', { hasText: /Team 1 and Team 5\b/ })
+  ).toHaveText(/top-8\b.*\bsecond round/);
+});
+
+test('bracket: a bracket of 64 with games has four second-round groups in a quadrant', async ({
+  page,
+}) => {
+  // Men's lacrosse and football: 40 teams, so lines 11 to 16 are byes.
+  await openByes(page, 'mih', 40, {
+    rule: false,
+    format: { bracketFormat: 'games', bracketSlots: 64 },
+  });
+  await expect(page.locator('.bb-quadrant.is-active .bb-pod h4')).toHaveText([
+    'Second round 1',
+    'Second round 2',
+    'Second round 3',
+    'Second round 4',
+  ]);
+  await expect(page.locator('.bb-slot--bye')).toHaveCount(24);
+  await expect(page.locator('#bb-count-placed')).toHaveText('0 / 40');
+  await putTeam(page, 1, '0-0-0-0');
+  await putTeam(page, 16, '0-1-0-0');
+  await expect(
+    page.locator('.bb-issue', { hasText: /Team 1 and Team 16\b/ })
+  ).toHaveCount(0);
+  await putTeam(page, 16, '0-0-1-0');
+  await expect(
+    page.locator('.bb-issue', { hasText: /Team 1 and Team 16\b/ })
+  ).toHaveText(/top-16\b.*\bsecond round/);
+});
+
+test('bracket: a site of four needs a host, and two of the best 16 seeds get a warning', async ({
+  page,
+}) => {
+  // Baseball, softball, soccer, and women's lacrosse
+  await openByes(page, 'mten', 64, {
+    far: [['Team 1', 'Team 61']],
+    format: { bracketFormat: 'sites', siteSize: 4 },
+  });
+  await expect(page.locator('.bb-quadrant.is-active .bb-pod h4')).toHaveText([
+    'Site 1',
+    'Site 2',
+    'Site 3',
+    'Site 4',
+  ]);
+  for (const [seed, slot] of [
+    [1, '0-0-0-0'],
+    [61, '0-0-0-1'],
+    [29, '0-0-1-0'],
+  ]) {
+    await putTeam(page, seed, slot);
+  }
+  await expect(page.locator('.bb-issue--error')).toHaveCount(0);
+  await putTeam(page, 33, '0-0-1-1');
+  await expect(page.locator('.bb-issue--error')).toHaveText([/\bsite\b/]);
+  await page.locator('[data-slot="0-0-0-0"] .bb-host-btn').click();
+  await expect(page.locator('.bb-issue--error')).toHaveText([
+    /Team 61\b.*\b900\b.*\bTeam 1\b/,
+  ]);
+  await putTeam(page, 16, '0-0-1-0');
+  await expect(
+    page.locator('.bb-issue--warn', { hasText: /top-16 seeds/ })
+  ).toHaveText(/1 Team 1, 16 Team 16(?!,).*\bSite 1\b/);
+});
+
+test('bracket: a bracket of 32 with sites of eight has one site in a quadrant', async ({
+  page,
+}) => {
+  // Men's volleyball: 21 teams
+  await openByes(page, 'mten', 21, {
+    format: { bracketFormat: 'sites', bracketSlots: 32 },
+  });
+  await expect(page.locator('.bb-quadrant.is-active .bb-pod h4')).toHaveText([
+    'Site 1',
+  ]);
+  await expect(page.locator('.bb-slot--bye')).toHaveCount(8);
+  await expect(
+    page.locator('.bb-quadrant.is-active .bb-quadrant-count')
+  ).toHaveText('0 of 5 placed');
+  await putTeam(page, 21, '0-0-2-1');
+  await expect(page.locator('.bb-slot--bye')).toHaveCount(11);
+  await putTeam(page, 1, '0-0-0-0');
+  await putTeam(page, 4, '0-0-1-0');
+  await expect(
+    page.locator('.bb-issue--warn', { hasText: /top-4 seeds/ })
+  ).toHaveText(/1 Team 1, 4 Team 4(?!,).*\bSite 1\b/);
+});
+
+test('bracket: the shared image of a finished season names the NCAA Tournament field', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.drawn = [];
+    const { fillText } = CanvasRenderingContext2D.prototype;
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) {
+      window.drawn.push(text);
+      return fillText.call(this, text, ...rest);
+    };
+  });
+  await openByes(page, 'mih', 28, {
+    final: true,
+    format: { bracketFormat: 'games', bracketSlots: 32, fieldYear: '2026' },
+  });
+  const saved = page.waitForEvent('download');
+  await page.click('#bb-share');
+  await saved;
+  const drawn = await page.evaluate(() => window.drawn);
+  expect(drawn).toContain(
+    '2026 NCAA Tournament field · 0 of 28 placed · 0 flights'
+  );
+  expect(drawn.filter(text => text === 'Bye')).toHaveLength(4);
+  expect(
+    drawn.filter(text => /^(Top|Bottom) (left|right)$/i.test(text))
+  ).toHaveLength(4);
 });
 
 test('bracket: a sport with the conference rule refuses the game', async ({

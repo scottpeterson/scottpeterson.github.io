@@ -181,22 +181,28 @@
     </ul>
     {{/BRACKET_PODS}} {{#BRACKET_SITES}}
     <ul>
+      {{#CONFERENCE_RULE}}
       <li>
         Conference opponents can't meet in the first round. The page refuses
         that drop.
       </li>
+      {{/CONFERENCE_RULE}}
       <li>
         An amber warning appears for:
         <ul>
-          <li>A first-round rematch of a nonconference match</li>
+          <li>A first-round rematch of a nonconference {{CONTEST}}</li>
           <li>Seed lines that differ from the slot</li>
           <li>
             A host when a better seed at the site needs no more flights than it
           </li>
-          <li>Two top-8 seeds at one site</li>
+          <li>Two top-{{TOP_SEEDS}} seeds at one site</li>
+          {{#CONFERENCE_RULE}}
           <li>
-            Possible second-round matches between conference opponents or teams
-            that already played
+            Possible second-round {{CONTESTS}} between conference opponents
+          </li>
+          {{/CONFERENCE_RULE}}
+          <li>
+            Possible second-round {{CONTESTS}} between teams that already played
           </li>
         </ul>
       </li>
@@ -207,11 +213,7 @@
           <li>A team 500 miles or more from its host</li>
         </ul>
       </li>
-      <li>
-        Field: the favorite for each automatic bid and the best at-large teams
-        in the season simulations, seeded 1-{{FIELD_SIZE}} by median NPI.
-        Distances: driving miles between campuses.
-      </li>
+      <li>{{FIELD_NOTE}} Distances: driving miles between campuses.</li>
     </ul>
     {{/BRACKET_SITES}} {{#BRACKET_GAMES}}
     <ul>
@@ -226,12 +228,12 @@
         <ul>
           <li>A first-round rematch of a nonconference game</li>
           <li>Seed lines that differ from the slot</li>
-          <li>Two top-4 seeds in one quarterfinal</li>
+          <li>Two top-{{TOP_SEEDS}} seeds in one {{NEXT_GAME}}</li>
           {{#CONFERENCE_RULE}}
-          <li>Possible quarterfinals between conference opponents</li>
+          <li>Possible {{NEXT_GAME}}s between conference opponents</li>
           {{/CONFERENCE_RULE}}
           <li>
-            Possible quarterfinals that repeat a nonconference game of this
+            Possible {{NEXT_GAME}}s that repeat a nonconference game of this
             season, or a game of a recent NCAA Tournament
           </li>
         </ul>
@@ -240,11 +242,7 @@
         A red error appears for a first-round game between teams that are 500
         miles or more apart.
       </li>
-      <li>
-        Field: the favorite for each automatic bid and the best at-large teams
-        in the season simulations, seeded 1-{{FIELD_SIZE}} by median NPI.
-        Distances: driving miles between campuses.
-      </li>
+      <li>{{FIELD_NOTE}} Distances: driving miles between campuses.</li>
     </ul>
     {{/BRACKET_GAMES}}
   </details>

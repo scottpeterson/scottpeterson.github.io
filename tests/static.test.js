@@ -1793,25 +1793,76 @@ test('Bracket Builder: each sport of the dropdown has a page with the size and b
   const sports = data('sports').flatMap(({ sports: list }) => list);
   const listed = sports.filter(s => s.bracketTeams && s.code !== 'wbb');
   assert.ok(listed.length >= 5);
+  // The format, the slots of the bracket, the slots of a site, and the number of best
+  // seeds that the checks list names
   const formats = {
-    mbb: undefined,
-    mih: 'games',
-    wih: 'games',
-    mten: 'sites',
-    wten: 'sites',
+    mbb: [undefined, undefined, undefined, undefined],
+    mih: ['games', undefined, undefined, 4],
+    wih: ['games', undefined, undefined, 4],
+    mten: ['sites', undefined, undefined, 8],
+    wten: ['sites', undefined, undefined, 8],
+    bsb: ['sites', undefined, 4, 16],
+    sb: ['sites', undefined, 4, 16],
+    msoc: ['sites', undefined, 4, 16],
+    wsoc: ['sites', undefined, 4, 16],
+    wlax: ['sites', undefined, 4, 16],
+    wvb: ['sites', undefined, undefined, 8],
+    mvb: ['sites', 32, undefined, 4],
+    mlax: ['games', 64, undefined, 16],
+    fb: ['games', 64, undefined, 16],
+    fh: ['games', 32, undefined, 8],
   };
-  // The NCAA manual of men's ice hockey has no rule on conference opponents.
-  const rules = { mbb: true, mih: false, wih: true, mten: true, wten: true };
-  for (const { code, bracketTeams } of listed) {
+  // Whether two teams of one conference cannot meet in the first round. The source is
+  // the NCAA manual of each sport.
+  const rules = {
+    mbb: true,
+    mih: false,
+    wih: true,
+    mten: true,
+    wten: true,
+    bsb: false,
+    sb: true,
+    mlax: false,
+    wlax: true,
+    mvb: false,
+    fb: false,
+    fh: true,
+    msoc: false,
+    wsoc: false,
+    wvb: false,
+  };
+  for (const { code, bracketTeams, years } of listed) {
     const page = pages[`${code}/bracket_builder`];
-    assert.equal(page.bracketFormat, formats[code], code);
+    const [format, slots, siteSize, topSeeds] = formats[code];
+    assert.deepEqual(
+      [page.bracketFormat, page.bracketSlots, page.siteSize],
+      [format, slots, siteSize],
+      code
+    );
     const html = fs
       .readFileSync(path.join(ROOT, `${code}/bracket_builder.html`), 'utf8')
       .replace(/\s+/g, ' ');
-    assert.ok(html.includes(`field of ${bracketTeams}`), code);
-    assert.ok(html.includes(`<h3>Field of ${bracketTeams}</h3>`), code);
-    assert.doesNotMatch(html, /{{|{size}|undefined/, code);
+    // A finished season has the teams of its NCAA Tournament, with the year.
     const field = data(`${code}/bracket_builder`);
+    assert.ok(
+      html.includes(
+        field.final
+          ? `the ${bracketTeams} teams of the ${years.bracketTeams} NCAA Tournament`
+          : `field of ${bracketTeams}`
+      ),
+      code
+    );
+    assert.ok(html.includes(`>${years.bracketTeams}</span>`), code);
+    assert.equal(
+      /season has no Division III results yet/.test(html),
+      field.final === true && years.seasonSimulations > years.bracketTeams,
+      code
+    );
+    assert.ok(html.includes(`<h3>Field of ${bracketTeams}</h3>`), code);
+    if (topSeeds) {
+      assert.ok(html.includes(`Two top-${topSeeds} seeds`), code);
+    }
+    assert.doesNotMatch(html, /{{|{size}|undefined/, code);
     assert.equal(field.no_conference_first_game !== false, rules[code], code);
     assert.equal(
       /opponents can.t meet in the first round/.test(html),
@@ -1838,9 +1889,14 @@ test('Bracket Builder: the sentence about byes', () => {
     ['sites', 49, '14 16 byes 13 one team three byes'],
     ['sites', 59, '16 bye 15 three teams one bye'],
     ['sites', 64, undefined],
+    ['games', 40, '11 16 byes', 64],
+    ['sites', 47, '13 16 byes 12 three teams one bye', 64],
+    ['games', 28, '8 bye', 32],
+    ['sites', 21, '7 8 byes 6 one team three byes', 32],
+    ['sites', 32, undefined, 32],
   ];
-  for (const [format, size, expected] of notes) {
-    const text = byeNote(format, size);
+  for (const [format, size, expected, slots] of notes) {
+    const text = byeNote(format, size, slots);
     assert.equal(
       text ? numbers(text) : undefined,
       expected,

@@ -13,10 +13,11 @@ const fs = require('fs').promises;
 const { watch } = require('fs');
 const path = require('path');
 const prettier = require('prettier');
-const { sportPages } = require('./lib/sport-pages');
+const { sportPages, bracketWords } = require('./lib/sport-pages');
 const {
   seasonYear,
   seasonNote,
+  fieldNote,
   seasonDescription,
 } = require('./lib/season-year');
 
@@ -776,6 +777,11 @@ ${cards}
         : '',
       FIELD_SIZE: String(data.fieldSize || ''),
       BYES: data.byes,
+      CONTEST: data.contest,
+      CONTESTS: data.contests,
+      TOP_SEEDS: String(data.topSeeds || ''),
+      NEXT_GAME: data.nextGame,
+      FIELD_NOTE: data.fieldNote,
       SEARCH_PLACEHOLDER: data.searchPlaceholder,
       LAST_UPDATED: data.lastUpdated,
       TOP_FILTER_LABEL: data.topFilter ? data.topFilter.label : '',
@@ -1538,6 +1544,7 @@ ${cards.join('\n')}
           fieldSize: field.teams.length,
           byes: pageConfig.byes,
           conferenceRule: field.no_conference_first_game !== false,
+          ...bracketWords(pageConfig, field, pageConfig.fieldYear),
         });
       } else if (pageConfig.embedHtml) {
         // Embedded standalone HTML (for example, odac.html). The config
@@ -1595,7 +1602,9 @@ ${cards.join('\n')}
         if (field.field_updated) {
           lastUpdated = this.formatUpdated(new Date(field.field_updated));
         }
-        fieldYear = `${field.season - 1}-${field.season.slice(-2)}`;
+        fieldYear =
+          pageConfig.fieldYear ||
+          `${field.season - 1}-${field.season.slice(-2)}`;
       }
 
       // Render full page
@@ -1638,6 +1647,9 @@ ${cards.join('\n')}
         runtimeConfig.sport = pageConfig.sport;
         runtimeConfig.finalSite = finalSite;
         runtimeConfig.bracketFormat = pageConfig.bracketFormat;
+        runtimeConfig.bracketSlots = pageConfig.bracketSlots;
+        runtimeConfig.siteSize = pageConfig.siteSize;
+        runtimeConfig.fieldYear = fieldYear;
       }
       if (pageConfig.columnMappings) {
         runtimeConfig.columnMappings = pageConfig.columnMappings;
@@ -1689,7 +1701,7 @@ ${cards.join('\n')}
         heading: pageConfig.heading,
         year,
         description: seasonDescription(pageConfig, '.'),
-        seasonNote: seasonNote(pageConfig, '.'),
+        seasonNote: fieldNote(pageConfig, '.') || seasonNote(pageConfig, '.'),
         // The sport that the dropdown starts with, on a page that has one
         sportSelect:
           pageConfig.sportCode || (pageConfig.sportPages ? 'wbb' : ''),

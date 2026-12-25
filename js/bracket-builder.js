@@ -22,6 +22,9 @@
     sport = 'Women’s Basketball',
     finalSite,
     bracketFormat = 'pods',
+    bracketSlots,
+    siteSize = 8,
+    fieldYear,
   } = window.__PAGE_CONFIG__ || {};
   const fileName = `d3-${sportCode || 'wbb'}-bracket`;
   const FLIGHT_MILES = 500;
@@ -29,17 +32,25 @@
 
   // The three formats (config/pages.json has the format of each sport):
   //   pods    Basketball: 4 quadrants of 4 pods. A pod has 4 teams and a host.
-  //   sites   Tennis: 4 quadrants of 2 sites. A site has 8 slots and a host.
-  //   games   Ice hockey: 4 quarterfinals. The better seed of each game is its host.
+  //   sites   A site has 4 or 8 slots (`siteSize`) and a host. Tennis has 4 quadrants
+  //           of 2 sites of 8.
+  //   games   The better seed of each game is its host. Ice hockey has 4 quarterfinals.
+  // The bracket has 64 slots, or 32 or 16 (`bracketSlots`). One of 16 has no quadrants.
   const isPods = bracketFormat === 'pods';
   const isGames = bracketFormat === 'games';
-  const SLOTS = isGames ? 16 : 64;
+  const SLOTS = bracketSlots || (isGames ? 16 : 64);
+  const isOneBracket = SLOTS === 16;
 
   // Quadrants in bracket order. The semifinals pair the two left quadrants
   // and the two right quadrants.
-  const QUADRANTS = isGames
+  const QUADRANTS = isOneBracket
     ? ['Bracket']
     : ['Top left', 'Bottom left', 'Top right', 'Bottom right'];
+  // The number of teams on a full seed line
+  const PER_LINE = QUADRANTS.length;
+  // The round after the first one
+  const NEXT_ROUND = isOneBracket ? 'quarterfinal' : 'second round';
+  const NEXT_ROUND_OF = isOneBracket ? 'quarterfinal' : 'second-round';
   // Tint per quadrant. Matches `.bb-quadrant--N` in styles.css.
   const QUADRANT_COLORS = ['--brand', '--accent', '--success', '--warning'];
 
@@ -80,21 +91,45 @@
       half: 1,
     },
   ];
+  // A quadrant of a bracket of 32 has seed lines 1 to 8.
+  const SMALL_PODS = [
+    {
+      games: [
+        [1, 8],
+        [4, 5],
+      ],
+      half: 0,
+    },
+    {
+      games: [
+        [3, 6],
+        [2, 7],
+      ],
+      half: 1,
+    },
+  ];
+  const BASE_PODS = SLOTS === 32 ? SMALL_PODS : BASKETBALL_PODS;
+  // The pods of one site: each pod has 4 slots.
+  const SITE_PODS = Array.from(
+    { length: (BASE_PODS.length * 4) / siteSize },
+    (_, i) => BASE_PODS.slice((i * siteSize) / 4, ((i + 1) * siteSize) / 4)
+  );
   // `label` is the name of the group on the page.
   const PODS = {
     pods: BASKETBALL_PODS.map(pod => ({ ...pod, label: `Pod ${pod.name}` })),
-    sites: [0, 1].map(half => ({
-      label: `Site ${half + 1}`,
-      games: BASKETBALL_PODS.filter(pod => pod.half === half).flatMap(
-        pod => pod.games
-      ),
-      half,
+    sites: SITE_PODS.map((pods, i) => ({
+      label: `Site ${i + 1}`,
+      games: pods.flatMap(pod => pod.games),
+      half: pods[0].half,
     })),
-    games: BASKETBALL_PODS.map((pod, i) => ({
+    games: BASE_PODS.map((pod, i) => ({
       ...pod,
-      label: `Quarterfinal ${i + 1}`,
+      label: `${isOneBracket ? 'Quarterfinal' : 'Second round'} ${i + 1}`,
     })),
   }[bracketFormat];
+  // Each group can have one of the best seeds: 8 sites in tennis, 4 quarterfinals in
+  // ice hockey.
+  const TOP_SEEDS = QUADRANTS.length * PODS.length;
 
   const els = {
     list: document.getElementById('bb-field-list'),
@@ -135,10 +170,21 @@
   let activeQuadrant = 0;
   let season = '';
   let fieldDate = ''; // such as December 24, 2026
+  // The field is the teams that played in the NCAA Tournament of a finished season.
+  let isFinal = false;
   let show = 'all'; // field list chip: all, open, or placed
   let messageTimer = null;
 
   // ---------- helpers ----------
+
+  // The line of the shared image that says which field it is
+  function fieldText() {
+    const year =
+      fieldYear || `${Number(season) - 1}-${String(season).slice(-2)}`;
+    return isFinal
+      ? `${year} NCAA Tournament field`
+      : `Projected ${year} field${fieldDate && ` of ${fieldDate}`}`;
+  }
 
   const pairKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
   const distance = (a, b) => {
@@ -206,8 +252,7 @@
   // The number of teams that a list of slots needs. Only a filled slot counts on a line
   // that has both teams and byes.
   const countNeeded = ids =>
-    ids.filter(id => slots[id] || teamsOnLine(lineOf(id)) === SLOTS / 16)
-      .length;
+    ids.filter(id => slots[id] || teamsOnLine(lineOf(id)) === PER_LINE).length;
   const podSlots = (q, p) =>
     PODS[p].games.flatMap((_, g) => [slotId(q, p, g, 0), slotId(q, p, g, 1)]);
   const podSize = (q, p) => countNeeded(podSlots(q, p));
@@ -452,14 +497,14 @@
           ...gameTeams(q, p, g).filter(t => gameHost && isFlight(gameHost, t))
         );
       });
-      const top4 = members.filter(t => seedOf(t) <= 4);
-      top4.forEach((a, i) => {
-        for (const b of top4.slice(i + 1)) {
+      const top = members.filter(t => seedOf(t) <= TOP_SEEDS);
+      top.forEach((a, i) => {
+        for (const b of top.slice(i + 1)) {
           const oneGame = slotOf(a).slice(0, 5) === slotOf(b).slice(0, 5);
           issues.push(
             issue(
               'warn',
-              `${a} and ${b} are both top-4 seeds and would meet in the ${oneGame ? 'first round' : 'quarterfinal'}.`
+              `${a} and ${b} are both top-${TOP_SEEDS} seeds and would meet in the ${oneGame ? 'first round' : NEXT_ROUND}.`
             )
           );
         }
@@ -519,8 +564,8 @@
 
     // Possible second-round games: either team in game 1 against either
     // team in game 2.
-    const nextRound = isGames ? 'quarterfinal' : 'second round';
-    const nextRoundOf = isGames ? 'quarterfinal' : 'second-round';
+    const nextRound = NEXT_ROUND;
+    const nextRoundOf = NEXT_ROUND_OF;
     for (let g = 0; g < PODS[p].games.length; g += 2) {
       for (const [a, b] of gameTeams(q, p, g).flatMap(x =>
         gameTeams(q, p, g + 1).map(y => [x, y])
@@ -560,12 +605,12 @@
   // Tennis has eight sites, so each of the top 8 seeds can host one.
   function checkSites(q) {
     return PODS.flatMap((site, p) => {
-      const top8 = podTeams(q, p).filter(t => seedOf(t) <= 8);
+      const top8 = podTeams(q, p).filter(t => seedOf(t) <= TOP_SEEDS);
       return top8.length > 1
         ? [
             issue(
               'warn',
-              `${top8.map(label).join(', ')} are top-8 seeds at ${site.label}.`
+              `${top8.map(label).join(', ')} are top-${TOP_SEEDS} seeds at ${site.label}.`
             ),
           ]
         : [];
@@ -753,7 +798,9 @@
       let meta = teamMeta(t);
       if (where) {
         const [q, p] = where.split('-').map(Number);
-        meta = isGames ? PODS[p].label : `${QUADRANTS[q]} · ${PODS[p].label}`;
+        meta = isOneBracket
+          ? PODS[p].label
+          : `${QUADRANTS[q]} · ${PODS[p].label}`;
       }
       info.appendChild(el('span', 'bb-team-meta', meta));
       btn.appendChild(info);
@@ -894,7 +941,7 @@
         el(
           'span',
           'bb-slot-empty',
-          `Line ${expectedLine} slot${teamsOnLine(expectedLine) < SLOTS / 16 ? ' or bye' : ''}`
+          `Line ${expectedLine} slot${teamsOnLine(expectedLine) < PER_LINE ? ' or bye' : ''}`
         )
       );
     }
@@ -959,7 +1006,7 @@
 
   function renderTabs(result) {
     els.tabs.innerHTML = '';
-    if (isGames) {
+    if (isOneBracket) {
       return;
     }
     QUADRANTS.forEach((name, q) => {
@@ -1280,7 +1327,7 @@
     const margin = 36;
     const top = 120;
     // The image has four blocks: the quadrants, or the quarterfinals of ice hockey.
-    const blocks = isGames
+    const blocks = isOneBracket
       ? PODS.map((pod, p) => ({ q: 0, title: pod.label, pods: [p] }))
       : QUADRANTS.map((title, q) => ({
           q,
@@ -1320,7 +1367,7 @@
     ctx.font = `400 15px ${font}`;
     ctx.fillStyle = text3;
     ctx.fillText(
-      `Projected ${Number(season) - 1}-${String(season).slice(-2)} field${fieldDate && ` of ${fieldDate}`} · ${Object.keys(slots).length} of ${teams.length} placed · ${result.flights} flights${isPods ? ` · ${result.guaranteed} guaranteed Sweet 16 flights` : ''}`,
+      `${fieldText()} · ${Object.keys(slots).length} of ${teams.length} placed · ${result.flights} flights${isPods ? ` · ${result.guaranteed} guaranteed Sweet 16 flights` : ''}`,
       width / 2,
       78
     );
@@ -1665,6 +1712,7 @@
       rematches = data.tournament_rematches;
       conferenceRule = data.no_conference_first_game !== false;
       season = data.season;
+      isFinal = data.final === true;
       if (data.field_updated) {
         fieldDate = new Date(data.field_updated).toLocaleDateString('en-US', {
           timeZone: 'America/New_York',
