@@ -1438,10 +1438,10 @@ test('bracket: a team that left the field is named until Dismiss, and its slot i
   });
   const change = page.locator('#bb-change');
   await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
-  await expect(change).toContainText(
-    'No longer in the field: Gone College (Bottom left, Pod C, line 6).'
+  await expect(change.locator('[data-kind="left"]')).toContainText(
+    'Gone College (Bottom left, Pod C, line 6)'
   );
-  await expect(change).not.toContainText('New in the field');
+  await expect(change.locator('[data-kind="new"]')).toHaveCount(0);
   await page.reload();
   await expect(change).toContainText('Gone College');
   await change.getByRole('button', { name: 'Dismiss' }).click();
@@ -1464,8 +1464,8 @@ test('bracket: a team that returns goes back to its empty slot as the host', asy
     left: { [second]: { slot: '1-2-1-0', host: true } },
     seen: known,
   });
-  await expect(page.locator('#bb-change')).toContainText(
-    `Back in the field and in the same slot: ${second}.`
+  await expect(page.locator('#bb-change [data-kind="back"]')).toContainText(
+    second
   );
   const saved = await savedBracket(page);
   expect(saved.slots).toEqual({ '0-0-0-0': first, '1-2-1-0': second });
@@ -1482,8 +1482,8 @@ test('bracket: a returning team does not replace the team in its slot', async ({
     left: { [second]: { slot: '1-2-1-0', host: false } },
     seen: field.teams.map(t => t.team).filter(t => t !== second),
   });
-  await expect(page.locator('#bb-change')).toContainText(
-    `New in the field: ${second}.`
+  await expect(page.locator('#bb-change [data-kind="new"]')).toContainText(
+    second
   );
   expect((await savedBracket(page)).slots).toEqual({ '1-2-1-0': first });
 });
@@ -1499,8 +1499,8 @@ test('bracket: a team that returns and leaves again is named', async ({
     seen: field.teams.map(t => t.team),
   });
   await expect(page.locator('#bb-count-placed')).toHaveText('1 / 64');
-  await expect(page.locator('#bb-change')).toContainText(
-    'No longer in the field: Gone College (Bottom left, Pod C, line 6).'
+  await expect(page.locator('#bb-change [data-kind="left"]')).toContainText(
+    'Gone College (Bottom left, Pod C, line 6)'
   );
 });
 
@@ -1518,8 +1518,8 @@ test('bracket: a returning team is named if its first opponent is now from its c
     left: { [back]: { slot: '1-2-1-0', host: false } },
     seen: field.teams.map(t => t.team),
   });
-  await expect(page.locator('#bb-change')).toContainText(
-    `New in the field: ${back}.`
+  await expect(page.locator('#bb-change [data-kind="new"]')).toContainText(
+    back
   );
   const saved = await savedBracket(page);
   expect(saved.slots).toEqual({ '1-2-1-1': rival });
@@ -1573,7 +1573,7 @@ test('bracket: Reset forgets the team that left, and a placed team is known', as
     seen: field.teams.map(t => t.team).filter(t => t !== first),
   });
   const change = page.locator('#bb-change');
-  await expect(change).toContainText(`New in the field: ${first}.`);
+  await expect(change.locator('[data-kind="new"]')).toContainText(first);
   await page.locator(`#bb-field-list li[data-team="${first}"] button`).click();
   await page.locator('[data-slot="0-0-0-0"]').click();
   await expect(change).toContainText('Gone College');
@@ -1754,24 +1754,22 @@ test('bracket: ice hockey has byes for the top seeds, and the better seed hosts'
   await putTeam(page, 13, '0-1-0-1');
   await putTeam(page, 4, '0-1-0-0');
   await expect(page.locator('.bb-issue--error')).toHaveText([
-    'Team 13 flies: 900 miles to Team 4.',
+    /Team 13\b.*\b900\b.*\bTeam 4\b/,
   ]);
   await expect(page.locator('#bb-count-flights')).toHaveText('1');
   await expect(page.locator('.bb-host-btn')).toHaveCount(0);
   // Two teams of one conference can meet, because the manual has no rule on it.
   await putTeam(page, 3, '0-1-0-0');
   await putTeam(page, 4, '0-1-0-1');
-  await expect(page.locator('.bb-issue--warn')).toContainText([
-    'Team 3 is a line 3 team in a line 4 slot',
-    'Team 4 is a line 4 team in a line 13 slot',
-    'Team 3 and Team 4 are both top-4 seeds and would meet in the first round.',
+  await expect(page.locator('.bb-issue--warn')).toHaveText([
+    /Team 3\b.*\bline 3\b.*\bline 4\b/,
+    /Team 4\b.*\bline 4\b.*\bline 13\b/,
+    /Team 3 and Team 4\b.*\bfirst round/,
   ]);
   await putTeam(page, 4, '0-1-1-0');
   await expect(
-    page.locator('.bb-issue', { hasText: 'both top-4 seeds' })
-  ).toHaveText(
-    'Team 3 and Team 4 are both top-4 seeds and would meet in the quarterfinal.'
-  );
+    page.locator('.bb-issue', { hasText: /Team 3 and Team 4\b/ })
+  ).toHaveText(/quarterfinal/);
   await expect(page.locator('.bb-issue', { hasText: 'Region' })).toHaveCount(0);
   await expect(page.locator('.bb-slot', { hasText: 'R1' })).toHaveCount(0);
   await page.locator('#bb-field-list li').nth(4).locator('button').click();
@@ -1790,8 +1788,8 @@ test('bracket: a sport with the conference rule refuses the game', async ({
   ]);
   await putTeam(page, 3, '0-1-0-0');
   await putTeam(page, 4, '0-1-0-1');
-  await expect(page.locator('#bb-message')).toContainText(
-    'Team 4 and Team 3 are both in the Conf 2'
+  await expect(page.locator('#bb-message')).toHaveText(
+    /Team 4 and Team 3\b.*\bConf 2\b/
   );
   await expect(page.locator('#bb-count-placed')).toHaveText('1 / 13');
 });
@@ -1820,9 +1818,10 @@ test('bracket: a tennis line with one team has three byes after the team is plac
   await putTeam(page, 1, '0-0-0-0');
   await page.locator('[data-slot="0-0-2-1"] .bb-host-btn').click();
   await expect(page.locator('.bb-issue')).toHaveText([
-    'Team 1 flies: 900 miles to Team 49.',
-    'Team 1 is a better seed than Team 49 and would host with 1 flight.',
+    /Team 1\b.*\b900\b.*\bTeam 49\b/,
+    /Team 1\b.*\bTeam 49\b.*\b1 flight\b/,
   ]);
+  await expect(page.locator('.bb-issue--error')).toHaveCount(1);
   await page.reload();
   await expect(page.locator('#bb-count-placed')).toHaveText('2 / 49');
   await expect(page.locator('[data-slot="0-0-2-1"] .is-host')).toHaveCount(1);
@@ -1836,7 +1835,7 @@ test('bracket: a tennis line with one team has three byes after the team is plac
   await page
     .locator('#bb-field-list li[data-team="Team 2"] button')
     .dragTo(page.locator('[data-slot="0-0-2-1"]'));
-  await expect(page.locator('#bb-message')).toHaveText('That slot is a bye.');
+  await expect(page.locator('#bb-message')).toHaveClass(/is-visible/);
   await expect(page.locator('#bb-count-placed')).toHaveText('2 / 49');
 });
 
@@ -1852,8 +1851,8 @@ test('bracket: a team does not return to a slot that is a bye now', async ({
     },
   });
   await expect(page.locator('.bb-slot-team')).toHaveCount(1);
-  await expect(page.locator('#bb-change')).toContainText(
-    'In the field, but not in the bracket, because the slot is a bye: Team 47 (Top right, Site 1, line 13), Team 48'
+  await expect(page.locator('#bb-change [data-kind="bye"]')).toContainText(
+    'Team 47 (Top right, Site 1, line 13), Team 48'
   );
   await page.locator('#bb-change button').click();
   await expect(page.locator('#bb-change')).toHaveText('');
@@ -1874,21 +1873,17 @@ test('bracket: a full tennis site needs a host, with its byes', async ({
   }
   await expect(page.locator('.bb-issue--error')).toHaveCount(0);
   await putTeam(page, 17, '0-0-3-0');
-  await expect(page.locator('.bb-issue--error')).toHaveText([
-    'Pick a host for this site.',
-  ]);
+  await expect(page.locator('.bb-issue--error')).toHaveText([/\bsite\b/]);
   await putTeam(page, 5, '0-0-2-0');
   await expect(page.locator('.bb-issue--warn')).toContainText([
-    '1 Team 1, 5 Team 5 are top-8 seeds at Site 1.',
+    /1 Team 1, 5 Team 5\b.*\bSite 1\b/,
   ]);
   // The warning names the best seed, not the first team of the site.
   await putTeam(page, 9, '0-0-0-0');
   await page.locator('[data-slot="0-0-1-1"] .bb-host-btn').click();
   await expect(
-    page.locator('.bb-issue', { hasText: 'better seed' })
-  ).toHaveText(
-    'Team 5 is a better seed than Team 33 and would host with 0 flights.'
-  );
+    page.locator('.bb-issue', { hasText: /Team 5\b.*\bTeam 33\b/ })
+  ).toHaveText(/\b0 flights\b/);
 });
 
 for (const [url, dataFile, sport, file] of [

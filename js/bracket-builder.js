@@ -1182,26 +1182,41 @@
         : exceptions.join(' or ');
     const lines = [
       [
+        'left',
         'No longer in the field',
         gone,
         ` Each slot is empty. If a team returns, the page puts it back, unless ${unless}.`,
       ],
       [
+        'bye',
         'In the field, but not in the bracket, because the slot is a bye',
         byes,
         '',
       ],
-      ['Back in the field and in the same slot', isNew.filter(slotOf), ''],
-      ['New in the field', isNew.filter(team => slotOf(team) === null), ''],
-    ].filter(([, list]) => list.length);
+      [
+        'back',
+        'Back in the field and in the same slot',
+        isNew.filter(slotOf),
+        '',
+      ],
+      [
+        'new',
+        'New in the field',
+        isNew.filter(team => slotOf(team) === null),
+        '',
+      ],
+    ].filter(([, , list]) => list.length);
     const box = document.createDocumentFragment();
     if (lines.length) {
       box.appendChild(
         el('p', null, 'The projected field changed since you last checked it.')
       );
     }
-    for (const [heading, list, note] of lines) {
-      box.appendChild(el('p', null, `${heading}: ${list.join(', ')}.${note}`));
+    for (const [kind, heading, list, note] of lines) {
+      const line = el('p', null, `${heading}: ${list.join(', ')}.${note}`);
+      // The tests find a line by its kind, and not by its words.
+      line.dataset.kind = kind;
+      box.appendChild(line);
     }
     if (lines.length) {
       const dismiss = el('button', 'btn btn--outline', 'Dismiss');
