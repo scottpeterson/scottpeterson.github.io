@@ -75,6 +75,10 @@
       icon: 'ranking',
       description: 'Opponent strength by game group',
     },
+    'transfers.html': {
+      icon: 'refresh',
+      description: 'Players who changed schools',
+    },
     'distances.html': {
       icon: 'mapPin',
       description: 'Travel distances between schools',

@@ -89,16 +89,26 @@ for (const key of tablePages) {
       page,
     }) => {
       const first = p.columnMappings[p.columns[0]];
+      const fields = p.searchColumns || [first];
+      // A page with a season dropdown opens with the first season.
+      const season = rows[0].Season;
       const term = String(rows[5][first]).slice(0, 4).toLowerCase();
       await page.fill('#teamSearch', term);
       expect(await visible(page)).toEqual(
         rows.flatMap((r, i) =>
-          String(r[first]).toLowerCase().includes(term) ? [i] : []
+          r.Season === season &&
+          fields.some(f => (r[f] ?? '').toLowerCase().includes(term))
+            ? [i]
+            : []
         )
       );
       await page.fill('#teamSearch', 'zzzz');
       await expect(page.locator('.no-results')).toBeVisible();
       await page.fill('#teamSearch', '');
+      if (p.selects) {
+        await expect(page.locator('#conferenceFilter')).toHaveCount(0);
+        return;
+      }
       const conf = rows[5].Conf;
       await page.selectOption('#conferenceFilter', conf);
       expect(await visible(page)).toEqual(
@@ -1201,6 +1211,7 @@ for (const [name, field] of [
   ['current_season_rankings', 'currentSeasonRankings'],
   ['conference_rankings', 'conferenceRankings'],
   ['composite_rankings', 'compositeRankings'],
+  ['transfers', 'transfers'],
 ]) {
   test(`${name}: hidden from other visitors, with its own sports and its own last sport`, async ({
     page,
@@ -1246,6 +1257,82 @@ for (const [name, field] of [
     expect(problems).toEqual([]);
   });
 }
+
+test('transfers: the search, the levels, and the season choose the rows', async ({
+  page,
+}) => {
+  const problems = await isolate(page);
+  await turnOnPreview(page);
+  await openPage(page, 'transfers.html');
+  const all = data('transfers');
+  const shown = () =>
+    page.locator('#statsTable tbody tr').evaluateAll(rows =>
+      rows
+        .filter(r => r.style.display !== 'none')
+        .map(r => [0, 2, 3, 4, 5].map(i => r.cells[i].textContent).join('|'))
+        .sort()
+    );
+  const rows = choose =>
+    all
+      .filter(choose)
+      .map(r =>
+        [r.Player, r.From, r['From Level'], r.To, r['To Level']]
+          .map(v => v ?? '')
+          .join('|')
+      )
+      .sort();
+  const [now, last] = ['2026-27', '2025-26'];
+  expect(await shown()).toEqual(rows(r => r.Season === now));
+  await page.locator('.search-input').fill('lyon');
+  const lyon = r => /lyon/i.test(`${r.Player}\n${r.From}\n${r.To}`);
+  expect((await shown()).length).toBeGreaterThan(0);
+  expect(await shown()).toEqual(rows(r => r.Season === now && lyon(r)));
+  await page.getByLabel('Level of the old school').selectOption('D3');
+  expect(await shown()).toEqual(
+    rows(r => r.Season === now && lyon(r) && r['From Level'] === 'D3')
+  );
+  await page.locator('.search-input').fill('');
+  await page.getByLabel('Level of the new school').selectOption('D1');
+  expect(await shown()).toEqual(
+    rows(
+      r =>
+        r.Season === now && r['From Level'] === 'D3' && r['To Level'] === 'D1'
+    )
+  );
+  await page.getByLabel('Level of the old school').selectOption('');
+  await page.getByLabel('Level of the new school').selectOption('');
+  await page.getByLabel('Season', { exact: true }).selectOption(last);
+  expect(await shown()).toEqual(rows(r => r.Season === last));
+  await expect(page.locator('h1 .page-year')).toHaveText(last);
+  // The rows of the other season are in order after a sort too.
+  await page.locator('#statsTable th', { hasText: 'Player' }).click();
+  await page.getByLabel('Season', { exact: true }).selectOption(now);
+  const names = await page
+    .locator('#statsTable tbody tr:visible td:first-child')
+    .allInnerTexts();
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  expect(names.length).toBe(rows(r => r.Season === now).length);
+  expect(problems).toEqual([]);
+});
+
+test('transfers: a sport with one season has no season dropdown, and its own totals', async ({
+  page,
+}) => {
+  await isolate(page);
+  await turnOnPreview(page);
+  await openPage(page, 'fb/transfers.html');
+  await expect(page.locator('select[data-field="Season"]')).toBeHidden();
+  // Each new school is in Division III, so that dropdown has nothing to choose.
+  await expect(page.locator('select[data-field="To Level"]')).toBeHidden();
+  await expect(page.locator('select[data-field="From Level"]')).toBeVisible();
+  await expect(page.locator('#statsTable tbody tr')).toHaveCount(
+    data('fb/transfers').length
+  );
+  const heads = await page.locator('#statsTable th').allInnerTexts();
+  expect(heads.map(h => h.trim())).toEqual(
+    Object.keys(data('fb/transfers')[0]).filter(k => k !== 'Season')
+  );
+});
 
 test('sport dropdown: each sport is under its year on this page, or has its own', async ({
   page,
@@ -2078,11 +2165,11 @@ test('Bracket Builder in the palette and the menu: both follow the switch withou
     ).toBeVisible();
     await expect(item).toHaveCount(on ? 1 : 0);
     await page.keyboard.press('Escape');
-    // The menu item follows the switch too.
+    // Transfers and Bracket Builder follow the switch in the menu too.
     expect(
       await page
         .locator('#navMenu [data-preview]')
         .evaluateAll(items => items.map(li => li.hidden))
-    ).toEqual([!on]);
+    ).toEqual([!on, !on]);
   }
 });

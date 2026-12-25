@@ -74,6 +74,7 @@ class TableController {
       if (this.currentData && this.currentData.length > 0) {
         this.populateTable(this.currentData);
         this.populateConferenceFilter();
+        this.populateSelects(pageConfig?.selects);
         this.updateProgressIndicators();
       } else {
         // Fallback: show a message if no data loaded
@@ -165,6 +166,7 @@ class TableController {
       headers.forEach((header, _headerIndex) => {
         const td = document.createElement('td');
         const headerText = header.textContent;
+        this.alignCell(td, headerText);
 
         // Map header text to data property
         let value = this.getValueFromRow(row, headerText);
@@ -760,6 +762,42 @@ class TableController {
     }
   }
 
+  // A page with config textColumns aligns those columns left and its numbers right. Each
+  // other page keeps the alignment of styles.css.
+  alignCell(cell, name) {
+    const { textColumns } = window.dataLoader.getCurrentPageConfig() || {};
+    if (textColumns) {
+      cell.classList.add(textColumns.includes(name) ? 'is-text' : 'is-number');
+    }
+  }
+
+  // Fill the dropdowns of config selects, and choose the rows of their first options. A
+  // dropdown with one value stays hidden.
+  populateSelects(selects = []) {
+    if (selects.length === 0) {
+      return;
+    }
+    this.selects = selects.map(({ field, all, option = '{value}' }) => {
+      const select = document.querySelector(`select[data-field="${field}"]`);
+      // The seasons keep the order of the data, with the newest first.
+      const values = [...new Set(this.currentData.map(row => row[field]))];
+      if (all) {
+        select.add(new Option(all, ''));
+        values.sort();
+      }
+      for (const value of values.filter(Boolean)) {
+        select.add(new Option(option.replace('{value}', value), value));
+      }
+      select.parentElement.hidden = values.length < 2;
+      select.addEventListener('change', () => this.filterTable());
+      return select;
+    });
+    this.table.querySelectorAll('th').forEach(th => {
+      this.alignCell(th, th.textContent.trim());
+    });
+    this.filterTable();
+  }
+
   // Filter table based on search and conference filter
   filterTable() {
     try {
@@ -777,6 +815,13 @@ class TableController {
         return;
       }
 
+      const { searchColumns } = window.dataLoader.getCurrentPageConfig() || {};
+      const season = this.selects?.find(s => s.dataset.field === 'Season');
+      const year = document.querySelector('.page-year');
+      if (season && year) {
+        year.textContent = season.value;
+      }
+
       const rows = tbody.querySelectorAll('tr');
       let visibleRows = 0;
 
@@ -787,7 +832,7 @@ class TableController {
 
         // Get team name (usually first column)
         const teamCell = row.cells[0];
-        const teamName = teamCell ? teamCell.textContent.toLowerCase() : '';
+        let teamName = teamCell ? teamCell.textContent.toLowerCase() : '';
 
         // Get conference from data using the stored data index
         // This works correctly even after sorting because we store the original index
@@ -806,6 +851,17 @@ class TableController {
             '';
           rowTeam = this.currentData[dataIndex].Team || '';
         }
+        const values = this.currentData?.[dataIndex] || {};
+        if (searchColumns) {
+          teamName = searchColumns
+            .map(name => values[name] || '')
+            .join('\n')
+            .toLowerCase();
+        }
+        const matchesSelects = (this.selects || []).every(
+          select =>
+            !select.value || values[select.dataset.field] === select.value
+        );
 
         // Check matches
         const matchesSearch = teamName.includes(searchTerm);
@@ -815,7 +871,12 @@ class TableController {
         const matchesTop =
           topN === 0 || (teamRank !== undefined && teamRank <= topN);
 
-        if (matchesSearch && matchesConference && matchesTop) {
+        if (
+          matchesSearch &&
+          matchesConference &&
+          matchesTop &&
+          matchesSelects
+        ) {
           row.style.display = '';
           visibleRows++;
         } else {
@@ -1002,9 +1063,8 @@ class TableController {
         return;
       }
 
-      const rows = Array.from(tbody.querySelectorAll('tr')).filter(
-        row => row.style.display !== 'none'
-      );
+      // Also the hidden rows, because a filter can show them after the sort.
+      const rows = Array.from(tbody.querySelectorAll('tr'));
       const isAscending = header.getAttribute('data-sort') !== 'asc';
 
       // Clear all sort indicators. CSS swaps the icon from data-sort. See

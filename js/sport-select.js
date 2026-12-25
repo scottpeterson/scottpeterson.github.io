@@ -28,6 +28,7 @@
     'current_season_rankings.html': { field: 'currentSeasonRankings' },
     'conference_rankings.html': { field: 'conferenceRankings' },
     'composite_rankings.html': { field: 'compositeRankings' },
+    'transfers.html': { field: 'transfers' },
     'bracket_builder.html': { field: 'bracketTeams' },
     'team_ratings.html': {
       field: 'teamRatings',

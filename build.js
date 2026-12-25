@@ -298,6 +298,7 @@ class TemplateEngine {
         label: 'Strength of Schedule',
         href: 'strength_of_schedule.html',
       },
+      { key: 'transfers', label: 'Transfers', href: 'transfers.html' },
       { key: 'distances', label: 'Distances', href: 'distances.html' },
       {
         key: 'bracket_builder',
@@ -795,6 +796,7 @@ ${cards}
       HEAD_PRELOAD: data.headPreload || '',
       BODY_CLASS: data.bodyClass || '',
       STE_DIRECTIVES: data.steDirectives || '',
+      SELECTS_HTML: this.renderSelects(data.selects),
       TOP_FILTER_OPTIONS: data.topFilterOptions || '',
     };
 
@@ -813,6 +815,23 @@ ${cards}
     }
 
     return result;
+  }
+
+  // The dropdowns of a table page that choose rows by the value of one field, such as the
+  // season. js/table-controls.js fills them from the data. config selects has these keys:
+  //   field   the field of the data
+  //   label   the accessible name of the dropdown
+  //   all     the text of the first option, which chooses every row. Without it, the
+  //           first option is the first value in the data.
+  //   option  the text of each other option. {value} becomes the value.
+  renderSelects(selects) {
+    return (selects || [])
+      .map(
+        ({ field, label }) => `<div class="filter-container" hidden>
+      <select class="filter-select" data-field="${this.escapeHtml(field)}" aria-label="${this.escapeHtml(label)}"></select>
+    </div>`
+      )
+      .join('\n    ');
   }
 
   // Options for a table page's top-N filter. config topFilter has these keys:
@@ -891,6 +910,8 @@ ${cards}
       HAS_SEARCH: data.hasSearch,
       SHOW_PROGRESS: data.showProgress,
       CONFERENCE_BIDS: data.conferenceBids,
+      CONFERENCE_FILTER: !data.selects,
+      SELECTS: data.selects,
       TOP_FILTER: data.topFilter,
       PAGE_SPORT: data.sport,
       PAGE_YEAR: data.year,
@@ -1541,6 +1562,7 @@ ${cards.join('\n')}
           hasSearch: pageConfig.hasSearch,
           showProgress: pageConfig.showProgress,
           conferenceBids: pageConfig.conferenceBids,
+          selects: pageConfig.selects,
           topFilter: pageConfig.topFilter,
           topFilterOptions: this.renderTopFilterOptions(pageConfig.topFilter),
           searchPlaceholder: pageConfig.searchPlaceholder,
@@ -1621,6 +1643,11 @@ ${cards.join('\n')}
       }
       if (pageConfig.columnFormats) {
         runtimeConfig.columnFormats = pageConfig.columnFormats;
+      }
+      for (const name of ['searchColumns', 'selects', 'textColumns']) {
+        if (pageConfig[name]) {
+          runtimeConfig[name] = pageConfig[name];
+        }
       }
       if (pageConfig.topFilter) {
         runtimeConfig.topFilter = {

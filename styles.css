@@ -1219,6 +1219,19 @@ pre {
   white-space: nowrap;
 }
 
+/* A page with config textColumns: js/table-controls.js adds these classes. */
+.stats-table .is-text,
+.stats-table thead th.is-text {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.stats-table .is-number,
+.stats-table thead th.is-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Footer */
 /* The site footer only: a report embedded in the page keeps its own footer.
    A bare footer selector put a navy bar behind gray report text (2026-11-23). */

@@ -35,6 +35,7 @@
         class="search-input"
       />
     </div>
+    {{#CONFERENCE_FILTER}}
     <div class="filter-container">
       <select
         id="conferenceFilter"
@@ -44,6 +45,7 @@
         <option value="">All Conferences</option>
       </select>
     </div>
+    {{/CONFERENCE_FILTER}} {{#SELECTS}} {{SELECTS_HTML}} {{/SELECTS}}
     {{#TOP_FILTER}}
     <!-- Top-N filter (config topFilter). Each option keeps the teams ranked
          that high by a field of another data file, Med-NPI in

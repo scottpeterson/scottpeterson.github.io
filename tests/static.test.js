@@ -123,6 +123,19 @@ for (const key of tablePages) {
   });
 }
 
+test('the menu has Transfers just before Distances, hidden without the preview switch', () => {
+  const items =
+    /<li data-preview hidden>\s*<a href="\/?transfers\.html">Transfers<\/a>\s*<\/li>\s*<li>\s*<a href="\/?distances\.html"/g;
+  const bad = [...pageKeys, ...reports.map(r => `reports/${r.slice(0, -5)}`)]
+    .map(key => [
+      key,
+      fs.readFileSync(path.join(ROOT, `${key}.html`), 'utf8').match(items),
+    ])
+    .filter(([, found]) => found?.length !== 1)
+    .map(([key]) => key);
+  assert.deepEqual(bad, []);
+});
+
 // These pages are not about one sport.
 const NO_SPORT = [
   'index',
