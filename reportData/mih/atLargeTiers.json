@@ -1,0 +1,285 @@
+{
+  "report": "atLargeTiers",
+  "title": "At-Large Tiers",
+  "sport": "Men's Ice Hockey",
+  "season": "2026-27",
+  "seasonYear": 2027,
+  "updated": "2026-12-26T12:39:00-05:00",
+  "automaticBids": 10,
+  "atLargeBids": 4,
+  "lastAtLargeTeam": {
+    "team": "Babson",
+    "bidType": "AL-04",
+    "alwyni": 28.7
+  },
+  "tiers": [
+    {
+      "name": "Locks",
+      "description": "99.5%+ ALWYNI",
+      "total": 1,
+      "teams": [
+        {
+          "team": "Hobart",
+          "conference": "SUNYAC",
+          "automaticBid": true,
+          "alwyni": 99.9
+        }
+      ]
+    },
+    {
+      "name": "Likely",
+      "description": "90-99.4% ALWYNI",
+      "total": 0,
+      "teams": []
+    },
+    {
+      "name": "Bubble In",
+      "description": "At or above the last at-large team in (AL-04)",
+      "total": 8,
+      "teams": [
+        {
+          "team": "Norwich",
+          "conference": "LEC",
+          "automaticBid": true,
+          "alwyni": 78.7
+        },
+        {
+          "team": "Adrian",
+          "conference": "NCHA",
+          "automaticBid": true,
+          "alwyni": 63.5
+        },
+        {
+          "team": "University of New England",
+          "conference": "CNE",
+          "automaticBid": true,
+          "alwyni": 60.0
+        },
+        {
+          "team": "Endicott",
+          "conference": "CNE",
+          "automaticBid": false,
+          "alwyni": 59.6
+        },
+        {
+          "team": "Hamilton",
+          "conference": "NESCAC",
+          "automaticBid": true,
+          "alwyni": 46.8
+        },
+        {
+          "team": "Bowdoin",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 45.7
+        },
+        {
+          "team": "Suffolk",
+          "conference": "CNE",
+          "automaticBid": false,
+          "alwyni": 35.6
+        },
+        {
+          "team": "Babson",
+          "conference": "LEC",
+          "automaticBid": false,
+          "alwyni": 28.7
+        }
+      ]
+    },
+    {
+      "name": "Bubble Out",
+      "description": "Below the last at-large team in (AL-04)",
+      "total": 36,
+      "teams": [
+        {
+          "team": "Oswego St.",
+          "conference": "SUNYAC",
+          "automaticBid": false,
+          "alwyni": 27.7
+        },
+        {
+          "team": "Tufts",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 21.4
+        },
+        {
+          "team": "Plymouth St.",
+          "conference": "LEC",
+          "automaticBid": false,
+          "alwyni": 19.5
+        },
+        {
+          "team": "Plattsburgh St.",
+          "conference": "SUNYAC",
+          "automaticBid": false,
+          "alwyni": 10.1
+        },
+        {
+          "team": "SUNY Canton",
+          "conference": "SUNYAC",
+          "automaticBid": false,
+          "alwyni": 8.4
+        },
+        {
+          "team": "Utica",
+          "conference": "UCHC",
+          "automaticBid": true,
+          "alwyni": 8.1
+        },
+        {
+          "team": "Trine",
+          "conference": "NCHA",
+          "automaticBid": false,
+          "alwyni": 5.1
+        },
+        {
+          "team": "SUNY Geneseo",
+          "conference": "UCHC",
+          "automaticBid": false,
+          "alwyni": 4.9
+        },
+        {
+          "team": "Connecticut College",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 4.4
+        },
+        {
+          "team": "UW-River Falls",
+          "conference": "WIAC",
+          "automaticBid": false,
+          "alwyni": 2.7
+        },
+        {
+          "team": "Dubuque",
+          "conference": "NCHA",
+          "automaticBid": false,
+          "alwyni": 2.6
+        },
+        {
+          "team": "Wilkes",
+          "conference": "MAC",
+          "automaticBid": false,
+          "alwyni": 2.6
+        },
+        {
+          "team": "Alvernia",
+          "conference": "MAC",
+          "automaticBid": true,
+          "alwyni": 2.6
+        },
+        {
+          "team": "Trinity (CT)",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 2.4
+        },
+        {
+          "team": "Middlebury",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 2.1
+        }
+      ]
+    },
+    {
+      "name": "Long Shot",
+      "description": "The next 15 teams",
+      "total": 36,
+      "teams": [
+        {
+          "team": "SUNY Cortland",
+          "conference": "SUNYAC",
+          "automaticBid": false,
+          "alwyni": 1.9
+        },
+        {
+          "team": "St. Norbert",
+          "conference": "NCHA",
+          "automaticBid": false,
+          "alwyni": 1.7
+        },
+        {
+          "team": "Fitchburg St.",
+          "conference": "MASCAC",
+          "automaticBid": true,
+          "alwyni": 1.5
+        },
+        {
+          "team": "Williams",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 1.2
+        },
+        {
+          "team": "Neumann",
+          "conference": "MAC",
+          "automaticBid": false,
+          "alwyni": 1.1
+        },
+        {
+          "team": "Bethel",
+          "conference": "MIAC",
+          "automaticBid": false,
+          "alwyni": 0.8
+        },
+        {
+          "team": "St. John Fisher",
+          "conference": "UCHC",
+          "automaticBid": false,
+          "alwyni": 0.8
+        },
+        {
+          "team": "UMass Boston",
+          "conference": "LEC",
+          "automaticBid": false,
+          "alwyni": 0.6
+        },
+        {
+          "team": "UW-Stout",
+          "conference": "WIAC",
+          "automaticBid": true,
+          "alwyni": 0.6
+        },
+        {
+          "team": "Gustavus Adolphus",
+          "conference": "MIAC",
+          "automaticBid": true,
+          "alwyni": 0.5
+        },
+        {
+          "team": "Amherst",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 0.4
+        },
+        {
+          "team": "Aurora",
+          "conference": "NCHA",
+          "automaticBid": false,
+          "alwyni": 0.3
+        },
+        {
+          "team": "Curry",
+          "conference": "CNE",
+          "automaticBid": false,
+          "alwyni": 0.2
+        },
+        {
+          "team": "Nichols",
+          "conference": "CNE",
+          "automaticBid": false,
+          "alwyni": 0.2
+        },
+        {
+          "team": "Skidmore",
+          "conference": "SUNYAC",
+          "automaticBid": false,
+          "alwyni": 0.1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "report": "atLargeTiers",
+  "title": "At-Large Tiers",
+  "sport": "Men's Volleyball",
+  "season": "2027",
+  "seasonYear": 2027,
+  "updated": "2026-12-26T12:39:00-05:00",
+  "automaticBids": 13,
+  "atLargeBids": 8,
+  "lastAtLargeTeam": {
+    "team": "NYU",
+    "bidType": "AL-08",
+    "alwyni": 34.3
+  },
+  "tiers": [
+    {
+      "name": "Locks",
+      "description": "99.5%+ ALWYNI",
+      "total": 0,
+      "teams": []
+    },
+    {
+      "name": "Likely",
+      "description": "90-99.4% ALWYNI",
+      "total": 1,
+      "teams": [
+        {
+          "team": "Springfield",
+          "conference": "IND",
+          "automaticBid": false,
+          "alwyni": 93.5
+        }
+      ]
+    },
+    {
+      "name": "Bubble In",
+      "description": "At or above the last at-large team in (AL-08)",
+      "total": 11,
+      "teams": [
+        {
+          "team": "Juniata",
+          "conference": "LAND",
+          "automaticBid": false,
+          "alwyni": 78.3
+        },
+        {
+          "team": "Cal Lutheran",
+          "conference": "IND",
+          "automaticBid": false,
+          "alwyni": 74.9
+        },
+        {
+          "team": "Carthage",
+          "conference": "CCIW",
+          "automaticBid": true,
+          "alwyni": 73.4
+        },
+        {
+          "team": "Southern Virginia",
+          "conference": "CVC",
+          "automaticBid": false,
+          "alwyni": 66.4
+        },
+        {
+          "team": "SUNY New Paltz",
+          "conference": "UVC",
+          "automaticBid": true,
+          "alwyni": 42.8
+        },
+        {
+          "team": "UC Santa Cruz",
+          "conference": "IND",
+          "automaticBid": false,
+          "alwyni": 42.7
+        },
+        {
+          "team": "Aurora",
+          "conference": "NACC",
+          "automaticBid": true,
+          "alwyni": 38.8
+        },
+        {
+          "team": "Dominican",
+          "conference": "NACC",
+          "automaticBid": false,
+          "alwyni": 36.5
+        },
+        {
+          "team": "Messiah",
+          "conference": "MAC",
+          "automaticBid": false,
+          "alwyni": 36.5
+        },
+        {
+          "team": "Stevens",
+          "conference": "MAC",
+          "automaticBid": true,
+          "alwyni": 35.8
+        },
+        {
+          "team": "NYU",
+          "conference": "UVC",
+          "automaticBid": false,
+          "alwyni": 34.3
+        }
+      ]
+    },
+    {
+      "name": "Bubble Out",
+      "description": "Below the last at-large team in (AL-08)",
+      "total": 67,
+      "teams": [
+        {
+          "team": "Rutgers-Newark",
+          "conference": "CVC",
+          "automaticBid": false,
+          "alwyni": 30.0
+        },
+        {
+          "team": "MIT",
+          "conference": "UVC",
+          "automaticBid": false,
+          "alwyni": 29.7
+        },
+        {
+          "team": "Loras",
+          "conference": "CCIW",
+          "automaticBid": false,
+          "alwyni": 27.4
+        },
+        {
+          "team": "Kean",
+          "conference": "LAND",
+          "automaticBid": false,
+          "alwyni": 27.1
+        },
+        {
+          "team": "Vassar",
+          "conference": "UVC",
+          "automaticBid": false,
+          "alwyni": 26.2
+        },
+        {
+          "team": "Illinois Wesleyan",
+          "conference": "CCIW",
+          "automaticBid": false,
+          "alwyni": 23.0
+        },
+        {
+          "team": "MSOE",
+          "conference": "NACC",
+          "automaticBid": false,
+          "alwyni": 22.5
+        },
+        {
+          "team": "Randolph-Macon",
+          "conference": "ODAC",
+          "automaticBid": true,
+          "alwyni": 21.8
+        },
+        {
+          "team": "Wittenberg",
+          "conference": "MCVL",
+          "automaticBid": true,
+          "alwyni": 16.0
+        },
+        {
+          "team": "Benedictine",
+          "conference": "NACC",
+          "automaticBid": false,
+          "alwyni": 12.8
+        },
+        {
+          "team": "Hobart",
+          "conference": "UVC",
+          "automaticBid": false,
+          "alwyni": 8.8
+        },
+        {
+          "team": "Roanoke",
+          "conference": "ODAC",
+          "automaticBid": false,
+          "alwyni": 8.1
+        },
+        {
+          "team": "Westminster (MO)",
+          "conference": "IND",
+          "automaticBid": false,
+          "alwyni": 8.1
+        },
+        {
+          "team": "Calvin",
+          "conference": "MCVL",
+          "automaticBid": false,
+          "alwyni": 7.2
+        },
+        {
+          "team": "Wentworth",
+          "conference": "GNAC",
+          "automaticBid": false,
+          "alwyni": 7.1
+        }
+      ]
+    },
+    {
+      "name": "Long Shot",
+      "description": "The next 15 teams",
+      "total": 67,
+      "teams": [
+        {
+          "team": "St. John Fisher",
+          "conference": "E8",
+          "automaticBid": false,
+          "alwyni": 6.4
+        },
+        {
+          "team": "Baldwin Wallace",
+          "conference": "MCVL",
+          "automaticBid": false,
+          "alwyni": 6.2
+        },
+        {
+          "team": "Lasell",
+          "conference": "GNAC",
+          "automaticBid": true,
+          "alwyni": 6.1
+        },
+        {
+          "team": "Elizabethtown",
+          "conference": "LAND",
+          "automaticBid": false,
+          "alwyni": 5.5
+        },
+        {
+          "team": "Misericordia",
+          "conference": "MAC",
+          "automaticBid": false,
+          "alwyni": 5.4
+        },
+        {
+          "team": "North Central (IL)",
+          "conference": "CCIW",
+          "automaticBid": false,
+          "alwyni": 4.3
+        },
+        {
+          "team": "UW-Stevens Point",
+          "conference": "IND",
+          "automaticBid": false,
+          "alwyni": 4.0
+        },
+        {
+          "team": "Trine",
+          "conference": "MCVL",
+          "automaticBid": false,
+          "alwyni": 3.5
+        },
+        {
+          "team": "Batten",
+          "conference": "ODAC",
+          "automaticBid": false,
+          "alwyni": 2.5
+        },
+        {
+          "team": "Augustana",
+          "conference": "CCIW",
+          "automaticBid": false,
+          "alwyni": 2.5
+        },
+        {
+          "team": "Marymount",
+          "conference": "UEC",
+          "automaticBid": true,
+          "alwyni": 1.9
+        },
+        {
+          "team": "Wisconsin Lutheran",
+          "conference": "NACC",
+          "automaticBid": false,
+          "alwyni": 1.8
+        },
+        {
+          "team": "Stevenson",
+          "conference": "MAC",
+          "automaticBid": false,
+          "alwyni": 1.3
+        },
+        {
+          "team": "Scranton",
+          "conference": "LAND",
+          "automaticBid": false,
+          "alwyni": 1.1
+        },
+        {
+          "team": "SUNY Poly",
+          "conference": "E8",
+          "automaticBid": false,
+          "alwyni": 1.1
+        }
+      ]
+    }
+  ]
+}

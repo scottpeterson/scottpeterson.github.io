@@ -1,0 +1,41 @@
+{
+  "report": "undefeatedTeams",
+  "title": "Undefeated Teams Watch",
+  "sport": "Football",
+  "season": "2026",
+  "seasonYear": 2027,
+  "updated": "2026-12-26T12:39:00-05:00",
+  "today": "2026-12-26",
+  "undefeatedTeams": 2,
+  "playingToday": 0,
+  "teams": [
+    {
+      "team": "SUNY Cortland",
+      "conference": "E8",
+      "wins": 14,
+      "losses": 0,
+      "ties": 0,
+      "tournamentChance": null,
+      "nextGame": {
+        "opponent": "UW-Whitewater",
+        "location": "neutral",
+        "date": "2027-01-03",
+        "winChance": 19
+      }
+    },
+    {
+      "team": "UW-Whitewater",
+      "conference": "WIAC",
+      "wins": 13,
+      "losses": 0,
+      "ties": 0,
+      "tournamentChance": null,
+      "nextGame": {
+        "opponent": "SUNY Cortland",
+        "location": "neutral",
+        "date": "2027-01-03",
+        "winChance": 81
+      }
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "report": "atLargeTiers",
+  "title": "At-Large Tiers",
+  "sport": "Women's Ice Hockey",
+  "season": "2026-27",
+  "seasonYear": 2027,
+  "updated": "2026-12-26T12:39:00-05:00",
+  "automaticBids": 7,
+  "atLargeBids": 6,
+  "lastAtLargeTeam": {
+    "team": "Colby",
+    "bidType": "AL-06",
+    "alwyni": 33.2
+  },
+  "tiers": [
+    {
+      "name": "Locks",
+      "description": "99.5%+ ALWYNI",
+      "total": 0,
+      "teams": []
+    },
+    {
+      "name": "Likely",
+      "description": "90-99.4% ALWYNI",
+      "total": 3,
+      "teams": [
+        {
+          "team": "Norwich",
+          "conference": "LEC",
+          "automaticBid": false,
+          "alwyni": 97.7
+        },
+        {
+          "team": "UW-River Falls",
+          "conference": "WIAC",
+          "automaticBid": false,
+          "alwyni": 94.2
+        },
+        {
+          "team": "Amherst",
+          "conference": "NESCAC",
+          "automaticBid": true,
+          "alwyni": 93.9
+        }
+      ]
+    },
+    {
+      "name": "Bubble In",
+      "description": "At or above the last at-large team in (AL-06)",
+      "total": 7,
+      "teams": [
+        {
+          "team": "Middlebury",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 86.4
+        },
+        {
+          "team": "Plattsburgh St.",
+          "conference": "SUNYAC",
+          "automaticBid": true,
+          "alwyni": 73.5
+        },
+        {
+          "team": "Nazareth",
+          "conference": "UCHC",
+          "automaticBid": true,
+          "alwyni": 68.0
+        },
+        {
+          "team": "Williams",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 67.4
+        },
+        {
+          "team": "UW-Eau Claire",
+          "conference": "WIAC",
+          "automaticBid": false,
+          "alwyni": 51.5
+        },
+        {
+          "team": "Wilkes",
+          "conference": "MAC",
+          "automaticBid": true,
+          "alwyni": 39.4
+        },
+        {
+          "team": "Colby",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 33.2
+        }
+      ]
+    },
+    {
+      "name": "Bubble Out",
+      "description": "Below the last at-large team in (AL-06)",
+      "total": 16,
+      "teams": [
+        {
+          "team": "Hamilton",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 30.1
+        },
+        {
+          "team": "Bowdoin",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 26.5
+        },
+        {
+          "team": "SUNY Cortland",
+          "conference": "SUNYAC",
+          "automaticBid": false,
+          "alwyni": 13.9
+        },
+        {
+          "team": "Augsburg",
+          "conference": "MIAC",
+          "automaticBid": false,
+          "alwyni": 12.5
+        },
+        {
+          "team": "Elmira",
+          "conference": "UCHC",
+          "automaticBid": false,
+          "alwyni": 11.8
+        },
+        {
+          "team": "Gustavus Adolphus",
+          "conference": "MIAC",
+          "automaticBid": true,
+          "alwyni": 9.4
+        },
+        {
+          "team": "Oswego St.",
+          "conference": "SUNYAC",
+          "automaticBid": false,
+          "alwyni": 2.6
+        },
+        {
+          "team": "St. Benedict",
+          "conference": "MIAC",
+          "automaticBid": false,
+          "alwyni": 0.6
+        },
+        {
+          "team": "Adrian",
+          "conference": "NCHA",
+          "automaticBid": false,
+          "alwyni": 0.5
+        },
+        {
+          "team": "Western New England",
+          "conference": "CNE",
+          "automaticBid": true,
+          "alwyni": 0.5
+        },
+        {
+          "team": "Wesleyan (CT)",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 0.4
+        },
+        {
+          "team": "Hamline",
+          "conference": "MIAC",
+          "automaticBid": false,
+          "alwyni": 0.2
+        },
+        {
+          "team": "Concordia (WI)",
+          "conference": "NCHA",
+          "automaticBid": false,
+          "alwyni": 0.2
+        },
+        {
+          "team": "Trinity (CT)",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 0.1
+        },
+        {
+          "team": "SUNY Canton",
+          "conference": "SUNYAC",
+          "automaticBid": false,
+          "alwyni": 0.1
+        }
+      ]
+    },
+    {
+      "name": "Long Shot",
+      "description": "The next 15 teams",
+      "total": 16,
+      "teams": [
+        {
+          "team": "Plymouth St.",
+          "conference": "LEC",
+          "automaticBid": false,
+          "alwyni": 0.1
+        }
+      ]
+    }
+  ]
+}
