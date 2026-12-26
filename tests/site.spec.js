@@ -536,6 +536,145 @@ for (const [from, code, to] of [
   });
 }
 
+// Search Team
+const searchTeam = async (page, url, name) => {
+  await openPalette(page, url);
+  await paletteItem(page, 'Search Team').click();
+  await page.fill('.team-search-input', name);
+  await paletteItem(page, name).click();
+};
+const summary = page => page.locator('.team-summary-modal.active');
+// The value beside a label in the summary
+const summaryValue = (page, label) =>
+  summary(page)
+    .locator('.team-summary-stat')
+    .filter({ has: page.getByText(label, { exact: true }) })
+    .locator('.team-summary-stat-value');
+const sportsNow = allSports().filter(s => !s.sport);
+const tableOf = (code, table) =>
+  data(code === 'wbb' ? table : `${code}/${table}`);
+
+test('Search Team: the summary has the numbers of each sport of the school', async ({
+  page,
+}) => {
+  const name = 'Hope';
+  const codes = Object.keys(data('schools').find(s => s.name === name).sports);
+  const mine = sportsNow.filter(s => codes.includes(s.code));
+  expect(mine.length).toBeGreaterThan(10);
+  await searchTeam(page, 'mbb/npi.html', name);
+  const select = summary(page).getByLabel('Sport');
+  await expect(select).toHaveValue('mbb');
+  await expect(select.locator('option')).toHaveText(mine.map(s => s.name));
+  for (const { code, years } of mine) {
+    await select.selectOption(code);
+    const simulated = tableOf(code, 'seasonSimulations').find(
+      r => r.Team === name
+    );
+    await expect(
+      summary(page).getByText(`Season simulations ${years.seasonSimulations}`, {
+        exact: true,
+      })
+    ).toBeVisible();
+    await expect(summaryValue(page, 'Median wins')).toHaveText(
+      String(simulated.MedW)
+    );
+    const npi = tableOf(code, 'npi').find(r => r.Team === name);
+    if (npi) {
+      await expect(summaryValue(page, 'NPI value')).toHaveText(
+        npi['NPI Value'].toFixed(3)
+      );
+    }
+    if (tableOf(code, 'currentSeasonRankings').some(r => r.Team === name)) {
+      const folder = code === 'wbb' ? '' : `${code}/`;
+      const [, wins] = config[`${folder}current_season_rankings`].columns
+        .join()
+        .match(/TOP (\d+) W/);
+      await expect(summaryValue(page, `Top ${wins} wins`)).toBeVisible();
+    }
+    const { Conf } = simulated;
+    await expect(summary(page).locator('.team-summary-title')).toContainText(
+      `${name} [${Conf}`
+    );
+    await expect(summary(page)).not.toContainText(/undefined|NaN|null/);
+  }
+});
+
+for (const [from, name, code] of [
+  // Agnes Scott has no football.
+  ['fb/npi.html', 'Agnes Scott', 'wbb'],
+  // Last season of men's tennis
+  ['mten-last/npi.html', 'Hope', 'mten'],
+  // A page without sports
+  ['contact.html', 'Hope', 'wbb'],
+]) {
+  test(`Search Team: ${name} from ${from} opens in ${code}`, async ({
+    page,
+  }) => {
+    await searchTeam(page, from, name);
+    await expect(summary(page).getByLabel('Sport')).toHaveValue(code);
+    await expect(summaryValue(page, 'Median wins')).toBeVisible();
+  });
+}
+
+// The same number as in the sentence about the colors on the NPI page of the sport
+for (const code of ['wbb', 'mih', 'wten', 'fb']) {
+  test(`Search Team: the color of the bid type uses the at-large bids of ${code}`, async ({
+    page,
+  }) => {
+    const last = code === 'wbb' ? 21 : config[`${code}/npi`].atLargeBids;
+    const rows = tableOf(code, 'npi').filter(r => /^AL-/.test(r['Bid Type']));
+    const url = code === 'wbb' ? 'npi.html' : `${code}/npi.html`;
+    const number = r => Number(r['Bid Type'].slice(3));
+    const inField = rows.findLast(r => number(r) <= last).Team;
+    await searchTeam(page, url, inField);
+    await expect(summary(page).locator('.bid-green')).toHaveCount(1);
+    const next = rows.find(r => number(r) === last + 1);
+    if (next) {
+      await page.evaluate(
+        name => window.teamSummary.showSummary(name),
+        next.Team
+      );
+      await expect(summary(page).locator('.bid-orange')).toHaveCount(1);
+    }
+  });
+}
+
+test('Search Team: a slow answer does not replace the sport that was chosen later', async ({
+  page,
+}) => {
+  await searchTeam(page, 'mbb/npi.html', 'Hope');
+  await expect(summaryValue(page, 'Median wins')).toBeVisible();
+  let release;
+  const held = new Promise(resolve => {
+    release = resolve;
+  });
+  await page.route('**/data-encoded/wsoc/npi.json', async route => {
+    await held;
+    await route.continue();
+  });
+  const select = summary(page).getByLabel('Sport');
+  await select.selectOption('wsoc');
+  await select.selectOption('fb');
+  const football = data('fb/npi').find(r => r.Team === 'Hope');
+  const value = summaryValue(page, 'NPI value');
+  await expect(value).toHaveText(football['NPI Value'].toFixed(3));
+  const late = page.waitForResponse('**/data-encoded/wsoc/npi.json');
+  release();
+  await late;
+  await page.waitForTimeout(300);
+  await expect(value).toHaveText(football['NPI Value'].toFixed(3));
+});
+
+test('Search Team: the summary says when the data did not load', async ({
+  page,
+}) => {
+  await isolate(page);
+  await page.route('**/data-encoded/wih/**', r => r.abort());
+  await searchTeam(page, 'mbb/npi.html', 'Adrian');
+  await summary(page).getByLabel('Sport').selectOption('wih');
+  await expect(summary(page)).toContainText('did not load');
+});
+
 test('palette: the keys choose a sport in Switch Sport', async ({ page }) => {
   await openPalette(page, 'npi.html');
   await page.keyboard.press('ArrowDown');

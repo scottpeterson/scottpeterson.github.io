@@ -149,7 +149,7 @@
       title: 'Search Team',
       icon: 'search',
       action: 'searchTeam',
-      description: 'View team summary across all pages',
+      description: 'See the numbers of a school in each of its sports',
     },
     {
       title: 'Switch Sport',
@@ -596,6 +596,12 @@
     filteredItems = [];
     selectedIndex = 0;
     renderResults();
+    // The visitor can type a name before the schools load.
+    window.teamSummary?.loadLists().then(() => {
+      if (mode === 'teamSearch') {
+        renderTeamSearchMode();
+      }
+    });
   }
 
   /**

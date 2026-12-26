@@ -339,6 +339,38 @@
   color: #fff;
 }
 
+.team-summary-sport {
+  padding: 16px 24px 0;
+}
+
+.team-summary-sport[hidden] {
+  display: none;
+}
+
+/* The size of 16px stops the zoom of the iPhone on a tap. */
+.team-summary-select {
+  width: 100%;
+  max-width: 320px;
+  height: 44px;
+  padding: 0 40px 0 12px;
+  appearance: none;
+  background-color: #2a2a2a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  border: 1px solid #888;
+  border-radius: var(--r-sm);
+  corner-shape: squircle;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.team-summary-select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 .team-summary-content {
   flex: 1;
   overflow-y: auto;
@@ -590,6 +622,14 @@
 
   .team-summary-header {
     padding: 16px;
+  }
+
+  .team-summary-sport {
+    padding: 16px 16px 0;
+  }
+
+  .team-summary-select {
+    max-width: none;
   }
 
   .team-summary-content {

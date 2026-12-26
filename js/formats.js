@@ -124,8 +124,25 @@
     );
   }
 
-  window.D3Formats = {
+  // The rankings change the rank of each opponent to the scale of the 411 teams of women's
+  // basketball. There, a top win is over the top 50, and a bad loss is to a team outside the
+  // top 30. In a sport with 82 teams, these are the top 10 and the top 6. The rule is
+  // scaled_rank() in export_current_season_rankings.py of the d3-bball-npi repository. The
+  // men's Massey list has almost as many places as the women's list, so it needs no change.
+  const SCALE = 411;
+  function topOnScale(top, teams) {
+    const isInTop = rank =>
+      1 + Math.round(((rank - 1) * (SCALE - 1)) / (teams - 1)) <= top;
+    let rank = 1;
+    while (rank < teams && isInTop(rank + 1)) {
+      rank += 1;
+    }
+    return rank;
+  }
+
+  const formats = {
     isExcelError,
+    topOnScale,
     toNumber,
     fixed,
     signed,
@@ -134,4 +151,10 @@
     chance,
     height,
   };
+  // lib/sport-pages.js reads this file in Node.js. A page reads it in the browser.
+  if (typeof module === 'object') {
+    module.exports = formats;
+  } else {
+    window.D3Formats = formats;
+  }
 })();

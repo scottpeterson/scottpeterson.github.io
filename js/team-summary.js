@@ -5,9 +5,10 @@
  * Used by the command palette's "Search Team" action.
  *
  * Features:
- * - Searches team names across all data sources
+ * - Searches the names of the schools in data/schools.json
  * - Aggregates data from NPI, Season Simulations, Rankings, and other pages
- * - Displays a modal with all relevant team statistics
+ * - Displays a modal with the statistics of the school's team in one sport
+ * - Has a menu with the sports of the school
  *
  * Dependencies:
  * - data-loader.js (for fetching JSON data)
@@ -24,6 +25,12 @@
   /**
    * Data sources to aggregate team information from.
    * Maps data source name to display configuration.
+   *   year      the name of the table in `years` of data/sports.json, if it is not the source
+   *   home      true if only women's basketball has the table
+   *   match     a field whose name has the unit of the sport, for example Goal Rating.
+   *             The name in the data is then the label.
+   *   label     a number in braces is on the scale of women's basketball
+   *   optional  true if a sport has the value only while a team has a value that is not zero
    */
   const DATA_SOURCES = {
     npi: {
@@ -55,6 +62,7 @@
         { key: 'ALWYNI%', label: 'ALWYNI', format: 'chance' },
         { key: 'MedW', label: 'Median wins' },
         { key: 'MedL', label: 'Median losses' },
+        { key: 'MedT', label: 'Median ties', optional: true },
         { key: 'Med-NPI', label: 'Median NPI', decimals: 3 },
       ],
     },
@@ -68,11 +76,16 @@
           decimals: 2,
           format: 'signed',
         },
-        { key: 'TOP 50 W', label: 'Top 50 wins' },
-        { key: 'OUT OF TOP 30 L', label: 'Losses outside top 30' },
+        { key: 'TOP 50 W', label: 'Top {50} wins' },
+        { key: 'OUT OF TOP 30 L', label: 'Losses outside top {30}' },
         {
           key: 'Overall Wins Massey',
           label: 'Overall wins (Massey)',
+          decimals: 2,
+        },
+        {
+          match: /^Overall Wins \w+ Rating Rank$/,
+          label: 'Overall wins (rating rank)',
           decimals: 2,
         },
       ],
@@ -84,6 +97,7 @@
         { key: 'MEDIAN', label: 'Median rank', format: 'rank' },
         { key: 'Massey Rank', label: 'Massey', format: 'rank' },
         { key: 'Eff Rank', label: 'Efficiency rank', format: 'rank' },
+        { match: /^\w+ Rating Rank$/, format: 'rank' },
         {
           key: 'Strength of Record',
           label: 'Strength of record',
@@ -96,14 +110,18 @@
         },
       ],
     },
-    efficiencyMargin: {
-      title: 'Efficiency margin',
+    teamRatings: {
+      title: 'Team ratings',
       fields: [
         { key: 'AdjEM Rank', label: 'AdjEM rank', format: 'rank' },
         { key: 'AdjEM', label: 'AdjEM', decimals: 1, format: 'signed' },
         { key: 'AdjO', label: 'AdjO', decimals: 1 },
         { key: 'AdjD', label: 'AdjD', decimals: 1 },
         { key: 'Pre Rank', label: 'Preseason rank', format: 'rank' },
+        { match: /^\w+ Rating Rank$/, format: 'rank' },
+        { match: /^\w+ Rating$/, decimals: 2, format: 'signed' },
+        { match: /^\w+ For$/, decimals: 2 },
+        { match: /^\w+ Against$/, decimals: 2 },
       ],
     },
     strengthOfSchedule: {
@@ -120,6 +138,8 @@
     },
     preseasonRankings: {
       title: 'Preseason rankings',
+      home: true,
+      year: 'seasonSimulations',
       fields: [
         {
           key: 'Projected Preseason Rank',
@@ -137,6 +157,8 @@
     },
     returners: {
       title: 'Returning minutes',
+      home: true,
+      year: 'seasonSimulations',
       fields: [
         { key: 'Surp Gone', label: 'Surprise gone' },
         { key: 'Exp Gone', label: 'Expected gone' },
@@ -146,6 +168,8 @@
     },
     publishingTracker: {
       title: 'Publishing status',
+      home: true,
+      year: 'seasonSimulations',
       compact: true, // Use compact grid layout (2 columns, centered)
       fields: [
         { key: 'Schedule Published?', label: 'Schedule' },
@@ -164,9 +188,12 @@
   // State
   // ==========================================================================
 
-  const allTeams = new Set();
-  const dataCache = {};
-  let isDataLoaded = false;
+  const HOME_SPORT = 'wbb';
+  // The schools and the sports, in the order of data/schools.json and data/sports.json
+  let schools = [];
+  let allSports = [];
+  // The number of the last request. A slow answer for an earlier choice is not shown.
+  let request = 0;
   let modal = null;
 
   // ==========================================================================
@@ -182,54 +209,40 @@
   // Data Loading
   // ==========================================================================
 
-  /**
-   * Loads all data sources and builds the team list.
-   * Uses the existing dataLoader if available.
-   */
-  async function loadAllData() {
-    if (isDataLoaded) {
-      return;
-    }
-
-    console.log('Team Summary: Loading all data sources...');
-
-    const sources = Object.keys(DATA_SOURCES);
-
-    for (const source of sources) {
-      try {
-        let data;
-
-        // Use dataLoader if available, otherwise fetch directly
-        if (window.dataLoader) {
-          data = await window.dataLoader.loadData(source);
-        } else {
-          const response = await fetch(`data/${source}.json`);
-          if (response.ok) {
-            data = await response.json();
-          } else {
-            data = [];
-          }
-        }
-
-        dataCache[source] = data;
-
-        // Add teams to the set
-        if (Array.isArray(data)) {
-          data.forEach(row => {
-            if (row.Team) {
-              allTeams.add(row.Team);
-            }
-          });
-        }
-      } catch (error) {
-        console.warn(`Team Summary: Could not load ${source}:`, error.message);
-        dataCache[source] = [];
+  /** Loads the schools and the sports one time. It is false if a list did not load. */
+  let loading = null;
+  function loadLists() {
+    loading ??= (async () => {
+      const [names, seasons] = await Promise.all(
+        ['schools', 'sports'].map(source => window.dataLoader.loadData(source))
+      );
+      schools = names;
+      allSports = seasons.flatMap(({ sports }) => sports);
+      if (schools.length === 0 || allSports.length === 0) {
+        loading = null;
+        return false;
       }
-    }
+      return true;
+    })();
+    return loading;
+  }
 
-    isDataLoaded = true;
-    console.log(
-      `Team Summary: Loaded ${allTeams.size} teams from ${sources.length} sources`
+  /** The tables of a sport, as [source, rows]. A sport does not have every table. */
+  function loadTables(sport) {
+    const has = source =>
+      ['seasonSimulations', 'conferenceRankings'].includes(source) ||
+      sport[source] === true;
+    const sources = Object.keys(DATA_SOURCES).filter(source =>
+      DATA_SOURCES[source].home ? sport.code === HOME_SPORT : has(source)
+    );
+    return Promise.all(
+      sources.map(async source => {
+        // The ratings of women's basketball have their own file name.
+        const file = source === 'teamRatings' ? 'efficiencyMargin' : source;
+        const path =
+          sport.code === HOME_SPORT ? file : `${sport.code}/${source}`;
+        return [source, await window.dataLoader.loadData(path)];
+      })
     );
   }
 
@@ -238,12 +251,6 @@
    * Returns an array of team names sorted by relevance.
    */
   function searchTeams(query) {
-    if (isDataLoaded === false) {
-      // Trigger async load but return empty for now
-      loadAllData();
-      return [];
-    }
-
     const normalizedQuery = query.toLowerCase().trim();
     if (normalizedQuery === '') {
       return [];
@@ -251,7 +258,7 @@
 
     const matches = [];
 
-    allTeams.forEach(team => {
+    schools.forEach(({ name: team }) => {
       const normalizedTeam = team.toLowerCase();
 
       // Exact match gets highest priority
@@ -280,63 +287,96 @@
     return matches.slice(0, 10).map(m => m.team);
   }
 
-  /**
-   * Gets the conference ranking for a given conference abbreviation.
-   */
-  function getConferenceRank(confAbbrev) {
-    const confData = dataCache.conferenceRankings || [];
-    const confRow = confData.find(row => row.Conf === confAbbrev);
-    return confRow ? confRow.Rank : null;
+  /** The fields of a table that has a unit in the names, with the name in the data. */
+  function fieldsOf(config, rows) {
+    return config.fields.flatMap(field => {
+      if (field.optional && !rows.some(row => row[field.key])) {
+        return [];
+      }
+      if (!field.match) {
+        return [field];
+      }
+      const key = Object.keys(rows[0]).find(name => field.match.test(name));
+      const label = key && key.charAt(0) + key.slice(1).toLowerCase();
+      return key ? [{ label, ...field, key }] : [];
+    });
+  }
+
+  /** The label of a field, with the limits that the page of the sport has. */
+  function labelOf(label, row, tables) {
+    const ratings = tables.find(([name]) => name === 'teamRatings');
+    return label.replace(/\{(\d+)\}/, (_, top) =>
+      'Overall Wins Massey' in row
+        ? top
+        : window.D3Formats.topOnScale(Number(top), ratings[1].length)
+    );
   }
 
   /**
-   * Gets all data for a specific team across all data sources.
+   * The number of at-large bids of the sport. Each simulation has all of them, so it is the
+   * sum of the chances of the teams, as in countAtLargeBids() of lib/sport-pages.js.
    */
-  function getTeamData(teamName) {
+  function atLargeBids(tables) {
+    const simulations = tables.find(([name]) => name === 'seasonSimulations');
+    const chances = simulations[1].map(row => parseFloat(row['At-Large%']));
+    return Math.round(chances.reduce((sum, chance) => sum + chance, 0) / 100);
+  }
+
+  /**
+   * Gets the data of a team from the tables of a sport.
+   */
+  function getTeamData(teamName, sport, tables) {
     const teamData = {
       name: teamName,
       conference: null,
       conferenceRank: null,
       sections: [],
     };
+    const conferences = tables.find(([name]) => name === 'conferenceRankings');
 
-    for (const [source, config] of Object.entries(DATA_SOURCES)) {
-      const data = dataCache[source] || [];
-      const teamRow = data.find(row => row.Team === teamName);
+    for (const [source, rows] of tables) {
+      const config = DATA_SOURCES[source];
+      const teamRow = rows.find(row => row.Team === teamName);
+      if (!teamRow) {
+        continue;
+      }
+      if (teamData.conference === null && teamRow.Conf) {
+        teamData.conference = teamRow.Conf;
+        teamData.conferenceRank = conferences?.[1].find(
+          row => row.Conf === teamRow.Conf
+        )?.Rank;
+      }
 
-      if (teamRow) {
-        // Extract conference from first available source
-        if (teamData.conference === null && teamRow.Conf) {
-          teamData.conference = teamRow.Conf;
-          teamData.conferenceRank = getConferenceRank(teamRow.Conf);
-        }
-
-        const stats = [];
-        for (const field of config.fields) {
-          // Support computed fields (calculated from other fields in the row)
-          const value = field.computed
-            ? field.computed(teamRow)
-            : teamRow[field.key];
-          if (
-            value !== undefined &&
-            value !== null &&
-            value !== '' &&
-            window.D3Formats.isExcelError(value) === false
-          ) {
-            stats.push({
-              label: field.label,
-              value: formatValue(value, field),
-            });
-          }
-        }
-
-        if (stats.length > 0) {
-          teamData.sections.push({
-            title: config.title,
-            compact: config.compact || false,
-            stats,
+      const stats = [];
+      for (const field of fieldsOf(config, rows)) {
+        // Support computed fields (calculated from other fields in the row)
+        const value = field.computed
+          ? field.computed(teamRow)
+          : teamRow[field.key];
+        if (
+          value !== undefined &&
+          value !== null &&
+          value !== '' &&
+          window.D3Formats.isExcelError(value) === false
+        ) {
+          stats.push({
+            label: labelOf(field.label, teamRow, tables),
+            value: formatValue(value, field),
+            tier:
+              field.key === 'Bid Type'
+                ? getBidTier(value, atLargeBids(tables))
+                : null,
           });
         }
+      }
+
+      if (stats.length > 0) {
+        const year = sport.years?.[config.year || source];
+        teamData.sections.push({
+          title: [config.title, year].filter(Boolean).join(' '),
+          compact: config.compact || false,
+          stats,
+        });
       }
     }
 
@@ -373,22 +413,22 @@
 
   /**
    * Gets the bid status tier for highlighting.
-   * Returns: 'green' for an automatic qualifier (AQ) or AL-01 through AL-21 (tournament bound)
-   *          'orange' for AL-22 through AL-36 (bubble)
+   * Returns: 'green' for an automatic qualifier (AQ) or a projected at-large bid
+   *          'orange' for the 15 places after the last at-large bid (bubble)
    *          'red' for all other values (outside looking in)
    */
-  function getBidTier(value) {
+  function getBidTier(value, lastBid) {
     if (value === 'AQ') {
       return 'green';
     }
 
-    const match = String(value).match(/^AL-(\d{2})$/);
+    const match = String(value).match(/^AL-(\d+)$/);
     if (match) {
       const num = parseInt(match[1], 10);
-      if (num >= 1 && num <= 21) {
+      if (num >= 1 && num <= lastBid) {
         return 'green';
       }
-      if (num >= 22 && num <= 36) {
+      if (num > lastBid && num <= lastBid + 15) {
         return 'orange';
       }
     }
@@ -418,6 +458,9 @@
         <h2 class="team-summary-title">Team Summary</h2>
         <button class="team-summary-close" aria-label="Close">${ICONS.close}</button>
       </div>
+      <div class="team-summary-sport" hidden>
+        <select class="team-summary-select" aria-label="Sport"></select>
+      </div>
       <div class="team-summary-content"></div>
     `;
 
@@ -425,6 +468,12 @@
     modal
       .querySelector('.team-summary-close')
       .addEventListener('click', hideModal);
+
+    modal
+      .querySelector('.team-summary-select')
+      .addEventListener('change', e => {
+        showSport(modal.dataset.team, e.target.value);
+      });
 
     // Click outside to close
     modal.addEventListener('click', e => {
@@ -485,6 +534,12 @@
     `;
   }
 
+  /** Says that the data did not load. */
+  function renderFailure() {
+    modal.querySelector('.team-summary-content').innerHTML =
+      '<div class="team-summary-not-found"><p>The team data did not load</p></div>';
+  }
+
   /**
    * Renders the team data in the modal.
    */
@@ -510,7 +565,7 @@
       content.innerHTML = `
         <div class="team-summary-not-found">
           <div class="team-summary-not-found-icon">📊</div>
-          <p>No data found for ${teamData.name}</p>
+          <p>${teamData.name} has no numbers in this sport yet</p>
         </div>
       `;
       return;
@@ -528,12 +583,9 @@
           <div class="${gridClass}">
             ${section.stats
               .map(stat => {
-                // Check if this is a Bid Type cell - apply tier-based highlighting
-                let statClass = 'team-summary-stat';
-                if (stat.label === 'Bid type') {
-                  const tier = getBidTier(stat.value);
-                  statClass = `team-summary-stat bid-highlight bid-${tier}`;
-                }
+                const statClass = stat.tier
+                  ? `team-summary-stat bid-highlight bid-${stat.tier}`
+                  : 'team-summary-stat';
                 return `
               <div class="${statClass}">
                 <div class="team-summary-stat-label">${stat.label}</div>
@@ -555,18 +607,50 @@
   // ==========================================================================
 
   /**
-   * Shows the team summary modal for a specific team.
+   * Shows the summary of a school. It opens in the sport of the page. If the school does
+   * not have that sport, it opens in women's basketball, or in the school's first sport.
    */
   async function showSummary(teamName) {
     showModal();
+    modal.querySelector('.team-summary-title').textContent = teamName;
+    modal.querySelector('.team-summary-sport').hidden = true;
+    modal.dataset.team = teamName;
     renderLoading();
+    if (!(await loadLists())) {
+      renderFailure();
+      return;
+    }
 
-    // Ensure data is loaded
-    await loadAllData();
+    const codes = schools.find(({ name }) => name === teamName)?.sports || {};
+    const sports = allSports.filter(({ code }) => code in codes);
+    const select = modal.querySelector('.team-summary-select');
+    select.replaceChildren(
+      ...sports.map(({ name, code }) => new Option(name, code))
+    );
+    modal.querySelector('.team-summary-sport').hidden = false;
+    // The page of a sport's last season has a code such as mten-last.
+    const here = window.__PAGE_CONFIG__?.sportCode?.replace('-last', '');
+    select.value = [here, HOME_SPORT, sports[0]?.code].find(
+      code => code && code in codes
+    );
+    await showSport(teamName, select.value);
+  }
 
-    // Get and render team data
-    const teamData = getTeamData(teamName);
-    renderTeamData(teamData);
+  /** Shows the tables of one sport of a school. */
+  async function showSport(teamName, code) {
+    request += 1;
+    const mine = request;
+    renderLoading();
+    const sport = allSports.find(s => s.code === code);
+    const tables = await loadTables(sport);
+    if (mine !== request) {
+      return;
+    }
+    if (tables.every(([, rows]) => rows.length === 0)) {
+      renderFailure();
+      return;
+    }
+    renderTeamData(getTeamData(teamName, sport, tables));
   }
 
   // ==========================================================================
@@ -574,13 +658,11 @@
   // ==========================================================================
 
   /**
-   * Initialize the module - preload data in the background.
+   * Initialize the module - preload the lists in the background.
    */
   function init() {
-    // Preload data after a short delay to not block page load
-    setTimeout(() => {
-      loadAllData();
-    }, 1000);
+    // Preload the lists after a short delay to not block page load
+    setTimeout(loadLists, 1000);
 
     // Escape key to close modal and return to command palette
     // Use capture phase (true) to intercept before command palette's handler
@@ -612,6 +694,7 @@
 
   // Expose API
   window.teamSummary = {
+    loadLists,
     searchTeams,
     showSummary,
     hideModal,
