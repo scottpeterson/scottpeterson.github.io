@@ -26,6 +26,7 @@
       "final": [11, 10],
       "shootout": null,
       "number": 1,
+      "parts": null,
       "off": null,
       "label": null,
       "homeChance": null,
@@ -73,6 +74,22 @@
       "final": [3, 4],
       "shootout": null,
       "number": 2,
+      "parts": {
+        "part": "inning",
+        "regulation": 9,
+        "scores": [
+          [0, 0],
+          [1, 0],
+          [2, 0],
+          [0, 0],
+          [0, 1],
+          [0, 2],
+          [0, 0],
+          [0, 0],
+          [0, 0],
+          [0, 1]
+        ]
+      },
       "off": null,
       "label": null,
       "homeChance": null,
