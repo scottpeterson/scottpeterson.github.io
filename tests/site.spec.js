@@ -616,6 +616,23 @@ for (const [from, name, code] of [
   });
 }
 
+// Safari can draw an svg with no width in the CSS at 0 by 0. With display none, the
+// computed width of such an svg is "auto" in each browser.
+test('palette and Search Team: each icon has a width', async ({ page }) => {
+  await searchTeam(page, 'index.html', 'Hope');
+  await expect(summary(page)).toBeVisible();
+  const icons = await page
+    .locator('.command-palette svg, .team-summary-modal svg')
+    .evaluateAll(all =>
+      all.map(svg => {
+        svg.style.display = 'none';
+        return [svg.parentElement.className, getComputedStyle(svg).width];
+      })
+    );
+  expect(icons.map(([name]) => name)).toContain('team-summary-close');
+  expect(icons.filter(([, width]) => width === 'auto')).toEqual([]);
+});
+
 // The same number as in the sentence about the colors on the NPI page of the sport
 for (const code of ['wbb', 'mih', 'wten', 'fb']) {
   test(`Search Team: the color of the bid type uses the at-large bids of ${code}`, async ({

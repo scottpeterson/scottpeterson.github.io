@@ -213,6 +213,12 @@
   flex-shrink: 0;
 }
 
+.command-palette-icon svg,
+.command-palette-item-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
 .command-palette-item-content {
   flex: 1;
   min-width: 0;
@@ -332,6 +338,12 @@
   transition:
     background 0.15s ease,
     color 0.15s ease;
+}
+
+/* Without a size, Safari draws an svg in a flex row at 0 by 0. */
+.team-summary-close svg {
+  width: 20px;
+  height: 20px;
 }
 
 .team-summary-close:hover {
