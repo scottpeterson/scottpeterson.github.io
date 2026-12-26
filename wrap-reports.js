@@ -78,6 +78,45 @@ function slugToTitle(slug) {
 }
 
 /**
+ * The part of each report that its Copy image button copies. A grid has no width of its
+ * own, so it has one here. A report that is not in this list gets no button. The
+ * tournament field has its own button, and the NPI calculator and the schedule builder
+ * are tools.
+ */
+const COPY_AREAS = {
+  '16th_win_countdown': { area: '.table-container' },
+  alwyni_comparison: { area: '.card' },
+  atlarge_tiers: { area: '.tiers-grid', width: 1100 },
+  best_nonconference_games: { area: '.report-main .container' },
+  bubble_watch: { area: '.table-container' },
+  d3hoops_ballots: { area: '.ballot-cols' },
+  d3hoops_schedule_report: { area: '.table-wrap' },
+  host_projections: {
+    area: '.regions-grid',
+    width: 1400,
+    skip: '.methodology',
+  },
+  top25_schedule_quality: { area: '.report-main .container' },
+  undefeated_watch: { area: '.table-container' },
+};
+
+function copyButton(slug) {
+  const copied = COPY_AREAS[slug];
+  if (copied === undefined) {
+    return '';
+  }
+  const { area, width, skip } = copied;
+  const more = [
+    width ? ` data-copy-width="${width}"` : '',
+    skip ? ` data-copy-skip="${skip}"` : '',
+  ].join('');
+  return `
+        <button type="button" class="copy-image" data-copy="${area}"${more}>
+          <span aria-live="polite">Copy image</span>
+        </button>`;
+}
+
+/**
  * Extract content between tags using regex
  * Returns the first match or null
  */
@@ -174,7 +213,7 @@ ${styles}
 
     <main class="report-wrapper">
       <div class="report-back-link">
-        <a href="/reports/">← Back to Reports</a>
+        <a href="/reports/">← Back to Reports</a>${copyButton(slug)}
       </div>
 
       <div class="report-${slug}">
@@ -191,7 +230,7 @@ ${body}
     <script src="/js/navigation.js"></script>
     <script src="/js/reports-nav.js"></script>
     <script src="/js/sport-dropdown.js"></script>
-    <!-- These pages do not load main.js, which starts the mobile menu on the
+${COPY_AREAS[slug] ? '    <script src="/js/copy-image.js"></script>\n' : ''}    <!-- These pages do not load main.js, which starts the mobile menu on the
          other pages. Without this call the menu icon does nothing (iOS Safari
          report, 2026-12-14). -->
     <script>initMobileNav();</script>

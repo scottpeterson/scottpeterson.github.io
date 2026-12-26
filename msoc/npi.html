@@ -251,7 +251,12 @@
         </select>
       </header>
       <section class="table-section">
-        <h2>NPI</h2>
+        <div class="section-head">
+          <h2>NPI</h2>
+          <button type="button" class="copy-image" data-copy=".table-container">
+            <span aria-live="polite">Copy image</span>
+          </button>
+        </div>
 
         <!-- Search and Filter Controls -->
         <div class="table-controls">
@@ -310,6 +315,8 @@
           </table>
         </div>
       </section>
+
+      <script src="/js/copy-image.js"></script>
 
       <div class="table-section">
         <section class="legend-section">

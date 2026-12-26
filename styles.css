@@ -1082,6 +1082,53 @@ pre {
   }
 }
 
+/* The Copy image button (js/copy-image.js) is at the end of the section's title line.
+   A report has it on the line of Back to Reports (css/reports.css).
+   The button of the tournament field page has no data-copy and its own styles. */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+/* The width fits each label ("Copy image", "Not copied"), so the button keeps its size. */
+.copy-image[data-copy] {
+  flex: none;
+  min-width: 120px;
+  min-height: 40px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--brand);
+  background: #fff;
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-sm);
+  corner-shape: squircle;
+  cursor: pointer;
+}
+
+.copy-image[data-copy]:active {
+  transform: scale(0.98);
+}
+
+.copy-image[data-copy]:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .copy-image[data-copy]:hover {
+    border-color: var(--brand);
+  }
+}
+
 /* Table Styles */
 .table-section {
   background: var(--surface);

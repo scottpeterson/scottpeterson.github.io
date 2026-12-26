@@ -608,6 +608,13 @@
     <main class="report-wrapper">
       <div class="report-back-link">
         <a href="/reports/">← Back to Reports</a>
+        <button
+          type="button"
+          class="copy-image"
+          data-copy=".report-main .container"
+        >
+          <span aria-live="polite">Copy image</span>
+        </button>
       </div>
 
       <div class="report-best_nonconference_games">
@@ -619,7 +626,8 @@
           </p>
           <p class="subtitle">
             Leverage measures what a game puts at stake. It ignores win
-            probability. <a href="#about-leverage">How to read leverage</a>
+            probability.
+            <a href="#about-leverage">How to read leverage</a>
           </p>
 
           <div class="controls">
@@ -798,6 +806,7 @@
     <script src="/js/navigation.js"></script>
     <script src="/js/reports-nav.js"></script>
     <script src="/js/sport-dropdown.js"></script>
+    <script src="/js/copy-image.js"></script>
     <!-- These pages do not load main.js, which starts the mobile menu on the
          other pages. Without this call the menu icon does nothing (iOS Safari
          report, 2026-12-14). -->

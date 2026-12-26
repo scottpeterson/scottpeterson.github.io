@@ -1,5 +1,10 @@
 <section class="table-section">
-  <h2>{{SECTION_TITLE}}</h2>
+  <div class="section-head">
+    <h2>{{SECTION_TITLE}}</h2>
+    <button type="button" class="copy-image" data-copy=".table-container">
+      <span aria-live="polite">Copy image</span>
+    </button>
+  </div>
 
   {{#SHOW_PROGRESS}}
   <!-- Progress Indicators -->
@@ -117,3 +122,4 @@
 </section>
 <script src="js/conference-bids.js"></script>
 {{/CONFERENCE_BIDS}}
+<script src="js/copy-image.js"></script>
