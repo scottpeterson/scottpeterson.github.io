@@ -760,11 +760,11 @@
     "Massey Rank": 60,
     "Eff Rank": 65,
     "NPI Rank": 63,
-    "Curr Season Results Rank": 72,
+    "Curr Season Results Rank": 73,
     "Preseason Rank": 101,
     "MEDIAN": 64.0,
     "OVR_RANK": 59,
-    "Stdev": 5.1
+    "Stdev": 5.56
   },
   {
     "Team": "Wabash",
@@ -773,11 +773,11 @@
     "Massey Rank": 52,
     "Eff Rank": 56,
     "NPI Rank": 104,
-    "Curr Season Results Rank": 73,
+    "Curr Season Results Rank": 72,
     "Preseason Rank": 129,
-    "MEDIAN": 64.5,
-    "OVR_RANK": 60,
-    "Stdev": 23.66
+    "MEDIAN": 64.0,
+    "OVR_RANK": 59,
+    "Stdev": 23.64
   },
   {
     "Team": "North Central (IL)",
@@ -1007,11 +1007,11 @@
     "Massey Rank": 81,
     "Eff Rank": 54,
     "NPI Rank": 100,
-    "Curr Season Results Rank": 76,
+    "Curr Season Results Rank": 77,
     "Preseason Rank": 79,
-    "MEDIAN": 78.5,
+    "MEDIAN": 79.0,
     "OVR_RANK": 78,
-    "Stdev": 18.91
+    "Stdev": 18.89
   },
   {
     "Team": "St. Vincent",
@@ -1040,6 +1040,19 @@
     "Stdev": 14.99
   },
   {
+    "Team": "Penn St. Harrisburg",
+    "Conf": "UEC",
+    "Region": 4,
+    "Massey Rank": 103,
+    "Eff Rank": 87,
+    "NPI Rank": 50,
+    "Curr Season Results Rank": 76,
+    "Preseason Rank": 75,
+    "MEDIAN": 81.5,
+    "OVR_RANK": 81,
+    "Stdev": 22.29
+  },
+  {
     "Team": "Westminster (PA)",
     "Conf": "PAC",
     "Region": 7,
@@ -1062,21 +1075,8 @@
     "Curr Season Results Rank": 85,
     "Preseason Rank": 240,
     "MEDIAN": 82.0,
-    "OVR_RANK": 82,
+    "OVR_RANK": 83,
     "Stdev": 59.06
-  },
-  {
-    "Team": "Penn St. Harrisburg",
-    "Conf": "UEC",
-    "Region": 4,
-    "Massey Rank": 103,
-    "Eff Rank": 87,
-    "NPI Rank": 50,
-    "Curr Season Results Rank": 77,
-    "Preseason Rank": 75,
-    "MEDIAN": 82.0,
-    "OVR_RANK": 82,
-    "Stdev": 22.25
   },
   {
     "Team": "UW-Stout",
@@ -1768,6 +1768,19 @@
     "Stdev": 31.44
   },
   {
+    "Team": "Elizabethtown",
+    "Conf": "LAND",
+    "Region": 5,
+    "Massey Rank": 125,
+    "Eff Rank": 172,
+    "NPI Rank": 66,
+    "Curr Season Results Rank": 151,
+    "Preseason Rank": 115,
+    "MEDIAN": 138.0,
+    "OVR_RANK": 136,
+    "Stdev": 45.89
+  },
+  {
     "Team": "Keene St.",
     "Conf": "LEC",
     "Region": 2,
@@ -1779,19 +1792,6 @@
     "MEDIAN": 138.0,
     "OVR_RANK": 136,
     "Stdev": 37.9
-  },
-  {
-    "Team": "Elizabethtown",
-    "Conf": "LAND",
-    "Region": 5,
-    "Massey Rank": 125,
-    "Eff Rank": 172,
-    "NPI Rank": 66,
-    "Curr Season Results Rank": 152,
-    "Preseason Rank": 115,
-    "MEDIAN": 138.5,
-    "OVR_RANK": 138,
-    "Stdev": 46.05
   },
   {
     "Team": "Eastern Connecticut St.",
@@ -1813,11 +1813,11 @@
     "Massey Rank": 132,
     "Eff Rank": 184,
     "NPI Rank": 113,
-    "Curr Season Results Rank": 149,
+    "Curr Season Results Rank": 148,
     "Preseason Rank": 88,
-    "MEDIAN": 140.5,
+    "MEDIAN": 140.0,
     "OVR_RANK": 140,
-    "Stdev": 30.16
+    "Stdev": 30.12
   },
   {
     "Team": "Kean",
@@ -1829,7 +1829,7 @@
     "Curr Season Results Rank": 153,
     "Preseason Rank": 157,
     "MEDIAN": 140.5,
-    "OVR_RANK": 140,
+    "OVR_RANK": 141,
     "Stdev": 22.76
   },
   {
@@ -1872,19 +1872,6 @@
     "Stdev": 30.02
   },
   {
-    "Team": "Lewis & Clark",
-    "Conf": "NWC",
-    "Region": 10,
-    "Massey Rank": 118,
-    "Eff Rank": 138,
-    "NPI Rank": 159,
-    "Curr Season Results Rank": 151,
-    "Preseason Rank": 201,
-    "MEDIAN": 144.5,
-    "OVR_RANK": 144,
-    "Stdev": 17.9
-  },
-  {
     "Team": "Dean",
     "Conf": "GNAC",
     "Region": 1,
@@ -1894,8 +1881,21 @@
     "Curr Season Results Rank": 130,
     "Preseason Rank": 329,
     "MEDIAN": 145.0,
-    "OVR_RANK": 146,
+    "OVR_RANK": 145,
     "Stdev": 56.25
+  },
+  {
+    "Team": "Lewis & Clark",
+    "Conf": "NWC",
+    "Region": 10,
+    "Massey Rank": 118,
+    "Eff Rank": 138,
+    "NPI Rank": 159,
+    "Curr Season Results Rank": 152,
+    "Preseason Rank": 201,
+    "MEDIAN": 145.0,
+    "OVR_RANK": 145,
+    "Stdev": 18.08
   },
   {
     "Team": "Marietta",
@@ -1930,11 +1930,11 @@
     "Massey Rank": 211,
     "Eff Rank": 124,
     "NPI Rank": 152,
-    "Curr Season Results Rank": 148,
+    "Curr Season Results Rank": 149,
     "Preseason Rank": 188,
-    "MEDIAN": 150.0,
+    "MEDIAN": 150.5,
     "OVR_RANK": 149,
-    "Stdev": 36.96
+    "Stdev": 36.87
   },
   {
     "Team": "Dickinson",
@@ -2697,11 +2697,11 @@
     "Massey Rank": 205,
     "Eff Rank": 210,
     "NPI Rank": 185,
-    "Curr Season Results Rank": 220,
+    "Curr Season Results Rank": 221,
     "Preseason Rank": 258,
     "MEDIAN": 207.5,
     "OVR_RANK": 207,
-    "Stdev": 14.72
+    "Stdev": 15.06
   },
   {
     "Team": "Concordia (WI)",
@@ -2723,11 +2723,11 @@
     "Massey Rank": 198,
     "Eff Rank": 238,
     "NPI Rank": 187,
-    "Curr Season Results Rank": 221,
+    "Curr Season Results Rank": 220,
     "Preseason Rank": 314,
-    "MEDIAN": 209.5,
+    "MEDIAN": 209.0,
     "OVR_RANK": 210,
-    "Stdev": 22.91
+    "Stdev": 22.77
   },
   {
     "Team": "Ohio Wesleyan",
@@ -2739,7 +2739,7 @@
     "Curr Season Results Rank": 193,
     "Preseason Rank": 208,
     "MEDIAN": 209.5,
-    "OVR_RANK": 210,
+    "OVR_RANK": 211,
     "Stdev": 48.86
   },
   {
@@ -2795,6 +2795,19 @@
     "Stdev": 24.17
   },
   {
+    "Team": "Austin",
+    "Conf": "SCAC",
+    "Region": 10,
+    "Massey Rank": 216,
+    "Eff Rank": 230,
+    "NPI Rank": 188,
+    "Curr Season Results Rank": 214,
+    "Preseason Rank": 247,
+    "MEDIAN": 215.0,
+    "OVR_RANK": 216,
+    "Stdev": 17.51
+  },
+  {
     "Team": "Randolph",
     "Conf": "ODAC",
     "Region": 6,
@@ -2806,19 +2819,6 @@
     "MEDIAN": 215.0,
     "OVR_RANK": 216,
     "Stdev": 26.41
-  },
-  {
-    "Team": "Austin",
-    "Conf": "SCAC",
-    "Region": 10,
-    "Massey Rank": 216,
-    "Eff Rank": 230,
-    "NPI Rank": 188,
-    "Curr Season Results Rank": 215,
-    "Preseason Rank": 247,
-    "MEDIAN": 215.5,
-    "OVR_RANK": 217,
-    "Stdev": 17.56
   },
   {
     "Team": "North Park",
@@ -3048,11 +3048,11 @@
     "Massey Rank": 210,
     "Eff Rank": 245,
     "NPI Rank": 231,
-    "Curr Season Results Rank": 255,
+    "Curr Season Results Rank": 256,
     "Preseason Rank": 267,
     "MEDIAN": 238.0,
     "OVR_RANK": 235,
-    "Stdev": 19.5
+    "Stdev": 19.84
   },
   {
     "Team": "Worcester St.",
@@ -3256,11 +3256,11 @@
     "Massey Rank": 290,
     "Eff Rank": 265,
     "NPI Rank": 249,
-    "Curr Season Results Rank": 214,
+    "Curr Season Results Rank": 215,
     "Preseason Rank": 353,
     "MEDIAN": 257.0,
     "OVR_RANK": 251,
-    "Stdev": 31.84
+    "Stdev": 31.42
   },
   {
     "Team": "Stevenson",
@@ -3282,11 +3282,11 @@
     "Massey Rank": 263,
     "Eff Rank": 268,
     "NPI Rank": 232,
-    "Curr Season Results Rank": 259,
+    "Curr Season Results Rank": 260,
     "Preseason Rank": 269,
-    "MEDIAN": 261.0,
+    "MEDIAN": 261.5,
     "OVR_RANK": 253,
-    "Stdev": 16.09
+    "Stdev": 16.17
   },
   {
     "Team": "New England College",
@@ -3510,6 +3510,19 @@
     "Stdev": 36.9
   },
   {
+    "Team": "Allegheny",
+    "Conf": "PAC",
+    "Region": 7,
+    "Massey Rank": 260,
+    "Eff Rank": 269,
+    "NPI Rank": 299,
+    "Curr Season Results Rank": 282,
+    "Preseason Rank": 262,
+    "MEDIAN": 275.5,
+    "OVR_RANK": 271,
+    "Stdev": 16.94
+  },
+  {
     "Team": "Hartford",
     "Conf": "CNE",
     "Region": 2,
@@ -3534,19 +3547,6 @@
     "MEDIAN": 275.5,
     "OVR_RANK": 271,
     "Stdev": 51.21
-  },
-  {
-    "Team": "Allegheny",
-    "Conf": "PAC",
-    "Region": 7,
-    "Massey Rank": 260,
-    "Eff Rank": 269,
-    "NPI Rank": 299,
-    "Curr Season Results Rank": 283,
-    "Preseason Rank": 262,
-    "MEDIAN": 276.0,
-    "OVR_RANK": 273,
-    "Stdev": 17.04
   },
   {
     "Team": "Dallas",
@@ -3750,11 +3750,11 @@
     "Massey Rank": 272,
     "Eff Rank": 254,
     "NPI Rank": 340,
-    "Curr Season Results Rank": 298,
+    "Curr Season Results Rank": 299,
     "Preseason Rank": 145,
-    "MEDIAN": 285.0,
+    "MEDIAN": 285.5,
     "OVR_RANK": 289,
-    "Stdev": 37.33
+    "Stdev": 37.39
   },
   {
     "Team": "St. Olaf",
@@ -3766,7 +3766,7 @@
     "Curr Season Results Rank": 293,
     "Preseason Rank": 214,
     "MEDIAN": 285.5,
-    "OVR_RANK": 290,
+    "OVR_RANK": 289,
     "Stdev": 25.98
   },
   {
@@ -3796,19 +3796,6 @@
     "Stdev": 46.71
   },
   {
-    "Team": "Lesley",
-    "Conf": "NAC",
-    "Region": 1,
-    "Massey Rank": 380,
-    "Eff Rank": 251,
-    "NPI Rank": 293,
-    "Curr Season Results Rank": 282,
-    "Preseason Rank": 397,
-    "MEDIAN": 287.5,
-    "OVR_RANK": 292,
-    "Stdev": 55.27
-  },
-  {
     "Team": "SUNY Old Westbury",
     "Conf": "SKY",
     "Region": 3,
@@ -3820,6 +3807,19 @@
     "MEDIAN": 287.5,
     "OVR_RANK": 292,
     "Stdev": 39.37
+  },
+  {
+    "Team": "Lesley",
+    "Conf": "NAC",
+    "Region": 1,
+    "Massey Rank": 380,
+    "Eff Rank": 251,
+    "NPI Rank": 293,
+    "Curr Season Results Rank": 283,
+    "Preseason Rank": 397,
+    "MEDIAN": 288.0,
+    "OVR_RANK": 294,
+    "Stdev": 55.16
   },
   {
     "Team": "Regis",
@@ -3867,11 +3867,11 @@
     "Massey Rank": 374,
     "Eff Rank": 245,
     "NPI Rank": 323,
-    "Curr Season Results Rank": 260,
+    "Curr Season Results Rank": 259,
     "Preseason Rank": 355,
-    "MEDIAN": 291.5,
+    "MEDIAN": 291.0,
     "OVR_RANK": 298,
-    "Stdev": 59.52
+    "Stdev": 59.75
   },
   {
     "Team": "Maine Maritime",
@@ -3880,11 +3880,11 @@
     "Massey Rank": 325,
     "Eff Rank": 282,
     "NPI Rank": 303,
-    "Curr Season Results Rank": 256,
+    "Curr Season Results Rank": 255,
     "Preseason Rank": 368,
     "MEDIAN": 292.5,
     "OVR_RANK": 299,
-    "Stdev": 29.47
+    "Stdev": 29.87
   },
   {
     "Team": "Goucher",
@@ -4153,11 +4153,11 @@
     "Massey Rank": 228,
     "Eff Rank": 332,
     "NPI Rank": 330,
-    "Curr Season Results Rank": 299,
+    "Curr Season Results Rank": 298,
     "Preseason Rank": 185,
-    "MEDIAN": 314.5,
+    "MEDIAN": 314.0,
     "OVR_RANK": 320,
-    "Stdev": 48.58
+    "Stdev": 48.57
   },
   {
     "Team": "Gwynedd Mercy",
@@ -4179,11 +4179,11 @@
     "Massey Rank": 367,
     "Eff Rank": 330,
     "NPI Rank": 261,
-    "Curr Season Results Rank": 305,
+    "Curr Season Results Rank": 304,
     "Preseason Rank": 342,
-    "MEDIAN": 317.5,
+    "MEDIAN": 317.0,
     "OVR_RANK": 322,
-    "Stdev": 44.51
+    "Stdev": 44.59
   },
   {
     "Team": "Lake Forest",
@@ -4387,11 +4387,11 @@
     "Massey Rank": 341,
     "Eff Rank": 330,
     "NPI Rank": 360,
-    "Curr Season Results Rank": 304,
+    "Curr Season Results Rank": 305,
     "Preseason Rank": 294,
     "MEDIAN": 335.5,
     "OVR_RANK": 338,
-    "Stdev": 23.39
+    "Stdev": 22.96
   },
   {
     "Team": "Knox",
@@ -4647,11 +4647,11 @@
     "Massey Rank": 353,
     "Eff Rank": 354,
     "NPI Rank": 345,
-    "Curr Season Results Rank": 365,
+    "Curr Season Results Rank": 364,
     "Preseason Rank": 261,
     "MEDIAN": 353.5,
     "OVR_RANK": 356,
-    "Stdev": 8.22
+    "Stdev": 7.79
   },
   {
     "Team": "Houghton",
@@ -4699,11 +4699,11 @@
     "Massey Rank": 381,
     "Eff Rank": 357,
     "NPI Rank": 346,
-    "Curr Season Results Rank": 364,
+    "Curr Season Results Rank": 365,
     "Preseason Rank": 280,
-    "MEDIAN": 360.5,
+    "MEDIAN": 361.0,
     "OVR_RANK": 362,
-    "Stdev": 14.67
+    "Stdev": 14.73
   },
   {
     "Team": "Elmira",
@@ -4715,7 +4715,7 @@
     "Curr Season Results Rank": 349,
     "Preseason Rank": 366,
     "MEDIAN": 361.0,
-    "OVR_RANK": 363,
+    "OVR_RANK": 362,
     "Stdev": 14.64
   },
   {
@@ -5024,11 +5024,11 @@
     "Massey Rank": 395,
     "Eff Rank": 376,
     "NPI Rank": 373,
-    "Curr Season Results Rank": 396,
+    "Curr Season Results Rank": 395,
     "Preseason Rank": 370,
     "MEDIAN": 385.5,
     "OVR_RANK": 386,
-    "Stdev": 12.19
+    "Stdev": 11.9
   },
   {
     "Team": "VTSU Lyndon",
@@ -5050,11 +5050,11 @@
     "Massey Rank": 398,
     "Eff Rank": 379,
     "NPI Rank": 378,
-    "Curr Season Results Rank": 395,
+    "Curr Season Results Rank": 396,
     "Preseason Rank": 394,
-    "MEDIAN": 387.0,
+    "MEDIAN": 387.5,
     "OVR_RANK": 389,
-    "Stdev": 10.47
+    "Stdev": 10.72
   },
   {
     "Team": "Hunter",
