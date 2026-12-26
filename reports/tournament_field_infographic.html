@@ -464,6 +464,42 @@
         flex-direction: column;
         gap: 8px;
       }
+      .report-tournament_field_infographic .copy-image {
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        min-height: 44px;
+        min-width: 128px;
+        padding: 0 16px;
+        color: var(--ink);
+        background: transparent;
+        border: 1px solid var(--muted);
+        border-radius: 8px;
+        corner-shape: squircle;
+        cursor: pointer;
+      }
+      .report-tournament_field_infographic .copy-image:active {
+        transform: scale(0.98);
+      }
+      .report-tournament_field_infographic .copy-image:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 2px;
+      }
+      @media (hover: hover) {
+        .report-tournament_field_infographic :where(h1, h2, h3, h4, h5, h6) {
+          color: inherit;
+        }
+        .report-tournament_field_infographic .copy-image:hover {
+          border-color: var(--ink);
+        }
+      }
+      .report-tournament_field_infographic .page-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 16px;
+      }
       .report-tournament_field_infographic .footer {
         text-align: center;
         color: var(--muted);
@@ -671,15 +707,20 @@
               team misses the automatic bid, the share with an at-large bid.
               LINE is the seed line: overall seeds 1-4 are Line 1.
             </p>
-            <div class="theme-ctl">
-              <span class="seglabel" id="lbl-theme">Theme</span>
-              <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
-                <button type="button" class="th" data-theme="light">
-                  Light</button
-                ><button type="button" class="th" data-theme="dark">
-                  Dark
-                </button>
+            <div class="page-actions">
+              <div class="theme-ctl">
+                <span class="seglabel" id="lbl-theme">Theme</span>
+                <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
+                  <button type="button" class="th" data-theme="light">
+                    Light</button
+                  ><button type="button" class="th" data-theme="dark">
+                    Dark
+                  </button>
+                </div>
               </div>
+              <button type="button" class="copy-image">
+                <span aria-live="polite">Copy image</span>
+              </button>
             </div>
           </div>
 
@@ -1681,7 +1722,7 @@
           </div>
 
           <p class="footer">
-            Updated December 24, 2026, 8:14 AM ET<br />
+            Updated December 26, 2026, 1:24 PM ET<br />
             <a href="https://thed3statlab.com" target="_blank" rel="noopener"
               >The D3 Stat Lab</a
             >
@@ -1760,6 +1801,218 @@
           paint
         );
         paint();
+      })();
+    </script>
+    <script>
+      (function () {
+        const button = document.querySelector('.copy-image'),
+          label = button.firstElementChild,
+          W = 1560,
+          M = 32,
+          TOP = 112,
+          FOOT = 72;
+        const color = n => getComputedStyle(button).getPropertyValue(n).trim();
+        // The site's build adds line breaks in the text of a page.
+        const words = el => el.textContent.replace(/\s+/g, ' ').trim();
+        function font(c, weight, size) {
+          c.font =
+            weight + ' ' + size + 'px "IBM Plex Sans", system-ui, sans-serif';
+        }
+        function fit(c, text, x, y, width) {
+          let t = text;
+          while (c.measureText(t).width > width && t.length > 1)
+            t = t.slice(0, -2).trimEnd() + '\u2026';
+          c.fillText(t, x, y);
+        }
+        async function picture() {
+          await Promise.all(
+            [400, 600].map(w =>
+              document.fonts.load(w + ' 16px "IBM Plex Sans"')
+            )
+          );
+          const H = TOP + (15 * 42 + 3 * 30 + 2 * 8) + FOOT,
+            canvas = document.createElement('canvas'),
+            ctx = canvas.getContext('2d');
+          canvas.width = W * 2;
+          canvas.height = H * 2;
+          ctx.scale(2, 2);
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = color('--bg');
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = color('--ink');
+          font(ctx, 600, 30);
+          ctx.fillText(
+            'Women’s Basketball NCAA Division III Tournament',
+            M,
+            44
+          );
+          ctx.fillStyle = color('--muted');
+          font(ctx, 400, 16);
+          ctx.fillText(words(document.querySelector('.subtitle')), M, 78);
+          ctx.textAlign = 'right';
+          font(ctx, 400, 14);
+          ctx.fillText(
+            words(document.querySelector('.notes')).split('. ')[0],
+            W - M,
+            78
+          );
+          ctx.textAlign = 'left';
+          draw(ctx, TOP);
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = color('--ink');
+          font(ctx, 600, 28);
+          ctx.fillText('thed3statlab.com', M, H - 36);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = color('--muted');
+          font(ctx, 400, 16);
+          ctx.fillText(
+            words(document.querySelector('.footer').firstChild),
+            W - M,
+            H - 36
+          );
+          return new Promise((done, fail) =>
+            canvas.toBlob(
+              b => (b ? done(b) : fail(new Error('no picture'))),
+              'image/png'
+            )
+          );
+        }
+        function draw(ctx, top) {
+          const gap = 12,
+            columns = [
+              ...document.querySelectorAll('.field-grid .seed-column'),
+            ],
+            width = (W - 2 * M - 4 * gap) / 5;
+          const row = (el, x, y) => {
+            const h = 38,
+              seed = el.querySelector('.seed-badge'),
+              line = el.querySelector('.quadrant-badge'),
+              paint = getComputedStyle(el);
+            ctx.fillStyle = paint.backgroundColor;
+            ctx.beginPath();
+            ctx.roundRect(x, y, width, h, 4);
+            ctx.fill();
+            ctx.strokeStyle = color('--line');
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            const badge = (text, bx, w, fill) => {
+              ctx.fillStyle = fill;
+              ctx.beginPath();
+              ctx.roundRect(bx, y + 9, w, 20, 4);
+              ctx.fill();
+              ctx.fillStyle = '#fff';
+              ctx.textAlign = 'center';
+              font(ctx, 600, 12);
+              ctx.fillText(text, bx + w / 2, y + 19.5);
+            };
+            let left = x + 8,
+              right = x + width - 6;
+            if (seed) {
+              badge(
+                words(seed),
+                x + 6,
+                24,
+                seed.classList.contains('auto-bid') ? '#047857' : '#0e7490'
+              );
+              left = x + 36;
+            }
+            if (line) {
+              right -= 24;
+              badge(words(line), right, 24, 'rgba(0,0,0,.55)');
+              right -= 4;
+            }
+            right -= 38;
+            badge(
+              words(el.querySelector('.alwyni-badge')),
+              right,
+              38,
+              'rgba(0,0,0,.55)'
+            );
+            ctx.textAlign = 'left';
+            ctx.fillStyle = paint.color;
+            font(ctx, 600, 13);
+            fit(
+              ctx,
+              words(el.querySelector('.team-name')),
+              left,
+              y + 13,
+              right - left - 4
+            );
+            font(ctx, 400, 11);
+            fit(
+              ctx,
+              words(el.querySelector('.team-meta')),
+              left,
+              y + 28,
+              right - left - 4
+            );
+          };
+          const heading = (el, x, y) => {
+            const paint = getComputedStyle(el);
+            ctx.fillStyle = paint.color;
+            ctx.textAlign = 'left';
+            font(ctx, 600, 15);
+            ctx.fillText(words(el), x + 2, y + 12);
+          };
+          const legend = (text, x) => {
+            ctx.fillStyle = color('--muted');
+            ctx.textAlign = 'right';
+            font(ctx, 400, 12);
+            ctx.fillText(text, x + width - 2, top + 12);
+          };
+          columns.forEach((column, i) => {
+            const x = M + i * (width + gap);
+            heading(column.querySelector('.column-header'), x, top);
+            legend('ALWYNI, Line', x);
+            column
+              .querySelectorAll('.team-row')
+              .forEach((el, n) => row(el, x, top + 30 + n * 42));
+          });
+          const x = M + 4 * (width + gap);
+          let y = top;
+          legend('ALWYNI', x);
+          document.querySelectorAll('.bubble-section').forEach(part => {
+            heading(part.querySelector('.bubble-header'), x, y);
+            y += 30;
+            part.querySelectorAll('.bubble-card').forEach(el => {
+              row(el, x, y);
+              y += 42;
+            });
+            y += 8;
+          });
+        }
+        let timer;
+        function say(text) {
+          clearTimeout(timer);
+          label.textContent = text;
+          timer = setTimeout(() => {
+            label.textContent = 'Copy image';
+          }, 2000);
+        }
+        async function save() {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(await picture());
+          a.download = 'womens-basketball-tournament-field-2027.png';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        }
+        button.addEventListener('click', async () => {
+          // Safari copies only if write() starts in the click, so it gets the promise of the picture.
+          try {
+            await navigator.clipboard.write([
+              new ClipboardItem({ 'image/png': picture() }),
+            ]);
+            say('Copied');
+          } catch (error) {
+            try {
+              await save();
+              say('Saved');
+            } catch (e) {
+              say('Not copied');
+            }
+          }
+        });
       })();
     </script>
   </body>
