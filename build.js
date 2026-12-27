@@ -206,6 +206,10 @@ class TemplateEngine {
         'templates/bracket-builder-page.html',
         'utf8'
       );
+      this.templates.privacyPage = await fs.readFile(
+        'templates/privacy-page.html',
+        'utf8'
+      );
       this.templates.referencePage = await fs.readFile(
         'templates/reference-page.html',
         'utf8'
@@ -1558,6 +1562,8 @@ ${cards.join('\n')}
         // page with showInNav false. From wrap-reports.js it is a reports/
         // entry that appears in the Reports dropdown.
         tableContent = await this.renderEmbeddedHtml(pageKey, pageConfig);
+      } else if (pageConfig.isPrivacyPage) {
+        tableContent = this.renderTemplate(this.templates.privacyPage, {});
       } else if (pageConfig.isReferencePage) {
         // Static reference page with evergreen notes. It has neither a data
         // source nor a search box. The template is plain markup. Render it
@@ -1618,6 +1624,8 @@ ${cards.join('\n')}
         premiumEnabled &&
         !pageConfig.isPremiumPage &&
         !pageConfig.isSimplePage &&
+        // The app opens this page, so it has nothing to buy.
+        !pageConfig.isPrivacyPage &&
         // The premium report is about women's basketball.
         !pageConfig.sportCode &&
         pageKey !== 'index';

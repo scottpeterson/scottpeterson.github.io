@@ -151,6 +151,7 @@ const NO_SPORT = [
   'distances',
   'contact',
   'reference',
+  'privacy',
   'success',
   'cancel',
   'odac',
