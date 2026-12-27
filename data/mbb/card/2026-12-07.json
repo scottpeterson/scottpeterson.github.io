@@ -88,7 +88,14 @@
       "final": [73, 65],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [22, 31],
+          [51, 34]
+        ]
+      },
       "off": null,
       "label": null,
       "homeChance": null,
@@ -108,7 +115,7 @@
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#a30726",
         "homeColor": "#003060"
       }
@@ -144,7 +151,14 @@
       "final": [90, 55],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [49, 32],
+          [41, 23]
+        ]
+      },
       "off": null,
       "label": null,
       "homeChance": null,
@@ -164,7 +178,7 @@
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#1f374b",
         "homeColor": "#c8102e"
       }
