@@ -689,7 +689,10 @@
       "leverage": null,
       "upset": true,
       "ripple": ["Wooster"],
-      "heightGap": null,
+      "heightGap": {
+        "team": "Wooster",
+        "inches": 1.8
+      },
       "watch": null,
       "stats": null,
       "statsLabel": null,
@@ -1639,7 +1642,10 @@
       "leverage": null,
       "upset": false,
       "ripple": [],
-      "heightGap": null,
+      "heightGap": {
+        "team": "Bates",
+        "inches": 2.0
+      },
       "watch": null,
       "stats": null,
       "statsLabel": null,
