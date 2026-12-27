@@ -92,22 +92,22 @@
       "last_tournament": 2026
     },
     {
-      "team": "Kenyon",
+      "team": "Middlebury",
       "overall_seed": 10,
+      "seed_line": 3,
+      "conference": "NESCAC",
+      "region": 1,
+      "bid_type": "At-large",
+      "nonconference_opponents": [],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Kenyon",
+      "overall_seed": 11,
       "seed_line": 3,
       "conference": "NCAC",
       "region": 7,
       "bid_type": "At-large",
-      "nonconference_opponents": [],
-      "last_tournament": 2026
-    },
-    {
-      "team": "Carthage",
-      "overall_seed": 11,
-      "seed_line": 3,
-      "conference": "CCIW",
-      "region": 8,
-      "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
     },
@@ -122,14 +122,14 @@
       "last_tournament": 2026
     },
     {
-      "team": "Middlebury",
+      "team": "Carthage",
       "overall_seed": 13,
       "seed_line": 4,
-      "conference": "NESCAC",
-      "region": 1,
-      "bid_type": "At-large",
+      "conference": "CCIW",
+      "region": 8,
+      "bid_type": "AQ",
       "nonconference_opponents": [],
-      "last_tournament": 2025
+      "last_tournament": 2026
     },
     {
       "team": "Emory",
@@ -222,21 +222,21 @@
       "last_tournament": 2026
     },
     {
-      "team": "Kalamazoo",
+      "team": "Skidmore",
       "overall_seed": 23,
       "seed_line": 6,
-      "conference": "MIAA",
-      "region": 7,
+      "conference": "LL",
+      "region": 3,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
     },
     {
-      "team": "Skidmore",
+      "team": "Kalamazoo",
       "overall_seed": 24,
       "seed_line": 6,
-      "conference": "LL",
-      "region": 3,
+      "conference": "MIAA",
+      "region": 7,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
@@ -252,21 +252,21 @@
       "last_tournament": 2026
     },
     {
-      "team": "Colorado College",
+      "team": "Roger Williams",
       "overall_seed": 26,
       "seed_line": 7,
-      "conference": "SCAC",
-      "region": 10,
+      "conference": "CNE",
+      "region": 2,
       "bid_type": "AQ",
-      "nonconference_opponents": [],
+      "nonconference_opponents": ["Bridgewater St."],
       "last_tournament": 2026
     },
     {
-      "team": "NC Wesleyan",
+      "team": "Colorado College",
       "overall_seed": 27,
       "seed_line": 7,
-      "conference": "USAC",
-      "region": 6,
+      "conference": "SCAC",
+      "region": 10,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
@@ -282,13 +282,13 @@
       "last_tournament": 2026
     },
     {
-      "team": "Roger Williams",
+      "team": "NC Wesleyan",
       "overall_seed": 29,
       "seed_line": 8,
-      "conference": "CNE",
-      "region": 2,
+      "conference": "USAC",
+      "region": 6,
       "bid_type": "AQ",
-      "nonconference_opponents": ["Bridgewater St."],
+      "nonconference_opponents": [],
       "last_tournament": 2026
     },
     {
@@ -312,19 +312,9 @@
       "last_tournament": 2026
     },
     {
-      "team": "Covenant",
+      "team": "Rose-Hulman",
       "overall_seed": 32,
       "seed_line": 8,
-      "conference": "CCS",
-      "region": 6,
-      "bid_type": "AQ",
-      "nonconference_opponents": [],
-      "last_tournament": 2023
-    },
-    {
-      "team": "Rose-Hulman",
-      "overall_seed": 33,
-      "seed_line": 9,
       "conference": "HCAC",
       "region": 8,
       "bid_type": "AQ",
@@ -332,24 +322,34 @@
       "last_tournament": 2026
     },
     {
-      "team": "East Texas Baptist",
-      "overall_seed": 34,
+      "team": "Covenant",
+      "overall_seed": 33,
       "seed_line": 9,
-      "conference": "ASC",
-      "region": 10,
+      "conference": "CCS",
+      "region": 6,
       "bid_type": "AQ",
       "nonconference_opponents": [],
-      "last_tournament": 2026
+      "last_tournament": 2023
     },
     {
       "team": "Catholic",
-      "overall_seed": 35,
+      "overall_seed": 34,
       "seed_line": 9,
       "conference": "LAND",
       "region": 5,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2014
+    },
+    {
+      "team": "East Texas Baptist",
+      "overall_seed": 35,
+      "seed_line": 9,
+      "conference": "ASC",
+      "region": 10,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2026
     },
     {
       "team": "Albright",
@@ -1755,5 +1755,5 @@
   },
   "no_conference_first_game": true,
   "site_size": 8,
-  "field_updated": "2026-12-25T13:42:26Z"
+  "field_updated": "2026-12-27T14:07:16Z"
 }
