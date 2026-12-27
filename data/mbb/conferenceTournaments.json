@@ -4,13 +4,116 @@
   "conferences": [
     {
       "conference": "AEC",
-      "state": "unknown",
+      "state": "projected",
       "champion": null,
       "dates": [],
       "datesSource": null,
-      "format": null,
-      "hosts": null,
-      "rounds": null,
+      "format": {
+        "season": "2025-26",
+        "teams": 5,
+        "byes": 3,
+        "reseed": null,
+        "source": "https://atlanticeast.com/news/2026/2/21/atlantic-east-2026-womens-basketball-championship-field-set.aspx",
+        "joined": [],
+        "left": ["Marywood", "Neumann"]
+      },
+      "reason": null,
+      "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
+      "rounds": [
+        {
+          "name": "First round",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "4",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "5",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "1",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 4 v 5",
+                  "from": 0
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "2",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "3",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 0
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 2 v 3",
+                  "from": 1
+                }
+              ],
+              "score": null
+            }
+          ]
+        }
+      ],
       "tiebreakers": {
         "season": "2024-25",
         "complete": true,
@@ -91,13 +194,134 @@
     },
     {
       "conference": "AMCC",
-      "state": "unknown",
+      "state": "projected",
       "champion": null,
       "dates": [],
       "datesSource": null,
-      "format": null,
-      "hosts": null,
-      "rounds": null,
+      "format": {
+        "season": "2025-26",
+        "teams": 6,
+        "byes": 2,
+        "reseed": null,
+        "source": "https://hilberthawks.com/news/2026/2/26/mens-basketball-to-take-on-penn-state-behrend-in-amcc-final-four.aspx",
+        "joined": [],
+        "left": ["Alfred St."]
+      },
+      "reason": null,
+      "hosts": "The higher seed hosts the first round. The first seed hosts the semifinals and the final.",
+      "rounds": [
+        {
+          "name": "First round",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "3",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "6",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "4",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "5",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "1",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "First round winner",
+                  "from": null
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "2",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "First round winner",
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 0
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 1
+                }
+              ],
+              "score": null
+            }
+          ]
+        }
+      ],
       "tiebreakers": null,
       "standings": [
         {
@@ -176,13 +400,134 @@
     },
     {
       "conference": "ARC",
-      "state": "unknown",
+      "state": "projected",
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://rollrivers.com/sports/2026/3/26/2627_champdates.aspx",
-      "format": null,
-      "hosts": null,
-      "rounds": null,
+      "format": {
+        "season": "2025-26",
+        "teams": 6,
+        "byes": 2,
+        "reseed": false,
+        "source": "https://s3.amazonaws.com/sidearm.sites/iowaconference.com/documents/2019/1/7/5_A_R_C_MBB_Sport_Regs_Oct2018.pdf",
+        "joined": [],
+        "left": ["Luther"]
+      },
+      "reason": null,
+      "hosts": "The higher seed hosts each game.",
+      "rounds": [
+        {
+          "name": "First round",
+          "date": "2027-02-23",
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "3",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "6",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "4",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "5",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "date": "2027-02-25",
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "1",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 4 v 5",
+                  "from": 1
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "2",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 3 v 6",
+                  "from": 0
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "date": "2027-02-27",
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 0
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 1
+                }
+              ],
+              "score": null
+            }
+          ]
+        }
+      ],
       "tiebreakers": {
         "season": "2018-19",
         "complete": true,
@@ -286,6 +631,7 @@
       "dates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "datesSource": "https://ascsports.org/sports/2026/8/10/_0810265756.aspx",
       "format": null,
+      "reason": "The tournament has one more round than last season. We did not find the number of teams.",
       "hosts": null,
       "rounds": null,
       "tiebreakers": {
@@ -373,6 +719,7 @@
       "dates": ["2027-02-25", "2027-02-26", "2027-02-27"],
       "datesSource": "https://www.c2csports.com/information/championships/index",
       "format": null,
+      "reason": "We did not find how the conference seeds the tournament.",
       "hosts": null,
       "rounds": null,
       "tiebreakers": null,
@@ -435,8 +782,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": true,
-        "source": "https://s3.amazonaws.com/centennial.org/documents/2026/10/12/2026_27_Manual.pdf"
+        "source": "https://s3.amazonaws.com/centennial.org/documents/2026/10/12/2026_27_Manual.pdf",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -676,8 +1026,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": true,
-        "source": "https://cciw.org/news/2026/2/22/2026-cciw-womens-basketball-championship-preview-six-team-field-set-for-postseason-play.aspx"
+        "source": "https://cciw.org/news/2026/2/22/2026-cciw-womens-basketball-championship-preview-six-team-field-set-for-postseason-play.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts the first round. The first seed hosts the semifinals and the final.",
       "rounds": [
         {
@@ -903,13 +1256,134 @@
     },
     {
       "conference": "CCS",
-      "state": "unknown",
+      "state": "projected",
       "champion": null,
       "dates": [],
       "datesSource": null,
-      "format": null,
-      "hosts": null,
-      "rounds": null,
+      "format": {
+        "season": "2025-26",
+        "teams": 6,
+        "byes": 2,
+        "reseed": false,
+        "source": "https://collegiateconferenceofthesouth.com/news/2026/2/22/six-ccs-teams-prepare-for-2025-26-ccs-mens-basketball-championship-tournament.aspx",
+        "joined": [],
+        "left": ["Maryville"]
+      },
+      "reason": null,
+      "hosts": "The higher seed hosts the first round. The first seed hosts the semifinals and the final.",
+      "rounds": [
+        {
+          "name": "First round",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "3",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "6",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "4",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "5",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "1",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 4 v 5",
+                  "from": 1
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "2",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 3 v 6",
+                  "from": 0
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 0
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 1
+                }
+              ],
+              "score": null
+            }
+          ]
+        }
+      ],
       "tiebreakers": {
         "season": "2024-25",
         "complete": false,
@@ -986,8 +1460,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": null,
-        "source": "https://rwuhawks.com/news/2026/2/24/womens-basketball-no-6-roger-williams-university-to-travel-to-face-no-3-western-new-england.aspx"
+        "source": "https://rwuhawks.com/news/2026/2/24/womens-basketball-no-6-roger-williams-university-to-travel-to-face-no-3-western-new-england.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game.",
       "rounds": [
         {
@@ -1216,8 +1693,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": false,
-        "source": "https://s3.amazonaws.com/sidearm.sites/cunyathletics.com/documents/2026/7/2/Section_2_2026_27_Sports_By_Laws.pdf"
+        "source": "https://s3.amazonaws.com/sidearm.sites/cunyathletics.com/documents/2026/7/2/Section_2_2026_27_Sports_By_Laws.pdf",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts the first round and the semifinals. The final is at Brooklyn.",
       "rounds": [
         {
@@ -1443,8 +1923,11 @@
         "teams": 8,
         "byes": 0,
         "reseed": true,
-        "source": "https://empire8.com/news/2026/2/19/eight-teams-to-vie-for-2025-26-empire-8-womens-basketball-championship-starting-february-21.aspx"
+        "source": "https://empire8.com/news/2026/2/19/eight-teams-to-vie-for-2025-26-empire-8-womens-basketball-championship-starting-february-21.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -1738,8 +2221,11 @@
         "teams": 8,
         "byes": 0,
         "reseed": false,
-        "source": "https://www.thegnac.com/tournaments/wbkb/2025-26/Tournament_Info"
+        "source": "https://www.thegnac.com/tournaments/wbkb/2025-26/Tournament_Info",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game.",
       "rounds": [
         {
@@ -2042,8 +2528,11 @@
         "teams": 8,
         "byes": 0,
         "reseed": false,
-        "source": "https://heartlandconf.org/news/2026/2/19/2026-hcac-womens-basketball-championship-preview.aspx"
+        "source": "https://heartlandconf.org/news/2026/2/19/2026-hcac-womens-basketball-championship-preview.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts the quarterfinals. The highest remaining seed hosts the semifinals and the final.",
       "rounds": [
         {
@@ -2313,8 +2802,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": null,
-        "source": "https://landmarkconference.org/sports/2022/4/25/championships-tiebreakers.aspx?path=champs"
+        "source": "https://landmarkconference.org/sports/2022/4/25/championships-tiebreakers.aspx?path=champs",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -2558,8 +3050,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": null,
-        "source": "https://southernmainehuskies.com/news/2026/2/26/womens-basketball-2026-little-east-conference-womens-basketball-tourney-preview-no-1-southern-maine-vs-no-4-umass-boston-or-no-5-umass-dartmouth.aspx"
+        "source": "https://southernmainehuskies.com/news/2026/2/26/womens-basketball-2026-little-east-conference-womens-basketball-tourney-preview-no-1-southern-maine-vs-no-4-umass-boston-or-no-5-umass-dartmouth.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -2770,8 +3265,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": null,
-        "source": "https://unionathletics.com/news/2026/2/25/womens-basketball-preview-womens-hoops-hosts-st-lawrence-in-ll-semifinals.aspx"
+        "source": "https://unionathletics.com/news/2026/2/25/womens-basketball-preview-womens-hoops-hosts-st-lawrence-in-ll-semifinals.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -2994,6 +3492,7 @@
       "dates": [],
       "datesSource": null,
       "format": null,
+      "reason": "The tournament has one more round than last season. We did not find the number of teams.",
       "hosts": null,
       "rounds": null,
       "tiebreakers": {
@@ -3106,6 +3605,7 @@
       "dates": [],
       "datesSource": null,
       "format": null,
+      "reason": "The tournament has one more round than last season. We did not find the number of teams.",
       "hosts": null,
       "rounds": null,
       "tiebreakers": {
@@ -3222,8 +3722,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": true,
-        "source": "https://www.bsubears.com/sports/wbkb/2025-26/releases/MASCAC_Tournament_Preview"
+        "source": "https://www.bsubears.com/sports/wbkb/2025-26/releases/MASCAC_Tournament_Preview",
+        "joined": [],
+        "left": ["Anna Maria"]
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -3416,8 +3919,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": null,
-        "source": "https://calvinknights.com/news/2026/2/26/calvin-womens-basketball-set-to-tangle-with-trine-in-miaa-tournament-semis.aspx"
+        "source": "https://calvinknights.com/news/2026/2/26/calvin-womens-basketball-set-to-tangle-with-trine-in-miaa-tournament-semis.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts the first round. The semifinals and the final are at one site. In 2025-26, that was Olivet, the first seed.",
       "rounds": [
         {
@@ -3619,8 +4125,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": true,
-        "source": "https://miac_ftp.sidearmsports.com/custompages/policy_book/2627PolicyBook.pdf"
+        "source": "https://miac_ftp.sidearmsports.com/custompages/policy_book/2627PolicyBook.pdf",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game.",
       "rounds": [
         {
@@ -3866,9 +4375,12 @@
         "teams": 6,
         "byes": 2,
         "reseed": null,
-        "source": "https://midwestconference.org/news/2026/10/26/general-grinnell-college-picked-to-repeat-as-mwc-mens-basketball-preseason-poll-is-announced.aspx"
+        "source": "https://midwestconference.org/news/2026/10/26/general-grinnell-college-picked-to-repeat-as-mwc-mens-basketball-preseason-poll-is-announced.aspx",
+        "joined": [],
+        "left": []
       },
-      "hosts": "The hosts of 2026-27 are not published. In 2025-26, the first seed hosted all games.",
+      "reason": null,
+      "hosts": "The third and fourth seeds host the first round. The first seed hosts the semifinals and the final.",
       "rounds": [
         {
           "name": "First round",
@@ -4098,13 +4610,134 @@
     },
     {
       "conference": "NAC",
-      "state": "unknown",
+      "state": "projected",
       "champion": null,
       "dates": [],
       "datesSource": null,
-      "format": null,
-      "hosts": null,
-      "rounds": null,
+      "format": {
+        "season": "2025-26",
+        "teams": 6,
+        "byes": 2,
+        "reseed": false,
+        "source": "https://nacathletics.com/news/2026/2/14/beavers-claim-top-seed-in-2026-mens-basketball-tournament.aspx",
+        "joined": [],
+        "left": ["SUNY Cobleskill", "SUNY Delhi"]
+      },
+      "reason": null,
+      "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
+      "rounds": [
+        {
+          "name": "First round",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "3",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "6",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "4",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "5",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "1",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 4 v 5",
+                  "from": 1
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "2",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 3 v 6",
+                  "from": 0
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 0
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 1
+                }
+              ],
+              "score": null
+            }
+          ]
+        }
+      ],
       "tiebreakers": {
         "season": "2025-26",
         "complete": false,
@@ -4199,8 +4832,11 @@
         "teams": 8,
         "byes": 0,
         "reseed": false,
-        "source": "https://naccsports.org/sports/2026/5/12/championships-2627.aspx"
+        "source": "https://naccsports.org/sports/2026/5/12/championships-2627.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game.",
       "rounds": [
         {
@@ -4506,8 +5142,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": false,
-        "source": "https://northcoast.org/news/2026/2/25/higher-seeds-hold-in-ncac-womens-basketball-quarterfinals.aspx"
+        "source": "https://northcoast.org/news/2026/2/25/higher-seeds-hold-in-ncac-womens-basketball-quarterfinals.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts the first round. The first seed hosts the semifinals and the final.",
       "rounds": [
         {
@@ -4718,8 +5357,11 @@
         "teams": 8,
         "byes": 0,
         "reseed": true,
-        "source": "https://nescac.com/news/2026/2/12/bowdoin-secures-the-top-seed-in-the-2026-nescac-womens-basketball-championship.aspx"
+        "source": "https://nescac.com/news/2026/2/12/bowdoin-secures-the-top-seed-in-the-2026-nescac-womens-basketball-championship.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts the quarterfinals. The highest remaining seed hosts the semifinals and the final.",
       "rounds": [
         {
@@ -4991,8 +5633,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": false,
-        "source": "https://newmacsports.com/sports/2026/8/8/Champs2627.aspx"
+        "source": "https://newmacsports.com/sports/2026/8/8/Champs2627.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -5194,13 +5839,134 @@
     },
     {
       "conference": "NJAC",
-      "state": "unknown",
+      "state": "projected",
       "champion": null,
       "dates": [],
       "datesSource": null,
-      "format": null,
-      "hosts": null,
-      "rounds": null,
+      "format": {
+        "season": "2025-26",
+        "teams": 6,
+        "byes": 2,
+        "reseed": false,
+        "source": "https://static.njacsports.com/custompages/mbb/tournaments/mbbtour.2025-26.pdf",
+        "joined": ["SUNY New Paltz"],
+        "left": ["NJ City"]
+      },
+      "reason": null,
+      "hosts": "The higher seed hosts each game.",
+      "rounds": [
+        {
+          "name": "First round",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "3",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "6",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "4",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "5",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "1",
+                  "team": "Stockton",
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 4 v 5",
+                  "from": 1
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "2",
+                  "team": "Montclair St.",
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 3 v 6",
+                  "from": 0
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "date": null,
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 0
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 1
+                }
+              ],
+              "score": null
+            }
+          ]
+        }
+      ],
       "tiebreakers": {
         "season": "2014-15",
         "complete": true,
@@ -5226,7 +5992,7 @@
           "division": null,
           "conference": [5, 0],
           "overall": [8, 2],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 2,
@@ -5235,7 +6001,7 @@
           "division": null,
           "conference": [4, 1],
           "overall": [9, 1],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 3,
@@ -5322,8 +6088,11 @@
         "teams": 4,
         "byes": 0,
         "reseed": false,
-        "source": "https://nwcsports.com/news/2026/2/28/george-fox-and-whitman-advance-to-nwc-womens-basketball-finals.aspx"
+        "source": "https://nwcsports.com/news/2026/2/28/george-fox-and-whitman-advance-to-nwc-womens-basketball-finals.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The first seed hosts all games.",
       "rounds": [
         {
@@ -5491,8 +6260,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": false,
-        "source": "https://athletics.mountunion.edu/news/2026/2/25/womens-basketball-mount-union-travels-to-otterbein-for-oac-tourney-semifinals-game-preview.aspx"
+        "source": "https://athletics.mountunion.edu/news/2026/2/25/womens-basketball-mount-union-travels-to-otterbein-for-oac-tourney-semifinals-game-preview.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -5703,8 +6475,11 @@
         "teams": 8,
         "byes": 0,
         "reseed": false,
-        "source": "https://s3.amazonaws.com/odaconline.com/documents/2024/9/12/MBKB_2026_2027.pdf"
+        "source": "https://s3.amazonaws.com/odaconline.com/documents/2024/9/12/MBKB_2026_2027.pdf",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts the quarterfinals. The semifinals and the final are at the Salem Civic Center.",
       "rounds": [
         {
@@ -5996,8 +6771,11 @@
         "teams": 8,
         "byes": 0,
         "reseed": false,
-        "source": "https://pacathletics.org/sports/2026/7/6/GEN_070626.aspx"
+        "source": "https://pacathletics.org/sports/2026/7/6/GEN_070626.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game.",
       "rounds": [
         {
@@ -6275,13 +7053,134 @@
     },
     {
       "conference": "SAA",
-      "state": "unknown",
+      "state": "projected",
       "champion": null,
       "dates": ["2027-02-25", "2027-02-26", "2027-02-27"],
       "datesSource": "https://saa-sports.com/sports/2024/6/6/GEN_0606240553.aspx",
-      "format": null,
-      "hosts": null,
-      "rounds": null,
+      "format": {
+        "season": "2025-26",
+        "teams": 6,
+        "byes": 2,
+        "reseed": false,
+        "source": "https://saa-sports.com/news/2026/2/24/saa-womens-basketball-tournament-set-for-to-begin-thursday.aspx",
+        "joined": ["Maryville"],
+        "left": []
+      },
+      "reason": null,
+      "hosts": "All games are at one site. The site of 2026-27 is not certain. In 2025-26, that was Berry.",
+      "rounds": [
+        {
+          "name": "First round",
+          "date": "2027-02-25",
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "3",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "6",
+                  "team": "Southwestern",
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "4",
+                  "team": "Rhodes",
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": "5",
+                  "team": "Millsaps",
+                  "text": null,
+                  "from": null
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Semifinals",
+          "date": "2027-02-26",
+          "time": null,
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "1",
+                  "team": "Trinity (TX)",
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 4 v 5",
+                  "from": 1
+                }
+              ],
+              "score": null
+            },
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": "2",
+                  "team": null,
+                  "text": null,
+                  "from": null
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Winner of 3 v 6",
+                  "from": 0
+                }
+              ],
+              "score": null
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "date": "2027-02-27",
+          "time": "3:00 PM",
+          "games": [
+            {
+              "date": null,
+              "sides": [
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 0
+                },
+                {
+                  "seed": null,
+                  "team": null,
+                  "text": "Semifinal winner",
+                  "from": 1
+                }
+              ],
+              "score": null
+            }
+          ]
+        }
+      ],
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -6308,7 +7207,7 @@
           "division": null,
           "conference": [4, 0],
           "overall": [8, 3],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 2,
@@ -6335,7 +7234,7 @@
           "division": null,
           "conference": [4, 2],
           "overall": [10, 3],
-          "seed": null
+          "seed": "4"
         },
         {
           "place": 5,
@@ -6344,7 +7243,7 @@
           "division": null,
           "conference": [2, 4],
           "overall": [7, 6],
-          "seed": null
+          "seed": "5"
         },
         {
           "place": 6,
@@ -6353,7 +7252,7 @@
           "division": null,
           "conference": [1, 3],
           "overall": [7, 5],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 7,
@@ -6391,6 +7290,7 @@
       "dates": [],
       "datesSource": null,
       "format": null,
+      "reason": "Last season, two divisions gave the seeds. Two teams left, and we did not find the divisions of this season.",
       "hosts": null,
       "rounds": null,
       "tiebreakers": null,
@@ -6498,8 +7398,11 @@
         "teams": 5,
         "byes": 3,
         "reseed": false,
-        "source": "https://s3.amazonaws.com/thesciac.org/documents/2025/11/11/v_1_SCIAC_R_R_2025_26.pdf"
+        "source": "https://s3.amazonaws.com/thesciac.org/documents/2025/11/11/v_1_SCIAC_R_R_2025_26.pdf",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -6692,8 +7595,11 @@
         "teams": 8,
         "byes": 0,
         "reseed": false,
-        "source": "https://skylineconference.org/news/2026/2/24/mens-basketball-championship-field-set.aspx"
+        "source": "https://skylineconference.org/news/2026/2/24/mens-basketball-championship-field-set.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -6984,8 +7890,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": true,
-        "source": "https://sliac.org/news/2026/2/21/mens-basketball-tournament-preview.aspx"
+        "source": "https://sliac.org/news/2026/2/21/mens-basketball-tournament-preview.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game.",
       "rounds": [
         {
@@ -7215,6 +8124,7 @@
       "dates": [],
       "datesSource": null,
       "format": null,
+      "reason": "The conference has two divisions this season. We did not find how it seeds the tournament.",
       "hosts": null,
       "rounds": null,
       "tiebreakers": {
@@ -7343,6 +8253,7 @@
       "dates": [],
       "datesSource": null,
       "format": null,
+      "reason": null,
       "hosts": null,
       "rounds": null,
       "tiebreakers": null,
@@ -7432,8 +8343,11 @@
         "teams": 10,
         "byes": 6,
         "reseed": false,
-        "source": "https://s3.amazonaws.com/neacsports.com/documents/2025/2/15/MBB_Winter_2025_Tiebreaker_Applications.pdf"
+        "source": "https://s3.amazonaws.com/neacsports.com/documents/2025/2/15/MBB_Winter_2025_Tiebreaker_Applications.pdf",
+        "joined": [],
+        "left": ["Valley Forge"]
       },
+      "reason": null,
       "hosts": "The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -7766,8 +8680,11 @@
         "teams": 4,
         "byes": 0,
         "reseed": false,
-        "source": "https://umacathletics.com/sports/2026/7/31/GEN_0731263617.aspx"
+        "source": "https://umacathletics.com/sports/2026/7/31/GEN_0731263617.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game. The highest remaining seed hosts the final.",
       "rounds": [
         {
@@ -7939,8 +8856,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": null,
-        "source": "https://usasouth.net/sports/2023/4/28/championships-championship-dates.aspx"
+        "source": "https://usasouth.net/sports/2023/4/28/championships-championship-dates.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game.",
       "rounds": [
         {
@@ -8142,8 +9062,11 @@
         "teams": 6,
         "byes": 2,
         "reseed": null,
-        "source": "https://wiacsports.com/sports/2026/7/28/GEN_0728261543.aspx"
+        "source": "https://wiacsports.com/sports/2026/7/28/GEN_0728261543.aspx",
+        "joined": [],
+        "left": []
       },
+      "reason": null,
       "hosts": "The higher seed hosts each game.",
       "rounds": [
         {
