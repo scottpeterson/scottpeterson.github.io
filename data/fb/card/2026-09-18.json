@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "framingham-st.webp",
         "ranks": {
-          "rating": 146
+          "rating": 146,
+          "poll": 146,
+          "npi": 60
         },
         "record": [1, 0]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "umass-dartmouth.webp",
         "ranks": {
-          "rating": 115
+          "rating": 115,
+          "poll": 115,
+          "npi": 107
         },
         "record": [1, 1]
       },
@@ -34,6 +38,8 @@
       "homeChance": null,
       "winnerChance": 0.31,
       "interest": {
+        "npi": 26.5,
+        "poll": 17.0,
         "rating": 17.0
       },
       "leverage": null,

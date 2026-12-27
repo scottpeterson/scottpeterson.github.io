@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "beloit.webp",
         "ranks": {
-          "rating": 88
+          "rating": 88,
+          "poll": 88,
+          "npi": 86
         },
         "record": [0, 3]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "marian.webp",
         "ranks": {
-          "rating": 63
+          "rating": 63,
+          "poll": 64,
+          "npi": 75
         },
         "record": [1, 1]
       },
@@ -34,6 +38,8 @@
       "homeChance": null,
       "winnerChance": 0.832,
       "interest": {
+        "npi": 0.4,
+        "poll": 0.5,
         "rating": 0.5
       },
       "leverage": null,

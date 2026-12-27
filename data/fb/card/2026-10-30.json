@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "willamette.webp",
         "ranks": {
-          "rating": 211
+          "rating": 211,
+          "poll": 211,
+          "npi": 222
         },
         "record": [1, 6]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "george-fox.webp",
         "ranks": {
-          "rating": 85
+          "rating": 85,
+          "poll": 85,
+          "npi": 68
         },
         "record": [4, 3]
       },
@@ -43,6 +47,8 @@
       "homeChance": null,
       "winnerChance": 0.996,
       "interest": {
+        "npi": 4.6,
+        "poll": 3.4,
         "rating": 3.4
       },
       "leverage": null,

@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "rhodes.webp",
         "ranks": {
-          "rating": 128
+          "rating": 128,
+          "poll": 128,
+          "npi": 111
         },
         "record": [6, 3]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "huntingdon.webp",
         "ranks": {
-          "rating": 264
+          "rating": 264,
+          "poll": 264,
+          "npi": 255
         },
         "record": [1, 5]
       },
@@ -34,6 +38,8 @@
       "homeChance": null,
       "winnerChance": 0.929,
       "interest": {
+        "npi": 6.3,
+        "poll": 5.3,
         "rating": 5.3
       },
       "leverage": null,

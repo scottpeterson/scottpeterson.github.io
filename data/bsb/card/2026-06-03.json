@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "denison.webp",
         "ranks": {
-          "rating": 1
+          "rating": 1,
+          "poll": null,
+          "npi": 1
         },
         "record": [49, 2]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "endicott.webp",
         "ranks": {
-          "rating": 4
+          "rating": 4,
+          "poll": null,
+          "npi": 13
         },
         "record": [43, 12]
       },
@@ -48,6 +52,8 @@
       "homeChance": null,
       "winnerChance": 0.61,
       "interest": {
+        "npi": 32.9,
+        "poll": null,
         "rating": 34.3
       },
       "leverage": null,

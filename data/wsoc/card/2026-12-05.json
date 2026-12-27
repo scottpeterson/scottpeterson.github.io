@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "calvin.webp",
         "ranks": {
-          "rating": 22
+          "rating": 22,
+          "poll": 2,
+          "npi": 10
         },
         "record": [20, 2]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "washu.webp",
         "ranks": {
-          "rating": 1
+          "rating": 1,
+          "poll": 1,
+          "npi": 4
         },
         "record": [20, 1]
       },
@@ -41,6 +45,8 @@
       "homeChance": null,
       "winnerChance": 0.852,
       "interest": {
+        "npi": 46.0,
+        "poll": 47.7,
         "rating": 44.3
       },
       "leverage": null,

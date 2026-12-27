@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "amherst.webp",
         "ranks": {
-          "rating": 13
+          "rating": 13,
+          "poll": 2,
+          "npi": 8
         },
         "record": [12, 4]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "suny-cortland.webp",
         "ranks": {
-          "rating": 22
+          "rating": 22,
+          "poll": 1,
+          "npi": 17
         },
         "record": [17, 3]
       },
@@ -41,6 +45,8 @@
       "homeChance": null,
       "winnerChance": 0.449,
       "interest": {
+        "npi": 51.2,
+        "poll": 55.1,
         "rating": 49.6
       },
       "leverage": null,

@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "colby-sawyer.webp",
         "ranks": {
-          "rating": 231
+          "rating": 231,
+          "poll": null,
+          "npi": 221
         },
         "record": [0, 6]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "regis.webp",
         "ranks": {
-          "rating": 186
+          "rating": 186,
+          "poll": null,
+          "npi": 180
         },
         "record": [4, 6]
       },
@@ -34,6 +38,8 @@
       "homeChance": null,
       "winnerChance": 0.985,
       "interest": {
+        "npi": 0.2,
+        "poll": null,
         "rating": 0.1
       },
       "leverage": null,

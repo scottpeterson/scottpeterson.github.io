@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "albright.webp",
         "ranks": {
-          "rating": 87
+          "rating": 87,
+          "poll": 87,
+          "npi": 92
         },
         "record": [1, 8]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "salve-regina.webp",
         "ranks": {
-          "rating": 51
+          "rating": 51,
+          "poll": 51,
+          "npi": 61
         },
         "record": [4, 4]
       },
@@ -34,6 +38,8 @@
       "homeChance": 0.888,
       "winnerChance": null,
       "interest": {
+        "npi": 0.9,
+        "poll": 1.5,
         "rating": 1.5
       },
       "leverage": 1.0,

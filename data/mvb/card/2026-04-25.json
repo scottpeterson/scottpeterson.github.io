@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "carthage.webp",
         "ranks": {
-          "rating": 1
+          "rating": 1,
+          "poll": null,
+          "npi": 3
         },
         "record": [25, 3]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "springfield.webp",
         "ranks": {
-          "rating": 2
+          "rating": 2,
+          "poll": null,
+          "npi": 1
         },
         "record": [24, 2]
       },
@@ -42,6 +46,8 @@
       "homeChance": null,
       "winnerChance": 0.417,
       "interest": {
+        "npi": 56.5,
+        "poll": null,
         "rating": 57.2
       },
       "leverage": null,

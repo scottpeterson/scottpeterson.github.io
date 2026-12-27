@@ -12,7 +12,9 @@
         "division": 3,
         "logo": "middlebury.webp",
         "ranks": {
-          "rating": 1
+          "rating": 1,
+          "poll": null,
+          "npi": 1
         },
         "record": [22, 0]
       },
@@ -21,7 +23,9 @@
         "division": 3,
         "logo": "wesleyan-ct.webp",
         "ranks": {
-          "rating": 3
+          "rating": 3,
+          "poll": null,
+          "npi": 3
         },
         "record": [19, 3]
       },
@@ -43,6 +47,8 @@
       "homeChance": null,
       "winnerChance": 0.747,
       "interest": {
+        "npi": 46.1,
+        "poll": null,
         "rating": 46.1
       },
       "leverage": null,
