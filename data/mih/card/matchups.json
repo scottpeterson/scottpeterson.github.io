@@ -1,4 +1,10 @@
 {
+  "2026-10-17": [
+    [null, "Manhattanville"],
+    [null, "Norwich"]
+  ],
+  "2026-10-21": [[null, "SUNY Geneseo"]],
+  "2026-10-23": [[null, "Keene St."]],
   "2026-10-30": [
     ["Utica", "Adrian"],
     ["Western Connecticut St.", "Albertus Magnus"],
@@ -30,7 +36,10 @@
     ["Bethel", "UW-Superior"],
     ["Plattsburgh St.", "VTSU Castleton"],
     ["Western New England", "Westfield St."],
-    ["Nichols", "Worcester St."]
+    ["Nichols", "Worcester St."],
+    [null, "Rivier"],
+    [null, "UMass Boston"],
+    ["Salve Regina", null]
   ],
   "2026-10-31": [
     ["Utica", "Adrian"],
@@ -60,7 +69,13 @@
     ["St. Scholastica", "UW-River Falls"],
     ["VTSU Castleton", "Wentworth"],
     ["UMass Dartmouth", "Westfield St."],
-    ["SUNY Cortland", "Wilkes"]
+    ["SUNY Cortland", "Wilkes"],
+    [null, "Salve Regina"],
+    [null, "Nichols"],
+    [null, "Western Connecticut St."],
+    ["Rivier", null],
+    [null, "Keene St."],
+    [null, "Babson"]
   ],
   "2026-11-03": [
     ["Neumann", "King's"],
@@ -140,9 +155,13 @@
     ["Concordia (MN)", "UW-River Falls"],
     ["Augsburg", "UW-Stevens Point"],
     ["Endicott", "University of New England"],
-    ["Salve Regina", "Western New England"]
+    ["Salve Regina", "Western New England"],
+    [null, "Adrian"]
   ],
-  "2026-11-10": [["Beloit", "Marian"]],
+  "2026-11-10": [
+    ["Beloit", "Marian"],
+    [null, "Manhattanville"]
+  ],
   "2026-11-11": [["St. Scholastica", "Hamline"]],
   "2026-11-12": [
     ["Wentworth", "Endicott"],
@@ -337,7 +356,10 @@
     ["Fitchburg St.", "Wentworth"],
     ["Endicott", "Wesleyan (CT)"],
     ["King's", "Wilkes"],
-    ["Johnson & Wales Providence", "Worcester St."]
+    ["Johnson & Wales Providence", "Worcester St."],
+    ["Amherst", null],
+    ["Rivier", null],
+    ["UMass Dartmouth", null]
   ],
   "2026-11-25": [
     ["St. John's", "Bethel"],
@@ -353,7 +375,8 @@
     ["Lawrence", "St. Scholastica"],
     ["Adrian", "UW-Stevens Point"],
     ["St. Mary's (MN)", "UW-Superior"],
-    ["Hiram", "VTSU Castleton"]
+    ["Hiram", "VTSU Castleton"],
+    [null, "Plattsburgh St."]
   ],
   "2026-11-28": [
     ["Wesleyan (CT)", "Albertus Magnus"],
@@ -380,7 +403,9 @@
     ["Gustavus Adolphus", "Utica"],
     ["SUNY Morrisville", "VTSU Castleton"],
     ["Elmira", "Wilkes"],
-    ["Babson", "Williams"]
+    ["Babson", "Williams"],
+    ["Arcadia", null],
+    [null, "Norwich"]
   ],
   "2026-11-29": [
     ["Babson", "Amherst"],
@@ -394,14 +419,21 @@
     ["Hamilton", "Skidmore"],
     ["Trine", "Stevenson"],
     ["Wesleyan (CT)", "Trinity (CT)"],
-    ["SUNY Cortland", "Utica"]
+    ["SUNY Cortland", "Utica"],
+    ["Arcadia", null],
+    ["Western Connecticut St.", null]
   ],
   "2026-12-01": [
     ["Endicott", "Bowdoin"],
     ["Salem St.", "Fitchburg St."],
-    ["Stevenson", "Lebanon Valley"]
+    ["Stevenson", "Lebanon Valley"],
+    ["VTSU Castleton", null],
+    ["Western Connecticut St.", null]
   ],
-  "2026-12-02": [["MCLA", "Rivier"]],
+  "2026-12-02": [
+    ["MCLA", "Rivier"],
+    ["Western New England", null]
+  ],
   "2026-12-03": [
     ["Worcester St.", "Framingham St."],
     ["Salem St.", "UMass Dartmouth"],
@@ -518,7 +550,8 @@
     ["Trinity (CT)", "Plymouth St."],
     ["Skidmore", "SUNY Geneseo"],
     ["Wesleyan (CT)", "St. Joseph (CT)"],
-    ["UW-Stevens Point", "UW-Eau Claire"]
+    ["UW-Stevens Point", "UW-Eau Claire"],
+    ["Southern Maine", null]
   ],
   "2026-12-12": [
     ["King's", "Alvernia"],
@@ -539,11 +572,16 @@
     ["Augsburg", "St. Scholastica"],
     ["UW-Stevens Point", "UW-Eau Claire"],
     ["UW-Stout", "UW-River Falls"],
-    ["Salem St.", "University of New England"]
+    ["Salem St.", "University of New England"],
+    ["Roger Williams", null],
+    [null, "Plymouth St."]
   ],
   "2026-12-18": [["Concordia (WI)", "Hamline"]],
   "2026-12-19": [["Concordia (WI)", "Hamline"]],
-  "2026-12-31": [["Albright", "Salve Regina"]],
+  "2026-12-31": [
+    ["Albright", "Salve Regina"],
+    [null, "Hiram"]
+  ],
   "2027-01-01": [
     ["SUNY Cortland", "Adrian"],
     ["Roger Williams", "Amherst"],
@@ -578,7 +616,9 @@
     ["Utica", "Trine"],
     ["Fitchburg St.", "UMass Boston"],
     ["Hamline", "UW-Superior"],
-    ["Bowdoin", "University of New England"]
+    ["Bowdoin", "University of New England"],
+    [null, "New England College"],
+    [null, "Rivier"]
   ],
   "2027-01-03": [
     ["SUNY Morrisville", "Chatham"],
@@ -632,7 +672,8 @@
     ["St. John's", "UW-Stout"],
     ["Augsburg", "UW-Superior"],
     ["Framingham St.", "VTSU Castleton"],
-    ["Trinity (CT)", "Williams"]
+    ["Trinity (CT)", "Williams"],
+    [null, "Western New England"]
   ],
   "2027-01-09": [
     ["UW-Superior", "Augsburg"],
@@ -675,7 +716,8 @@
     ["Worcester St.", "Salem St."],
     ["UW-Stevens Point", "St. Norbert"],
     ["Western Connecticut St.", "Westfield St."],
-    ["University of New England", "Williams"]
+    ["University of New England", "Williams"],
+    ["Rivier", null]
   ],
   "2027-01-14": [["Hiram", "Chatham"]],
   "2027-01-15": [
@@ -766,6 +808,7 @@
     ["Bethel", "St. John's"],
     ["MCLA", "Williams"]
   ],
+  "2027-01-19": [["Wesleyan (CT)", null]],
   "2027-01-22": [
     ["Utica", "Albertus Magnus"],
     ["Stevenson", "Arcadia"],
@@ -993,7 +1036,8 @@
     ["Beloit", "UW-River Falls"],
     ["UW-Stevens Point", "UW-Superior"],
     ["Elmira", "Utica"],
-    ["Middlebury", "Wesleyan (CT)"]
+    ["Middlebury", "Wesleyan (CT)"],
+    [null, "Western Connecticut St."]
   ],
   "2027-02-06": [
     ["Dubuque", "Adrian"],
@@ -1209,7 +1253,8 @@
     ["Fitchburg St.", "Westfield St."],
     ["Lebanon Valley", "Wilkes"],
     ["Hamilton", "Williams"],
-    ["Rivier", "Worcester St."]
+    ["Rivier", "Worcester St."],
+    [null, "Albright"]
   ],
   "2027-02-27": [["Hiram", "Albright"]]
 }

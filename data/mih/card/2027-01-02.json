@@ -443,7 +443,7 @@
       "heightGap": null,
       "watch": "https://www.miacsportsnetwork.com/concordia/?B=4683550",
       "stats": "https://www.statbroadcast.com/events/statbroadcast.php?gid=ccmm",
-      "statsLabel": null,
+      "statsLabel": "stats on StatBroadcast",
       "chart": {
         "margin": null,
         "plays": false,
@@ -499,7 +499,7 @@
       "heightGap": null,
       "watch": "https://www.curryathletics.com/links/gk3w70",
       "stats": "https://www.curryathletics.com/sports/mice/2026-27/boxscores/20270102_h92p.xml",
-      "statsLabel": null,
+      "statsLabel": "stats on Presto",
       "chart": {
         "margin": null,
         "plays": false,
@@ -1293,6 +1293,118 @@
         "line": false,
         "awayColor": "#000000",
         "homeColor": "#0057b8"
+      }
+    },
+    {
+      "id": "2027-01-02-saint-anselm-at-new-england-college",
+      "tip": null,
+      "neutral": false,
+      "status": "scheduled",
+      "live": null,
+      "away": {
+        "name": "Saint Anselm",
+        "division": 2,
+        "logo": null,
+        "ranks": {
+          "rating": null,
+          "npi": null,
+          "poll": null
+        },
+        "record": null
+      },
+      "home": {
+        "name": "New England College",
+        "division": 3,
+        "logo": "new-england-college.webp",
+        "ranks": {
+          "rating": 60,
+          "npi": 33,
+          "poll": 60
+        },
+        "record": [5, 5]
+      },
+      "final": null,
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": null,
+      "interest": {
+        "rating": null,
+        "npi": null,
+        "poll": null
+      },
+      "leverage": null,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": "https://flosports.link/48kvklu",
+      "stats": "https://athletics.nec.edu/sidearmstats/mhockey/summary",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": null,
+        "homeColor": "#001638"
+      }
+    },
+    {
+      "id": "2027-01-02-saint-michael-s-at-rivier",
+      "tip": null,
+      "neutral": true,
+      "status": "scheduled",
+      "live": null,
+      "away": {
+        "name": "Saint Michael's",
+        "division": 2,
+        "logo": null,
+        "ranks": {
+          "rating": null,
+          "npi": null,
+          "poll": null
+        },
+        "record": null
+      },
+      "home": {
+        "name": "Rivier",
+        "division": 3,
+        "logo": "rivier.webp",
+        "ranks": {
+          "rating": 92,
+          "npi": 90,
+          "poll": 92
+        },
+        "record": [1, 7]
+      },
+      "final": null,
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": null,
+      "interest": {
+        "rating": null,
+        "npi": null,
+        "poll": null
+      },
+      "leverage": null,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": null,
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": null,
+        "homeColor": "#0D1132"
       }
     }
   ]
