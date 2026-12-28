@@ -2865,6 +2865,26 @@ test.describe('hometown page', () => {
     await expect(page.locator('#hometown-near-map .town')).toHaveCount(1);
   });
 
+  test('hometown: the ranking is first, and it keeps its place after a click', async ({
+    page,
+  }) => {
+    await openHometown(page, '?team=Near');
+    const top = async id => (await page.locator(id).boundingBox()).y;
+    expect(await top('#hometown-ranking-section')).toBeLessThan(
+      await top('#hometown-team-name')
+    );
+    const box = page.locator('#hometown-ranking-box');
+    await box.evaluate(e => {
+      e.style.maxHeight = '120px';
+      e.scrollTop = 60;
+    });
+    await page.selectOption('#hometown-team-select', 'Hope');
+    await expect(page.locator('#hometown-team-name')).toHaveText('Hope');
+    expect(await box.evaluate(e => e.scrollTop)).toBe(60);
+    await page.locator('#hometown-search').fill('a');
+    expect(await box.evaluate(e => e.scrollTop)).toBe(0);
+  });
+
   for (const file of Object.keys(HOMETOWN_FILES)) {
     test(`hometown: a message if ${file} does not load`, async ({ page }) => {
       await openHometown(page, '', file);

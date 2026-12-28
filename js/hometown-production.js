@@ -485,12 +485,6 @@
     const box = byId('ranking-box');
     box.hidden = count === 0;
     byId('no-match').hidden = count > 0;
-    // In the order of the ranks, the box starts near the team.
-    const row = box.querySelector('.is-selected');
-    const { column, direction } = rankingTable.state;
-    const isByRank = column === 0 && direction === 1;
-    box.scrollTop =
-      row && isByRank && !byId('search').value ? row.offsetTop - 200 : 0;
   }
 
   // --------------------------------------------------------------------- Maps
@@ -768,7 +762,10 @@
     );
 
     select.addEventListener('change', () => showTeam(select.value));
-    byId('search').addEventListener('input', drawRanking);
+    byId('search').addEventListener('input', () => {
+      drawRanking();
+      byId('ranking-box').scrollTop = 0;
+    });
     byId('ranking').addEventListener('click', event => {
       const link = event.target.closest('a');
       const isNewTab = event.metaKey || event.ctrlKey || event.shiftKey;
