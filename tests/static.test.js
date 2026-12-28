@@ -2462,21 +2462,19 @@ test('Membership: the moves by season and group', () => {
 });
 
 test('Membership: the status of a conference next season', () => {
-  for (const [nextTeams, bid, grace, expected] of [
-    [0, false, 0, 'Ends'],
-    [7, false, 0, 'No bid now'],
-    [5, true, 2, 'Bid ends'],
-    [5, true, 1, 'Below 6'],
-    [6, true, 0, 'At 6'],
-    [7, true, 2, undefined],
+  for (const [nextTeams, bid, grace, text, color] of [
+    [0, false, 0, 'Ends', 'is-lost'],
+    [7, false, 0, 'No bid now', 'is-none'],
+    [5, false, 0, 'No bid now', 'is-none'],
+    [6, false, 0, 'No bid now', 'is-none'],
+    [5, true, 2, 'Bid ends', 'is-lost'],
+    [5, true, 1, 'Below 6', 'is-lost'],
+    [6, true, 0, 'At 6', 'is-near'],
   ]) {
     const row = { nextTeams, bid, grace };
-    assert.equal(
-      membership.status(row)?.text,
-      expected,
-      `${nextTeams} ${bid} ${grace}`
-    );
+    assert.deepEqual(membership.status(row), { text, color }, `${nextTeams}`);
   }
+  assert.equal(membership.status({ nextTeams: 7, bid: true, grace: 2 }), null);
 });
 
 test('Membership: the conferences of the watch table', () => {
@@ -2569,6 +2567,14 @@ test('Membership: the bid of each season', () => {
   for (const [teams, nextTeams, bid, grace, now, next] of [
     [9, 0, true, 0, 'Automatic bid', 'No teams'],
     [6, 6, true, 0, 'Automatic bid', 'Six teams or more. The bid stays'],
+    [
+      6,
+      6,
+      true,
+      1,
+      'Automatic bid, grace year 1',
+      'Six teams or more. The bid stays',
+    ],
     [
       4,
       4,
