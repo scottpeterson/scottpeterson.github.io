@@ -1,0 +1,362 @@
+<!doctype html>
+<!-- data-theme="light": the site ships one light theme. An embedded report (odac.html)
+     has its own dark theme keyed on :root:not([data-theme="light"]). -->
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- One light theme. These stop Firefox for iOS "Website Dark Mode" (Dark
+         Reader) and similar overlays from recoloring the page. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#2c3e50" />
+    <meta name="darkreader-lock" />
+    <title>Men's Tennis Hometown Production 2026-27 - The D3 Stat Lab</title>
+    <link
+      rel="canonical"
+      href="https://thed3statlab.com/mten/hometown_production.html"
+    />
+    <meta
+      name="description"
+      content="The maps show where the players on each Division III men's tennis team grew up and how much of the team's production comes from each town. Production is singles wins, plus half for each doubles win."
+    />
+    <!-- Abbreviations every reader of the site knows. The prose style checker
+         (check_page.py) skips them. -->
+    <meta
+      name="ste-allow"
+      content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
+    />
+
+    <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
+         client does not fetch config/pages.json on every navigation. The data
+         download starts here, during head parse, instead of after
+         DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
+    <script>
+      window.__PAGE_CONFIG__ = {
+        sportCode: 'mten',
+        reportSource: 'reportData/mten/hometownProduction.json',
+      };
+      window.__NAV_ITEMS__ = [
+        { title: 'Home', href: '/' },
+        { title: 'NPI', href: 'npi.html' },
+        { title: 'Season Simulations', href: 'season_simulations.html' },
+        {
+          title: 'Current Season Rankings',
+          href: 'current_season_rankings.html',
+        },
+        { title: 'Conference Rankings', href: 'conference_rankings.html' },
+        { title: 'Composite Rankings', href: 'composite_rankings.html' },
+        { title: 'Team Ratings', href: 'team_ratings.html' },
+        { title: 'Strength of Schedule', href: 'strength_of_schedule.html' },
+        { title: 'Transfers', href: 'transfers.html' },
+        { title: 'Distances', href: 'distances.html' },
+        { title: 'Bracket Builder', href: 'bracket_builder.html' },
+        { title: 'Reports', href: 'reports/' },
+        { title: '26-27 Preseason Rankings', href: 'preseason_rankings.html' },
+        { title: 'Returning and Non-Returning', href: 'returners.html' },
+        { title: 'Publishing Tracker', href: 'publishing_tracker.html' },
+        { title: 'Premium', href: 'premium.html' },
+        { title: 'Contact & About', href: 'contact.html' },
+        { title: 'Reference', href: 'reference.html' },
+      ];
+      (function () {
+        var ds = window.__PAGE_CONFIG__.dataSource;
+        if (ds) {
+          window.__DATA_PREFETCH__ = {
+            source: ds,
+            promise: fetch('/data-encoded/' + ds + '.json'),
+          };
+        }
+      })();
+    </script>
+
+    <!-- Block AI/LLM crawlers from using content for training -->
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="googlebot" content="noai, noimageai" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
+    <link rel="stylesheet" href="/css/command-palette.css" />
+
+    <!-- GoatCounter Analytics -->
+    <script
+      data-goatcounter="https://thed3statlab.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </head>
+  <body class="">
+    <nav class="main-nav">
+      <div class="nav-container">
+        <div class="logo"><a href="/">The D3 Stat Lab</a></div>
+
+        <!-- Hamburger Menu Toggle (only appears on mobile) -->
+        <div class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navMenu">
+          <!-- Close button placed separately at the top of the menu -->
+          <div class="menu-close" id="menuClose"></div>
+
+          <li><a href="/">Home</a></li>
+          <li><a href="/npi.html">NPI</a></li>
+          <li><a href="/season_simulations.html">Season Simulations</a></li>
+          <li>
+            <a href="/current_season_rankings.html">Current Season Rankings</a>
+          </li>
+          <li><a href="/conference_rankings.html">Conference Rankings</a></li>
+          <li><a href="/composite_rankings.html">Composite Rankings</a></li>
+          <li><a href="/team_ratings.html">Team Ratings</a></li>
+          <li><a href="/strength_of_schedule.html">Strength of Schedule</a></li>
+          <li><a href="/transfers.html">Transfers</a></li>
+          <li><a href="/distances.html">Distances</a></li>
+          <li><a href="/bracket_builder.html">Bracket Builder</a></li>
+          <li class="nav-dropdown">
+            <a href="/reports/" class="dropdown-trigger"
+              >Reports <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu">
+              <li><a href="/reports/">All Reports</a></li>
+              <li class="dropdown-divider"></li>
+              <li class="dropdown-heading">Women's Basketball</li>
+              <li>
+                <a href="/reports/16th_win_countdown.html"
+                  >16th Win Countdown</a
+                >
+              </li>
+              <li>
+                <a href="/reports/best_nonconference_games.html"
+                  >2026-27 Best Non-Conference Games</a
+                >
+              </li>
+              <li>
+                <a href="/reports/alwyni_comparison.html"
+                  >At Large When You Need It (ALWYNI) changes</a
+                >
+              </li>
+              <li>
+                <a href="/reports/bubble_watch.html">At-Large Bubble Watch</a>
+              </li>
+              <li><a href="/reports/atlarge_tiers.html">At-Large Tiers</a></li>
+              <li>
+                <a href="/reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
+              </li>
+              <li>
+                <a href="/reports/d3hoops_schedule_report.html"
+                  >Daily Schedule</a
+                >
+              </li>
+              <li>
+                <a href="/reports/host_projections.html">Host Projections</a>
+              </li>
+              <li><a href="/reports/npi_calculator.html">NPI Calculator</a></li>
+              <li>
+                <a href="/reports/schedule_builder.html"
+                  >Schedule Builder: 2026-27</a
+                >
+              </li>
+              <li>
+                <a href="/reports/top25_schedule_quality.html"
+                  >Schedule Quality by Team</a
+                >
+              </li>
+              <li>
+                <a href="/reports/tournament_field_infographic.html"
+                  >Tournament Field</a
+                >
+              </li>
+              <li>
+                <a href="/reports/undefeated_watch.html"
+                  >Undefeated Teams Watch</a
+                >
+              </li>
+              <li class="dropdown-divider"></li>
+              <li class="dropdown-heading">All Sports</li>
+              <li>
+                <a href="/hometown_production.html">Hometown Production</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <a
+              href="#"
+              class="dropdown-trigger"
+              data-folder
+              aria-haspopup="true"
+              >Hibernating <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu dropdown-menu--single">
+              <li>
+                <a href="/preseason_rankings.html">26-27 Preseason Rankings</a>
+              </li>
+              <li><a href="/returners.html">Returning and Non-Returning</a></li>
+              <li><a href="/publishing_tracker.html">Publishing Tracker</a></li>
+            </ul>
+          </li>
+          <li><a href="/premium.html">Premium</a></li>
+          <li><a href="/contact.html">Contact &amp; About</a></li>
+          <li><a href="/reference.html">Reference</a></li>
+        </ul>
+      </div>
+
+      <!-- Overlay for mobile -->
+      <div class="nav-overlay" id="navOverlay"></div>
+    </nav>
+
+    <main>
+      <header>
+        <h1>
+          <span class="page-sport">Men's Tennis</span>
+          Hometown Production <span class="page-year">2026-27</span>
+        </h1>
+        <p>
+          The maps show where the players on each Division III men's tennis team
+          grew up and how much of the team's production comes from each town.
+          Production is singles wins, plus half for each doubles win.
+        </p>
+
+        <!-- js/hometown-production.js writes the date of the data. -->
+        <p class="last-updated"><em id="hometown-updated">&nbsp;</em></p>
+
+        <!-- js/sport-dropdown.js adds the other sports. -->
+        <select
+          id="sportSelect"
+          class="filter-select sport-select"
+          aria-label="Sport"
+        >
+          <option value="mten">Men's Tennis</option>
+        </select>
+      </header>
+      <div class="hometown-page">
+        <section id="hometown-ranking-section" class="table-section" hidden>
+          <h2>Proximity ranking</h2>
+          <p>
+            A team's miles from campus are the average of its players' miles,
+            weighted by their share of production. Distances are straight lines.
+            A hometown in Canada counts as 700 miles. One in Mexico, Central
+            America, or the Caribbean counts as 1,800 miles, and one in another
+            country as 4,000 miles.
+          </p>
+          <input
+            type="search"
+            id="hometown-search"
+            class="search-input hometown-search"
+            placeholder="Search teams and conferences"
+            aria-label="Search teams and conferences"
+            autocomplete="off"
+          />
+          <div
+            id="hometown-ranking-box"
+            class="hometown-scroll hometown-ranking"
+            tabindex="0"
+            role="region"
+            aria-label="Proximity ranking"
+          >
+            <table id="hometown-ranking" class="hometown-table"></table>
+          </div>
+          <p id="hometown-no-match" class="no-results" role="status" hidden>
+            No team matches.
+          </p>
+        </section>
+
+        <section class="table-section">
+          <div id="hometown-form" class="form-group hometown-team">
+            <label for="hometown-team-select">Team</label>
+            <select id="hometown-team-select" class="form-select" disabled>
+              <option value="">Loading teams...</option>
+            </select>
+          </div>
+          <p id="hometown-message" class="no-results" role="alert" hidden></p>
+          <h2 id="hometown-team-name" tabindex="-1" hidden></h2>
+          <p id="hometown-summary" hidden></p>
+        </section>
+
+        <section id="hometown-map-section" class="table-section" hidden>
+          <h2>Hometowns</h2>
+          <p id="hometown-map-note"></p>
+          <div id="hometown-maps" class="hometown-maps">
+            <div id="hometown-near-map" class="hometown-map"></div>
+            <div id="hometown-states-map" class="hometown-map"></div>
+          </div>
+          <p class="hometown-credit">
+            Some locations come from
+            <a href="https://www.geonames.org">GeoNames</a>. License:
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          </p>
+          <div id="hometown-off-map" class="hometown-off-map">
+            <h3>Not on the map</h3>
+            <div class="hometown-scroll">
+              <table class="hometown-table">
+                <thead>
+                  <tr>
+                    <th class="is-text">Hometown</th>
+                    <th>Players</th>
+                    <th>Share</th>
+                  </tr>
+                </thead>
+                <tbody id="hometown-off-map-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div
+            class="hometown-scroll hometown-players"
+            tabindex="0"
+            role="region"
+            aria-label="Players"
+          >
+            <table id="hometown-players" class="hometown-table"></table>
+          </div>
+        </section>
+
+        <section id="hometown-band-section" class="table-section" hidden>
+          <h2>Production by distance</h2>
+          <p>
+            If the filled dot is to the right of the open dot, players from that
+            distance produce more than their share of roster spots.
+          </p>
+          <div id="hometown-bands" class="hometown-bands"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        &copy; <span id="currentYear">2026</span> The D3 Stat Lab. All rights
+        reserved.
+      </p>
+    </footer>
+    <script>
+      document.getElementById('currentYear').textContent =
+        new Date().getFullYear();
+    </script>
+
+    <!-- JavaScript for search, filter and active page functionality -->
+    <script src="/js/navigation.js"></script>
+    <script src="/js/reports-nav.js"></script>
+    <script src="/js/formats.js"></script>
+    <script src="/js/table-controls.js"></script>
+    <script src="/js/data-loader.js"></script>
+    <script src="/js/sport-dropdown.js"></script>
+    <script src="/js/main.js"></script>
+
+    <!-- Hometown Production page logic -->
+    <script src="/js/format-updated.js"></script>
+    <script src="/js/hometown-production.js"></script>
+
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
+    <script src="/js/team-summary.js"></script>
+    <script src="/js/command-palette.js"></script>
+  </body>
+</html>

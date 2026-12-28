@@ -200,10 +200,8 @@
     if (team.rank === null) {
       return `The hometowns for ${fixed(100 - team.known, 1)}% of the production are missing, so the team has no rank.`;
     }
-    const half = team.outsideUS
-      ? 'More than half of the production comes from players from outside the US.'
-      : `Half of the production comes from players who grew up within ${milesText(team.miles)} ${team.miles === 1 ? 'mile' : 'miles'} of campus.`;
-    return `Rank ${team.rank} of ${rankedTeams} by distance. ${half} ${fixed(team.near, 1)}% comes from within 100 miles.`;
+    const miles = `${milesText(team.miles)} ${team.miles === 1 ? 'mile' : 'miles'}`;
+    return `Rank ${team.rank} of ${rankedTeams}. The players grew up an average of ${miles} from campus, weighted by their share of production.`;
   }
 
   const BAND_NAMES = [
@@ -418,8 +416,6 @@
       return decimals === 0 ? whole(value) : fixed(value, decimals);
     });
 
-  const farOrMiles = miles =>
-    miles === null ? 'Outside US' : milesText(miles);
   const RANKING_COLUMNS = [
     {
       label: 'Rank',
@@ -441,17 +437,10 @@
       html: r => escapeHtml(r.conference),
     },
     {
-      label: 'Half of production within (mi)',
+      label: 'Miles',
       first: 1,
-      value: r => milesOrFar(r.miles, r.miles === null),
-      html: r => farOrMiles(r.miles),
-    },
-    numberColumn('Production within 100 mi', 'near', share),
-    {
-      label: 'Half of players within (mi)',
-      first: 1,
-      value: r => milesOrFar(r.playerMiles, r.playerMiles === null),
-      html: r => farOrMiles(r.playerMiles),
+      value: r => r.miles,
+      html: r => (r.miles === null ? '' : milesText(r.miles)),
     },
   ];
 

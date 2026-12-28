@@ -33,7 +33,10 @@
          download starts here, during head parse, instead of after
          DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
     <script>
-      window.__PAGE_CONFIG__ = { sportCode: 'mbb' };
+      window.__PAGE_CONFIG__ = {
+        sportCode: 'mbb',
+        reportSource: 'reportData/mbb/hometownProduction.json',
+      };
       window.__NAV_ITEMS__ = [
         { title: 'Home', href: '/' },
         { title: 'NPI', href: 'npi.html' },
@@ -182,9 +185,9 @@
                 >
               </li>
               <li class="dropdown-divider"></li>
-              <li class="dropdown-heading">Men's Basketball</li>
+              <li class="dropdown-heading">All Sports</li>
               <li>
-                <a href="/mbb/hometown_production.html">Hometown Production</a>
+                <a href="/hometown_production.html">Hometown Production</a>
               </li>
             </ul>
           </li>
@@ -228,11 +231,26 @@
 
         <!-- js/hometown-production.js writes the date of the data. -->
         <p class="last-updated"><em id="hometown-updated">&nbsp;</em></p>
+
+        <!-- js/sport-dropdown.js adds the other sports. -->
+        <select
+          id="sportSelect"
+          class="filter-select sport-select"
+          aria-label="Sport"
+        >
+          <option value="mbb">Men's Basketball</option>
+        </select>
       </header>
       <div class="hometown-page">
         <section id="hometown-ranking-section" class="table-section" hidden>
           <h2>Proximity ranking</h2>
-          <p>Rank 1 has its production from the closest hometowns.</p>
+          <p>
+            A team's miles from campus are the average of its players' miles,
+            weighted by their share of production. Distances are straight lines.
+            A hometown in Canada counts as 700 miles. One in Mexico, Central
+            America, or the Caribbean counts as 1,800 miles, and one in another
+            country as 4,000 miles.
+          </p>
           <input
             type="search"
             id="hometown-search"

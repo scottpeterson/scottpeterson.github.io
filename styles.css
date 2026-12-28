@@ -2801,6 +2801,11 @@ body > footer {
     gap: 4px;
   }
 
+  .hometown-ranking th,
+  .hometown-ranking td {
+    padding-inline: 8px;
+  }
+
   .hometown-ranking .is-text {
     white-space: normal;
   }

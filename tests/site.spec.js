@@ -2559,9 +2559,6 @@ const hometownTeam = (
   conference,
   rank,
   miles,
-  outsideUS: miles === null,
-  playerMiles: miles === null ? null : miles + 24,
-  near: 60.8,
   known: rank === null ? 75.3 : 100,
   bands: shares.map((share, i) => ({
     players: i === 5 ? outside : 1,
@@ -2584,7 +2581,7 @@ const HOMETOWN_FILES = {
     teams: [
       hometownTeam('Near', 'UAA', 1, 5),
       hometownTeam('Hope', 'MIAA', 2, 56, 2),
-      hometownTeam('Far', 'UAA', 3, null, 0, [0, 0, 0, 0, 100, 0]),
+      hometownTeam('Far', 'UAA', 3, 2005, 0, [0, 0, 0, 0, 100, 0]),
       hometownTeam('No Rank', 'NAC', null, 2),
       hometownTeam('Only Ranked', 'NAC', 4, 300),
     ],
@@ -2662,7 +2659,7 @@ test.describe('hometown page', () => {
     await openHometown(page, '?team=Hope');
     await expect(page.locator('#hometown-team-name')).toHaveText('Hope');
     await expect(page.locator('#hometown-summary')).toHaveText(
-      'Rank 2 of 4 by distance. Half of the production comes from players who grew up within 56 miles of campus. 60.8% comes from within 100 miles.'
+      'Rank 2 of 4. The players grew up an average of 56 miles from campus, weighted by their share of production.'
     );
     await expect(page.locator('#hometown-updated')).toHaveText(
       'Updated December 28, 2026, 11:15 AM ET'
@@ -2741,14 +2738,7 @@ test.describe('hometown page', () => {
       '10',
       '+5',
     ]);
-    expect(await rowOf('ranking', 'Hope')).toEqual([
-      '2',
-      'Hope',
-      'MIAA',
-      '56',
-      '60.8%',
-      '80',
-    ]);
+    expect(await rowOf('ranking', 'Hope')).toEqual(['2', 'Hope', 'MIAA', '56']);
     expect(await cells(page, 'ranking', 2)).toEqual([
       'Near',
       'Hope',
@@ -2844,7 +2834,7 @@ test.describe('hometown page', () => {
       '5',
       '56',
       '300',
-      'Outside US',
+      '2,005',
       '2',
     ]);
     await half.locator('button').click();

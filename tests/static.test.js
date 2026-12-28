@@ -2247,9 +2247,6 @@ const row = values => ({
   conference: 'MIAA',
   rank: 130,
   miles: 56,
-  playerMiles: 80,
-  outsideUS: false,
-  near: 60.8,
   known: 100,
   ...values,
 });
@@ -2258,14 +2255,10 @@ test('Hometown Production: the sentence about a team', () => {
   const text = values => hometown.summaryOf(row(values), 398);
   assert.equal(
     text({}),
-    'Rank 130 of 398 by distance. Half of the production comes from players who grew up within 56 miles of campus. 60.8% comes from within 100 miles.'
+    'Rank 130 of 398. The players grew up an average of 56 miles from campus, weighted by their share of production.'
   );
-  assert.ok(text({ miles: 1 }).includes('within 1 mile of campus.'));
-  assert.ok(text({ miles: 1998 }).includes('within 1,998 miles of campus.'));
-  assert.equal(
-    text({ rank: 397, miles: null, outsideUS: true, near: 20.2 }),
-    'Rank 397 of 398 by distance. More than half of the production comes from players from outside the US. 20.2% comes from within 100 miles.'
-  );
+  assert.ok(text({ miles: 1 }).includes('average of 1 mile from'));
+  assert.ok(text({ miles: 1998 }).includes('average of 1,998 miles from'));
   assert.equal(
     text({ rank: null, known: 75.3 }),
     'The hometowns for 24.7% of the production are missing, so the team has no rank.'
