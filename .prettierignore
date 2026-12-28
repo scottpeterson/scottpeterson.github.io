@@ -17,6 +17,14 @@ build/
 data-encoded/
 data/distances.json
 
+# The state borders of the Hometown Production page. Prettier puts each number on its
+# own line, which makes the file about 5 times larger.
+maps/
+
+# The d3-bball-npi repository writes this file with no spaces. Prettier in the commit hook
+# made it 2.1 MB in place of 0.7 MB, and each visitor of the page downloads it.
+reportData/mbb/hometownPlayers.json
+
 # Logs
 *.log
 

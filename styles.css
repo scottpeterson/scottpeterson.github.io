@@ -58,6 +58,11 @@
      note's outline separates it from the white card behind it. */
   --warning-edge: #a87200;
 
+  /* Data on the maps and charts of the Hometown Production page, and the row of a selected
+     team or town. The dark one has 5.4:1 on white. */
+  --data: #b84a0f;
+  --data-soft: #f6dccd;
+
   /* Gradients. Each is defined once, and the default stops match the literals in use. */
   --grad-brand: linear-gradient(135deg, var(--brand), var(--brand-strong));
   --grad-success: linear-gradient(135deg, var(--success), #196f3d);
@@ -404,6 +409,8 @@ body.home.nav-solid .home-hero::before {
   color: #ecf0f1;
   font-size: var(--fs-small);
   font-weight: 600;
+  /* The name of a sport is not the last line of a column. */
+  break-after: avoid;
 }
 
 /* Desktop hover behavior for dropdown */
@@ -2493,6 +2500,313 @@ body > footer {
 @media (max-width: 768px) {
   .ryan-columns {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Hometown Production page (js/hometown-production.js draws the maps, the bands, and the
+   tables). `[hidden]` needs a rule of its own, because display: grid would win. */
+.hometown-page [hidden] {
+  display: none;
+}
+
+.hometown-page p {
+  max-width: 65ch;
+}
+
+.hometown-page h2 {
+  margin-bottom: var(--space-1);
+}
+
+.hometown-page h3 {
+  font-size: var(--fs-body);
+}
+
+.hometown-team {
+  max-width: 500px;
+}
+
+.hometown-maps {
+  display: grid;
+  gap: var(--space-3);
+  align-items: start;
+  margin-top: var(--space-2);
+}
+
+/* Without a near map, the map of the states is alone. */
+.hometown-map {
+  max-width: 720px;
+}
+
+.hometown-maps.has-near-map {
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+}
+
+.hometown-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  corner-shape: squircle;
+  background: #f8f9fa;
+}
+
+.hometown-map text,
+.hometown-bands text {
+  fill: var(--text-1);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: var(--tracking-caption);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.hometown-map .land {
+  fill: var(--border);
+  stroke: #fff;
+  stroke-width: 1.25;
+}
+
+.hometown-map .ring {
+  fill: none;
+  stroke: var(--text-4);
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.hometown-map .ring-label {
+  fill: var(--text-3);
+}
+
+.hometown-map .campus {
+  fill: var(--chrome);
+  stroke: #fff;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.hometown-map .hit {
+  cursor: pointer;
+  fill: transparent;
+}
+
+.hometown-map .dot {
+  fill: var(--data);
+  fill-opacity: 0.62;
+  stroke: var(--data);
+  stroke-width: 1.25;
+}
+
+.hometown-map .town {
+  cursor: pointer;
+}
+
+.hometown-map .town:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.hometown-map .town[aria-pressed='true'] .dot {
+  fill: var(--chrome);
+  fill-opacity: 0.85;
+  stroke: var(--chrome);
+}
+
+.hometown-credit {
+  margin-top: var(--space-1);
+  color: var(--text-3);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-caption);
+}
+
+.hometown-credit a {
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+.hometown-off-map {
+  margin-top: var(--space-3);
+}
+
+.hometown-off-map h3 {
+  margin-bottom: var(--space-1);
+}
+
+.hometown-scroll {
+  width: fit-content;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.hometown-scroll:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.hometown-players {
+  margin-top: var(--space-3);
+}
+
+.hometown-table {
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.hometown-table th,
+.hometown-table td {
+  padding: 8px 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.hometown-table th {
+  color: var(--text-1);
+  vertical-align: bottom;
+}
+
+.hometown-table .is-text {
+  text-align: left;
+}
+
+.hometown-table th:first-child,
+.hometown-table td:first-child {
+  padding-left: 0;
+}
+
+.hometown-table th button {
+  min-height: 32px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.hometown-table th button:focus-visible {
+  outline: 3px solid var(--brand);
+}
+
+/* The arrow is on the side of the header that is not in line with the cells. */
+.hometown-table th[aria-sort='ascending']:not(.is-text) button::before {
+  content: '\2191\00a0' / '';
+}
+
+.hometown-table th[aria-sort='descending']:not(.is-text) button::before {
+  content: '\2193\00a0' / '';
+}
+
+.hometown-table th[aria-sort='ascending'].is-text button::after {
+  content: '\00a0\2191' / '';
+}
+
+.hometown-table th[aria-sort='descending'].is-text button::after {
+  content: '\00a0\2193' / '';
+}
+
+.hometown-table .is-selected td {
+  background: var(--data-soft);
+  font-weight: 600;
+}
+
+/* On this color, a link in the brand blue has a contrast of only 4.45:1. */
+.hometown-table .is-selected a {
+  color: var(--chrome);
+}
+
+.hometown-bands {
+  margin-top: var(--space-2);
+}
+
+.hometown-band {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.hometown-bands svg {
+  display: block;
+}
+
+.hometown-bands .axis {
+  stroke: var(--border);
+}
+
+.hometown-bands .gap {
+  stroke: var(--data);
+  stroke-width: 3;
+}
+
+.hometown-bands .open {
+  fill: #fff;
+  stroke: var(--text-1);
+  stroke-width: 2;
+}
+
+.hometown-bands .filled {
+  fill: var(--data);
+}
+
+.hometown-bands .production {
+  fill: var(--data);
+}
+
+.hometown-search {
+  max-width: 352px;
+  margin: var(--space-2) 0;
+}
+
+.hometown-ranking {
+  position: relative;
+  max-height: 480px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  corner-shape: squircle;
+}
+
+.hometown-ranking th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.hometown-ranking th button {
+  max-width: 116px;
+  white-space: normal;
+}
+
+.hometown-ranking th:first-child,
+.hometown-ranking td:first-child {
+  padding-left: 12px;
+}
+
+.hometown-ranking a {
+  color: var(--brand);
+}
+
+@media (max-width: 900px) {
+  .hometown-maps.has-near-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hometown-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .hometown-ranking .is-text {
+    white-space: normal;
+  }
+
+  .hometown-table th button {
+    min-height: 44px;
   }
 }
 

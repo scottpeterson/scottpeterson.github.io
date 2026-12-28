@@ -2508,3 +2508,423 @@ for (const [title, name, description] of [
     await expect(page).toHaveURL(new RegExp(`:\\d+/${name}\\.html$`));
   });
 }
+
+// Hometown Production, with teams whose numbers do not change
+const HOMETOWN = 'mbb/hometown_production';
+const hasHometown = HOMETOWN in config;
+const PLAYER_FIELDS = [
+  'name',
+  'classYear',
+  'hometown',
+  'latitude',
+  'longitude',
+  'miles',
+  'outsideUS',
+  'share',
+  'gameScore',
+  'games',
+  'minutes',
+  'points',
+  'rebounds',
+  'assists',
+  'plusMinus',
+];
+const EVEN = [20, 20, 20, 20, 20, 0];
+const hometownTeam = (
+  team,
+  conference,
+  rank,
+  miles,
+  outside = 0,
+  shares = EVEN
+) => ({
+  team,
+  conference,
+  rank,
+  miles,
+  outsideUS: miles === null,
+  playerMiles: miles === null ? null : miles + 24,
+  near: 60.8,
+  known: rank === null ? 75.3 : 100,
+  bands: shares.map((share, i) => ({
+    players: i === 5 ? outside : 1,
+    playerShare: [30, 10, 20, 20, 20, 0][i],
+    share,
+  })),
+});
+const hometownPlayer = (name, hometown, place, share, plusMinus = 5) => {
+  const [latitude, longitude, miles, outsideUS = false] = place;
+  const stats = [share * 2, 9, 100, 50, 20, 10, plusMinus];
+  const start = [name, 'JR', hometown, latitude, longitude, miles, outsideUS];
+  return [...start, share, ...stats];
+};
+const ADA = [42.961, -85.489, 34];
+const ABROAD = [null, null, null, true];
+const HOMETOWN_FILES = {
+  'reportData/mbb/hometownProduction.json': {
+    season: '2026-27',
+    updated: '2026-12-28T11:15:00-05:00',
+    teams: [
+      hometownTeam('Near', 'UAA', 1, 5),
+      hometownTeam('Hope', 'MIAA', 2, 56, 2),
+      hometownTeam('Far', 'UAA', 3, null, 0, [0, 0, 0, 0, 100, 0]),
+      hometownTeam('No Rank', 'NAC', null, 2),
+      hometownTeam('Only Ranked', 'NAC', 4, 300),
+    ],
+  },
+  'reportData/mbb/hometownPlayers.json': {
+    columns: PLAYER_FIELDS,
+    teams: [
+      {
+        team: 'Near',
+        latitude: 41.79,
+        longitude: -87.6,
+        players: [
+          hometownPlayer('Near One', 'Chicago, IL', [41.8, -87.6, 1], 100),
+          hometownPlayer('Near Two', 'Small, IL', [41.86, -87.6, 5], 0),
+        ],
+      },
+      {
+        team: 'Hope',
+        latitude: 42.787,
+        longitude: -86.101,
+        players: [
+          hometownPlayer(
+            'Big <b>Town</b>',
+            'Holt, MI',
+            [42.64, -84.52, 80],
+            50
+          ),
+          hometownPlayer('Ada One', 'Ada, MI', ADA, 20),
+          hometownPlayer('Ada Two', 'Ada, MI', ADA, 12.3, null),
+          hometownPlayer('Island', 'Honolulu, HI', [21.3, -157.8, 4200], 8),
+          hometownPlayer('Oslo', 'Oslo, Norway', ABROAD, 5),
+          hometownPlayer('London', 'London, England', ABROAD, 4),
+          hometownPlayer('Unknown', null, [null, null, null], 0.7),
+        ],
+      },
+      {
+        team: 'Far',
+        latitude: 42.787,
+        longitude: -86.101,
+        players: [
+          hometownPlayer('West', 'Turlock, CA', [37.5, -120.8, 1858], 100),
+        ],
+      },
+      {
+        team: 'No Rank',
+        latitude: 42.787,
+        longitude: -86.101,
+        players: [hometownPlayer('Ada Three', 'Ada, MI', ADA, 100)],
+      },
+    ],
+  },
+};
+const openHometown = async (page, query = '', fails = '') => {
+  await isolate(page);
+  for (const [file, body] of Object.entries(HOMETOWN_FILES)) {
+    await page.route(`**/${file}`, r => r.fulfill({ json: body }));
+  }
+  if (fails) {
+    await page.route(`**/${fails}`, r => r.fulfill({ status: 500, body: '' }));
+  }
+  await page.goto(`${HOMETOWN}.html${query}`);
+};
+const cells = (page, id, column) =>
+  page
+    .locator(`#hometown-${id} tbody tr td:nth-child(${column})`)
+    .allInnerTexts();
+
+test.describe('hometown page', () => {
+  test.skip(!hasHometown, 'the source file is absent');
+
+  test('hometown: the team of the address, its maps, lists, and bands', async ({
+    page,
+  }) => {
+    await openHometown(page, '?team=Hope');
+    await expect(page.locator('#hometown-team-name')).toHaveText('Hope');
+    await expect(page.locator('#hometown-summary')).toHaveText(
+      'Rank 2 of 4 by distance. Half of the production comes from players who grew up within 56 miles of campus. 60.8% comes from within 100 miles.'
+    );
+    await expect(page.locator('#hometown-updated')).toHaveText(
+      'Updated December 28, 2026, 11:15 AM ET'
+    );
+    // One circle for the two players from Ada
+    const names = page.locator('#hometown-near-map .town');
+    expect(
+      await names.evaluateAll(all => all.map(e => e.getAttribute('aria-label')))
+    ).toEqual([
+      'Holt, MI, 50.0% of production',
+      'Ada, MI, 32.3% of production',
+    ]);
+    await expect(page.locator('#hometown-states-map .dot')).toHaveCount(2);
+    // The near map has the labels of both towns.
+    await expect(page.locator('#hometown-states-map text')).toHaveCount(0);
+    // Holt, with half of the production, on maps 540 pixels wide
+    for (const [map, radius] of [
+      ['near', 46.7],
+      ['states', 29.7],
+    ]) {
+      const part = await page
+        .locator(`#hometown-${map}-map .dot`)
+        .first()
+        .evaluate(
+          dot =>
+            (dot.r.baseVal.value * 540) /
+            dot.ownerSVGElement.viewBox.baseVal.width
+        );
+      expect(part).toBeCloseTo(radius, 0);
+    }
+    await expect(page.locator('#hometown-near-map .ring-label')).toHaveText([
+      '25 mi',
+      '50 mi',
+      '75 mi',
+    ]);
+    expect(await cells(page, 'off-map', 1)).toEqual([
+      'Honolulu, HI',
+      'Oslo, Norway',
+      'London, England',
+    ]);
+    expect(await cells(page, 'players', 3)).toContain('Not listed');
+    expect(await cells(page, 'players', 4)).toEqual([
+      '80',
+      '34',
+      '34',
+      '4,200',
+      'Outside US',
+      'Outside US',
+      '',
+    ]);
+    await expect(page.locator('.hometown-band')).toHaveCount(6);
+    // 30% of the roster spots and 20% of the production are under 25 miles.
+    const dots = page.locator('.hometown-band').first().locator('circle');
+    const [open, filled] = await dots.evaluateAll(all =>
+      ['open', 'filled'].map(
+        name => all.find(e => e.classList.contains(name)).cx.baseVal.value
+      )
+    );
+    expect(open).toBeGreaterThan(filled);
+    const rowOf = (id, name) =>
+      page
+        .locator(`#hometown-${id} tbody tr`, { hasText: name })
+        .locator('td')
+        .allInnerTexts();
+    expect(await rowOf('players', 'Holt, MI')).toEqual([
+      'Big <b>Town</b>',
+      '50.0%',
+      'Holt, MI',
+      '80',
+      'JR',
+      '100.0',
+      '50',
+      '20',
+      '10',
+      '100',
+      '+5',
+    ]);
+    expect(await rowOf('ranking', 'Hope')).toEqual([
+      '2',
+      'Hope',
+      'MIAA',
+      '56',
+      '60.8%',
+      '80',
+    ]);
+    expect(await cells(page, 'ranking', 2)).toEqual([
+      'Near',
+      'Hope',
+      'Far',
+      'Only Ranked',
+      'No Rank',
+    ]);
+  });
+
+  test('hometown: the dropdown and a click in the ranking change the team', async ({
+    page,
+  }) => {
+    await openHometown(page, '?team=Nobody');
+    const name = page.locator('#hometown-team-name');
+    await expect(name).toHaveText('Near');
+    await expect(page.locator('#hometown-message')).toBeHidden();
+    await page.selectOption('#hometown-team-select', 'Far');
+    await expect(name).toHaveText('Far');
+    await expect(page).toHaveURL(/\?team=Far$/);
+    // Its production is too far away for a near map.
+    await expect(page.locator('#hometown-near-map')).toBeHidden();
+    await expect(page.locator('#hometown-states-map text')).toHaveText(
+      'Turlock 100%'
+    );
+    await expect(page.locator('.hometown-band')).toHaveCount(5);
+    // The number 100.0% is inside its chart.
+    const space = await page
+      .locator('.hometown-band')
+      .last()
+      .evaluate(band => {
+        const chart = band.querySelector('svg').getBoundingClientRect();
+        const ends = [...band.querySelectorAll('text')].map(
+          text => text.getBoundingClientRect().right
+        );
+        return chart.right - Math.max(...ends);
+      });
+    expect(space).toBeGreaterThanOrEqual(0);
+    await page.locator('#hometown-ranking a', { hasText: 'Hope' }).click();
+    await expect(name).toHaveText('Hope');
+    await expect(name).toBeInViewport();
+    await expect(page).toHaveURL(/\?team=Hope$/);
+    await expect(page.locator('#hometown-ranking .is-selected')).toContainText(
+      'Hope'
+    );
+    // The browser remembers the team.
+    await page.goto(`${HOMETOWN}.html`);
+    await expect(name).toHaveText('Hope');
+  });
+
+  test('hometown: a town is selected with a click or Enter, and ends with a click or Escape', async ({
+    page,
+  }) => {
+    await openHometown(page, '?team=Hope');
+    const ada = page.locator('.town[aria-label^="Ada"]');
+    const selected = page.locator('#hometown-players .is-selected');
+    await ada.click();
+    await expect(ada).toHaveAttribute('aria-pressed', 'true');
+    await expect(selected).toHaveCount(2);
+    expect((await cells(page, 'players', 1)).slice(0, 3)).toEqual([
+      'Ada One',
+      'Ada Two',
+      'Big <b>Town</b>',
+    ]);
+    await ada.click();
+    await expect(selected).toHaveCount(0);
+    await ada.focus();
+    await page.keyboard.press('Enter');
+    await expect(selected).toHaveCount(2);
+    await page.keyboard.press('Escape');
+    await expect(selected).toHaveCount(0);
+    await expect(ada).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('hometown: a click on a large circle does not select its small neighbor', async ({
+    page,
+  }) => {
+    await openHometown(page, '?team=Near');
+    for (const name of ['Chicago', 'Small']) {
+      const circle = page.locator(`.town[aria-label^="${name}"]`);
+      await circle.scrollIntoViewIfNeeded();
+      const box = await circle.locator('.dot').boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(circle).toHaveAttribute('aria-pressed', 'true');
+    }
+  });
+
+  test('hometown: sorting and search', async ({ page }) => {
+    await openHometown(page, '?team=Hope');
+    const half = page.locator('#hometown-ranking th').nth(3);
+    await half.locator('button').click();
+    await expect(half).toHaveAttribute('aria-sort', 'ascending');
+    expect(await cells(page, 'ranking', 4)).toEqual([
+      '5',
+      '56',
+      '300',
+      'Outside US',
+      '2',
+    ]);
+    await half.locator('button').click();
+    expect(await cells(page, 'ranking', 1)).toEqual(['3', '4', '2', '1', '']);
+    // A blank plus/minus is last in both directions.
+    const plus = page.locator('#hometown-players th button').last();
+    for (const direction of ['descending', 'ascending']) {
+      await plus.click();
+      await expect(page.locator('#hometown-players th').last()).toHaveAttribute(
+        'aria-sort',
+        direction
+      );
+      expect((await cells(page, 'players', 11)).at(-1)).toBe('');
+    }
+    const search = page.locator('#hometown-search');
+    await search.fill('hope');
+    expect(await cells(page, 'ranking', 2)).toEqual(['Hope']);
+    await search.fill('uaa');
+    expect(await cells(page, 'ranking', 2)).toEqual(['Far', 'Near']);
+    await search.fill('zzz');
+    await expect(page.getByText('No team matches.')).toBeVisible();
+  });
+
+  test('hometown: a team that is in one file only, and a team with no rank', async ({
+    page,
+  }) => {
+    await openHometown(page, '?team=Only%20Ranked');
+    await expect(page.locator('#hometown-summary')).toContainText(
+      'Rank 4 of 4'
+    );
+    await expect(page.locator('#hometown-map-section')).toBeHidden();
+    await expect(page.locator('.hometown-band')).toHaveCount(5);
+    await page.selectOption('#hometown-team-select', 'No Rank');
+    await expect(page.locator('#hometown-summary')).toHaveText(
+      'The hometowns for 24.7% of the production are missing, so the team has no rank.'
+    );
+    await expect(page.locator('#hometown-near-map .town')).toHaveCount(1);
+  });
+
+  for (const file of Object.keys(HOMETOWN_FILES)) {
+    test(`hometown: a message if ${file} does not load`, async ({ page }) => {
+      await openHometown(page, '', file);
+      await expect(
+        page.getByText('The hometown data did not load. Reload the page.')
+      ).toBeVisible();
+      await expect(page.locator('#hometown-ranking-section')).toBeHidden();
+    });
+  }
+
+  test('hometown: without the state borders, only the maps are absent', async ({
+    page,
+  }) => {
+    await openHometown(page, '?team=Hope', 'maps/us_states.json');
+    await expect(page.locator('#hometown-players tbody tr')).toHaveCount(7);
+    await expect(page.locator('#hometown-maps')).toBeHidden();
+    await expect(page.locator('#hometown-off-map')).toBeVisible();
+    await expect(page.locator('.hometown-band')).toHaveCount(6);
+    await expect(page.locator('#hometown-ranking')).toBeVisible();
+  });
+
+  test('hometown: works when the browser blocks saved settings', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new Error('blocked');
+        },
+      });
+    });
+    await openHometown(page);
+    await expect(page.locator('#hometown-team-name')).toHaveText('Near');
+    await page.selectOption('#hometown-team-select', 'Hope');
+    await expect(page.locator('#hometown-players tbody tr')).toHaveCount(7);
+  });
+
+  for (const [size, viewport] of Object.entries(SIZES)) {
+    test(`hometown menu: ${size}`, async ({ page }) => {
+      await isolate(page);
+      await page.setViewportSize(viewport);
+      await page.goto('npi.html');
+      const reportsLink = page.locator('.dropdown-trigger[href$="reports/"]');
+      if (size === 'phone') {
+        await page.click('#menuToggle');
+        await expect(page.locator('#navMenu')).toHaveClass(/active/);
+        await reportsLink.click();
+      } else {
+        await reportsLink.hover();
+      }
+      const item = page.locator('#navMenu a[href$="hometown_production.html"]');
+      await item.scrollIntoViewIfNeeded();
+      await expect(item).toBeInViewport({ ratio: 1 });
+      if (size === 'phone') {
+        expect((await item.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      }
+      await item.click();
+      await expect(page).toHaveURL(/\/mbb\/hometown_production\.html/);
+      await expect(item).toHaveClass(/active/);
+      await expect(reportsLink).toHaveClass(/active/);
+    });
+  }
+});

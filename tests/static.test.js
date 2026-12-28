@@ -14,7 +14,7 @@ const {
   data,
   allSports,
 } = require('./helpers');
-const { sportPages } = require('../lib/sport-pages');
+const { dropPagesWithNoSource, sportPages } = require('../lib/sport-pages');
 const { baseCode } = require('../lib/sports');
 const {
   TABLES,
@@ -22,6 +22,8 @@ const {
   seasonNote,
   seasonDescription,
 } = require('../lib/season-year');
+const hometown = require('../js/hometown-production.js');
+const HOMETOWN = 'mbb/hometown_production';
 const KEY = 'D3StatLab2025';
 const decode = f => {
   const b = Buffer.from(
@@ -55,6 +57,7 @@ test('committed pages match a fresh build', t => {
     'templates',
     'data',
     'reports',
+    'reportData',
     'lib',
     'js',
     'css',
@@ -155,6 +158,7 @@ const NO_SPORT = [
   'success',
   'cancel',
   'odac',
+  'reports/index',
 ];
 test('a page about one sport names it first in its title and heading', () => {
   const bad = [];
@@ -318,6 +322,7 @@ test('the sitemap has each page of the menu and of each sport, and no other page
     'premium.html',
     'contact.html',
     'reference.html',
+    ...(HOMETOWN in config ? [`${HOMETOWN}.html`] : []),
   ];
   assert.deepEqual(
     [...found].sort(),
@@ -1933,4 +1938,327 @@ test('Bracket Builder is a menu item of every page, and no page links to ryan.ht
     }
   }
   assert.deepEqual(bad, []);
+});
+
+// The daily scripts run these tests before each push. Without the file of the page, the
+// site has no such page.
+const noHometown = !(HOMETOWN in config) && 'the source file is absent';
+
+test('Hometown Production: a build without its file has no page and no link', t => {
+  const page = { reportSource: 'reportData/mbb/hometownProduction.json' };
+  const absent = { npi: {}, [HOMETOWN]: page };
+  dropPagesWithNoSource(absent, trialSite(t, [], {}));
+  assert.deepEqual(Object.keys(absent), ['npi']);
+  const present = { npi: {}, [HOMETOWN]: page };
+  dropPagesWithNoSource(
+    present,
+    trialSite(t, [], { [page.reportSource]: { teams: [] } })
+  );
+  assert.deepEqual(Object.keys(present), ['npi', HOMETOWN]);
+  const Engine = require('../build.js');
+  const engine = new Engine();
+  engine.config = absent;
+  assert.deepEqual(engine.sourceReports(), []);
+});
+
+test(
+  'Hometown Production: the title and heading have the season of its file',
+  { skip: noHometown },
+  () => {
+    const { season } = JSON.parse(readPage(config[HOMETOWN].reportSource));
+    const html = readPage(`${HOMETOWN}.html`);
+    const name = `Men\u0027s Basketball Hometown Production ${season}`;
+    assert.match(season, /^20\d\d-\d\d$/);
+    assert.equal(
+      words(html.match(/<title>(.*?)<\/title>/s)[1]),
+      `${name} - The D3 Stat Lab`
+    );
+    assert.equal(words(html.match(/<h1>(.*?)<\/h1>/s)[1]), name);
+    assert.doesNotMatch(html, /id="sportSelect"|premium-cta-banner/);
+  }
+);
+
+test(
+  'Hometown Production: the Reports menu has it below a heading of its sport',
+  { skip: noHometown },
+  () => {
+    for (const f of [
+      'npi.html',
+      'mbb/npi.html',
+      'reports/index.html',
+      `reports/${reports.find(r => r !== 'index.html')}`,
+    ]) {
+      const parts = readPage(f)
+        .split('<li class="dropdown-divider"></li>')
+        .slice(1)
+        .map(part => part.split('</ul>')[0]);
+      assert.equal(parts.length, 2, f);
+      assert.equal(
+        words(parts[1]),
+        'Men\u0027s Basketball Hometown Production',
+        f
+      );
+      const [, href] = parts[1].match(/href="(.*?)"/);
+      const target = href.startsWith('/')
+        ? href.slice(1)
+        : path.join(path.dirname(f), href);
+      assert.equal(target, `${HOMETOWN}.html`, f);
+    }
+  }
+);
+
+test(
+  'the Reports page has a heading for each sport, and a card for each report',
+  { skip: noHometown },
+  () => {
+    const html = readPage('reports/index.html');
+    const main = html.match(/<main>.*<\/main>/s)[0];
+    const all = tag =>
+      [
+        ...main.matchAll(new RegExp(`<${tag}\\b[^>]*>(.*?)</${tag}>`, 'gs')),
+      ].map(m => words(m[1]));
+    assert.equal(
+      words(html.match(/<title>(.*?)<\/title>/s)[1]),
+      'Reports - The D3 Stat Lab'
+    );
+    assert.deepEqual(all('h1'), ['Reports']);
+    assert.deepEqual(all('h2'), [
+      'Women\u0027s Basketball',
+      'Men\u0027s Basketball',
+    ]);
+    // Each file of reports/ except index.html, and Hometown Production
+    assert.equal(all('h3').length, reports.length);
+    assert.equal(all('h3').at(-1), 'Hometown Production');
+  }
+);
+
+const near = (value, want, message) =>
+  assert.ok(
+    Math.abs(value - want) < 0.0015,
+    `${message}: ${value}, not ${want}`
+  );
+const person = values => ({
+  name: 'A',
+  hometown: 'Town, MI',
+  latitude: 42,
+  longitude: -85,
+  miles: 10,
+  outsideUS: false,
+  share: 0,
+  ...values,
+});
+const { rings } = JSON.parse(readPage('maps/us_states.json'));
+
+test('Hometown Production: the positions on both maps', () => {
+  const campus = { latitude: 42.787, longitude: -86.102 };
+  const at = (latitude, longitude) => ({ latitude, longitude });
+  const detroit = hometown.nearPosition(campus, at(42.383, -83.102), 200);
+  near(detroit.x, 0.883, 'Detroit x');
+  near(detroit.y, 0.563, 'Detroit y');
+  const chicago = hometown.nearPosition(campus, at(41.8, -87.6), 200);
+  near(chicago.x, 0.307, 'Chicago x');
+  near(chicago.y, 0.669, 'Chicago y');
+  const states = hometown.statesMap(rings);
+  near(states.aspect, 0.6324, 'height');
+  for (const [name, place, x, y] of [
+    ['Detroit', at(42.383, -83.102), 0.739, 0.206],
+    ['Seattle', at(47.6, -122.3), 0.085, 0.036],
+    ['Miami', at(25.8, -80.2), 0.857, 0.595],
+  ]) {
+    const position = states.position(place);
+    near(position.x, x, `${name} x`);
+    near(position.y, y, `${name} y`);
+  }
+});
+
+test('Hometown Production: the size of the near map', () => {
+  const team = (...parts) =>
+    parts.map(([miles, share, outsideUS = false]) =>
+      person({ miles, share, outsideUS })
+    );
+  assert.equal(hometown.nearMiles(team([90, 80], [900, 20])), 100);
+  assert.equal(hometown.nearMiles(team([180, 80], [900, 20])), 200);
+  assert.equal(hometown.nearMiles(team([390, 80], [900, 20])), 400);
+  assert.equal(hometown.nearMiles(team([390, 60], [900, 40])), 400);
+  assert.equal(hometown.nearMiles(team([390, 49], [900, 51])), null);
+  assert.equal(hometown.nearMiles(team([100, 75], [900, 25])), 100);
+  assert.equal(hometown.nearMiles(team([400, 50], [900, 50])), 400);
+  // A player from outside the US counts as far.
+  assert.equal(hometown.nearMiles(team([10, 49], [null, 51, true])), null);
+  // A hometown with no location does not count: 40 of 50 is 80%.
+  assert.equal(hometown.nearMiles(team([90, 40], [900, 10], [null, 50])), 100);
+  assert.equal(hometown.nearMiles(team([10, 0])), null);
+});
+
+test('Hometown Production: the towns, and the hometowns with no circle', () => {
+  const nowhere = { latitude: null, longitude: null, miles: null };
+  const players = [
+    person({ hometown: 'Ada, MI', share: 5.1 }),
+    person({ hometown: 'Ada Township, MI', share: 10.2 }),
+    person({ hometown: 'Holt, MI', latitude: 42.6, share: 12 }),
+    person({
+      hometown: 'Honolulu, HI',
+      latitude: 21.3,
+      longitude: -157.8,
+      share: 3,
+    }),
+    person({
+      ...nowhere,
+      hometown: 'London, England',
+      outsideUS: true,
+      share: 2,
+    }),
+    person({
+      ...nowhere,
+      hometown: 'London, England',
+      outsideUS: true,
+      share: 4,
+    }),
+    person({ ...nowhere, hometown: 'Oslo, Norway', outsideUS: true, share: 1 }),
+    person({ ...nowhere, hometown: null, share: 9 }),
+  ];
+  const show = list => list.map(t => [t.name, t.players, t.share]);
+  assert.deepEqual(show(hometown.townsOf(players)), [
+    ['Ada Township, MI', 2, 15.3],
+    ['Holt, MI', 1, 12],
+    ['Honolulu, HI', 1, 3],
+  ]);
+  assert.deepEqual(show(hometown.townsOffMap(players)), [
+    ['London, England', 2, 6],
+    ['Honolulu, HI', 1, 3],
+    ['Oslo, Norway', 1, 1],
+  ]);
+});
+
+test('Hometown Production: the size and the label of a circle', () => {
+  assert.equal(hometown.circleRadius(25, 66, 540), 33);
+  assert.equal(hometown.circleRadius(25, 42, 270), 10.5);
+  assert.equal(hometown.circleRadius(0, 66, 540), 3);
+  const circle = (name, share, x, y) => ({ name, share, x, y, radius: 5 });
+  const label = (circles, taken) =>
+    hometown.placeLabels(circles, 300, 200, taken).map(l => [l.text, l.anchor]);
+  assert.deepEqual(
+    label([
+      circle('Zeeland, MI', 16.4, 50, 50),
+      circle('Ada, MI', 0.4, 50, 100),
+      circle('Holt, MI', 0, 50, 150),
+      // At the right edge, the label is on the left.
+      circle('Troy, MI', 2.5, 290, 50),
+    ]),
+    [
+      ['Zeeland 16%', 'start'],
+      ['Ada <1%', 'start'],
+      ['Holt 0%', 'start'],
+      ['Troy 3%', 'end'],
+    ]
+  );
+  // A label does not cover a box that is taken, and one with no free place is omitted.
+  const [at] = [circle('Ada, MI', 5, 100, 100)];
+  assert.deepEqual(label([at], [[105, 90, 160, 110]]), [['Ada 5%', 'end']]);
+  assert.deepEqual(label([at], [[0, 0, 300, 200]]), []);
+  // The height of the map is not its width.
+  const low = hometown.placeLabels([circle('Ada, MI', 5, 150, 197)], 300, 200);
+  assert.ok(low[0].box[3] <= 198);
+});
+
+const row = values => ({
+  team: 'Hope',
+  conference: 'MIAA',
+  rank: 130,
+  miles: 56,
+  playerMiles: 80,
+  outsideUS: false,
+  near: 60.8,
+  known: 100,
+  ...values,
+});
+
+test('Hometown Production: the sentence about a team', () => {
+  const text = values => hometown.summaryOf(row(values), 398);
+  assert.equal(
+    text({}),
+    'Rank 130 of 398 by distance. Half of the production comes from players who grew up within 56 miles of campus. 60.8% comes from within 100 miles.'
+  );
+  assert.ok(text({ miles: 1 }).includes('within 1 mile of campus.'));
+  assert.ok(text({ miles: 1998 }).includes('within 1,998 miles of campus.'));
+  assert.equal(
+    text({ rank: 397, miles: null, outsideUS: true, near: 20.2 }),
+    'Rank 397 of 398 by distance. More than half of the production comes from players from outside the US. 20.2% comes from within 100 miles.'
+  );
+  assert.equal(
+    text({ rank: null, known: 75.3 }),
+    'The hometowns for 24.7% of the production are missing, so the team has no rank.'
+  );
+});
+
+test('Hometown Production: the bands and their axis', () => {
+  const bands = (last, share = 20) =>
+    [share, 10, 10, 10, 10, 5].map((value, i) => ({
+      players: i === 5 ? last : 1,
+      playerShare: 10,
+      share: value,
+    }));
+  const names = last =>
+    hometown.bandsOf({ bands: bands(last) }).map(b => b.name);
+  assert.equal(names(0).length, 5);
+  assert.deepEqual(names(0).slice(-1), ['Over 250 miles']);
+  assert.equal(names(2).length, 6);
+  assert.equal(names(2)[5], 'Outside the US');
+  for (const [share, end] of [
+    [20, 50],
+    [50, 50],
+    [50.1, 60],
+    [96.2, 100],
+    [100, 100],
+  ]) {
+    assert.equal(hometown.bandAxisEnd(bands(0, share)), end, share);
+  }
+});
+
+test('Hometown Production: sorting and search in the ranking', () => {
+  const rows = [
+    row({ team: 'Far', rank: 3, miles: null }),
+    row({ team: 'None', conference: 'UAA', rank: null, miles: 2 }),
+    row({ team: 'Near', conference: 'UAA', rank: 1, miles: 5 }),
+    row({ team: 'Hope', rank: 2, miles: 56 }),
+  ];
+  const order = direction =>
+    hometown
+      .sortRows(
+        rows,
+        r => hometown.milesOrFar(r.miles, r.miles === null),
+        direction,
+        r => r.rank === null
+      )
+      .map(r => r.team);
+  assert.deepEqual(order(1), ['Near', 'Hope', 'Far', 'None']);
+  assert.deepEqual(order(-1), ['Far', 'Hope', 'Near', 'None']);
+  // A blank value is last in each direction.
+  const blanks = [{ v: null }, { v: 2 }, { v: -1 }];
+  for (const [direction, want] of [
+    [1, [-1, 2, null]],
+    [-1, [2, -1, null]],
+  ]) {
+    assert.deepEqual(
+      hometown.sortRows(blanks, r => r.v, direction).map(r => r.v),
+      want
+    );
+  }
+  const found = text =>
+    rows.filter(r => hometown.matchesSearch(r, text)).map(r => r.team);
+  assert.deepEqual(found('hope'), ['Hope']);
+  assert.deepEqual(found(' uaa'), ['None', 'Near']);
+  assert.deepEqual(found('zzz'), []);
+});
+
+test('Hometown Production: the first team', () => {
+  const ranking = [
+    row({ team: 'Hope', rank: 2 }),
+    row({ team: 'Near', rank: 1 }),
+  ];
+  const first = (...wanted) =>
+    hometown.firstTeam(['Hope', 'Near', 'Other'], ranking, wanted);
+  assert.equal(first('Other', 'Hope'), 'Other');
+  assert.equal(first('Nobody', 'Hope'), 'Hope');
+  assert.equal(first('Nobody', null), 'Near');
 });

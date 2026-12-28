@@ -71,6 +71,10 @@ These tokens live in `styles.css` `:root`. They alias the values already in use,
   --danger: #b03a2e; /* white text 6.0:1; as text on white 6.0:1 */
   --warning: #f0a500;
 
+  /* Hometown Production: data on its maps and charts, and a selected row */
+  --data: #b84a0f; /* 5.4:1 on white */
+  --data-soft: #f6dccd;
+
   /* Gradients (single definitions) */
   --grad-brand: linear-gradient(135deg, var(--brand), var(--brand-strong));
   --grad-chrome: linear-gradient(

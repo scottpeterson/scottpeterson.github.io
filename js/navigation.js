@@ -227,19 +227,16 @@ function setActiveNavLink() {
       }
     });
 
-    // A page inside a folder dropdown (build.js generateFolderDropdown, for
-    // example Hibernating) also highlights the folder's trigger, so the
-    // closed menu shows where the reader is. This runs here and not in
-    // reports-nav.js because the loop above clears every nav link's active
-    // class, the trigger's included.
-    document
-      .querySelectorAll('.dropdown-trigger[data-folder]')
-      .forEach(function (trigger) {
-        const menu = trigger.parentElement.querySelector('.dropdown-menu');
-        if (menu && menu.querySelector('a.active')) {
-          trigger.classList.add('active');
-        }
-      });
+    // A page inside a dropdown (a folder such as Hibernating, or Reports) also
+    // highlights the dropdown's trigger, so the closed menu shows where the
+    // reader is. This runs here and not in reports-nav.js because the loop
+    // above clears every nav link's active class, the trigger's included.
+    document.querySelectorAll('.dropdown-trigger').forEach(function (trigger) {
+      const menu = trigger.parentElement.querySelector('.dropdown-menu');
+      if (menu && menu.querySelector('a.active')) {
+        trigger.classList.add('active');
+      }
+    });
   } catch (error) {
     console.error('Error in setActiveNavLink:', error);
   }

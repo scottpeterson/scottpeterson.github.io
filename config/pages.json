@@ -1287,5 +1287,16 @@
     "dataSource": null,
     "showInNav": false,
     "embedHtml": "data/embedded_html/odac_scheduling_tool.html"
+  },
+  "mbb/hometown_production": {
+    "sport": "Men's Basketball",
+    "sportCode": "mbb",
+    "title": "Hometown Production",
+    "heading": "Hometown Production",
+    "description": "Hometowns of the players on each Division III men's basketball roster, sized by their part of the team's production. Production is a player's Game Scores added up over the season.",
+    "hasSearch": false,
+    "dataSource": null,
+    "reportSource": "reportData/mbb/hometownProduction.json",
+    "isHometownPage": true
   }
 }

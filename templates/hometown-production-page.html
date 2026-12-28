@@ -1,0 +1,84 @@
+<div class="hometown-page">
+  <section class="table-section">
+    <div id="hometown-form" class="form-group hometown-team">
+      <label for="hometown-team-select">Team</label>
+      <select id="hometown-team-select" class="form-select" disabled>
+        <option value="">Loading teams...</option>
+      </select>
+    </div>
+    <p id="hometown-message" class="no-results" role="alert" hidden></p>
+    <h2 id="hometown-team-name" tabindex="-1" hidden></h2>
+    <p id="hometown-summary" hidden></p>
+  </section>
+
+  <section id="hometown-map-section" class="table-section" hidden>
+    <h2>Hometowns</h2>
+    <p id="hometown-map-note"></p>
+    <div id="hometown-maps" class="hometown-maps">
+      <div id="hometown-near-map" class="hometown-map"></div>
+      <div id="hometown-states-map" class="hometown-map"></div>
+    </div>
+    <p class="hometown-credit">
+      Some locations come from
+      <a href="https://www.geonames.org">GeoNames</a>. License:
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </p>
+    <div id="hometown-off-map" class="hometown-off-map">
+      <h3>Not on the map</h3>
+      <div class="hometown-scroll">
+        <table class="hometown-table">
+          <thead>
+            <tr>
+              <th class="is-text">Hometown</th>
+              <th>Players</th>
+              <th>Share</th>
+            </tr>
+          </thead>
+          <tbody id="hometown-off-map-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div
+      class="hometown-scroll hometown-players"
+      tabindex="0"
+      role="region"
+      aria-label="Players"
+    >
+      <table id="hometown-players" class="hometown-table"></table>
+    </div>
+  </section>
+
+  <section id="hometown-band-section" class="table-section" hidden>
+    <h2>Production by distance</h2>
+    <p>
+      If the filled dot is to the right of the open dot, players from that
+      distance produce more than their share of roster spots.
+    </p>
+    <div id="hometown-bands" class="hometown-bands"></div>
+  </section>
+
+  <section id="hometown-ranking-section" class="table-section" hidden>
+    <h2>Proximity ranking</h2>
+    <p>Rank 1 has its production from the closest hometowns.</p>
+    <input
+      type="search"
+      id="hometown-search"
+      class="search-input hometown-search"
+      placeholder="Search teams and conferences"
+      aria-label="Search teams and conferences"
+      autocomplete="off"
+    />
+    <div
+      id="hometown-ranking-box"
+      class="hometown-scroll hometown-ranking"
+      tabindex="0"
+      role="region"
+      aria-label="Proximity ranking"
+    >
+      <table id="hometown-ranking" class="hometown-table"></table>
+    </div>
+    <p id="hometown-no-match" class="no-results" role="status" hidden>
+      No team matches.
+    </p>
+  </section>
+</div>

@@ -13,7 +13,12 @@ const fs = require('fs').promises;
 const { watch } = require('fs');
 const path = require('path');
 const prettier = require('prettier');
-const { sportPages, bracketWords } = require('./lib/sport-pages');
+const {
+  sportPages,
+  bracketWords,
+  dropPagesWithNoSource,
+} = require('./lib/sport-pages');
+const { formatUpdated } = require('./js/format-updated.js');
 const {
   seasonYear,
   seasonNote,
@@ -206,6 +211,10 @@ class TemplateEngine {
         'templates/bracket-builder-page.html',
         'utf8'
       );
+      this.templates.hometownPage = await fs.readFile(
+        'templates/hometown-production-page.html',
+        'utf8'
+      );
       this.templates.privacyPage = await fs.readFile(
         'templates/privacy-page.html',
         'utf8'
@@ -232,6 +241,7 @@ class TemplateEngine {
       this.config = JSON.parse(configData);
       // The pages of the other sports, for example 'mbb/season_simulations'
       Object.assign(this.config, sportPages(this.config, '.'));
+      dropPagesWithNoSource(this.config, '.');
       console.log('✓ Configuration loaded');
     } catch (error) {
       console.error('Error loading configuration:', error);
@@ -550,8 +560,8 @@ ${links}
     }
   }
 
-  // Every report is about women's basketball. The menu and the Reports page
-  // name the sport once, above the list, so each name leaves it out.
+  // Every report of reports/ is about women's basketball. The menu and the Reports
+  // page name the sport once, above the list, so each name leaves it out.
   shortReportTitles(reports) {
     return reports
       .map(r => ({
@@ -559,6 +569,23 @@ ${links}
         title: r.title.replace(/^(D3 )?Women's Basketball /, ''),
       }))
       .sort((a, b) => a.title.localeCompare(b.title));
+  }
+
+  // The pages with a `reportSource`, under the name of their sport:
+  // [["Men's Basketball", [{ href, title }]]]. They are in the Reports menu and on the
+  // Reports page, below the reports of reports/.
+  sourceReports() {
+    const sports = new Map();
+    for (const [key, page] of Object.entries(this.config)) {
+      if (page.reportSource) {
+        const pages = sports.get(page.sport) || [];
+        sports.set(page.sport, [
+          ...pages,
+          { href: `${key}.html`, title: page.title },
+        ]);
+      }
+    }
+    return [...sports];
   }
 
   // Generate Reports dropdown menu by reading reports directory.
@@ -585,6 +612,20 @@ ${links}
           `              <li><a href="${pfx}reports/${r.file}">${this.escapeHtml(r.title)}</a></li>`
       )
       .join('\n');
+    const otherSports = this.sourceReports()
+      .map(([sport, pages]) => {
+        const links = pages
+          .map(
+            ({ href, title }) =>
+              `              <li><a href="${pfx}${href}">${this.escapeHtml(title)}</a></li>`
+          )
+          .join('\n');
+        return `
+              <li class="dropdown-divider"></li>
+              <li class="dropdown-heading">${this.escapeHtml(sport)}</li>
+${links}`;
+      })
+      .join('');
 
     return `<li class="nav-dropdown">
             <a href="${pfx}reports/" class="dropdown-trigger">Reports <span class="dropdown-arrow">▾</span></a>
@@ -592,7 +633,7 @@ ${links}
               <li><a href="${pfx}reports/">All Reports</a></li>
               <li class="dropdown-divider"></li>
               <li class="dropdown-heading">Women's Basketball</li>
-${dropdownItems}
+${dropdownItems}${otherSports}
             </ul>
           </li>`;
   }
@@ -609,14 +650,31 @@ ${dropdownItems}
       return;
     }
 
-    // Generate report cards
-    const cards = reports
-      .map(
-        r => `        <div class="report-card">
-          <h2><a href="${r.slug}.html">${this.escapeHtml(r.title)}</a></h2>
+    // Generate the report cards of each sport
+    const grids = [
+      [
+        'Women\u0027s Basketball',
+        reports.map(r => ({ href: `${r.slug}.html`, title: r.title })),
+      ],
+      ...this.sourceReports().map(([sport, pages]) => [
+        sport,
+        pages.map(p => ({ ...p, href: `/${p.href}` })),
+      ]),
+    ]
+      .map(([sport, pages]) => {
+        const cards = pages
+          .map(
+            ({ href, title }) => `        <div class="report-card">
+          <h3><a href="${href}">${this.escapeHtml(title)}</a></h3>
           <span class="report-card-arrow" aria-hidden="true"></span>
         </div>`
-      )
+          )
+          .join('\n');
+        return `      <h2>${this.escapeHtml(sport)}</h2>
+      <div class="reports-grid">
+${cards}
+      </div>`;
+      })
       .join('\n');
 
     // Reuse the canonical nav shell, with absolute hrefs because
@@ -634,8 +692,8 @@ ${dropdownItems}
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
-    <title>Women's Basketball Reports - The D3 Stat Lab</title>
-    <meta name="description" content="Standalone reports on Division III women's basketball from The D3 Stat Lab." />
+    <title>Reports - The D3 Stat Lab</title>
+    <meta name="description" content="Reports on Division III sports from The D3 Stat Lab." />
     <!-- Abbreviations every reader of the site knows, as in templates/base.html. -->
     <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI" />
 
@@ -659,14 +717,10 @@ ${dropdownItems}
 
     <main>
       <header>
-        <h1>
-          <span class="page-sport">Women's Basketball</span> Reports
-        </h1>
+        <h1>Reports</h1>
       </header>
 
-      <div class="reports-grid">
-${cards}
-      </div>
+${grids}
     </main>
 
     <footer>
@@ -931,6 +985,7 @@ ${cards}
       IS_PREMIUM_PAGE: data.isPremiumPage,
       IS_DISTANCES_PAGE: data.isDistancesPage,
       IS_RYAN_PAGE: data.isRyanPage,
+      IS_HOMETOWN_PAGE: data.isHometownPage,
       IS_BRACKET_BUILDER_PAGE: data.isBracketBuilderPage,
       BRACKET_PODS: data.bracketFormat === 'pods',
       BRACKET_SITES: data.bracketFormat === 'sites',
@@ -1008,32 +1063,11 @@ ${cards}
   async getDataUpdatedDate(filePath) {
     try {
       const stats = await fs.stat(filePath);
-      return this.formatUpdated(stats.mtime);
+      return formatUpdated(stats.mtime);
     } catch (error) {
       console.warn(`Could not stat ${filePath}:`, error.message);
       return null;
     }
-  }
-
-  formatUpdated(date) {
-    // Approved update-line format: "November 12, 2026, 7:14 AM ET" (no
-    // leading zero on the hour, and Eastern Time (ET) for both standard
-    // and daylight time). Built from parts because toLocaleString writes
-    // "at" and "EST".
-    const parts = Object.fromEntries(
-      new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      })
-        .formatToParts(date)
-        .map(p => [p.type, p.value])
-    );
-    return `${parts.month} ${parts.day}, ${parts.year}, ${parts.hour}:${parts.minute} ${parts.dayPeriod} ET`;
   }
 
   // Feature-card icon set (design system phase 5). It is one deliberate icon
@@ -1539,6 +1573,8 @@ ${cards.join('\n')}
         tableContent = this.renderTemplate(this.templates.ryanPage, {
           sectionTitle: pageConfig.sectionTitle,
         });
+      } else if (pageConfig.isHometownPage) {
+        tableContent = this.renderTemplate(this.templates.hometownPage, {});
       } else if (pageConfig.isBracketBuilderPage) {
         // Bracket builder: drag-and-drop field with committee checks
         tableContent = this.renderTemplate(this.templates.bracketBuilderPage, {
@@ -1606,7 +1642,7 @@ ${cards.join('\n')}
       let fieldYear;
       if (field) {
         if (field.field_updated) {
-          lastUpdated = this.formatUpdated(new Date(field.field_updated));
+          lastUpdated = formatUpdated(new Date(field.field_updated));
         }
         fieldYear =
           pageConfig.fieldYear ||
@@ -1697,7 +1733,11 @@ ${cards.join('\n')}
         })();
       </script>`;
 
-      const year = fieldYear || seasonYear(pageConfig, '.');
+      // The page of a report has the season of its source file.
+      const reportSeason =
+        pageConfig.reportSource &&
+        JSON.parse(await fs.readFile(pageConfig.reportSource, 'utf8')).season;
+      const year = fieldYear || reportSeason || seasonYear(pageConfig, '.');
       let fullPage = this.renderTemplate(this.templates.base, {
         // A page about one sport has the sport, with the gender, in its config.
         // The name comes first in the browser title and the heading. The year of the
@@ -1711,8 +1751,10 @@ ${cards.join('\n')}
         description: seasonDescription(pageConfig, '.'),
         seasonNote: fieldNote(pageConfig, '.') || seasonNote(pageConfig, '.'),
         // The sport that the dropdown starts with, on a page that has one
-        sportSelect:
-          pageConfig.sportCode || (pageConfig.sportPages ? 'wbb' : ''),
+        // The Hometown Production page has one sport, so its dropdown would have one choice.
+        sportSelect: pageConfig.isHometownPage
+          ? ''
+          : pageConfig.sportCode || (pageConfig.sportPages ? 'wbb' : ''),
         canonical: pageAddress(pageKey),
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above
         // <main>) instead of the generic header.
@@ -1736,6 +1778,7 @@ ${cards.join('\n')}
         isPremiumPage: pageConfig.isPremiumPage || false,
         isDistancesPage: pageConfig.isDistancesPage || false,
         isRyanPage: pageConfig.isRyanPage || false,
+        isHometownPage: pageConfig.isHometownPage || false,
         isBracketBuilderPage: pageConfig.isBracketBuilderPage || false,
         showBuyButton: showBuyButton,
         commandPaletteEnabled: commandPaletteEnabled,

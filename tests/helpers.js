@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { sportPages } = require('../lib/sport-pages');
+const { dropPagesWithNoSource, sportPages } = require('../lib/sport-pages');
 const { withLastSeasons } = require('../lib/sports');
 const ROOT = path.join(__dirname, '..');
 const config = JSON.parse(
@@ -9,6 +9,7 @@ const config = JSON.parse(
 // The pages in the folders of the other sports, for example 'mbb/season_simulations'
 const sportKeys = Object.keys(sportPages(config, ROOT));
 Object.assign(config, sportPages(config, ROOT));
+dropPagesWithNoSource(config, ROOT);
 const pageKeys = Object.keys(config).filter(k => !k.startsWith('_'));
 const tablePages = pageKeys.filter(k => config[k].dataSource);
 const reports = fs
