@@ -2864,9 +2864,14 @@ body > footer {
 }
 
 .membership-page h4 span {
+  display: inline-block;
   margin-left: 4px;
+  padding: 0 8px;
+  border-radius: 6px;
   color: var(--text-3);
-  font-weight: 400;
+  background: var(--border);
+  font-size: var(--fs-small);
+  font-weight: 500;
 }
 
 .membership-page .membership-moves {
