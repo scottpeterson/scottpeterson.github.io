@@ -847,9 +847,9 @@ ${grids}
       PREMIUM_BAND: data.premiumBand || '',
       HERO: data.hero || '',
       HEAD_PRELOAD: data.headPreload || '',
-      // The membership page has no text below its title. Search engines still
-      // get the description.
-      PAGE_INTRO: data.isMembershipPage
+      // A page with hideDescription has no text below its title. Search engines
+      // still get the description.
+      PAGE_INTRO: data.hideDescription
         ? ''
         : `<p>${this.escapeHtml(data.description || '')}</p>\n`,
       BODY_CLASS: data.bodyClass || '',
@@ -1788,6 +1788,7 @@ ${cards.join('\n')}
         isRyanPage: pageConfig.isRyanPage || false,
         isHometownPage: pageConfig.isHometownPage || false,
         isMembershipPage: pageConfig.isMembershipPage || false,
+        hideDescription: pageConfig.hideDescription || false,
         isBracketBuilderPage: pageConfig.isBracketBuilderPage || false,
         showBuyButton: showBuyButton,
         commandPaletteEnabled: commandPaletteEnabled,
