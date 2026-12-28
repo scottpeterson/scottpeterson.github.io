@@ -2950,6 +2950,11 @@ test.describe('hometown page', () => {
     ]);
     expect(await cells(page, 'players', 6)).toEqual(['1,012', '38']);
     expect(await cells(page, 'players', 7)).toEqual(['41.1', '']);
+    // Only a choice is saved, so another sport cannot replace the team of the visitor.
+    await expect(page.locator('#hometown-team-name')).toHaveText('Hope');
+    expect(
+      await page.evaluate(() => localStorage.getItem('d3statlab-hometown-team'))
+    ).toBeNull();
     const sport = page.locator('#sportSelect');
     await expect(sport.locator('option:checked')).toHaveText(/^Baseball/);
     const urlOf = code => new RegExp(`/${code}hometown_production\\.html`);

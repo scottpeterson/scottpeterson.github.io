@@ -21,6 +21,7 @@ const {
   seasonYear,
   seasonNote,
   seasonDescription,
+  reportNote,
 } = require('../lib/season-year');
 const hometown = require('../js/hometown-production.js');
 const HOMETOWN = 'hometown_production';
@@ -1972,6 +1973,23 @@ test('Hometown Production: a build without its file has no page and no link', t 
   ]);
 });
 
+test('Hometown Production: a finished season has a note until the next one starts', t => {
+  const years = { seasonSimulations: '2027', npi: '2026' };
+  const root = trialSite(
+    t,
+    [
+      { code: 'bsb', name: 'Baseball', years },
+      { code: 'sb', name: 'Softball', years: { ...years, npi: '2027' } },
+      { code: 'fb', name: 'Football', years: { seasonSimulations: '2026' } },
+    ],
+    {}
+  );
+  const note = code => reportNote({ sportCode: code }, '2026', root);
+  assert.equal(note('bsb'), 'The 2027 season has no Division III results yet.');
+  assert.equal(note('sb'), undefined);
+  assert.equal(note('fb'), undefined);
+});
+
 test('Hometown Production: the page of each sport reads the file of the sport', t => {
   const root = trialSite(
     t,
@@ -2029,7 +2047,9 @@ test(
     assert.ok(keys.length > 0);
     for (const key of [HOMETOWN, ...keys]) {
       const { sport, reportSource } = config[key];
-      const { season, production } = JSON.parse(readPage(reportSource));
+      const file = JSON.parse(readPage(reportSource));
+      const { season, production } = file;
+      assert.equal(file.sport, sport);
       const html = readPage(`${key}.html`);
       const name = `${sport} Hometown Production ${season}`;
       assert.match(season, /^20\d\d(-\d\d)?$/);

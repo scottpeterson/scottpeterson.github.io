@@ -743,6 +743,12 @@
     playerTable.draw();
     drawCharts();
     drawRanking();
+  }
+
+  // Only a choice of the visitor is saved. A sport without the saved team shows its first
+  // team, and the next sport can have the saved one again.
+  function chooseTeam(name) {
+    showTeam(name);
     saveTeam();
   }
 
@@ -765,7 +771,7 @@
       ])
     );
 
-    select.addEventListener('change', () => showTeam(select.value));
+    select.addEventListener('change', () => chooseTeam(select.value));
     byId('search').addEventListener('input', () => {
       drawRanking();
       byId('ranking-box').scrollTop = 0;
@@ -777,7 +783,7 @@
         return;
       }
       event.preventDefault();
-      showTeam(link.textContent);
+      chooseTeam(link.textContent);
       byId('team-name').focus({ preventScroll: true });
       byId('team-name').scrollIntoView();
     });
@@ -832,7 +838,7 @@
       byId('message').hidden = false;
       return;
     }
-    playerTable = createPlayerTable(rosters.stats);
+    playerTable = createPlayerTable(rosters.stats ?? []);
     const map = await borders;
     if (map) {
       rings = map.rings;

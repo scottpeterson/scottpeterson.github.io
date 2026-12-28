@@ -23,6 +23,7 @@ const {
   seasonYear,
   seasonNote,
   fieldNote,
+  reportNote,
   seasonDescription,
 } = require('./lib/season-year');
 
@@ -1741,7 +1742,10 @@ ${cards.join('\n')}
         description: [seasonDescription(pageConfig, '.'), report?.production]
           .filter(Boolean)
           .join(' '),
-        seasonNote: fieldNote(pageConfig, '.') || seasonNote(pageConfig, '.'),
+        seasonNote:
+          fieldNote(pageConfig, '.') ||
+          (report && reportNote(pageConfig, report.season, '.')) ||
+          seasonNote(pageConfig, '.'),
         // The sport that the dropdown starts with, on a page that has one
         sportSelect:
           pageConfig.sportCode || (pageConfig.sportPages ? 'wbb' : ''),
