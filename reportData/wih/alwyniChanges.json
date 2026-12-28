@@ -4,144 +4,716 @@
   "sport": "Women's Ice Hockey",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-28T11:15:00-05:00",
+  "updated": "2026-12-28T12:44:00-05:00",
   "previousDate": "2026-12-26",
   "currentDate": "2026-12-27",
   "minimumAlwyni": 4.0,
-  "automaticBids": 7,
-  "atLargeBids": 6,
-  "lastBidType": "AL-06",
-  "lineAfterRow": 10,
+  "automaticBids": 9,
+  "atLargeBids": 4,
+  "lastBidType": "AL-04",
+  "lineAfterRow": 8,
   "teams": [
-    {
-      "team": "Norwich",
-      "conference": "LEC",
-      "bidType": "AL-01",
-      "current": 97.9,
-      "change": 0.0,
-      "previous": 97.9
-    },
-    {
-      "team": "UW-River Falls",
-      "conference": "WIAC",
-      "bidType": "AL-02",
-      "current": 93.9,
-      "change": 0.0,
-      "previous": 93.9
-    },
     {
       "team": "Amherst",
       "conference": "NESCAC",
       "bidType": "AQ",
-      "current": 93.6,
-      "change": 0.0,
+      "current": 88.3,
+      "change": -5.3,
       "previous": 93.6
+    },
+    {
+      "team": "UW-River Falls",
+      "conference": "WIAC",
+      "bidType": "AL-01",
+      "current": 86.2,
+      "change": -7.7,
+      "previous": 93.9
     },
     {
       "team": "Middlebury",
       "conference": "NESCAC",
-      "bidType": "AL-03",
-      "current": 85.9,
-      "change": 0.0,
+      "bidType": "AL-02",
+      "current": 78.6,
+      "change": -7.3,
       "previous": 85.9
+    },
+    {
+      "team": "Norwich",
+      "conference": "LEC",
+      "bidType": "AQ",
+      "current": 70.2,
+      "change": -27.7,
+      "previous": 97.9
     },
     {
       "team": "Plattsburgh St.",
       "conference": "SUNYAC",
       "bidType": "AQ",
-      "current": 73.1,
-      "change": 0.0,
+      "current": 56.0,
+      "change": -17.1,
       "previous": 73.1
+    },
+    {
+      "team": "Williams",
+      "conference": "NESCAC",
+      "bidType": "AL-03",
+      "current": 55.8,
+      "change": -11.0,
+      "previous": 66.8
     },
     {
       "team": "Nazareth",
       "conference": "UCHC",
       "bidType": "AQ",
-      "current": 67.3,
-      "change": 0.0,
+      "current": 46.9,
+      "change": -20.4,
       "previous": 67.3
-    },
-    {
-      "team": "Williams",
-      "conference": "NESCAC",
-      "bidType": "AL-04",
-      "current": 66.8,
-      "change": 0.0,
-      "previous": 66.8
     },
     {
       "team": "UW-Eau Claire",
       "conference": "WIAC",
-      "bidType": "AL-05",
-      "current": 50.5,
-      "change": 0.0,
+      "bidType": "AL-04",
+      "current": 34.1,
+      "change": -16.4,
       "previous": 50.5
     },
     {
       "team": "Wilkes",
       "conference": "MAC",
       "bidType": "AQ",
-      "current": 39.9,
-      "change": 0.0,
+      "current": 22.9,
+      "change": -17.0,
       "previous": 39.9
     },
     {
       "team": "Colby",
       "conference": "NESCAC",
-      "bidType": "AL-06",
-      "current": 34.2,
-      "change": 0.0,
+      "bidType": null,
+      "current": 21.8,
+      "change": -12.4,
       "previous": 34.2
     },
     {
       "team": "Hamilton",
       "conference": "NESCAC",
       "bidType": null,
-      "current": 30.5,
-      "change": 0.0,
+      "current": 20.5,
+      "change": -10.0,
       "previous": 30.5
     },
     {
       "team": "Bowdoin",
       "conference": "NESCAC",
       "bidType": null,
-      "current": 26.7,
-      "change": 0.0,
+      "current": 17.7,
+      "change": -9.0,
       "previous": 26.7
     },
     {
       "team": "SUNY Cortland",
       "conference": "SUNYAC",
       "bidType": null,
-      "current": 14.1,
-      "change": 0.0,
+      "current": 6.6,
+      "change": -7.5,
       "previous": 14.1
     },
     {
       "team": "Augsburg",
       "conference": "MIAC",
       "bidType": null,
-      "current": 12.8,
-      "change": 0.0,
+      "current": 5.9,
+      "change": -6.9,
       "previous": 12.8
     },
     {
       "team": "Elmira",
       "conference": "UCHC",
       "bidType": null,
-      "current": 11.9,
-      "change": 0.0,
+      "current": 4.5,
+      "change": -7.4,
       "previous": 11.9
     },
     {
       "team": "Gustavus Adolphus",
       "conference": "MIAC",
       "bidType": "AQ",
-      "current": 10.4,
-      "change": 0.0,
+      "current": 4.2,
+      "change": -6.2,
       "previous": 10.4
     }
   ],
-  "risers": [],
-  "fallers": []
+  "risers": [
+    {
+      "team": "Rivier",
+      "conference": "MASCAC",
+      "tournamentChance": {
+        "previous": 0.0,
+        "current": 38.1,
+        "change": 38.1
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 38.1,
+        "change": 38.1
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "St. Joseph (CT)",
+      "conference": "MASCAC",
+      "tournamentChance": {
+        "previous": 0.0,
+        "current": 26.7,
+        "change": 26.7
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 26.7,
+        "change": 26.7
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "Worcester St.",
+      "conference": "MASCAC",
+      "tournamentChance": {
+        "previous": 0.0,
+        "current": 21.0,
+        "change": 21.0
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 21.0,
+        "change": 21.0
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "Salem St.",
+      "conference": "MASCAC",
+      "tournamentChance": {
+        "previous": 0.0,
+        "current": 13.3,
+        "change": 13.3
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 13.3,
+        "change": 13.3
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "Plymouth St.",
+      "conference": "LEC",
+      "tournamentChance": {
+        "previous": 0.1,
+        "current": 6.4,
+        "change": 6.3
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 6.4,
+        "change": 6.4
+      },
+      "alwyni": {
+        "previous": 0.1,
+        "current": 0.0,
+        "change": -0.1
+      }
+    },
+    {
+      "team": "VTSU Castleton",
+      "conference": "LEC",
+      "tournamentChance": {
+        "previous": 0.0,
+        "current": 1.6,
+        "change": 1.6
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 1.6,
+        "change": 1.6
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "UMass Boston",
+      "conference": "LEC",
+      "tournamentChance": {
+        "previous": 0.0,
+        "current": 1.3,
+        "change": 1.3
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 1.3,
+        "change": 1.3
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "Southern Maine",
+      "conference": "LEC",
+      "tournamentChance": {
+        "previous": 0.0,
+        "current": 1.2,
+        "change": 1.2
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 1.2,
+        "change": 1.2
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "Framingham St.",
+      "conference": "MASCAC",
+      "tournamentChance": {
+        "previous": 0.0,
+        "current": 0.9,
+        "change": 0.9
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 0.9,
+        "change": 0.9
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "St. Norbert",
+      "conference": "NCHA",
+      "tournamentChance": {
+        "previous": 47.2,
+        "current": 47.6,
+        "change": 0.4
+      },
+      "automaticBidChance": {
+        "previous": 47.2,
+        "current": 47.6,
+        "change": 0.4
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "SUNY Potsdam",
+      "conference": "SUNYAC",
+      "tournamentChance": {
+        "previous": 1.7,
+        "current": 2.0,
+        "change": 0.3
+      },
+      "automaticBidChance": {
+        "previous": 1.7,
+        "current": 2.0,
+        "change": 0.3
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "Arcadia",
+      "conference": "MAC",
+      "tournamentChance": {
+        "previous": 8.2,
+        "current": 8.4,
+        "change": 0.2
+      },
+      "automaticBidChance": {
+        "previous": 8.2,
+        "current": 8.4,
+        "change": 0.2
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "St. Olaf",
+      "conference": "MIAC",
+      "tournamentChance": {
+        "previous": 0.2,
+        "current": 0.4,
+        "change": 0.2
+      },
+      "automaticBidChance": {
+        "previous": 0.2,
+        "current": 0.4,
+        "change": 0.2
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "Endicott",
+      "conference": "CNE",
+      "tournamentChance": {
+        "previous": 31.0,
+        "current": 31.2,
+        "change": 0.2
+      },
+      "automaticBidChance": {
+        "previous": 31.0,
+        "current": 31.2,
+        "change": 0.2
+      },
+      "alwyni": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      }
+    },
+    {
+      "team": "Western New England",
+      "conference": "CNE",
+      "tournamentChance": {
+        "previous": 52.4,
+        "current": 52.5,
+        "change": 0.1
+      },
+      "automaticBidChance": {
+        "previous": 52.1,
+        "current": 52.4,
+        "change": 0.3
+      },
+      "alwyni": {
+        "previous": 0.5,
+        "current": 0.1,
+        "change": -0.4
+      }
+    }
+  ],
+  "fallers": [
+    {
+      "team": "UW-Eau Claire",
+      "conference": "WIAC",
+      "tournamentChance": {
+        "previous": 50.5,
+        "current": 34.1,
+        "change": -16.4
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      },
+      "alwyni": {
+        "previous": 50.5,
+        "current": 34.1,
+        "change": -16.4
+      }
+    },
+    {
+      "team": "Colby",
+      "conference": "NESCAC",
+      "tournamentChance": {
+        "previous": 40.2,
+        "current": 28.7,
+        "change": -11.5
+      },
+      "automaticBidChance": {
+        "previous": 9.1,
+        "current": 8.8,
+        "change": -0.3
+      },
+      "alwyni": {
+        "previous": 34.2,
+        "current": 21.8,
+        "change": -12.4
+      }
+    },
+    {
+      "team": "Hamilton",
+      "conference": "NESCAC",
+      "tournamentChance": {
+        "previous": 35.2,
+        "current": 25.9,
+        "change": -9.3
+      },
+      "automaticBidChance": {
+        "previous": 6.8,
+        "current": 6.9,
+        "change": 0.1
+      },
+      "alwyni": {
+        "previous": 30.5,
+        "current": 20.5,
+        "change": -10.0
+      }
+    },
+    {
+      "team": "Williams",
+      "conference": "NESCAC",
+      "tournamentChance": {
+        "previous": 72.3,
+        "current": 63.2,
+        "change": -9.1
+      },
+      "automaticBidChance": {
+        "previous": 16.6,
+        "current": 16.7,
+        "change": 0.1
+      },
+      "alwyni": {
+        "previous": 66.8,
+        "current": 55.8,
+        "change": -11.0
+      }
+    },
+    {
+      "team": "Bowdoin",
+      "conference": "NESCAC",
+      "tournamentChance": {
+        "previous": 30.6,
+        "current": 22.7,
+        "change": -7.9
+      },
+      "automaticBidChance": {
+        "previous": 5.4,
+        "current": 6.1,
+        "change": 0.7
+      },
+      "alwyni": {
+        "previous": 26.7,
+        "current": 17.7,
+        "change": -9.0
+      }
+    },
+    {
+      "team": "UW-River Falls",
+      "conference": "WIAC",
+      "tournamentChance": {
+        "previous": 93.9,
+        "current": 86.2,
+        "change": -7.7
+      },
+      "automaticBidChance": {
+        "previous": 0.0,
+        "current": 0.0,
+        "change": 0.0
+      },
+      "alwyni": {
+        "previous": 93.9,
+        "current": 86.2,
+        "change": -7.7
+      }
+    },
+    {
+      "team": "Plattsburgh St.",
+      "conference": "SUNYAC",
+      "tournamentChance": {
+        "previous": 89.8,
+        "current": 83.6,
+        "change": -6.2
+      },
+      "automaticBidChance": {
+        "previous": 62.1,
+        "current": 62.6,
+        "change": 0.5
+      },
+      "alwyni": {
+        "previous": 73.1,
+        "current": 56.0,
+        "change": -17.1
+      }
+    },
+    {
+      "team": "SUNY Cortland",
+      "conference": "SUNYAC",
+      "tournamentChance": {
+        "previous": 31.1,
+        "current": 25.0,
+        "change": -6.1
+      },
+      "automaticBidChance": {
+        "previous": 19.8,
+        "current": 19.7,
+        "change": -0.1
+      },
+      "alwyni": {
+        "previous": 14.1,
+        "current": 6.6,
+        "change": -7.5
+      }
+    },
+    {
+      "team": "Nazareth",
+      "conference": "UCHC",
+      "tournamentChance": {
+        "previous": 91.4,
+        "current": 85.8,
+        "change": -5.6
+      },
+      "automaticBidChance": {
+        "previous": 73.6,
+        "current": 73.3,
+        "change": -0.3
+      },
+      "alwyni": {
+        "previous": 67.3,
+        "current": 46.9,
+        "change": -20.4
+      }
+    },
+    {
+      "team": "Middlebury",
+      "conference": "NESCAC",
+      "tournamentChance": {
+        "previous": 89.1,
+        "current": 83.5,
+        "change": -5.6
+      },
+      "automaticBidChance": {
+        "previous": 23.0,
+        "current": 22.7,
+        "change": -0.3
+      },
+      "alwyni": {
+        "previous": 85.9,
+        "current": 78.6,
+        "change": -7.3
+      }
+    },
+    {
+      "team": "Elmira",
+      "conference": "UCHC",
+      "tournamentChance": {
+        "previous": 33.1,
+        "current": 27.8,
+        "change": -5.3
+      },
+      "automaticBidChance": {
+        "previous": 24.0,
+        "current": 24.3,
+        "change": 0.3
+      },
+      "alwyni": {
+        "previous": 11.9,
+        "current": 4.5,
+        "change": -7.4
+      }
+    },
+    {
+      "team": "Augsburg",
+      "conference": "MIAC",
+      "tournamentChance": {
+        "previous": 37.3,
+        "current": 32.7,
+        "change": -4.6
+      },
+      "automaticBidChance": {
+        "previous": 28.1,
+        "current": 28.4,
+        "change": 0.3
+      },
+      "alwyni": {
+        "previous": 12.8,
+        "current": 5.9,
+        "change": -6.9
+      }
+    },
+    {
+      "team": "Gustavus Adolphus",
+      "conference": "MIAC",
+      "tournamentChance": {
+        "previous": 43.4,
+        "current": 39.3,
+        "change": -4.1
+      },
+      "automaticBidChance": {
+        "previous": 36.8,
+        "current": 36.6,
+        "change": -0.2
+      },
+      "alwyni": {
+        "previous": 10.4,
+        "current": 4.2,
+        "change": -6.2
+      }
+    },
+    {
+      "team": "Amherst",
+      "conference": "NESCAC",
+      "tournamentChance": {
+        "previous": 96.0,
+        "current": 92.7,
+        "change": -3.3
+      },
+      "automaticBidChance": {
+        "previous": 37.8,
+        "current": 37.6,
+        "change": -0.2
+      },
+      "alwyni": {
+        "previous": 93.6,
+        "current": 88.3,
+        "change": -5.3
+      }
+    },
+    {
+      "team": "Wilkes",
+      "conference": "MAC",
+      "tournamentChance": {
+        "previous": 89.9,
+        "current": 87.0,
+        "change": -2.9
+      },
+      "automaticBidChance": {
+        "previous": 83.2,
+        "current": 83.1,
+        "change": -0.1
+      },
+      "alwyni": {
+        "previous": 39.9,
+        "current": 22.9,
+        "change": -17.0
+      }
+    }
+  ]
 }

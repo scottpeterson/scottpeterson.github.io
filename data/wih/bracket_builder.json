@@ -8,7 +8,7 @@
       "conference": "NESCAC",
       "region": 1,
       "bid_type": "AQ",
-      "nonconference_opponents": [],
+      "nonconference_opponents": ["Rivier"],
       "last_tournament": 2026
     },
     {
@@ -17,7 +17,7 @@
       "seed_line": 2,
       "conference": "LEC",
       "region": 1,
-      "bid_type": "At-large",
+      "bid_type": "AQ",
       "nonconference_opponents": ["Middlebury", "Plattsburgh St."],
       "last_tournament": 2026
     },
@@ -97,19 +97,9 @@
       "last_tournament": 2022
     },
     {
-      "team": "Colby",
+      "team": "Gustavus Adolphus",
       "overall_seed": 10,
       "seed_line": 10,
-      "conference": "NESCAC",
-      "region": 1,
-      "bid_type": "At-large",
-      "nonconference_opponents": [],
-      "last_tournament": 2025
-    },
-    {
-      "team": "Gustavus Adolphus",
-      "overall_seed": 11,
-      "seed_line": 11,
       "conference": "MIAC",
       "region": 9,
       "bid_type": "AQ",
@@ -122,18 +112,18 @@
     },
     {
       "team": "Western New England",
-      "overall_seed": 12,
-      "seed_line": 12,
+      "overall_seed": 11,
+      "seed_line": 11,
       "conference": "CNE",
       "region": 2,
       "bid_type": "AQ",
-      "nonconference_opponents": ["Williams"],
+      "nonconference_opponents": ["Rivier", "Williams"],
       "last_tournament": 2024
     },
     {
       "team": "St. Norbert",
-      "overall_seed": 13,
-      "seed_line": 13,
+      "overall_seed": 12,
+      "seed_line": 12,
       "conference": "NCHA",
       "region": 8,
       "bid_type": "AQ",
@@ -143,36 +133,36 @@
         "UW-River Falls"
       ],
       "last_tournament": 2025
+    },
+    {
+      "team": "Rivier",
+      "overall_seed": 13,
+      "seed_line": 13,
+      "conference": "MASCAC",
+      "region": 1,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Amherst", "Western New England"],
+      "last_tournament": null
     }
   ],
   "distances": {
-    "Amherst|Colby": 247,
     "Amherst|Gustavus Adolphus": 1353,
     "Amherst|Middlebury": 146,
     "Amherst|Nazareth": 316,
     "Amherst|Norwich": 148,
     "Amherst|Plattsburgh St.": 262,
+    "Amherst|Rivier": 89,
     "Amherst|St. Norbert": 1121,
     "Amherst|UW-Eau Claire": 1230,
     "Amherst|UW-River Falls": 1295,
     "Amherst|Western New England": 32,
     "Amherst|Wilkes": 259,
     "Amherst|Williams": 60,
-    "Colby|Gustavus Adolphus": 1606,
-    "Colby|Middlebury": 244,
-    "Colby|Nazareth": 557,
-    "Colby|Norwich": 206,
-    "Colby|Plattsburgh St.": 259,
-    "Colby|St. Norbert": 1148,
-    "Colby|UW-Eau Claire": 1484,
-    "Colby|UW-River Falls": 1545,
-    "Colby|Western New England": 261,
-    "Colby|Wilkes": 484,
-    "Colby|Williams": 289,
     "Gustavus Adolphus|Middlebury": 1338,
     "Gustavus Adolphus|Nazareth": 1051,
     "Gustavus Adolphus|Norwich": 1405,
     "Gustavus Adolphus|Plattsburgh St.": 1296,
+    "Gustavus Adolphus|Rivier": 1435,
     "Gustavus Adolphus|St. Norbert": 346,
     "Gustavus Adolphus|UW-Eau Claire": 158,
     "Gustavus Adolphus|UW-River Falls": 101,
@@ -182,6 +172,7 @@
     "Middlebury|Nazareth": 301,
     "Middlebury|Norwich": 40,
     "Middlebury|Plattsburgh St.": 76,
+    "Middlebury|Rivier": 162,
     "Middlebury|St. Norbert": 1106,
     "Middlebury|UW-Eau Claire": 1215,
     "Middlebury|UW-River Falls": 1254,
@@ -190,6 +181,7 @@
     "Middlebury|Williams": 102,
     "Nazareth|Norwich": 346,
     "Nazareth|Plattsburgh St.": 308,
+    "Nazareth|Rivier": 397,
     "Nazareth|St. Norbert": 812,
     "Nazareth|UW-Eau Claire": 921,
     "Nazareth|UW-River Falls": 986,
@@ -197,18 +189,26 @@
     "Nazareth|Wilkes": 211,
     "Nazareth|Williams": 256,
     "Norwich|Plattsburgh St.": 80,
+    "Norwich|Rivier": 141,
     "Norwich|St. Norbert": 1047,
     "Norwich|UW-Eau Claire": 1283,
     "Norwich|UW-River Falls": 1344,
     "Norwich|Western New England": 164,
     "Norwich|Wilkes": 352,
     "Norwich|Williams": 127,
+    "Plattsburgh St.|Rivier": 212,
     "Plattsburgh St.|St. Norbert": 1064,
     "Plattsburgh St.|UW-Eau Claire": 1180,
     "Plattsburgh St.|UW-River Falls": 1240,
     "Plattsburgh St.|Western New England": 248,
     "Plattsburgh St.|Wilkes": 348,
     "Plattsburgh St.|Williams": 186,
+    "Rivier|St. Norbert": 1203,
+    "Rivier|UW-Eau Claire": 1322,
+    "Rivier|UW-River Falls": 1384,
+    "Rivier|Western New England": 101,
+    "Rivier|Wilkes": 318,
+    "Rivier|Williams": 116,
     "St. Norbert|UW-Eau Claire": 200,
     "St. Norbert|UW-River Falls": 252,
     "St. Norbert|Western New England": 1110,
@@ -245,20 +245,6 @@
         "year": 2025,
         "round": "First Round",
         "winner": "St. Norbert"
-      }
-    ],
-    "Colby|Wilkes": [
-      {
-        "year": 2025,
-        "round": "First Round",
-        "winner": "Colby"
-      }
-    ],
-    "Amherst|Colby": [
-      {
-        "year": 2025,
-        "round": "Quarterfinal",
-        "winner": "Amherst"
       }
     ],
     "Middlebury|Nazareth": [
@@ -325,5 +311,5 @@
   },
   "no_conference_first_game": true,
   "site_size": null,
-  "field_updated": "2026-12-24T13:38:06Z"
+  "field_updated": "2026-12-28T17:41:12Z"
 }
