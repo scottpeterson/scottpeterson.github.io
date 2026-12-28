@@ -264,24 +264,24 @@
       "last_tournament": 2026
     },
     {
-      "team": "Williams",
-      "overall_seed": 25,
-      "seed_line": 7,
-      "conference": "NESCAC",
-      "region": 1,
-      "bid_type": "At-large",
-      "nonconference_opponents": ["NYU", "Smith"],
-      "last_tournament": 2020
-    },
-    {
       "team": "Berry",
-      "overall_seed": 26,
+      "overall_seed": 25,
       "seed_line": 7,
       "conference": "SAA",
       "region": 6,
       "bid_type": "AQ",
       "nonconference_opponents": ["Piedmont"],
       "last_tournament": null
+    },
+    {
+      "team": "Williams",
+      "overall_seed": 26,
+      "seed_line": 7,
+      "conference": "NESCAC",
+      "region": 1,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["NYU", "Smith"],
+      "last_tournament": 2020
     },
     {
       "team": "St. Joseph's Long Island",
@@ -338,9 +338,19 @@
       "last_tournament": 2023
     },
     {
-      "team": "Smith",
+      "team": "Illinois Wesleyan",
       "overall_seed": 32,
       "seed_line": 8,
+      "conference": "CCIW",
+      "region": 8,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Chicago", "Hope", "UW-Whitewater", "WashU"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Smith",
+      "overall_seed": 33,
+      "seed_line": 9,
       "conference": "NEWMAC",
       "region": 2,
       "bid_type": "At-large",
@@ -351,16 +361,6 @@
         "St. Lawrence",
         "Williams"
       ],
-      "last_tournament": 2026
-    },
-    {
-      "team": "Illinois Wesleyan",
-      "overall_seed": 33,
-      "seed_line": 9,
-      "conference": "CCIW",
-      "region": 8,
-      "bid_type": "AQ",
-      "nonconference_opponents": ["Chicago", "Hope", "UW-Whitewater", "WashU"],
       "last_tournament": 2026
     },
     {
@@ -449,14 +449,14 @@
       "last_tournament": 2026
     },
     {
-      "team": "East Texas Baptist",
+      "team": "Batten",
       "overall_seed": 42,
       "seed_line": 11,
-      "conference": "ASC",
-      "region": 10,
-      "bid_type": "AQ",
-      "nonconference_opponents": ["Whitman"],
-      "last_tournament": 2025
+      "conference": "ODAC",
+      "region": 6,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Christopher Newport", "Johns Hopkins"],
+      "last_tournament": 2015
     },
     {
       "team": "Colby",
@@ -474,24 +474,24 @@
       "last_tournament": 2011
     },
     {
-      "team": "University of New England",
+      "team": "East Texas Baptist",
       "overall_seed": 44,
       "seed_line": 11,
+      "conference": "ASC",
+      "region": 10,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Whitman"],
+      "last_tournament": 2025
+    },
+    {
+      "team": "University of New England",
+      "overall_seed": 45,
+      "seed_line": 12,
       "conference": "CNE",
       "region": 2,
       "bid_type": "At-large",
       "nonconference_opponents": ["Amherst", "Bates", "Clark"],
       "last_tournament": 2018
-    },
-    {
-      "team": "Batten",
-      "overall_seed": 45,
-      "seed_line": 12,
-      "conference": "ODAC",
-      "region": 6,
-      "bid_type": "At-large",
-      "nonconference_opponents": ["Christopher Newport", "Johns Hopkins"],
-      "last_tournament": 2015
     },
     {
       "team": "SUNY Cobleskill",
@@ -3073,5 +3073,5 @@
       }
     ]
   },
-  "field_updated": "2026-12-27T13:02:26Z"
+  "field_updated": "2026-12-28T13:03:53Z"
 }
