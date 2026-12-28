@@ -408,13 +408,15 @@
       value: p => (p.classYear === null ? null : CLASSES.indexOf(p.classYear)),
       html: p => escapeHtml(p.classYear ?? ''),
     },
-    numberColumn('Game Score', 'gameScore', value => fixed(value, 1)),
-    numberColumn('Points', 'points'),
-    numberColumn('Rebounds', 'rebounds'),
-    numberColumn('Assists', 'assists'),
-    numberColumn('Minutes', 'minutes'),
-    numberColumn('Plus/minus', 'plusMinus', value => signed(value, 0)),
   ];
+  // Each sport has its own statistics, and the file of the players lists them.
+  const statColumn = ({ column, label, decimals, signed: hasSign }) =>
+    numberColumn(label, column, value => {
+      if (hasSign) {
+        return signed(value, decimals);
+      }
+      return decimals === 0 ? whole(value) : fixed(value, decimals);
+    });
 
   const farOrMiles = miles =>
     miles === null ? 'Outside US' : milesText(miles);
@@ -453,17 +455,19 @@
     },
   ];
 
-  const playerTable = sortableTable(
-    byId('players'),
-    PLAYER_COLUMNS,
-    { column: 1, direction: -1 },
-    (valueOf, direction) => {
-      const isInTown = p => hasPlace(p) && placeKey(p) === town;
-      return sortRows(players, valueOf, direction)
-        .map(row => ({ row, isSelected: isInTown(row) }))
-        .sort((a, b) => b.isSelected - a.isSelected);
-    }
-  );
+  let playerTable = null; // The file of the players has its columns.
+  const createPlayerTable = stats =>
+    sortableTable(
+      byId('players'),
+      [...PLAYER_COLUMNS, ...stats.map(statColumn)],
+      { column: 1, direction: -1 },
+      (valueOf, direction) => {
+        const isInTown = p => hasPlace(p) && placeKey(p) === town;
+        return sortRows(players, valueOf, direction)
+          .map(row => ({ row, isSelected: isInTown(row) }))
+          .sort((a, b) => b.isSelected - a.isSelected);
+      }
+    );
 
   const rankingTable = sortableTable(
     byId('ranking'),
@@ -814,10 +818,11 @@
       console.warn('The state borders did not load:', error);
       return null;
     });
+    const source = window.__PAGE_CONFIG__.reportSource;
     try {
       [production, rosters] = await Promise.all([
-        read('/reportData/mbb/hometownProduction.json'),
-        read('/reportData/mbb/hometownPlayers.json'),
+        read(`/${source}`),
+        read(`/${source.replace('Production', 'Players')}`),
       ]);
     } catch (error) {
       console.warn('The hometown data did not load:', error);
@@ -827,6 +832,7 @@
       byId('message').hidden = false;
       return;
     }
+    playerTable = createPlayerTable(rosters.stats);
     const map = await borders;
     if (map) {
       rings = map.rings;

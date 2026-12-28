@@ -26,6 +26,7 @@
     'transfers.html': { field: 'transfers' },
     'bracket_builder.html': { field: 'bracketTeams' },
     'team_ratings.html': { field: 'teamRatings' },
+    'hometown_production.html': { field: 'hometownProduction' },
   };
   const HOME_SPORT = 'wbb';
 

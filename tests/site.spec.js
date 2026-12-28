@@ -2510,7 +2510,7 @@ for (const [title, name, description] of [
 }
 
 // Hometown Production, with teams whose numbers do not change
-const HOMETOWN = 'mbb/hometown_production';
+const HOMETOWN = 'hometown_production';
 const hasHometown = HOMETOWN in config;
 const PLAYER_FIELDS = [
   'name',
@@ -2529,6 +2529,23 @@ const PLAYER_FIELDS = [
   'assists',
   'plusMinus',
 ];
+// [column, label, decimals, signed]
+const statistics = rows =>
+  rows.map(([column, label, decimals = 0, signed = false]) => ({
+    column,
+    label,
+    decimals,
+    signed,
+  }));
+const BASKETBALL = statistics([
+  ['gameScore', 'Game Score', 1],
+  ['games', 'Games'],
+  ['minutes', 'Minutes'],
+  ['points', 'Points'],
+  ['rebounds', 'Rebounds'],
+  ['assists', 'Assists'],
+  ['plusMinus', 'Plus/minus', 0, true],
+]);
 const EVEN = [20, 20, 20, 20, 20, 0];
 const hometownTeam = (
   team,
@@ -2561,7 +2578,7 @@ const hometownPlayer = (name, hometown, place, share, plusMinus = 5) => {
 const ADA = [42.961, -85.489, 34];
 const ABROAD = [null, null, null, true];
 const HOMETOWN_FILES = {
-  'reportData/mbb/hometownProduction.json': {
+  'reportData/hometownProduction.json': {
     season: '2026-27',
     updated: '2026-12-28T11:15:00-05:00',
     teams: [
@@ -2572,7 +2589,8 @@ const HOMETOWN_FILES = {
       hometownTeam('Only Ranked', 'NAC', 4, 300),
     ],
   },
-  'reportData/mbb/hometownPlayers.json': {
+  'reportData/hometownPlayers.json': {
+    stats: BASKETBALL,
     columns: PLAYER_FIELDS,
     teams: [
       {
@@ -2716,10 +2734,11 @@ test.describe('hometown page', () => {
       '80',
       'JR',
       '100.0',
+      '9',
+      '100',
       '50',
       '20',
       '10',
-      '100',
       '+5',
     ]);
     expect(await rowOf('ranking', 'Hope')).toEqual([
@@ -2838,7 +2857,7 @@ test.describe('hometown page', () => {
         'aria-sort',
         direction
       );
-      expect((await cells(page, 'players', 11)).at(-1)).toBe('');
+      expect((await cells(page, 'players', 12)).at(-1)).toBe('');
     }
     const search = page.locator('#hometown-search');
     await search.fill('hope');
@@ -2883,6 +2902,63 @@ test.describe('hometown page', () => {
     expect(await box.evaluate(e => e.scrollTop)).toBe(60);
     await page.locator('#hometown-search').fill('a');
     expect(await box.evaluate(e => e.scrollTop)).toBe(0);
+  });
+
+  test('hometown: a sport page has the files and the statistics of the sport', async ({
+    page,
+  }) => {
+    test.skip(
+      !('bsb/hometown_production' in config),
+      'the source file is absent'
+    );
+    await isolate(page);
+    const [production, players] = Object.values(HOMETOWN_FILES);
+    const place = ['SR', 'Ada, MI', 42.961, -85.489, 34, false];
+    const files = {
+      hometownProduction: production,
+      hometownPlayers: {
+        columns: [...PLAYER_FIELDS.slice(0, 8), 'games', 'innings'],
+        stats: statistics([
+          ['games', 'Games'],
+          ['innings', 'Innings pitched', 1],
+        ]),
+        teams: [
+          {
+            ...players.teams[1],
+            players: [
+              ['Pitcher', ...place, 60, 1012, 41.1],
+              ['Batter', ...place, 40, 38, null],
+            ],
+          },
+        ],
+      },
+    };
+    for (const [name, body] of Object.entries(files)) {
+      await page.route(`**/reportData/bsb/${name}.json`, r =>
+        r.fulfill({ json: body })
+      );
+    }
+    await page.goto('bsb/hometown_production.html?team=Hope');
+    await expect(page.locator('#hometown-players th')).toHaveText([
+      'Player',
+      'Share',
+      'Hometown',
+      'Miles',
+      'Class',
+      'Games',
+      'Innings pitched',
+    ]);
+    expect(await cells(page, 'players', 6)).toEqual(['1,012', '38']);
+    expect(await cells(page, 'players', 7)).toEqual(['41.1', '']);
+    const sport = page.locator('#sportSelect');
+    await expect(sport.locator('option:checked')).toHaveText(/^Baseball/);
+    const urlOf = code => new RegExp(`/${code}hometown_production\\.html`);
+    await sport.selectOption({
+      label: await sport
+        .locator('option', { hasText: /^Women.s Basketball/ })
+        .innerText(),
+    });
+    await expect(page).toHaveURL(urlOf(''));
   });
 
   for (const file of Object.keys(HOMETOWN_FILES)) {
@@ -2942,7 +3018,7 @@ test.describe('hometown page', () => {
         expect((await item.boundingBox()).height).toBeGreaterThanOrEqual(44);
       }
       await item.click();
-      await expect(page).toHaveURL(/\/mbb\/hometown_production\.html/);
+      await expect(page).toHaveURL(/\/hometown_production\.html/);
       await expect(item).toHaveClass(/active/);
       await expect(reportsLink).toHaveClass(/active/);
     });

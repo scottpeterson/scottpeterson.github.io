@@ -23,7 +23,7 @@ const {
   seasonDescription,
 } = require('../lib/season-year');
 const hometown = require('../js/hometown-production.js');
-const HOMETOWN = 'mbb/hometown_production';
+const HOMETOWN = 'hometown_production';
 const KEY = 'D3StatLab2025';
 const decode = f => {
   const b = Buffer.from(
@@ -1945,7 +1945,10 @@ test('Bracket Builder is a menu item of every page, and no page links to ryan.ht
 const noHometown = !(HOMETOWN in config) && 'the source file is absent';
 
 test('Hometown Production: a build without its file has no page and no link', t => {
-  const page = { reportSource: 'reportData/mbb/hometownProduction.json' };
+  const page = {
+    title: 'Hometown Production',
+    reportSource: 'reportData/hometownProduction.json',
+  };
   const absent = { npi: {}, [HOMETOWN]: page };
   dropPagesWithNoSource(absent, trialSite(t, [], {}));
   assert.deepEqual(Object.keys(absent), ['npi']);
@@ -1959,27 +1962,92 @@ test('Hometown Production: a build without its file has no page and no link', t 
   const engine = new Engine();
   engine.config = absent;
   assert.deepEqual(engine.sourceReports(), []);
+  // A sport page is in the dropdown of the page, and not in the menu.
+  engine.config = {
+    ...present,
+    [`mbb/${HOMETOWN}`]: { ...page, sportCode: 'mbb' },
+  };
+  assert.deepEqual(engine.sourceReports(), [
+    { href: 'hometown_production.html', title: 'Hometown Production' },
+  ]);
+});
+
+test('Hometown Production: the page of each sport reads the file of the sport', t => {
+  const root = trialSite(
+    t,
+    [
+      {
+        code: 'wbb',
+        name: 'Women\u0027s Basketball',
+        hometownProduction: true,
+      },
+      { code: 'bsb', name: 'Baseball', hometownProduction: true },
+      { code: 'fb', name: 'Football' },
+      {
+        code: 'mten',
+        name: 'Men\u0027s Tennis',
+        lastSeason: { code: 'mten-last', hometownProduction: true },
+      },
+    ],
+    {}
+  );
+  const page = config[HOMETOWN];
+  const pages = sportPages({ [HOMETOWN]: page }, root);
+  assert.deepEqual(
+    Object.entries(pages).map(([key, p]) => [
+      key,
+      p.sport,
+      p.sportCode,
+      p.reportSource,
+    ]),
+    [
+      [
+        'bsb/hometown_production',
+        'Baseball',
+        'bsb',
+        'reportData/bsb/hometownProduction.json',
+      ],
+      [
+        'mten-last/hometown_production',
+        'Men\u0027s Tennis',
+        'mten-last',
+        'reportData/mten/hometownProduction.json',
+      ],
+    ]
+  );
+  assert.match(
+    pages['bsb/hometown_production'].description,
+    / each Division III baseball team /
+  );
 });
 
 test(
   'Hometown Production: the title and heading have the season of its file',
   { skip: noHometown },
   () => {
-    const { season } = JSON.parse(readPage(config[HOMETOWN].reportSource));
-    const html = readPage(`${HOMETOWN}.html`);
-    const name = `Men\u0027s Basketball Hometown Production ${season}`;
-    assert.match(season, /^20\d\d-\d\d$/);
-    assert.equal(
-      words(html.match(/<title>(.*?)<\/title>/s)[1]),
-      `${name} - The D3 Stat Lab`
-    );
-    assert.equal(words(html.match(/<h1>(.*?)<\/h1>/s)[1]), name);
-    assert.doesNotMatch(html, /id="sportSelect"|premium-cta-banner/);
+    const keys = sportKeys.filter(key => key.endsWith(`/${HOMETOWN}`));
+    assert.ok(keys.length > 0);
+    for (const key of [HOMETOWN, ...keys]) {
+      const { sport, reportSource } = config[key];
+      const { season, production } = JSON.parse(readPage(reportSource));
+      const html = readPage(`${key}.html`);
+      const name = `${sport} Hometown Production ${season}`;
+      assert.match(season, /^20\d\d(-\d\d)?$/);
+      assert.equal(
+        words(html.match(/<title>(.*?)<\/title>/s)[1]),
+        `${name} - The D3 Stat Lab`
+      );
+      assert.equal(words(html.match(/<h1>(.*?)<\/h1>/s)[1]), name);
+      const header = html.match(/<header>.*?<\/header>/s)[0];
+      assert.ok(words(header).includes(` ${production}`), key);
+      assert.equal(html.match(/reportSource: '(.*?)'/)[1], reportSource);
+      assert.match(html, /id="sportSelect"/);
+    }
   }
 );
 
 test(
-  'Hometown Production: the Reports menu has it below a heading of its sport',
+  'Hometown Production: the Reports menu has it one time, for all sports',
   { skip: noHometown },
   () => {
     for (const f of [
@@ -1993,11 +2061,7 @@ test(
         .slice(1)
         .map(part => part.split('</ul>')[0]);
       assert.equal(parts.length, 2, f);
-      assert.equal(
-        words(parts[1]),
-        'Men\u0027s Basketball Hometown Production',
-        f
-      );
+      assert.equal(words(parts[1]), 'All Sports Hometown Production', f);
       const [, href] = parts[1].match(/href="(.*?)"/);
       const target = href.startsWith('/')
         ? href.slice(1)
@@ -2008,7 +2072,7 @@ test(
 );
 
 test(
-  'the Reports page has a heading for each sport, and a card for each report',
+  'the Reports page has a card for each report, and one for the page of all sports',
   { skip: noHometown },
   () => {
     const html = readPage('reports/index.html');
@@ -2022,10 +2086,7 @@ test(
       'Reports - The D3 Stat Lab'
     );
     assert.deepEqual(all('h1'), ['Reports']);
-    assert.deepEqual(all('h2'), [
-      'Women\u0027s Basketball',
-      'Men\u0027s Basketball',
-    ]);
+    assert.deepEqual(all('h2'), ['Women\u0027s Basketball', 'All Sports']);
     // Each file of reports/ except index.html, and Hometown Production
     assert.equal(all('h3').length, reports.length);
     assert.equal(all('h3').at(-1), 'Hometown Production');

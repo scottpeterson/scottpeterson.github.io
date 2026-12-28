@@ -571,21 +571,13 @@ ${links}
       .sort((a, b) => a.title.localeCompare(b.title));
   }
 
-  // The pages with a `reportSource`, under the name of their sport:
-  // [["Men's Basketball", [{ href, title }]]]. They are in the Reports menu and on the
-  // Reports page, below the reports of reports/.
+  // The pages with a `reportSource`: [{ href, title }]. They are in the Reports menu and
+  // on the Reports page, below the reports of reports/. Each one has a page for every
+  // sport, so the list has only the first of them.
   sourceReports() {
-    const sports = new Map();
-    for (const [key, page] of Object.entries(this.config)) {
-      if (page.reportSource) {
-        const pages = sports.get(page.sport) || [];
-        sports.set(page.sport, [
-          ...pages,
-          { href: `${key}.html`, title: page.title },
-        ]);
-      }
-    }
-    return [...sports];
+    return Object.entries(this.config)
+      .filter(([, page]) => page.reportSource && !page.sportCode)
+      .map(([key, { title }]) => ({ href: `${key}.html`, title }));
   }
 
   // Generate Reports dropdown menu by reading reports directory.
@@ -612,20 +604,15 @@ ${links}
           `              <li><a href="${pfx}reports/${r.file}">${this.escapeHtml(r.title)}</a></li>`
       )
       .join('\n');
-    const otherSports = this.sourceReports()
-      .map(([sport, pages]) => {
-        const links = pages
-          .map(
-            ({ href, title }) =>
-              `              <li><a href="${pfx}${href}">${this.escapeHtml(title)}</a></li>`
-          )
-          .join('\n');
-        return `
+    const links = this.sourceReports().map(
+      ({ href, title }) => `
+              <li><a href="${pfx}${href}">${this.escapeHtml(title)}</a></li>`
+    );
+    const allSports = links.length
+      ? `
               <li class="dropdown-divider"></li>
-              <li class="dropdown-heading">${this.escapeHtml(sport)}</li>
-${links}`;
-      })
-      .join('');
+              <li class="dropdown-heading">All Sports</li>${links.join('')}`
+      : '';
 
     return `<li class="nav-dropdown">
             <a href="${pfx}reports/" class="dropdown-trigger">Reports <span class="dropdown-arrow">▾</span></a>
@@ -633,7 +620,7 @@ ${links}`;
               <li><a href="${pfx}reports/">All Reports</a></li>
               <li class="dropdown-divider"></li>
               <li class="dropdown-heading">Women's Basketball</li>
-${dropdownItems}${otherSports}
+${dropdownItems}${allSports}
             </ul>
           </li>`;
   }
@@ -650,17 +637,16 @@ ${dropdownItems}${otherSports}
       return;
     }
 
-    // Generate the report cards of each sport
+    // Generate the report cards
+    const sourceReports = this.sourceReports();
     const grids = [
       [
         'Women\u0027s Basketball',
         reports.map(r => ({ href: `${r.slug}.html`, title: r.title })),
       ],
-      ...this.sourceReports().map(([sport, pages]) => [
-        sport,
-        pages.map(p => ({ ...p, href: `/${p.href}` })),
-      ]),
+      ['All Sports', sourceReports.map(p => ({ ...p, href: `/${p.href}` }))],
     ]
+      .filter(([, pages]) => pages.length > 0)
       .map(([sport, pages]) => {
         const cards = pages
           .map(
@@ -1687,6 +1673,9 @@ ${cards.join('\n')}
         // The NPI page colors the names of the projected at-large bids.
         runtimeConfig.atLargeBids = pageConfig.atLargeBids;
       }
+      if (pageConfig.reportSource) {
+        runtimeConfig.reportSource = pageConfig.reportSource;
+      }
       if (pageConfig.isBracketBuilderPage) {
         runtimeConfig.sport = pageConfig.sport;
         runtimeConfig.finalSite = finalSite;
@@ -1734,10 +1723,10 @@ ${cards.join('\n')}
       </script>`;
 
       // The page of a report has the season of its source file.
-      const reportSeason =
+      const report =
         pageConfig.reportSource &&
-        JSON.parse(await fs.readFile(pageConfig.reportSource, 'utf8')).season;
-      const year = fieldYear || reportSeason || seasonYear(pageConfig, '.');
+        JSON.parse(await fs.readFile(pageConfig.reportSource, 'utf8'));
+      const year = fieldYear || report?.season || seasonYear(pageConfig, '.');
       let fullPage = this.renderTemplate(this.templates.base, {
         // A page about one sport has the sport, with the gender, in its config.
         // The name comes first in the browser title and the heading. The year of the
@@ -1748,13 +1737,14 @@ ${cards.join('\n')}
         sport: pageConfig.sport,
         heading: pageConfig.heading,
         year,
-        description: seasonDescription(pageConfig, '.'),
+        // The file of a report says what production is in the sport.
+        description: [seasonDescription(pageConfig, '.'), report?.production]
+          .filter(Boolean)
+          .join(' '),
         seasonNote: fieldNote(pageConfig, '.') || seasonNote(pageConfig, '.'),
         // The sport that the dropdown starts with, on a page that has one
-        // The Hometown Production page has one sport, so its dropdown would have one choice.
-        sportSelect: pageConfig.isHometownPage
-          ? ''
-          : pageConfig.sportCode || (pageConfig.sportPages ? 'wbb' : ''),
+        sportSelect:
+          pageConfig.sportCode || (pageConfig.sportPages ? 'wbb' : ''),
         canonical: pageAddress(pageKey),
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above
         // <main>) instead of the generic header.
