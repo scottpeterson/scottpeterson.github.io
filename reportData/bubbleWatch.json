@@ -4,8 +4,8 @@
   "sport": "Women's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-27T08:10:00-05:00",
-  "today": "2026-12-27",
+  "updated": "2026-12-28T08:12:00-05:00",
+  "today": "2026-12-28",
   "teams": [
     {
       "bidType": "AQ",
@@ -19,7 +19,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "LaGrange",
@@ -190,7 +190,7 @@
       "losses": 0,
       "alwyni": 100.0,
       "lossesLeftStatus": "number",
-      "lossesLeft": 3,
+      "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": null,
@@ -251,7 +251,7 @@
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Concordia (MN)",
@@ -351,6 +351,64 @@
           "location": "away",
           "date": "2027-01-23",
           "winChance": 90,
+          "mustWin": false
+        }
+      ]
+    },
+    {
+      "bidType": "AQ",
+      "inField": true,
+      "team": "Wartburg",
+      "conference": "ARC",
+      "wins": 8,
+      "losses": 1,
+      "alwyni": 100.0,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 1,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "MSOE",
+          "location": "home",
+          "date": "2026-12-29",
+          "winChance": 96,
+          "mustWin": true
+        },
+        {
+          "opponent": "St. Mary's (MN)",
+          "location": "home",
+          "date": "2026-12-30",
+          "winChance": 93,
+          "mustWin": true
+        },
+        {
+          "opponent": "Dubuque",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "Nebraska Wesleyan",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "Simpson",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 98,
+          "mustWin": true
+        },
+        {
+          "opponent": "Coe",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 83,
           "mustWin": false
         }
       ]
@@ -474,11 +532,69 @@
     {
       "bidType": "AQ",
       "inField": true,
+      "team": "Hope",
+      "conference": "MIAA",
+      "wins": 10,
+      "losses": 0,
+      "alwyni": 99.9,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 3,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Manchester",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 100,
+          "mustWin": true
+        },
+        {
+          "opponent": "Baldwin Wallace",
+          "location": "away",
+          "date": "2026-12-30",
+          "winChance": 77,
+          "mustWin": false
+        },
+        {
+          "opponent": "Calvin",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 81,
+          "mustWin": true
+        },
+        {
+          "opponent": "Trine",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 72,
+          "mustWin": false
+        },
+        {
+          "opponent": "Olivet",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 100,
+          "mustWin": true
+        },
+        {
+          "opponent": "Adrian",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 99,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AQ",
+      "inField": true,
       "team": "Randolph-Macon",
       "conference": "ODAC",
       "wins": 9,
       "losses": 0,
-      "alwyni": 99.9,
+      "alwyni": 99.8,
       "lossesLeftStatus": "number",
       "lossesLeft": 5,
       "bestAtLarge": null,
@@ -536,7 +652,7 @@
       "conference": "NCAC",
       "wins": 8,
       "losses": 1,
-      "alwyni": 99.9,
+      "alwyni": 99.8,
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -588,129 +704,13 @@
       ]
     },
     {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "Wartburg",
-      "conference": "ARC",
-      "wins": 8,
-      "losses": 1,
-      "alwyni": 99.7,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 1,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "MSOE",
-          "location": "home",
-          "date": "2026-12-29",
-          "winChance": 96,
-          "mustWin": true
-        },
-        {
-          "opponent": "St. Mary's (MN)",
-          "location": "home",
-          "date": "2026-12-30",
-          "winChance": 93,
-          "mustWin": true
-        },
-        {
-          "opponent": "Dubuque",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "Nebraska Wesleyan",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "Simpson",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 98,
-          "mustWin": true
-        },
-        {
-          "opponent": "Coe",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 83,
-          "mustWin": false
-        }
-      ]
-    },
-    {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "Hope",
-      "conference": "MIAA",
-      "wins": 10,
-      "losses": 0,
-      "alwyni": 99.7,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 3,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Manchester",
-          "location": "neutral",
-          "date": "2026-12-29",
-          "winChance": 100,
-          "mustWin": true
-        },
-        {
-          "opponent": "Baldwin Wallace",
-          "location": "away",
-          "date": "2026-12-30",
-          "winChance": 77,
-          "mustWin": false
-        },
-        {
-          "opponent": "Calvin",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 81,
-          "mustWin": true
-        },
-        {
-          "opponent": "Trine",
-          "location": "home",
-          "date": "2027-01-06",
-          "winChance": 72,
-          "mustWin": false
-        },
-        {
-          "opponent": "Olivet",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 100,
-          "mustWin": true
-        },
-        {
-          "opponent": "Adrian",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 99,
-          "mustWin": true
-        }
-      ]
-    },
-    {
       "bidType": "AL-03",
       "inField": true,
       "team": "UW-Whitewater",
       "conference": "WIAC",
       "wins": 9,
       "losses": 1,
-      "alwyni": 97.9,
+      "alwyni": 98.1,
       "lossesLeftStatus": "number",
       "lossesLeft": 6,
       "bestAtLarge": null,
@@ -768,9 +768,9 @@
       "conference": "NEWMAC",
       "wins": 10,
       "losses": 1,
-      "alwyni": 97.8,
+      "alwyni": 97.4,
       "lossesLeftStatus": "number",
-      "lossesLeft": 4,
+      "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": null,
@@ -820,13 +820,71 @@
       ]
     },
     {
+      "bidType": "AQ",
+      "inField": true,
+      "team": "Ripon",
+      "conference": "MWC",
+      "wins": 10,
+      "losses": 0,
+      "alwyni": 96.6,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 2,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": "mustWin",
+      "games": [
+        {
+          "opponent": "UW-Platteville",
+          "location": "neutral",
+          "date": "2026-12-28",
+          "winChance": 94,
+          "mustWin": true
+        },
+        {
+          "opponent": "UW-Oshkosh",
+          "location": "away",
+          "date": "2026-12-29",
+          "winChance": 13,
+          "mustWin": false
+        },
+        {
+          "opponent": "Lawrence",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 95,
+          "mustWin": true
+        },
+        {
+          "opponent": "Illinois College",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 90,
+          "mustWin": true
+        },
+        {
+          "opponent": "Monmouth",
+          "location": "home",
+          "date": "2027-01-12",
+          "winChance": 100,
+          "mustWin": true
+        },
+        {
+          "opponent": "Grinnell",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 97,
+          "mustWin": true
+        }
+      ]
+    },
+    {
       "bidType": "AL-04",
       "inField": true,
       "team": "Chicago",
       "conference": "UAA",
       "wins": 9,
       "losses": 0,
-      "alwyni": 96.2,
+      "alwyni": 95.9,
       "lossesLeftStatus": "number",
       "lossesLeft": 8,
       "bestAtLarge": null,
@@ -884,7 +942,7 @@
       "conference": "MIAA",
       "wins": 8,
       "losses": 1,
-      "alwyni": 95.9,
+      "alwyni": 95.5,
       "lossesLeftStatus": "number",
       "lossesLeft": 4,
       "bestAtLarge": null,
@@ -938,115 +996,57 @@
     {
       "bidType": "AQ",
       "inField": true,
-      "team": "Ripon",
-      "conference": "MWC",
-      "wins": 10,
-      "losses": 0,
-      "alwyni": 94.5,
+      "team": "Johnson & Wales Providence",
+      "conference": "CNE",
+      "wins": 9,
+      "losses": 1,
+      "alwyni": 91.3,
       "lossesLeftStatus": "number",
-      "lossesLeft": 2,
+      "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
         {
-          "opponent": "UW-Platteville",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 94,
+          "opponent": "Salem St.",
+          "location": "away",
+          "date": "2026-12-30",
+          "winChance": 100,
           "mustWin": true
         },
         {
-          "opponent": "UW-Oshkosh",
+          "opponent": "Roger Williams",
           "location": "away",
-          "date": "2026-12-29",
-          "winChance": 13,
+          "date": "2027-01-05",
+          "winChance": 79,
+          "mustWin": true
+        },
+        {
+          "opponent": "Hartford",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 71,
           "mustWin": false
         },
         {
-          "opponent": "Lawrence",
-          "location": "home",
-          "date": "2027-01-06",
-          "winChance": 95,
-          "mustWin": true
-        },
-        {
-          "opponent": "Illinois College",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 90,
-          "mustWin": true
-        },
-        {
-          "opponent": "Monmouth",
-          "location": "home",
-          "date": "2027-01-12",
-          "winChance": 100,
-          "mustWin": true
-        },
-        {
-          "opponent": "Grinnell",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 97,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "Otterbein",
-      "conference": "OAC",
-      "wins": 8,
-      "losses": 1,
-      "alwyni": 92.1,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 2,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Oberlin",
-          "location": "home",
-          "date": "2026-12-29",
-          "winChance": 100,
-          "mustWin": true
-        },
-        {
-          "opponent": "Kenyon",
-          "location": "home",
-          "date": "2026-12-30",
-          "winChance": 98,
-          "mustWin": true
-        },
-        {
-          "opponent": "Baldwin Wallace",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 67,
-          "mustWin": true
-        },
-        {
-          "opponent": "Capital",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 96,
-          "mustWin": true
-        },
-        {
-          "opponent": "Ohio Northern",
+          "opponent": "Endicott",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 92,
+          "winChance": 85,
           "mustWin": true
         },
         {
-          "opponent": "Muskingum",
-          "location": "home",
+          "opponent": "Gordon",
+          "location": "away",
           "date": "2027-01-16",
-          "winChance": 91,
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "Suffolk",
+          "location": "home",
+          "date": "2027-01-19",
+          "winChance": 99,
           "mustWin": true
         }
       ]
@@ -1112,57 +1112,57 @@
     {
       "bidType": "AQ",
       "inField": true,
-      "team": "Johnson & Wales Providence",
-      "conference": "CNE",
-      "wins": 9,
+      "team": "Otterbein",
+      "conference": "OAC",
+      "wins": 8,
       "losses": 1,
-      "alwyni": 91.1,
+      "alwyni": 91.0,
       "lossesLeftStatus": "number",
-      "lossesLeft": 4,
+      "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
         {
-          "opponent": "Salem St.",
-          "location": "away",
-          "date": "2026-12-30",
+          "opponent": "Oberlin",
+          "location": "home",
+          "date": "2026-12-29",
           "winChance": 100,
           "mustWin": true
         },
         {
-          "opponent": "Roger Williams",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 79,
+          "opponent": "Kenyon",
+          "location": "home",
+          "date": "2026-12-30",
+          "winChance": 98,
           "mustWin": true
         },
         {
-          "opponent": "Hartford",
+          "opponent": "Baldwin Wallace",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 67,
+          "mustWin": true
+        },
+        {
+          "opponent": "Capital",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 71,
-          "mustWin": false
+          "winChance": 96,
+          "mustWin": true
         },
         {
-          "opponent": "Endicott",
+          "opponent": "Ohio Northern",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 85,
+          "winChance": 92,
           "mustWin": true
         },
         {
-          "opponent": "Gordon",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "Suffolk",
+          "opponent": "Muskingum",
           "location": "home",
-          "date": "2027-01-19",
-          "winChance": 99,
+          "date": "2027-01-16",
+          "winChance": 91,
           "mustWin": true
         }
       ]
@@ -1174,7 +1174,7 @@
       "conference": "NESCAC",
       "wins": 8,
       "losses": 3,
-      "alwyni": 88.3,
+      "alwyni": 88.6,
       "lossesLeftStatus": "number",
       "lossesLeft": 7,
       "bestAtLarge": null,
@@ -1232,7 +1232,7 @@
       "conference": "ODAC",
       "wins": 8,
       "losses": 1,
-      "alwyni": 86.4,
+      "alwyni": 86.7,
       "lossesLeftStatus": "number",
       "lossesLeft": 4,
       "bestAtLarge": null,
@@ -1290,7 +1290,7 @@
       "conference": "NESCAC",
       "wins": 9,
       "losses": 1,
-      "alwyni": 85.7,
+      "alwyni": 86.2,
       "lossesLeftStatus": "number",
       "lossesLeft": 7,
       "bestAtLarge": null,
@@ -1348,7 +1348,7 @@
       "conference": "MIAC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 83.8,
+      "alwyni": 82.8,
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -1406,7 +1406,7 @@
       "conference": "SKY",
       "wins": 11,
       "losses": 0,
-      "alwyni": 82.4,
+      "alwyni": 82.5,
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -1458,71 +1458,13 @@
       ]
     },
     {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "Messiah",
-      "conference": "MACC",
-      "wins": 10,
-      "losses": 1,
-      "alwyni": 76.5,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 1,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Penn St. Harrisburg",
-          "location": "home",
-          "date": "2027-01-04",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "Widener",
-          "location": "home",
-          "date": "2027-01-06",
-          "winChance": 92,
-          "mustWin": true
-        },
-        {
-          "opponent": "Alvernia",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 97,
-          "mustWin": true
-        },
-        {
-          "opponent": "Albright",
-          "location": "away",
-          "date": "2027-01-13",
-          "winChance": 83,
-          "mustWin": true
-        },
-        {
-          "opponent": "Mary Washington",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 78,
-          "mustWin": true
-        },
-        {
-          "opponent": "Stevenson",
-          "location": "home",
-          "date": "2027-01-20",
-          "winChance": 99,
-          "mustWin": true
-        }
-      ]
-    },
-    {
       "bidType": "AL-10",
       "inField": true,
       "team": "WashU",
       "conference": "UAA",
       "wins": 7,
       "losses": 2,
-      "alwyni": 73.9,
+      "alwyni": 74.0,
       "lossesLeftStatus": "number",
       "lossesLeft": 6,
       "bestAtLarge": null,
@@ -1574,13 +1516,129 @@
       ]
     },
     {
+      "bidType": "AQ",
+      "inField": true,
+      "team": "Messiah",
+      "conference": "MACC",
+      "wins": 10,
+      "losses": 1,
+      "alwyni": 73.1,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 1,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Penn St. Harrisburg",
+          "location": "home",
+          "date": "2027-01-04",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "Widener",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 92,
+          "mustWin": true
+        },
+        {
+          "opponent": "Alvernia",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 97,
+          "mustWin": true
+        },
+        {
+          "opponent": "Albright",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 83,
+          "mustWin": true
+        },
+        {
+          "opponent": "Mary Washington",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 78,
+          "mustWin": true
+        },
+        {
+          "opponent": "Stevenson",
+          "location": "home",
+          "date": "2027-01-20",
+          "winChance": 99,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AQ",
+      "inField": true,
+      "team": "Berry",
+      "conference": "SAA",
+      "wins": 11,
+      "losses": 0,
+      "alwyni": 68.9,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 3,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Colby",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 58,
+          "mustWin": false
+        },
+        {
+          "opponent": "Middlebury",
+          "location": "neutral",
+          "date": "2026-12-30",
+          "winChance": 44,
+          "mustWin": false
+        },
+        {
+          "opponent": "Sewanee",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 66,
+          "mustWin": true
+        },
+        {
+          "opponent": "Oglethorpe",
+          "location": "home",
+          "date": "2027-01-10",
+          "winChance": 95,
+          "mustWin": true
+        },
+        {
+          "opponent": "Southwestern",
+          "location": "away",
+          "date": "2027-01-15",
+          "winChance": 62,
+          "mustWin": true
+        },
+        {
+          "opponent": "Trinity (TX)",
+          "location": "away",
+          "date": "2027-01-17",
+          "winChance": 61,
+          "mustWin": false
+        }
+      ]
+    },
+    {
       "bidType": "AL-11",
       "inField": true,
       "team": "Smith",
       "conference": "NEWMAC",
       "wins": 5,
       "losses": 2,
-      "alwyni": 69.5,
+      "alwyni": 68.8,
       "lossesLeftStatus": "number",
       "lossesLeft": 5,
       "bestAtLarge": null,
@@ -1634,69 +1692,11 @@
     {
       "bidType": "AQ",
       "inField": true,
-      "team": "Berry",
-      "conference": "SAA",
-      "wins": 11,
-      "losses": 0,
-      "alwyni": 67.6,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 3,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Colby",
-          "location": "neutral",
-          "date": "2026-12-29",
-          "winChance": 58,
-          "mustWin": false
-        },
-        {
-          "opponent": "Middlebury",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 44,
-          "mustWin": false
-        },
-        {
-          "opponent": "Sewanee",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 66,
-          "mustWin": true
-        },
-        {
-          "opponent": "Oglethorpe",
-          "location": "home",
-          "date": "2027-01-10",
-          "winChance": 95,
-          "mustWin": true
-        },
-        {
-          "opponent": "Southwestern",
-          "location": "away",
-          "date": "2027-01-15",
-          "winChance": 62,
-          "mustWin": true
-        },
-        {
-          "opponent": "Trinity (TX)",
-          "location": "away",
-          "date": "2027-01-17",
-          "winChance": 61,
-          "mustWin": false
-        }
-      ]
-    },
-    {
-      "bidType": "AQ",
-      "inField": true,
       "team": "Transylvania",
       "conference": "HCAC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 63.0,
+      "alwyni": 64.1,
       "lossesLeftStatus": "number",
       "lossesLeft": 0,
       "bestAtLarge": null,
@@ -1754,7 +1754,7 @@
       "conference": "LAND",
       "wins": 6,
       "losses": 3,
-      "alwyni": 62.4,
+      "alwyni": 63.0,
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -1812,7 +1812,7 @@
       "conference": "NESCAC",
       "wins": 8,
       "losses": 1,
-      "alwyni": 56.0,
+      "alwyni": 57.2,
       "lossesLeftStatus": "number",
       "lossesLeft": 5,
       "bestAtLarge": null,
@@ -1864,13 +1864,129 @@
       ]
     },
     {
+      "bidType": "AQ",
+      "inField": true,
+      "team": "Emmanuel",
+      "conference": "GNAC",
+      "wins": 9,
+      "losses": 1,
+      "alwyni": 54.8,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 1,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "St. Joseph's (ME)",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 64,
+          "mustWin": false
+        },
+        {
+          "opponent": "Elms",
+          "location": "home",
+          "date": "2027-01-07",
+          "winChance": 95,
+          "mustWin": true
+        },
+        {
+          "opponent": "Wheaton (MA)",
+          "location": "home",
+          "date": "2027-01-11",
+          "winChance": 97,
+          "mustWin": true
+        },
+        {
+          "opponent": "Albertus Magnus",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "New England College",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 78,
+          "mustWin": true
+        },
+        {
+          "opponent": "Rivier",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 97,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AQ",
+      "inField": true,
+      "team": "Redlands",
+      "conference": "SCIAC",
+      "wins": 8,
+      "losses": 0,
+      "alwyni": 54.8,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 2,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": "mustWin",
+      "games": [
+        {
+          "opponent": "St. Mary's (IN)",
+          "location": "neutral",
+          "date": "2026-12-28",
+          "winChance": 91,
+          "mustWin": true
+        },
+        {
+          "opponent": "WashU",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 33,
+          "mustWin": false
+        },
+        {
+          "opponent": "Whittier",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 82,
+          "mustWin": true
+        },
+        {
+          "opponent": "Pomona-Pitzer",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 92,
+          "mustWin": true
+        },
+        {
+          "opponent": "Caltech",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 97,
+          "mustWin": true
+        },
+        {
+          "opponent": "Chapman",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 55,
+          "mustWin": false
+        }
+      ]
+    },
+    {
       "bidType": "AL-14",
       "inField": true,
       "team": "Hardin-Simmons",
       "conference": "ASC",
       "wins": 10,
       "losses": 0,
-      "alwyni": 55.0,
+      "alwyni": 54.5,
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -1922,71 +2038,13 @@
       ]
     },
     {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "Redlands",
-      "conference": "SCIAC",
-      "wins": 8,
-      "losses": 0,
-      "alwyni": 54.4,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 2,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "St. Mary's (IN)",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 91,
-          "mustWin": true
-        },
-        {
-          "opponent": "WashU",
-          "location": "neutral",
-          "date": "2026-12-29",
-          "winChance": 33,
-          "mustWin": false
-        },
-        {
-          "opponent": "Whittier",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 82,
-          "mustWin": true
-        },
-        {
-          "opponent": "Pomona-Pitzer",
-          "location": "home",
-          "date": "2027-01-06",
-          "winChance": 92,
-          "mustWin": true
-        },
-        {
-          "opponent": "Caltech",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 97,
-          "mustWin": true
-        },
-        {
-          "opponent": "Chapman",
-          "location": "away",
-          "date": "2027-01-13",
-          "winChance": 55,
-          "mustWin": false
-        }
-      ]
-    },
-    {
       "bidType": "AL-15",
       "inField": true,
       "team": "Carnegie Mellon",
       "conference": "UAA",
       "wins": 7,
       "losses": 2,
-      "alwyni": 54.2,
+      "alwyni": 54.3,
       "lossesLeftStatus": "number",
       "lossesLeft": 7,
       "bestAtLarge": null,
@@ -2044,7 +2102,7 @@
       "conference": "CNE",
       "wins": 9,
       "losses": 2,
-      "alwyni": 53.2,
+      "alwyni": 52.5,
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -2098,69 +2156,11 @@
     {
       "bidType": "AQ",
       "inField": true,
-      "team": "Emmanuel",
-      "conference": "GNAC",
-      "wins": 9,
-      "losses": 1,
-      "alwyni": 52.5,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 1,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "St. Joseph's (ME)",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 64,
-          "mustWin": false
-        },
-        {
-          "opponent": "Elms",
-          "location": "home",
-          "date": "2027-01-07",
-          "winChance": 95,
-          "mustWin": true
-        },
-        {
-          "opponent": "Wheaton (MA)",
-          "location": "home",
-          "date": "2027-01-11",
-          "winChance": 97,
-          "mustWin": true
-        },
-        {
-          "opponent": "Albertus Magnus",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "New England College",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 78,
-          "mustWin": true
-        },
-        {
-          "opponent": "Rivier",
-          "location": "away",
-          "date": "2027-01-20",
-          "winChance": 97,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AQ",
-      "inField": true,
       "team": "Illinois Wesleyan",
       "conference": "CCIW",
       "wins": 6,
       "losses": 4,
-      "alwyni": 42.5,
+      "alwyni": 42.1,
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
@@ -2214,69 +2214,11 @@
     {
       "bidType": "AL-17",
       "inField": true,
-      "team": "Colby",
-      "conference": "NESCAC",
-      "wins": 7,
-      "losses": 3,
-      "alwyni": 39.0,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 6,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Berry",
-          "location": "neutral",
-          "date": "2026-12-29",
-          "winChance": 42,
-          "mustWin": false
-        },
-        {
-          "opponent": "Westfield St.",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 92,
-          "mustWin": true
-        },
-        {
-          "opponent": "Thomas",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 96,
-          "mustWin": true
-        },
-        {
-          "opponent": "Tufts",
-          "location": "home",
-          "date": "2027-01-08",
-          "winChance": 63,
-          "mustWin": true
-        },
-        {
-          "opponent": "Connecticut College",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 60,
-          "mustWin": true
-        },
-        {
-          "opponent": "Bowdoin",
-          "location": "away",
-          "date": "2027-01-15",
-          "winChance": 6,
-          "mustWin": false
-        }
-      ]
-    },
-    {
-      "bidType": "AL-18",
-      "inField": true,
       "team": "TCNJ",
       "conference": "NJAC",
       "wins": 8,
       "losses": 2,
-      "alwyni": 39.0,
+      "alwyni": 39.9,
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
@@ -2328,13 +2270,71 @@
       ]
     },
     {
+      "bidType": "AL-18",
+      "inField": true,
+      "team": "Colby",
+      "conference": "NESCAC",
+      "wins": 7,
+      "losses": 3,
+      "alwyni": 38.8,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 6,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Berry",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 42,
+          "mustWin": false
+        },
+        {
+          "opponent": "Westfield St.",
+          "location": "neutral",
+          "date": "2026-12-30",
+          "winChance": 92,
+          "mustWin": true
+        },
+        {
+          "opponent": "Thomas",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 96,
+          "mustWin": true
+        },
+        {
+          "opponent": "Tufts",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 63,
+          "mustWin": true
+        },
+        {
+          "opponent": "Connecticut College",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 60,
+          "mustWin": true
+        },
+        {
+          "opponent": "Bowdoin",
+          "location": "away",
+          "date": "2027-01-15",
+          "winChance": 6,
+          "mustWin": false
+        }
+      ]
+    },
+    {
       "bidType": "AL-19",
       "inField": true,
       "team": "Batten",
       "conference": "ODAC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 33.2,
+      "alwyni": 34.2,
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -2392,7 +2392,7 @@
       "conference": "NESCAC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 31.1,
+      "alwyni": 31.3,
       "lossesLeftStatus": "number",
       "lossesLeft": 5,
       "bestAtLarge": null,
@@ -2450,9 +2450,9 @@
       "conference": "CNE",
       "wins": 7,
       "losses": 3,
-      "alwyni": 30.3,
+      "alwyni": 29.5,
       "lossesLeftStatus": "number",
-      "lossesLeft": 3,
+      "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": null,
@@ -2469,7 +2469,7 @@
           "location": "away",
           "date": "2027-01-05",
           "winChance": 43,
-          "mustWin": true
+          "mustWin": false
         },
         {
           "opponent": "Western New England",
@@ -2502,71 +2502,13 @@
       ]
     },
     {
-      "bidType": "AL-22",
-      "inField": false,
-      "team": "WPI",
-      "conference": "NEWMAC",
-      "wins": 6,
-      "losses": 3,
-      "alwyni": 29.9,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 3,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Connecticut College",
-          "location": "home",
-          "date": "2026-12-29",
-          "winChance": 70,
-          "mustWin": true
-        },
-        {
-          "opponent": "Rensselaer",
-          "location": "home",
-          "date": "2026-12-30",
-          "winChance": 86,
-          "mustWin": true
-        },
-        {
-          "opponent": "Williams",
-          "location": "away",
-          "date": "2027-01-04",
-          "winChance": 35,
-          "mustWin": false
-        },
-        {
-          "opponent": "Curry",
-          "location": "home",
-          "date": "2027-01-07",
-          "winChance": 90,
-          "mustWin": true
-        },
-        {
-          "opponent": "Bowdoin",
-          "location": "home",
-          "date": "2027-01-12",
-          "winChance": 29,
-          "mustWin": false
-        },
-        {
-          "opponent": "Wheaton (MA)",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 89,
-          "mustWin": true
-        }
-      ]
-    },
-    {
       "bidType": "AQ",
       "inField": true,
       "team": "Washington & Jefferson",
       "conference": "PAC",
       "wins": 7,
       "losses": 3,
-      "alwyni": 28.9,
+      "alwyni": 29.4,
       "lossesLeftStatus": "number",
       "lossesLeft": 0,
       "bestAtLarge": null,
@@ -2618,13 +2560,71 @@
       ]
     },
     {
+      "bidType": "AL-22",
+      "inField": false,
+      "team": "WPI",
+      "conference": "NEWMAC",
+      "wins": 6,
+      "losses": 3,
+      "alwyni": 28.4,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 3,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Connecticut College",
+          "location": "home",
+          "date": "2026-12-29",
+          "winChance": 70,
+          "mustWin": true
+        },
+        {
+          "opponent": "Rensselaer",
+          "location": "home",
+          "date": "2026-12-30",
+          "winChance": 86,
+          "mustWin": true
+        },
+        {
+          "opponent": "Williams",
+          "location": "away",
+          "date": "2027-01-04",
+          "winChance": 35,
+          "mustWin": false
+        },
+        {
+          "opponent": "Curry",
+          "location": "home",
+          "date": "2027-01-07",
+          "winChance": 90,
+          "mustWin": true
+        },
+        {
+          "opponent": "Bowdoin",
+          "location": "home",
+          "date": "2027-01-12",
+          "winChance": 29,
+          "mustWin": false
+        },
+        {
+          "opponent": "Wheaton (MA)",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 89,
+          "mustWin": true
+        }
+      ]
+    },
+    {
       "bidType": "AL-23",
       "inField": false,
       "team": "Emory",
       "conference": "UAA",
       "wins": 7,
       "losses": 2,
-      "alwyni": 26.2,
+      "alwyni": 26.6,
       "lossesLeftStatus": "number",
       "lossesLeft": 6,
       "bestAtLarge": null,
@@ -2682,7 +2682,7 @@
       "conference": "UAA",
       "wins": 9,
       "losses": 1,
-      "alwyni": 25.2,
+      "alwyni": 25.1,
       "lossesLeftStatus": "number",
       "lossesLeft": 6,
       "bestAtLarge": null,
@@ -2736,11 +2736,69 @@
     {
       "bidType": "AL-25",
       "inField": false,
+      "team": "UW-Stevens Point",
+      "conference": "WIAC",
+      "wins": 9,
+      "losses": 0,
+      "alwyni": 24.9,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 5,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": "mustWin",
+      "games": [
+        {
+          "opponent": "Chapman",
+          "location": "neutral",
+          "date": "2026-12-28",
+          "winChance": 69,
+          "mustWin": true
+        },
+        {
+          "opponent": "Linfield",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 90,
+          "mustWin": true
+        },
+        {
+          "opponent": "UW-Stout",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 35,
+          "mustWin": false
+        },
+        {
+          "opponent": "UW-Oshkosh",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 21,
+          "mustWin": false
+        },
+        {
+          "opponent": "UW-Platteville",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 94,
+          "mustWin": true
+        },
+        {
+          "opponent": "UW-Whitewater",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 16,
+          "mustWin": false
+        }
+      ]
+    },
+    {
+      "bidType": "AL-26",
+      "inField": false,
       "team": "Connecticut College",
       "conference": "NESCAC",
       "wins": 10,
       "losses": 1,
-      "alwyni": 24.5,
+      "alwyni": 23.2,
       "lossesLeftStatus": "number",
       "lossesLeft": 6,
       "bestAtLarge": null,
@@ -2792,71 +2850,13 @@
       ]
     },
     {
-      "bidType": "AL-26",
-      "inField": false,
-      "team": "UW-Stevens Point",
-      "conference": "WIAC",
-      "wins": 9,
-      "losses": 0,
-      "alwyni": 24.4,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 4,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Chapman",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 69,
-          "mustWin": true
-        },
-        {
-          "opponent": "Linfield",
-          "location": "neutral",
-          "date": "2026-12-29",
-          "winChance": 90,
-          "mustWin": true
-        },
-        {
-          "opponent": "UW-Stout",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 35,
-          "mustWin": false
-        },
-        {
-          "opponent": "UW-Oshkosh",
-          "location": "home",
-          "date": "2027-01-06",
-          "winChance": 21,
-          "mustWin": false
-        },
-        {
-          "opponent": "UW-Platteville",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 94,
-          "mustWin": true
-        },
-        {
-          "opponent": "UW-Whitewater",
-          "location": "away",
-          "date": "2027-01-13",
-          "winChance": 16,
-          "mustWin": false
-        }
-      ]
-    },
-    {
       "bidType": "AL-27",
       "inField": false,
       "team": "Hollins",
       "conference": "ODAC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 22.9,
+      "alwyni": 21.8,
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -2914,7 +2914,7 @@
       "conference": "NCAC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 19.7,
+      "alwyni": 20.1,
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -2972,7 +2972,7 @@
       "conference": "CNE",
       "wins": 7,
       "losses": 2,
-      "alwyni": 19.2,
+      "alwyni": 19.4,
       "lossesLeftStatus": "number",
       "lossesLeft": 4,
       "bestAtLarge": null,
@@ -3030,7 +3030,7 @@
       "conference": "MIAC",
       "wins": 6,
       "losses": 2,
-      "alwyni": 19.2,
+      "alwyni": 19.3,
       "lossesLeftStatus": "number",
       "lossesLeft": 4,
       "bestAtLarge": null,
@@ -3088,7 +3088,7 @@
       "conference": "SUNYAC",
       "wins": 8,
       "losses": 1,
-      "alwyni": 17.7,
+      "alwyni": 18.2,
       "lossesLeftStatus": "number",
       "lossesLeft": 0,
       "bestAtLarge": null,
@@ -3142,11 +3142,69 @@
     {
       "bidType": "AL-31",
       "inField": false,
+      "team": "UW-Stout",
+      "conference": "WIAC",
+      "wins": 8,
+      "losses": 3,
+      "alwyni": 17.8,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 4,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "UW-Stevens Point",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 65,
+          "mustWin": true
+        },
+        {
+          "opponent": "UW-Eau Claire",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 44,
+          "mustWin": true
+        },
+        {
+          "opponent": "UW-Oshkosh",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 8,
+          "mustWin": false
+        },
+        {
+          "opponent": "UW-River Falls",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 77,
+          "mustWin": true
+        },
+        {
+          "opponent": "UW-Whitewater",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 38,
+          "mustWin": false
+        },
+        {
+          "opponent": "UW-La Crosse",
+          "location": "home",
+          "date": "2027-01-20",
+          "winChance": 89,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-32",
+      "inField": false,
       "team": "Drew",
       "conference": "LAND",
       "wins": 9,
       "losses": 1,
-      "alwyni": 17.3,
+      "alwyni": 17.5,
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -3204,7 +3262,7 @@
       "conference": "ASC",
       "wins": 10,
       "losses": 2,
-      "alwyni": 17.1,
+      "alwyni": 16.1,
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
@@ -3256,76 +3314,18 @@
       ]
     },
     {
-      "bidType": "AL-32",
-      "inField": false,
-      "team": "UW-Stout",
-      "conference": "WIAC",
-      "wins": 8,
-      "losses": 3,
-      "alwyni": 17.0,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 4,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "UW-Stevens Point",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 65,
-          "mustWin": true
-        },
-        {
-          "opponent": "UW-Eau Claire",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 44,
-          "mustWin": true
-        },
-        {
-          "opponent": "UW-Oshkosh",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 8,
-          "mustWin": false
-        },
-        {
-          "opponent": "UW-River Falls",
-          "location": "away",
-          "date": "2027-01-13",
-          "winChance": 77,
-          "mustWin": true
-        },
-        {
-          "opponent": "UW-Whitewater",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 38,
-          "mustWin": false
-        },
-        {
-          "opponent": "UW-La Crosse",
-          "location": "home",
-          "date": "2027-01-20",
-          "winChance": 89,
-          "mustWin": true
-        }
-      ]
-    },
-    {
       "bidType": "AL-33",
       "inField": false,
       "team": "Montclair St.",
       "conference": "NJAC",
       "wins": 9,
       "losses": 1,
-      "alwyni": 16.2,
+      "alwyni": 16.0,
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "SUNY Geneseo",
@@ -3378,12 +3378,12 @@
       "conference": "MIAC",
       "wins": 7,
       "losses": 1,
-      "alwyni": 15.2,
+      "alwyni": 15.4,
       "lossesLeftStatus": "number",
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "UW-Oshkosh",
@@ -3436,7 +3436,7 @@
       "conference": "NJAC",
       "wins": 8,
       "losses": 2,
-      "alwyni": 15.0,
+      "alwyni": 14.2,
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
@@ -3490,127 +3490,11 @@
     {
       "bidType": "AL-36",
       "inField": false,
-      "team": "Tufts",
-      "conference": "NESCAC",
-      "wins": 6,
-      "losses": 2,
-      "alwyni": 13.6,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 6,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "St. Mary's (MD)",
-          "location": "neutral",
-          "date": "2026-12-29",
-          "winChance": 86,
-          "mustWin": true
-        },
-        {
-          "opponent": "St. Vincent",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 66,
-          "mustWin": true
-        },
-        {
-          "opponent": "Skidmore",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 72,
-          "mustWin": true
-        },
-        {
-          "opponent": "Babson",
-          "location": "home",
-          "date": "2027-01-04",
-          "winChance": 25,
-          "mustWin": false
-        },
-        {
-          "opponent": "Colby",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 37,
-          "mustWin": true
-        },
-        {
-          "opponent": "Bates",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 25,
-          "mustWin": false
-        }
-      ]
-    },
-    {
-      "bidType": "AL-37",
-      "inField": false,
-      "team": "Chapman",
-      "conference": "SCIAC",
-      "wins": 7,
-      "losses": 0,
-      "alwyni": 13.3,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 2,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "UW-Stevens Point",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 31,
-          "mustWin": false
-        },
-        {
-          "opponent": "Whitworth",
-          "location": "neutral",
-          "date": "2026-12-29",
-          "winChance": 76,
-          "mustWin": true
-        },
-        {
-          "opponent": "Claremont-Mudd-Scripps",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 85,
-          "mustWin": true
-        },
-        {
-          "opponent": "Whittier",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 66,
-          "mustWin": true
-        },
-        {
-          "opponent": "Redlands",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 45,
-          "mustWin": true
-        },
-        {
-          "opponent": "La Verne",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 76,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-38",
-      "inField": false,
       "team": "McDaniel",
       "conference": "CC",
       "wins": 9,
       "losses": 2,
-      "alwyni": 13.2,
+      "alwyni": 13.8,
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -3662,13 +3546,129 @@
       ]
     },
     {
+      "bidType": "AL-37",
+      "inField": false,
+      "team": "Chapman",
+      "conference": "SCIAC",
+      "wins": 7,
+      "losses": 0,
+      "alwyni": 13.0,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 2,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": "canLose",
+      "games": [
+        {
+          "opponent": "UW-Stevens Point",
+          "location": "neutral",
+          "date": "2026-12-28",
+          "winChance": 31,
+          "mustWin": false
+        },
+        {
+          "opponent": "Whitworth",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 76,
+          "mustWin": true
+        },
+        {
+          "opponent": "Claremont-Mudd-Scripps",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 85,
+          "mustWin": true
+        },
+        {
+          "opponent": "Whittier",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 66,
+          "mustWin": true
+        },
+        {
+          "opponent": "Redlands",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 45,
+          "mustWin": true
+        },
+        {
+          "opponent": "La Verne",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 76,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-38",
+      "inField": false,
+      "team": "Tufts",
+      "conference": "NESCAC",
+      "wins": 6,
+      "losses": 2,
+      "alwyni": 13.0,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 6,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "St. Mary's (MD)",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 86,
+          "mustWin": true
+        },
+        {
+          "opponent": "St. Vincent",
+          "location": "neutral",
+          "date": "2026-12-30",
+          "winChance": 66,
+          "mustWin": true
+        },
+        {
+          "opponent": "Skidmore",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 72,
+          "mustWin": true
+        },
+        {
+          "opponent": "Babson",
+          "location": "home",
+          "date": "2027-01-04",
+          "winChance": 25,
+          "mustWin": false
+        },
+        {
+          "opponent": "Colby",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 37,
+          "mustWin": true
+        },
+        {
+          "opponent": "Bates",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 25,
+          "mustWin": false
+        }
+      ]
+    },
+    {
       "bidType": "AL-39",
       "inField": false,
       "team": "Hamline",
       "conference": "MIAC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 13.1,
+      "alwyni": 12.3,
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -3726,7 +3726,7 @@
       "conference": "WIAC",
       "wins": 8,
       "losses": 1,
-      "alwyni": 11.2,
+      "alwyni": 11.5,
       "lossesLeftStatus": "number",
       "lossesLeft": 4,
       "bestAtLarge": null,
@@ -3778,132 +3778,13 @@
       ]
     },
     {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "Whitman",
-      "conference": "NWC",
-      "wins": 7,
-      "losses": 1,
-      "alwyni": 11.0,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 35.4,
-        "losses": 2
-      },
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Whitworth",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 79,
-          "mustWin": true
-        },
-        {
-          "opponent": "Pacific",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 88,
-          "mustWin": true
-        },
-        {
-          "opponent": "Willamette",
-          "location": "home",
-          "date": "2027-01-15",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "George Fox",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 91,
-          "mustWin": true
-        },
-        {
-          "opponent": "Pacific Lutheran",
-          "location": "away",
-          "date": "2027-01-22",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "Puget Sound",
-          "location": "away",
-          "date": "2027-01-23",
-          "winChance": 62,
-          "mustWin": true
-        }
-      ]
-    },
-    {
       "bidType": "AL-41",
-      "inField": false,
-      "team": "Eastern Mennonite",
-      "conference": "ODAC",
-      "wins": 7,
-      "losses": 0,
-      "alwyni": 10.0,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 3,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Averett",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 87,
-          "mustWin": true
-        },
-        {
-          "opponent": "Roanoke",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 64,
-          "mustWin": true
-        },
-        {
-          "opponent": "Guilford",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 90,
-          "mustWin": true
-        },
-        {
-          "opponent": "Averett",
-          "location": "away",
-          "date": "2027-01-13",
-          "winChance": 69,
-          "mustWin": true
-        },
-        {
-          "opponent": "Lynchburg",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 60,
-          "mustWin": true
-        },
-        {
-          "opponent": "Shenandoah",
-          "location": "home",
-          "date": "2027-01-20",
-          "winChance": 72,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-42",
       "inField": false,
       "team": "St. Benedict",
       "conference": "MIAC",
       "wins": 8,
       "losses": 2,
-      "alwyni": 9.2,
+      "alwyni": 9.8,
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -3957,11 +3838,130 @@
     {
       "bidType": "AQ",
       "inField": true,
+      "team": "Whitman",
+      "conference": "NWC",
+      "wins": 7,
+      "losses": 1,
+      "alwyni": 9.3,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 30.3,
+        "losses": 2
+      },
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Whitworth",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 79,
+          "mustWin": true
+        },
+        {
+          "opponent": "Pacific",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 88,
+          "mustWin": true
+        },
+        {
+          "opponent": "Willamette",
+          "location": "home",
+          "date": "2027-01-15",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "George Fox",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 91,
+          "mustWin": true
+        },
+        {
+          "opponent": "Pacific Lutheran",
+          "location": "away",
+          "date": "2027-01-22",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "Puget Sound",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 62,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-42",
+      "inField": false,
+      "team": "Eastern Mennonite",
+      "conference": "ODAC",
+      "wins": 7,
+      "losses": 0,
+      "alwyni": 9.2,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 3,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Averett",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 87,
+          "mustWin": true
+        },
+        {
+          "opponent": "Roanoke",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 64,
+          "mustWin": true
+        },
+        {
+          "opponent": "Guilford",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 90,
+          "mustWin": true
+        },
+        {
+          "opponent": "Averett",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 69,
+          "mustWin": true
+        },
+        {
+          "opponent": "Lynchburg",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 60,
+          "mustWin": true
+        },
+        {
+          "opponent": "Shenandoah",
+          "location": "home",
+          "date": "2027-01-20",
+          "winChance": 72,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AQ",
+      "inField": true,
       "team": "Keene St.",
       "conference": "LEC",
       "wins": 9,
       "losses": 2,
-      "alwyni": 6.8,
+      "alwyni": 7.4,
       "lossesLeftStatus": "number",
       "lossesLeft": 0,
       "bestAtLarge": null,
@@ -4077,12 +4077,12 @@
       "conference": "NCAC",
       "wins": 5,
       "losses": 5,
-      "alwyni": 6.5,
+      "alwyni": 6.1,
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Mt. St. Joseph",
@@ -4135,7 +4135,7 @@
       "conference": "MIAC",
       "wins": 6,
       "losses": 3,
-      "alwyni": 5.3,
+      "alwyni": 5.8,
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -4187,17 +4187,75 @@
       ]
     },
     {
+      "bidType": "AQ",
+      "inField": true,
+      "team": "Wisconsin Lutheran",
+      "conference": "NACC",
+      "wins": 8,
+      "losses": 2,
+      "alwyni": 3.3,
+      "lossesLeftStatus": "number",
+      "lossesLeft": 0,
+      "bestAtLarge": null,
+      "thinLossTotals": [],
+      "gameToday": "mustWin",
+      "games": [
+        {
+          "opponent": "Millikin",
+          "location": "neutral",
+          "date": "2026-12-28",
+          "winChance": 92,
+          "mustWin": true
+        },
+        {
+          "opponent": "DePauw",
+          "location": "away",
+          "date": "2026-12-29",
+          "winChance": 29,
+          "mustWin": true
+        },
+        {
+          "opponent": "Concordia (WI)",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 71,
+          "mustWin": true
+        },
+        {
+          "opponent": "St. Norbert",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 90,
+          "mustWin": true
+        },
+        {
+          "opponent": "Benedictine",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 72,
+          "mustWin": true
+        },
+        {
+          "opponent": "Lakeland",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 97,
+          "mustWin": true
+        }
+      ]
+    },
+    {
       "bidType": "AL-45",
       "inField": false,
       "team": "Manhattanville",
       "conference": "SKY",
       "wins": 7,
       "losses": 3,
-      "alwyni": 3.5,
+      "alwyni": 3.2,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 36.2,
+        "chance": 32.9,
         "losses": 4
       },
       "thinLossTotals": [],
@@ -4248,71 +4306,13 @@
       ]
     },
     {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "Wisconsin Lutheran",
-      "conference": "NACC",
-      "wins": 8,
-      "losses": 2,
-      "alwyni": 3.3,
-      "lossesLeftStatus": "number",
-      "lossesLeft": 0,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Millikin",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 92,
-          "mustWin": true
-        },
-        {
-          "opponent": "DePauw",
-          "location": "away",
-          "date": "2026-12-29",
-          "winChance": 29,
-          "mustWin": true
-        },
-        {
-          "opponent": "Concordia (WI)",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 71,
-          "mustWin": true
-        },
-        {
-          "opponent": "St. Norbert",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 90,
-          "mustWin": true
-        },
-        {
-          "opponent": "Benedictine",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 72,
-          "mustWin": true
-        },
-        {
-          "opponent": "Lakeland",
-          "location": "away",
-          "date": "2027-01-20",
-          "winChance": 97,
-          "mustWin": true
-        }
-      ]
-    },
-    {
       "bidType": "AL-46",
       "inField": false,
       "team": "Carleton",
       "conference": "MIAC",
       "wins": 8,
       "losses": 2,
-      "alwyni": 2.5,
+      "alwyni": 2.2,
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -4370,18 +4370,23 @@
       "conference": "CC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 2.3,
+      "alwyni": 2.1,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 38.6,
+        "chance": 32.6,
         "losses": 5
       },
       "thinLossTotals": [
         {
-          "losses": 4,
+          "losses": 3,
           "chance": 100.0,
-          "simulations": 32
+          "simulations": 1
+        },
+        {
+          "losses": 4,
+          "chance": 97.7,
+          "simulations": 43
         }
       ],
       "gameToday": null,
@@ -4431,84 +4436,17 @@
       ]
     },
     {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "St. Lawrence",
-      "conference": "LL",
-      "wins": 7,
-      "losses": 2,
-      "alwyni": 1.8,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 31.2,
-        "losses": 4
-      },
-      "thinLossTotals": [
-        {
-          "losses": 3,
-          "chance": 96.4,
-          "simulations": 28
-        }
-      ],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Hamilton",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 27,
-          "mustWin": true
-        },
-        {
-          "opponent": "Clarkson",
-          "location": "home",
-          "date": "2027-01-05",
-          "winChance": 94,
-          "mustWin": true
-        },
-        {
-          "opponent": "Bard",
-          "location": "home",
-          "date": "2027-01-08",
-          "winChance": 95,
-          "mustWin": true
-        },
-        {
-          "opponent": "Vassar",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 75,
-          "mustWin": true
-        },
-        {
-          "opponent": "Skidmore",
-          "location": "away",
-          "date": "2027-01-15",
-          "winChance": 62,
-          "mustWin": true
-        },
-        {
-          "opponent": "William Smith",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 78,
-          "mustWin": true
-        }
-      ]
-    },
-    {
       "bidType": "AL-48",
       "inField": false,
       "team": "Trinity (TX)",
       "conference": "SAA",
       "wins": 9,
       "losses": 2,
-      "alwyni": 1.7,
+      "alwyni": 1.9,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 47.4,
+        "chance": 54.0,
         "losses": 5
       },
       "thinLossTotals": [
@@ -4519,8 +4457,8 @@
         },
         {
           "losses": 4,
-          "chance": 97.6,
-          "simulations": 42
+          "chance": 97.2,
+          "simulations": 36
         }
       ],
       "gameToday": null,
@@ -4570,163 +4508,91 @@
       ]
     },
     {
-      "bidType": "AL-49",
-      "inField": false,
-      "team": "Muskingum",
-      "conference": "OAC",
-      "wins": 10,
-      "losses": 1,
-      "alwyni": 1.0,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 33.3,
-        "losses": 4
-      },
-      "thinLossTotals": [
-        {
-          "losses": 2,
-          "chance": 100.0,
-          "simulations": 3
-        },
-        {
-          "losses": 3,
-          "chance": 96.2,
-          "simulations": 26
-        }
-      ],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Earlham",
-          "location": "home",
-          "date": "2026-12-30",
-          "winChance": 98,
-          "mustWin": true
-        },
-        {
-          "opponent": "Oberlin",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 95,
-          "mustWin": true
-        },
-        {
-          "opponent": "Ohio Northern",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 66,
-          "mustWin": true
-        },
-        {
-          "opponent": "Wilmington",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 93,
-          "mustWin": true
-        },
-        {
-          "opponent": "Otterbein",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 9,
-          "mustWin": true
-        },
-        {
-          "opponent": "Marietta",
-          "location": "away",
-          "date": "2027-01-20",
-          "winChance": 26,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-50",
-      "inField": false,
-      "team": "Mt. St. Mary",
-      "conference": "SKY",
-      "wins": 9,
+      "bidType": "AQ",
+      "inField": true,
+      "team": "St. Lawrence",
+      "conference": "LL",
+      "wins": 7,
       "losses": 2,
-      "alwyni": 0.9,
+      "alwyni": 1.6,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 43.4,
+        "chance": 27.8,
         "losses": 4
       },
       "thinLossTotals": [
         {
           "losses": 3,
-          "chance": 100.0,
-          "simulations": 10
+          "chance": 93.3,
+          "simulations": 30
         }
       ],
       "gameToday": null,
       "games": [
         {
-          "opponent": "St. Joseph's Long Island",
-          "location": "home",
+          "opponent": "Hamilton",
+          "location": "away",
           "date": "2027-01-02",
-          "winChance": 31,
+          "winChance": 27,
           "mustWin": true
         },
         {
-          "opponent": "Farmingdale St.",
+          "opponent": "Clarkson",
           "location": "home",
-          "date": "2027-01-06",
-          "winChance": 80,
-          "mustWin": true
-        },
-        {
-          "opponent": "SUNY Old Westbury",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "Purchase",
-          "location": "away",
-          "date": "2027-01-13",
-          "winChance": 87,
-          "mustWin": true
-        },
-        {
-          "opponent": "Sarah Lawrence",
-          "location": "home",
-          "date": "2027-01-16",
+          "date": "2027-01-05",
           "winChance": 94,
           "mustWin": true
         },
         {
-          "opponent": "Manhattanville",
+          "opponent": "Bard",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 95,
+          "mustWin": true
+        },
+        {
+          "opponent": "Vassar",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 75,
+          "mustWin": true
+        },
+        {
+          "opponent": "Skidmore",
           "location": "away",
-          "date": "2027-01-19",
-          "winChance": 19,
+          "date": "2027-01-15",
+          "winChance": 62,
+          "mustWin": true
+        },
+        {
+          "opponent": "William Smith",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 78,
           "mustWin": true
         }
       ]
     },
     {
-      "bidType": "AL-51",
+      "bidType": "AL-49",
       "inField": false,
       "team": "Coe",
       "conference": "ARC",
       "wins": 7,
       "losses": 3,
-      "alwyni": 0.8,
+      "alwyni": 1.0,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 50.8,
+        "chance": 43.7,
         "losses": 5
       },
       "thinLossTotals": [
         {
           "losses": 4,
           "chance": 100.0,
-          "simulations": 4
+          "simulations": 5
         }
       ],
       "gameToday": null,
@@ -4776,13 +4642,13 @@
       ]
     },
     {
-      "bidType": "AL-52",
+      "bidType": "AL-50",
       "inField": false,
       "team": "Marietta",
       "conference": "OAC",
       "wins": 7,
       "losses": 4,
-      "alwyni": 0.8,
+      "alwyni": 0.9,
       "lossesLeftStatus": "number",
       "lossesLeft": 0,
       "bestAtLarge": null,
@@ -4834,17 +4700,17 @@
       ]
     },
     {
-      "bidType": "AL-53",
+      "bidType": "AL-51",
       "inField": false,
       "team": "Ozarks",
       "conference": "SCAC",
       "wins": 9,
       "losses": 2,
-      "alwyni": 0.8,
+      "alwyni": 0.9,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 33.8,
+        "chance": 37.5,
         "losses": 3
       },
       "thinLossTotals": [],
@@ -4895,17 +4761,156 @@
       ]
     },
     {
+      "bidType": "AL-52",
+      "inField": false,
+      "team": "Mt. St. Mary",
+      "conference": "SKY",
+      "wins": 9,
+      "losses": 2,
+      "alwyni": 0.8,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 41.0,
+        "losses": 4
+      },
+      "thinLossTotals": [
+        {
+          "losses": 3,
+          "chance": 100.0,
+          "simulations": 7
+        }
+      ],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "St. Joseph's Long Island",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 31,
+          "mustWin": true
+        },
+        {
+          "opponent": "Farmingdale St.",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 80,
+          "mustWin": true
+        },
+        {
+          "opponent": "SUNY Old Westbury",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "Purchase",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 87,
+          "mustWin": true
+        },
+        {
+          "opponent": "Sarah Lawrence",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 94,
+          "mustWin": true
+        },
+        {
+          "opponent": "Manhattanville",
+          "location": "away",
+          "date": "2027-01-19",
+          "winChance": 19,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-53",
+      "inField": false,
+      "team": "Muskingum",
+      "conference": "OAC",
+      "wins": 10,
+      "losses": 1,
+      "alwyni": 0.8,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 24.6,
+        "losses": 4
+      },
+      "thinLossTotals": [
+        {
+          "losses": 2,
+          "chance": 100.0,
+          "simulations": 1
+        },
+        {
+          "losses": 3,
+          "chance": 95.8,
+          "simulations": 24
+        }
+      ],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Earlham",
+          "location": "home",
+          "date": "2026-12-30",
+          "winChance": 98,
+          "mustWin": true
+        },
+        {
+          "opponent": "Oberlin",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 95,
+          "mustWin": true
+        },
+        {
+          "opponent": "Ohio Northern",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 66,
+          "mustWin": true
+        },
+        {
+          "opponent": "Wilmington",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 93,
+          "mustWin": true
+        },
+        {
+          "opponent": "Otterbein",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 9,
+          "mustWin": true
+        },
+        {
+          "opponent": "Marietta",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 26,
+          "mustWin": true
+        }
+      ]
+    },
+    {
       "bidType": "AL-54",
       "inField": false,
       "team": "Case Western",
       "conference": "UAA",
       "wins": 7,
       "losses": 4,
-      "alwyni": 0.7,
+      "alwyni": 0.5,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 45.5,
+        "chance": 36.0,
         "losses": 9
       },
       "thinLossTotals": [
@@ -4916,8 +4921,8 @@
         },
         {
           "losses": 8,
-          "chance": 95.5,
-          "simulations": 22
+          "chance": 100.0,
+          "simulations": 14
         }
       ],
       "gameToday": null,
@@ -4969,73 +4974,6 @@
     {
       "bidType": "AL-55",
       "inField": false,
-      "team": "Millsaps",
-      "conference": "SAA",
-      "wins": 9,
-      "losses": 3,
-      "alwyni": 0.5,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 33.8,
-        "losses": 5
-      },
-      "thinLossTotals": [
-        {
-          "losses": 4,
-          "chance": 87.5,
-          "simulations": 8
-        }
-      ],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Trinity (TX)",
-          "location": "home",
-          "date": "2027-01-08",
-          "winChance": 56,
-          "mustWin": true
-        },
-        {
-          "opponent": "Southwestern",
-          "location": "home",
-          "date": "2027-01-10",
-          "winChance": 60,
-          "mustWin": true
-        },
-        {
-          "opponent": "Hardin-Simmons",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 37,
-          "mustWin": true
-        },
-        {
-          "opponent": "Rhodes",
-          "location": "home",
-          "date": "2027-01-19",
-          "winChance": 89,
-          "mustWin": true
-        },
-        {
-          "opponent": "Oglethorpe",
-          "location": "home",
-          "date": "2027-01-22",
-          "winChance": 82,
-          "mustWin": true
-        },
-        {
-          "opponent": "Centre",
-          "location": "away",
-          "date": "2027-01-29",
-          "winChance": 53,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-56",
-      "inField": false,
       "team": "SUNY Cortland",
       "conference": "SUNYAC",
       "wins": 5,
@@ -5044,14 +4982,14 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 7.8,
+        "chance": 8.4,
         "losses": 5
       },
       "thinLossTotals": [
         {
           "losses": 4,
-          "chance": 72.7,
-          "simulations": 11
+          "chance": 91.7,
+          "simulations": 12
         }
       ],
       "gameToday": null,
@@ -5101,87 +5039,25 @@
       ]
     },
     {
-      "bidType": "AL-57",
-      "inField": false,
-      "team": "Hartford",
-      "conference": "CNE",
-      "wins": 6,
-      "losses": 4,
-      "alwyni": 0.4,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 33.3,
-        "losses": 7
-      },
-      "thinLossTotals": [
-        {
-          "losses": 6,
-          "chance": 100.0,
-          "simulations": 6
-        }
-      ],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "NYU",
-          "location": "away",
-          "date": "2026-12-29",
-          "winChance": 1,
-          "mustWin": true
-        },
-        {
-          "opponent": "Brooklyn",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 53,
-          "mustWin": true
-        },
-        {
-          "opponent": "Nichols",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 83,
-          "mustWin": true
-        },
-        {
-          "opponent": "Curry",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 56,
-          "mustWin": true
-        },
-        {
-          "opponent": "Johnson & Wales Providence",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 29,
-          "mustWin": true
-        },
-        {
-          "opponent": "Western New England",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 47,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-58",
+      "bidType": "AL-56",
       "inField": false,
       "team": "Shenandoah",
       "conference": "ODAC",
       "wins": 6,
       "losses": 3,
-      "alwyni": 0.4,
+      "alwyni": 0.5,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 9.1,
+        "chance": 11.3,
         "losses": 8
       },
       "thinLossTotals": [
+        {
+          "losses": 5,
+          "chance": 100.0,
+          "simulations": 1
+        },
         {
           "losses": 6,
           "chance": 100.0,
@@ -5189,8 +5065,8 @@
         },
         {
           "losses": 7,
-          "chance": 55.9,
-          "simulations": 34
+          "chance": 68.4,
+          "simulations": 38
         }
       ],
       "gameToday": null,
@@ -5240,6 +5116,139 @@
       ]
     },
     {
+      "bidType": "AL-57",
+      "inField": false,
+      "team": "Trinity (CT)",
+      "conference": "NESCAC",
+      "wins": 6,
+      "losses": 4,
+      "alwyni": 0.4,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 15.2,
+        "losses": 10
+      },
+      "thinLossTotals": [
+        {
+          "losses": 8,
+          "chance": 100.0,
+          "simulations": 3
+        },
+        {
+          "losses": 9,
+          "chance": 78.9,
+          "simulations": 19
+        }
+      ],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "UMass Dartmouth",
+          "location": "neutral",
+          "date": "2026-12-31",
+          "winChance": 80,
+          "mustWin": true
+        },
+        {
+          "opponent": "Springfield",
+          "location": "away",
+          "date": "2027-01-01",
+          "winChance": 41,
+          "mustWin": true
+        },
+        {
+          "opponent": "MIT",
+          "location": "away",
+          "date": "2027-01-04",
+          "winChance": 42,
+          "mustWin": true
+        },
+        {
+          "opponent": "Williams",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 15,
+          "mustWin": true
+        },
+        {
+          "opponent": "Middlebury",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 15,
+          "mustWin": true
+        },
+        {
+          "opponent": "Worcester St.",
+          "location": "away",
+          "date": "2027-01-12",
+          "winChance": 59,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-58",
+      "inField": false,
+      "team": "UMass Boston",
+      "conference": "LEC",
+      "wins": 8,
+      "losses": 2,
+      "alwyni": 0.4,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 36.4,
+        "losses": 3
+      },
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Wentworth",
+          "location": "home",
+          "date": "2026-12-29",
+          "winChance": 100,
+          "mustWin": true
+        },
+        {
+          "opponent": "Eastern Connecticut St.",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 64,
+          "mustWin": true
+        },
+        {
+          "opponent": "Western Connecticut St.",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 69,
+          "mustWin": true
+        },
+        {
+          "opponent": "UMass Dartmouth",
+          "location": "home",
+          "date": "2027-01-07",
+          "winChance": 87,
+          "mustWin": true
+        },
+        {
+          "opponent": "Plymouth St.",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 82,
+          "mustWin": true
+        },
+        {
+          "opponent": "Rhode Island College",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 64,
+          "mustWin": true
+        }
+      ]
+    },
+    {
       "bidType": "AL-59",
       "inField": false,
       "team": "Union",
@@ -5250,7 +5259,7 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 27.9,
+        "chance": 26.4,
         "losses": 4
       },
       "thinLossTotals": [],
@@ -5311,14 +5320,14 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 3.0,
+        "chance": 2.2,
         "losses": 4
       },
       "thinLossTotals": [
         {
           "losses": 3,
           "chance": 100.0,
-          "simulations": 1
+          "simulations": 3
         }
       ],
       "gameToday": null,
@@ -5370,6 +5379,67 @@
     {
       "bidType": "AQ",
       "inField": true,
+      "team": "Nazareth",
+      "conference": "E8",
+      "wins": 5,
+      "losses": 2,
+      "alwyni": 0.3,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 9.9,
+        "losses": 3
+      },
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "SUNY Potsdam",
+          "location": "home",
+          "date": "2026-12-29",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "SUNY Canton",
+          "location": "home",
+          "date": "2026-12-30",
+          "winChance": 81,
+          "mustWin": true
+        },
+        {
+          "opponent": "Alfred",
+          "location": "home",
+          "date": "2027-01-05",
+          "winChance": 79,
+          "mustWin": true
+        },
+        {
+          "opponent": "Hartwick",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 97,
+          "mustWin": true
+        },
+        {
+          "opponent": "Sage",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 87,
+          "mustWin": true
+        },
+        {
+          "opponent": "Houghton",
+          "location": "away",
+          "date": "2027-01-12",
+          "winChance": 54,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AQ",
+      "inField": true,
       "team": "Hendrix",
       "conference": "SCAC",
       "wins": 7,
@@ -5378,7 +5448,7 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 17.8,
+        "chance": 18.2,
         "losses": 3
       },
       "thinLossTotals": [],
@@ -5431,73 +5501,6 @@
     {
       "bidType": "AL-60",
       "inField": false,
-      "team": "Augustana",
-      "conference": "CCIW",
-      "wins": 9,
-      "losses": 2,
-      "alwyni": 0.3,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 18.0,
-        "losses": 5
-      },
-      "thinLossTotals": [
-        {
-          "losses": 4,
-          "chance": 75.0,
-          "simulations": 12
-        }
-      ],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Elmhurst",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 48,
-          "mustWin": true
-        },
-        {
-          "opponent": "Alverno",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 100,
-          "mustWin": true
-        },
-        {
-          "opponent": "Illinois Wesleyan",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 14,
-          "mustWin": true
-        },
-        {
-          "opponent": "North Central (IL)",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 62,
-          "mustWin": true
-        },
-        {
-          "opponent": "Carroll",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 56,
-          "mustWin": true
-        },
-        {
-          "opponent": "Wheaton (IL)",
-          "location": "home",
-          "date": "2027-01-20",
-          "winChance": 68,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-61",
-      "inField": false,
       "team": "Carroll",
       "conference": "CCIW",
       "wins": 7,
@@ -5506,7 +5509,7 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 7.8,
+        "chance": 6.5,
         "losses": 8
       },
       "thinLossTotals": [],
@@ -5557,6 +5560,73 @@
       ]
     },
     {
+      "bidType": "AL-61",
+      "inField": false,
+      "team": "Eastern Connecticut St.",
+      "conference": "LEC",
+      "wins": 6,
+      "losses": 2,
+      "alwyni": 0.3,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 5.7,
+        "losses": 5
+      },
+      "thinLossTotals": [
+        {
+          "losses": 4,
+          "chance": 69.6,
+          "simulations": 23
+        }
+      ],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Mt. Holyoke",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 100,
+          "mustWin": true
+        },
+        {
+          "opponent": "Christopher Newport",
+          "location": "neutral",
+          "date": "2026-12-30",
+          "winChance": 2,
+          "mustWin": true
+        },
+        {
+          "opponent": "UMass Boston",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 36,
+          "mustWin": true
+        },
+        {
+          "opponent": "UMass Dartmouth",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 70,
+          "mustWin": true
+        },
+        {
+          "opponent": "Keene St.",
+          "location": "home",
+          "date": "2027-01-07",
+          "winChance": 49,
+          "mustWin": true
+        },
+        {
+          "opponent": "Plymouth St.",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 94,
+          "mustWin": true
+        }
+      ]
+    },
+    {
       "bidType": "AL-62",
       "inField": false,
       "team": "Merchant Marine",
@@ -5567,14 +5637,14 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 11.2,
+        "chance": 9.7,
         "losses": 5
       },
       "thinLossTotals": [
         {
           "losses": 4,
-          "chance": 90.9,
-          "simulations": 11
+          "chance": 93.3,
+          "simulations": 15
         }
       ],
       "gameToday": null,
@@ -5626,132 +5696,66 @@
     {
       "bidType": "AL-63",
       "inField": false,
-      "team": "Trinity (CT)",
-      "conference": "NESCAC",
-      "wins": 6,
-      "losses": 4,
+      "team": "Millsaps",
+      "conference": "SAA",
+      "wins": 9,
+      "losses": 3,
       "alwyni": 0.3,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 10.5,
-        "losses": 10
+        "chance": 24.6,
+        "losses": 5
       },
       "thinLossTotals": [
         {
-          "losses": 8,
+          "losses": 4,
           "chance": 100.0,
-          "simulations": 2
-        },
-        {
-          "losses": 9,
-          "chance": 68.2,
-          "simulations": 22
+          "simulations": 5
         }
       ],
       "gameToday": null,
       "games": [
         {
-          "opponent": "UMass Dartmouth",
-          "location": "neutral",
-          "date": "2026-12-31",
-          "winChance": 80,
-          "mustWin": true
-        },
-        {
-          "opponent": "Springfield",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 41,
-          "mustWin": true
-        },
-        {
-          "opponent": "MIT",
-          "location": "away",
-          "date": "2027-01-04",
-          "winChance": 42,
-          "mustWin": true
-        },
-        {
-          "opponent": "Williams",
-          "location": "away",
+          "opponent": "Trinity (TX)",
+          "location": "home",
           "date": "2027-01-08",
-          "winChance": 15,
+          "winChance": 56,
           "mustWin": true
         },
         {
-          "opponent": "Middlebury",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 15,
-          "mustWin": true
-        },
-        {
-          "opponent": "Worcester St.",
-          "location": "away",
-          "date": "2027-01-12",
-          "winChance": 59,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-64",
-      "inField": false,
-      "team": "UMass Boston",
-      "conference": "LEC",
-      "wins": 8,
-      "losses": 2,
-      "alwyni": 0.3,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 30.6,
-        "losses": 3
-      },
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Wentworth",
+          "opponent": "Southwestern",
           "location": "home",
-          "date": "2026-12-29",
-          "winChance": 100,
+          "date": "2027-01-10",
+          "winChance": 60,
           "mustWin": true
         },
         {
-          "opponent": "Eastern Connecticut St.",
+          "opponent": "Hardin-Simmons",
           "location": "home",
-          "date": "2027-01-02",
-          "winChance": 64,
+          "date": "2027-01-16",
+          "winChance": 37,
           "mustWin": true
         },
         {
-          "opponent": "Western Connecticut St.",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 69,
-          "mustWin": true
-        },
-        {
-          "opponent": "UMass Dartmouth",
+          "opponent": "Rhodes",
           "location": "home",
-          "date": "2027-01-07",
-          "winChance": 87,
+          "date": "2027-01-19",
+          "winChance": 89,
           "mustWin": true
         },
         {
-          "opponent": "Plymouth St.",
-          "location": "away",
-          "date": "2027-01-13",
+          "opponent": "Oglethorpe",
+          "location": "home",
+          "date": "2027-01-22",
           "winChance": 82,
           "mustWin": true
         },
         {
-          "opponent": "Rhode Island College",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 64,
+          "opponent": "Centre",
+          "location": "away",
+          "date": "2027-01-29",
+          "winChance": 53,
           "mustWin": true
         }
       ]
@@ -5767,14 +5771,14 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 0.9,
+        "chance": 1.2,
         "losses": 3
       },
       "thinLossTotals": [
         {
           "losses": 2,
           "chance": 100.0,
-          "simulations": 5
+          "simulations": 6
         }
       ],
       "gameToday": null,
@@ -5824,62 +5828,73 @@
       ]
     },
     {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "Nazareth",
-      "conference": "E8",
-      "wins": 5,
+      "bidType": "AL-64",
+      "inField": false,
+      "team": "Augustana",
+      "conference": "CCIW",
+      "wins": 9,
       "losses": 2,
       "alwyni": 0.2,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 8.6,
-        "losses": 3
+        "chance": 13.5,
+        "losses": 5
       },
-      "thinLossTotals": [],
+      "thinLossTotals": [
+        {
+          "losses": 3,
+          "chance": 100.0,
+          "simulations": 1
+        },
+        {
+          "losses": 4,
+          "chance": 90.9,
+          "simulations": 11
+        }
+      ],
       "gameToday": null,
       "games": [
         {
-          "opponent": "SUNY Potsdam",
-          "location": "home",
-          "date": "2026-12-29",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "SUNY Canton",
-          "location": "home",
-          "date": "2026-12-30",
-          "winChance": 81,
-          "mustWin": true
-        },
-        {
-          "opponent": "Alfred",
-          "location": "home",
-          "date": "2027-01-05",
-          "winChance": 79,
-          "mustWin": true
-        },
-        {
-          "opponent": "Hartwick",
-          "location": "home",
-          "date": "2027-01-08",
-          "winChance": 97,
-          "mustWin": true
-        },
-        {
-          "opponent": "Sage",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 87,
-          "mustWin": true
-        },
-        {
-          "opponent": "Houghton",
+          "opponent": "Elmhurst",
           "location": "away",
-          "date": "2027-01-12",
-          "winChance": 54,
+          "date": "2027-01-02",
+          "winChance": 48,
+          "mustWin": true
+        },
+        {
+          "opponent": "Alverno",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 100,
+          "mustWin": true
+        },
+        {
+          "opponent": "Illinois Wesleyan",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 14,
+          "mustWin": true
+        },
+        {
+          "opponent": "North Central (IL)",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 62,
+          "mustWin": true
+        },
+        {
+          "opponent": "Carroll",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 56,
+          "mustWin": true
+        },
+        {
+          "opponent": "Wheaton (IL)",
+          "location": "home",
+          "date": "2027-01-20",
+          "winChance": 68,
           "mustWin": true
         }
       ]
@@ -5895,14 +5910,14 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 10.5,
+        "chance": 14.3,
         "losses": 4
       },
       "thinLossTotals": [
         {
           "losses": 3,
-          "chance": 71.4,
-          "simulations": 7
+          "chance": 100.0,
+          "simulations": 6
         }
       ],
       "gameToday": null,
@@ -5962,7 +5977,7 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 2.8,
+        "chance": 2.1,
         "losses": 6
       },
       "thinLossTotals": [
@@ -6021,66 +6036,66 @@
     {
       "bidType": "AL-67",
       "inField": false,
-      "team": "Eastern Connecticut St.",
-      "conference": "LEC",
+      "team": "Hartford",
+      "conference": "CNE",
       "wins": 6,
-      "losses": 2,
+      "losses": 4,
       "alwyni": 0.2,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 4.2,
-        "losses": 5
+        "chance": 16.0,
+        "losses": 7
       },
       "thinLossTotals": [
         {
-          "losses": 4,
-          "chance": 61.5,
-          "simulations": 13
+          "losses": 6,
+          "chance": 100.0,
+          "simulations": 3
         }
       ],
       "gameToday": null,
       "games": [
         {
-          "opponent": "Mt. Holyoke",
-          "location": "neutral",
+          "opponent": "NYU",
+          "location": "away",
           "date": "2026-12-29",
-          "winChance": 100,
+          "winChance": 1,
           "mustWin": true
         },
         {
-          "opponent": "Christopher Newport",
+          "opponent": "Brooklyn",
           "location": "neutral",
           "date": "2026-12-30",
-          "winChance": 2,
+          "winChance": 53,
           "mustWin": true
         },
         {
-          "opponent": "UMass Boston",
-          "location": "away",
+          "opponent": "Nichols",
+          "location": "home",
           "date": "2027-01-02",
-          "winChance": 36,
+          "winChance": 83,
           "mustWin": true
         },
         {
-          "opponent": "UMass Dartmouth",
+          "opponent": "Curry",
           "location": "away",
           "date": "2027-01-05",
-          "winChance": 70,
+          "winChance": 56,
           "mustWin": true
         },
         {
-          "opponent": "Keene St.",
-          "location": "home",
-          "date": "2027-01-07",
-          "winChance": 49,
-          "mustWin": true
-        },
-        {
-          "opponent": "Plymouth St.",
+          "opponent": "Johnson & Wales Providence",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 94,
+          "winChance": 29,
+          "mustWin": true
+        },
+        {
+          "opponent": "Western New England",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 47,
           "mustWin": true
         }
       ]
@@ -6088,274 +6103,21 @@
     {
       "bidType": "AL-68",
       "inField": false,
-      "team": "Ursinus",
-      "conference": "CC",
+      "team": "Stevens",
+      "conference": "MACF",
       "wins": 7,
       "losses": 3,
       "alwyni": 0.2,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 2.1,
-        "losses": 6
-      },
-      "thinLossTotals": [
-        {
-          "losses": 4,
-          "chance": 100.0,
-          "simulations": 1
-        }
-      ],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Johns Hopkins",
-          "location": "home",
-          "date": "2027-01-06",
-          "winChance": 12,
-          "mustWin": true
-        },
-        {
-          "opponent": "Bryn Mawr",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 91,
-          "mustWin": true
-        },
-        {
-          "opponent": "Penn St. Brandywine",
-          "location": "home",
-          "date": "2027-01-11",
-          "winChance": 99,
-          "mustWin": true
-        },
-        {
-          "opponent": "Franklin & Marshall",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 69,
-          "mustWin": true
-        },
-        {
-          "opponent": "Haverford",
-          "location": "away",
-          "date": "2027-01-20",
-          "winChance": 71,
-          "mustWin": true
-        },
-        {
-          "opponent": "Swarthmore",
-          "location": "home",
-          "date": "2027-01-23",
-          "winChance": 75,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-69",
-      "inField": false,
-      "team": "Calvin",
-      "conference": "MIAA",
-      "wins": 6,
-      "losses": 4,
-      "alwyni": 0.1,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 3.3,
-        "losses": 8
-      },
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "UW-Whitewater",
-          "location": "away",
-          "date": "2026-12-30",
-          "winChance": 7,
-          "mustWin": true
-        },
-        {
-          "opponent": "Hope",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 19,
-          "mustWin": true
-        },
-        {
-          "opponent": "Alma",
-          "location": "home",
-          "date": "2027-01-06",
-          "winChance": 70,
-          "mustWin": true
-        },
-        {
-          "opponent": "Adrian",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 75,
-          "mustWin": true
-        },
-        {
-          "opponent": "Kalamazoo",
-          "location": "away",
-          "date": "2027-01-13",
-          "winChance": 80,
-          "mustWin": true
-        },
-        {
-          "opponent": "Albion",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 82,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-70",
-      "inField": false,
-      "team": "Mary Washington",
-      "conference": "C2C",
-      "wins": 7,
-      "losses": 6,
-      "alwyni": 0.1,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 3.2,
-        "losses": 8
-      },
-      "thinLossTotals": [
-        {
-          "losses": 7,
-          "chance": 100.0,
-          "simulations": 2
-        }
-      ],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Franklin & Marshall",
-          "location": "neutral",
-          "date": "2026-12-29",
-          "winChance": 71,
-          "mustWin": true
-        },
-        {
-          "opponent": "Roanoke",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 83,
-          "mustWin": true
-        },
-        {
-          "opponent": "Bridgewater (VA)",
-          "location": "neutral",
-          "date": "2027-01-02",
-          "winChance": 76,
-          "mustWin": true
-        },
-        {
-          "opponent": "Swarthmore",
-          "location": "away",
-          "date": "2027-01-04",
-          "winChance": 66,
-          "mustWin": true
-        },
-        {
-          "opponent": "Messiah",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 22,
-          "mustWin": true
-        },
-        {
-          "opponent": "Salisbury",
-          "location": "home",
-          "date": "2027-01-23",
-          "winChance": 85,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-71",
-      "inField": false,
-      "team": "Mt. Union",
-      "conference": "OAC",
-      "wins": 7,
-      "losses": 5,
-      "alwyni": 0.1,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Ohio Northern",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 49,
-          "mustWin": true
-        },
-        {
-          "opponent": "Marietta",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 34,
-          "mustWin": true
-        },
-        {
-          "opponent": "Wilmington",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 94,
-          "mustWin": true
-        },
-        {
-          "opponent": "Capital",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 94,
-          "mustWin": true
-        },
-        {
-          "opponent": "Heidelberg",
-          "location": "away",
-          "date": "2027-01-20",
-          "winChance": 76,
-          "mustWin": true
-        },
-        {
-          "opponent": "Ohio Northern",
-          "location": "home",
-          "date": "2027-01-23",
-          "winChance": 73,
-          "mustWin": true
-        }
-      ]
-    },
-    {
-      "bidType": "AL-72",
-      "inField": false,
-      "team": "Stevens",
-      "conference": "MACF",
-      "wins": 7,
-      "losses": 3,
-      "alwyni": 0.1,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 3.4,
+        "chance": 9.0,
         "losses": 5
       },
       "thinLossTotals": [
         {
           "losses": 4,
-          "chance": 83.3,
+          "chance": 100.0,
           "simulations": 6
         }
       ],
@@ -6406,24 +6168,24 @@
       ]
     },
     {
-      "bidType": "AL-73",
+      "bidType": "AL-69",
       "inField": false,
       "team": "Wellesley",
       "conference": "NEWMAC",
       "wins": 7,
       "losses": 2,
-      "alwyni": 0.1,
+      "alwyni": 0.2,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 1.7,
+        "chance": 2.0,
         "losses": 5
       },
       "thinLossTotals": [
         {
-          "losses": 3,
-          "chance": 100.0,
-          "simulations": 2
+          "losses": 4,
+          "chance": 55.6,
+          "simulations": 27
         }
       ],
       "gameToday": null,
@@ -6473,6 +6235,314 @@
       ]
     },
     {
+      "bidType": "AQ",
+      "inField": true,
+      "team": "DeSales",
+      "conference": "MACF",
+      "wins": 6,
+      "losses": 4,
+      "alwyni": 0.1,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 0.5,
+        "losses": 6
+      },
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Rowan",
+          "location": "away",
+          "date": "2026-12-30",
+          "winChance": 18,
+          "mustWin": true
+        },
+        {
+          "opponent": "King's",
+          "location": "away",
+          "date": "2027-01-03",
+          "winChance": 87,
+          "mustWin": true
+        },
+        {
+          "opponent": "Lebanon Valley",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 51,
+          "mustWin": true
+        },
+        {
+          "opponent": "Lehman",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 94,
+          "mustWin": true
+        },
+        {
+          "opponent": "Misericordia",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 77,
+          "mustWin": true
+        },
+        {
+          "opponent": "Stevens",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 71,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-70",
+      "inField": false,
+      "team": "Baldwin Wallace",
+      "conference": "OAC",
+      "wins": 5,
+      "losses": 5,
+      "alwyni": 0.1,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": null,
+      "thinLossTotals": [
+        {
+          "losses": 6,
+          "chance": 71.4,
+          "simulations": 7
+        }
+      ],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Mt. Aloysius",
+          "location": "home",
+          "date": "2026-12-29",
+          "winChance": 87,
+          "mustWin": true
+        },
+        {
+          "opponent": "Hope",
+          "location": "home",
+          "date": "2026-12-30",
+          "winChance": 23,
+          "mustWin": true
+        },
+        {
+          "opponent": "Penn St. Behrend",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 91,
+          "mustWin": true
+        },
+        {
+          "opponent": "Otterbein",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 33,
+          "mustWin": true
+        },
+        {
+          "opponent": "Heidelberg",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 76,
+          "mustWin": true
+        },
+        {
+          "opponent": "Wilmington",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 82,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-71",
+      "inField": false,
+      "team": "Calvin",
+      "conference": "MIAA",
+      "wins": 6,
+      "losses": 4,
+      "alwyni": 0.1,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 1.5,
+        "losses": 8
+      },
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "UW-Whitewater",
+          "location": "away",
+          "date": "2026-12-30",
+          "winChance": 7,
+          "mustWin": true
+        },
+        {
+          "opponent": "Hope",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 19,
+          "mustWin": true
+        },
+        {
+          "opponent": "Alma",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 70,
+          "mustWin": true
+        },
+        {
+          "opponent": "Adrian",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 75,
+          "mustWin": true
+        },
+        {
+          "opponent": "Kalamazoo",
+          "location": "away",
+          "date": "2027-01-13",
+          "winChance": 80,
+          "mustWin": true
+        },
+        {
+          "opponent": "Albion",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 82,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-72",
+      "inField": false,
+      "team": "Mt. Union",
+      "conference": "OAC",
+      "wins": 7,
+      "losses": 5,
+      "alwyni": 0.1,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 1.2,
+        "losses": 7
+      },
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Ohio Northern",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 49,
+          "mustWin": true
+        },
+        {
+          "opponent": "Marietta",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 34,
+          "mustWin": true
+        },
+        {
+          "opponent": "Wilmington",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 94,
+          "mustWin": true
+        },
+        {
+          "opponent": "Capital",
+          "location": "home",
+          "date": "2027-01-13",
+          "winChance": 94,
+          "mustWin": true
+        },
+        {
+          "opponent": "Heidelberg",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 76,
+          "mustWin": true
+        },
+        {
+          "opponent": "Ohio Northern",
+          "location": "home",
+          "date": "2027-01-23",
+          "winChance": 73,
+          "mustWin": true
+        }
+      ]
+    },
+    {
+      "bidType": "AL-73",
+      "inField": false,
+      "team": "Ursinus",
+      "conference": "CC",
+      "wins": 7,
+      "losses": 3,
+      "alwyni": 0.1,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 0.6,
+        "losses": 6
+      },
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Johns Hopkins",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 12,
+          "mustWin": true
+        },
+        {
+          "opponent": "Bryn Mawr",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 91,
+          "mustWin": true
+        },
+        {
+          "opponent": "Penn St. Brandywine",
+          "location": "home",
+          "date": "2027-01-11",
+          "winChance": 99,
+          "mustWin": true
+        },
+        {
+          "opponent": "Franklin & Marshall",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 69,
+          "mustWin": true
+        },
+        {
+          "opponent": "Haverford",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 71,
+          "mustWin": true
+        },
+        {
+          "opponent": "Swarthmore",
+          "location": "home",
+          "date": "2027-01-23",
+          "winChance": 75,
+          "mustWin": true
+        }
+      ]
+    },
+    {
       "bidType": "AL-74",
       "inField": false,
       "team": "William Peace",
@@ -6483,7 +6553,7 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 1.7,
+        "chance": 2.0,
         "losses": 2
       },
       "thinLossTotals": [],
@@ -6587,64 +6657,6 @@
           "location": "away",
           "date": "2027-01-16",
           "winChance": 100,
-          "mustWin": null
-        }
-      ]
-    },
-    {
-      "bidType": "AQ",
-      "inField": true,
-      "team": "DeSales",
-      "conference": "MACF",
-      "wins": 6,
-      "losses": 4,
-      "alwyni": 0.0,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Rowan",
-          "location": "away",
-          "date": "2026-12-30",
-          "winChance": 18,
-          "mustWin": null
-        },
-        {
-          "opponent": "King's",
-          "location": "away",
-          "date": "2027-01-03",
-          "winChance": 87,
-          "mustWin": null
-        },
-        {
-          "opponent": "Lebanon Valley",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 51,
-          "mustWin": null
-        },
-        {
-          "opponent": "Lehman",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 94,
-          "mustWin": null
-        },
-        {
-          "opponent": "Misericordia",
-          "location": "home",
-          "date": "2027-01-13",
-          "winChance": 77,
-          "mustWin": null
-        },
-        {
-          "opponent": "Stevens",
-          "location": "home",
-          "date": "2027-01-16",
-          "winChance": 71,
           "mustWin": null
         }
       ]
@@ -8095,70 +8107,6 @@
           "location": "away",
           "date": "2027-01-16",
           "winChance": 5,
-          "mustWin": null
-        }
-      ]
-    },
-    {
-      "bidType": "AL",
-      "inField": false,
-      "team": "Baldwin Wallace",
-      "conference": "OAC",
-      "wins": 5,
-      "losses": 5,
-      "alwyni": 0.0,
-      "lossesLeftStatus": "none",
-      "lossesLeft": null,
-      "bestAtLarge": null,
-      "thinLossTotals": [
-        {
-          "losses": 6,
-          "chance": 66.7,
-          "simulations": 3
-        }
-      ],
-      "gameToday": null,
-      "games": [
-        {
-          "opponent": "Mt. Aloysius",
-          "location": "home",
-          "date": "2026-12-29",
-          "winChance": 87,
-          "mustWin": null
-        },
-        {
-          "opponent": "Hope",
-          "location": "home",
-          "date": "2026-12-30",
-          "winChance": 23,
-          "mustWin": null
-        },
-        {
-          "opponent": "Penn St. Behrend",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 91,
-          "mustWin": null
-        },
-        {
-          "opponent": "Otterbein",
-          "location": "home",
-          "date": "2027-01-06",
-          "winChance": 33,
-          "mustWin": null
-        },
-        {
-          "opponent": "Heidelberg",
-          "location": "away",
-          "date": "2027-01-13",
-          "winChance": 76,
-          "mustWin": null
-        },
-        {
-          "opponent": "Wilmington",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 82,
           "mustWin": null
         }
       ]
@@ -15634,6 +15582,67 @@
     {
       "bidType": "AL",
       "inField": false,
+      "team": "Mary Washington",
+      "conference": "C2C",
+      "wins": 7,
+      "losses": 6,
+      "alwyni": 0.0,
+      "lossesLeftStatus": "none",
+      "lossesLeft": null,
+      "bestAtLarge": {
+        "chance": 1.1,
+        "losses": 8
+      },
+      "thinLossTotals": [],
+      "gameToday": null,
+      "games": [
+        {
+          "opponent": "Franklin & Marshall",
+          "location": "neutral",
+          "date": "2026-12-29",
+          "winChance": 71,
+          "mustWin": null
+        },
+        {
+          "opponent": "Roanoke",
+          "location": "neutral",
+          "date": "2026-12-30",
+          "winChance": 83,
+          "mustWin": null
+        },
+        {
+          "opponent": "Bridgewater (VA)",
+          "location": "neutral",
+          "date": "2027-01-02",
+          "winChance": 76,
+          "mustWin": null
+        },
+        {
+          "opponent": "Swarthmore",
+          "location": "away",
+          "date": "2027-01-04",
+          "winChance": 66,
+          "mustWin": null
+        },
+        {
+          "opponent": "Messiah",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 22,
+          "mustWin": null
+        },
+        {
+          "opponent": "Salisbury",
+          "location": "home",
+          "date": "2027-01-23",
+          "winChance": 85,
+          "mustWin": null
+        }
+      ]
+    },
+    {
+      "bidType": "AL",
+      "inField": false,
       "team": "Marymount",
       "conference": "AEC",
       "wins": 6,
@@ -15880,7 +15889,7 @@
         {
           "opponent": "Mt. St. Vincent",
           "location": "away",
-          "date": "2026-12-28",
+          "date": "2026-12-29",
           "winChance": 0,
           "mustWin": null
         },
@@ -16518,7 +16527,7 @@
         {
           "opponent": "Medgar Evers",
           "location": "home",
-          "date": "2026-12-28",
+          "date": "2026-12-29",
           "winChance": 100,
           "mustWin": null
         },
@@ -18425,10 +18434,7 @@
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
-      "bestAtLarge": {
-        "chance": 1.0,
-        "losses": 4
-      },
+      "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
@@ -20401,7 +20407,13 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": null,
-      "thinLossTotals": [],
+      "thinLossTotals": [
+        {
+          "losses": 6,
+          "chance": 100.0,
+          "simulations": 1
+        }
+      ],
       "gameToday": null,
       "games": [
         {
@@ -20632,7 +20644,10 @@
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
-      "bestAtLarge": null,
+      "bestAtLarge": {
+        "chance": 1.0,
+        "losses": 7
+      },
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
@@ -20807,7 +20822,13 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": null,
-      "thinLossTotals": [],
+      "thinLossTotals": [
+        {
+          "losses": 5,
+          "chance": 100.0,
+          "simulations": 1
+        }
+      ],
       "gameToday": null,
       "games": [
         {
@@ -21039,7 +21060,13 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": null,
-      "thinLossTotals": [],
+      "thinLossTotals": [
+        {
+          "losses": 5,
+          "chance": 57.1,
+          "simulations": 7
+        }
+      ],
       "gameToday": null,
       "games": [
         {
@@ -21735,16 +21762,10 @@
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
-        "chance": 2.6,
+        "chance": 1.1,
         "losses": 8
       },
-      "thinLossTotals": [
-        {
-          "losses": 6,
-          "chance": 100.0,
-          "simulations": 1
-        }
-      ],
+      "thinLossTotals": [],
       "gameToday": null,
       "games": [
         {
@@ -22882,8 +22903,17 @@
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
       "lossesLeft": null,
-      "bestAtLarge": null,
-      "thinLossTotals": [],
+      "bestAtLarge": {
+        "chance": 0.5,
+        "losses": 10
+      },
+      "thinLossTotals": [
+        {
+          "losses": 8,
+          "chance": 100.0,
+          "simulations": 1
+        }
+      ],
       "gameToday": null,
       "games": [
         {
