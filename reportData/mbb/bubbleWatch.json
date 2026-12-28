@@ -4,8 +4,8 @@
   "sport": "Men's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-27T09:19:00-05:00",
-  "today": "2026-12-27",
+  "updated": "2026-12-28T08:00:00-05:00",
+  "today": "2026-12-28",
   "teams": [
     {
       "bidType": "AQ",
@@ -433,7 +433,7 @@
       "lossesLeft": 6,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Babson",
@@ -492,7 +492,7 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "UW-Eau Claire",
@@ -1318,7 +1318,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Scranton",
@@ -1790,7 +1790,7 @@
       "lossesLeft": 6,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Franklin",
@@ -2616,7 +2616,7 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Cal Lutheran",
@@ -2793,7 +2793,7 @@
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Worcester St.",
@@ -3737,7 +3737,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Randolph-Macon",
@@ -4445,7 +4445,7 @@
       "lossesLeft": 0,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Benedictine",
@@ -4622,7 +4622,7 @@
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Ozarks",
@@ -4681,15 +4681,8 @@
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Lyon",
-          "location": "home",
-          "date": "2026-12-27",
-          "winChance": 93,
-          "mustWin": true
-        },
         {
           "opponent": "Howard Payne",
           "location": "home",
@@ -4723,6 +4716,13 @@
           "location": "home",
           "date": "2027-01-09",
           "winChance": 84,
+          "mustWin": true
+        },
+        {
+          "opponent": "Texas Lutheran",
+          "location": "home",
+          "date": "2027-01-15",
+          "winChance": 96,
           "mustWin": true
         }
       ]
@@ -4917,7 +4917,7 @@
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "UW-Oshkosh",
@@ -5153,7 +5153,7 @@
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Gustavus Adolphus",
@@ -5212,7 +5212,7 @@
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Wartburg",
@@ -5330,7 +5330,7 @@
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Hardin-Simmons",
@@ -5516,7 +5516,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Mary Baldwin",
@@ -7501,7 +7501,7 @@
           "simulations": 5
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "East Texas Baptist",
@@ -8111,7 +8111,7 @@
         "losses": 7
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Southern Virginia",
@@ -8173,7 +8173,7 @@
         "losses": 8
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Grove City",
@@ -8929,7 +8929,7 @@
           "simulations": 6
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Ramapo",
@@ -9473,7 +9473,7 @@
           "simulations": 6
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Christopher Newport",
@@ -17494,13 +17494,6 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Concordia (TX)",
-          "location": "away",
-          "date": "2026-12-27",
-          "winChance": 7,
-          "mustWin": null
-        },
-        {
           "opponent": "Howard Payne",
           "location": "neutral",
           "date": "2026-12-28",
@@ -17533,6 +17526,13 @@
           "location": "home",
           "date": "2027-01-14",
           "winChance": 69,
+          "mustWin": null
+        },
+        {
+          "opponent": "Webster",
+          "location": "away",
+          "date": "2027-01-21",
+          "winChance": 17,
           "mustWin": null
         }
       ]
