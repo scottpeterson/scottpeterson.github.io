@@ -847,6 +847,11 @@ ${grids}
       PREMIUM_BAND: data.premiumBand || '',
       HERO: data.hero || '',
       HEAD_PRELOAD: data.headPreload || '',
+      // The membership page has no text below its title. Search engines still
+      // get the description.
+      PAGE_INTRO: data.isMembershipPage
+        ? ''
+        : `<p>${this.escapeHtml(data.description || '')}</p>\n`,
       BODY_CLASS: data.bodyClass || '',
       STE_DIRECTIVES: data.steDirectives || '',
       SELECTS_HTML: this.renderSelects(data.selects),
