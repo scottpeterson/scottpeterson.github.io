@@ -2,21 +2,21 @@
   "season": "2027",
   "teams": [
     {
-      "team": "Wesleyan (CT)",
+      "team": "WashU",
       "overall_seed": 1,
       "seed_line": 1,
-      "conference": "NESCAC",
-      "region": 1,
+      "conference": "UAA",
+      "region": 8,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
     },
     {
-      "team": "WashU",
+      "team": "Wesleyan (CT)",
       "overall_seed": 2,
       "seed_line": 1,
-      "conference": "UAA",
-      "region": 8,
+      "conference": "NESCAC",
+      "region": 1,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
@@ -112,9 +112,19 @@
       "last_tournament": 2026
     },
     {
-      "team": "Washington & Lee",
+      "team": "Denison",
       "overall_seed": 12,
       "seed_line": 3,
+      "conference": "NCAC",
+      "region": 7,
+      "bid_type": "At-large",
+      "nonconference_opponents": [],
+      "last_tournament": 2022
+    },
+    {
+      "team": "Washington & Lee",
+      "overall_seed": 13,
+      "seed_line": 4,
       "conference": "ODAC",
       "region": 6,
       "bid_type": "AQ",
@@ -123,23 +133,13 @@
     },
     {
       "team": "Case Western",
-      "overall_seed": 13,
+      "overall_seed": 14,
       "seed_line": 4,
       "conference": "UAA",
       "region": 7,
       "bid_type": "At-large",
       "nonconference_opponents": [],
       "last_tournament": 2026
-    },
-    {
-      "team": "Denison",
-      "overall_seed": 14,
-      "seed_line": 4,
-      "conference": "NCAC",
-      "region": 7,
-      "bid_type": "At-large",
-      "nonconference_opponents": [],
-      "last_tournament": 2022
     },
     {
       "team": "MIT",
@@ -152,9 +152,19 @@
       "last_tournament": 2026
     },
     {
-      "team": "Gustavus Adolphus",
+      "team": "Carleton",
       "overall_seed": 16,
       "seed_line": 4,
+      "conference": "MIAC",
+      "region": 9,
+      "bid_type": "At-large",
+      "nonconference_opponents": [],
+      "last_tournament": 2024
+    },
+    {
+      "team": "Gustavus Adolphus",
+      "overall_seed": 17,
+      "seed_line": 5,
       "conference": "MIAC",
       "region": 9,
       "bid_type": "AQ",
@@ -163,23 +173,13 @@
     },
     {
       "team": "Babson",
-      "overall_seed": 17,
+      "overall_seed": 18,
       "seed_line": 5,
       "conference": "NEWMAC",
       "region": 2,
       "bid_type": "At-large",
       "nonconference_opponents": [],
       "last_tournament": 2026
-    },
-    {
-      "team": "Carleton",
-      "overall_seed": 18,
-      "seed_line": 5,
-      "conference": "MIAC",
-      "region": 9,
-      "bid_type": "At-large",
-      "nonconference_opponents": [],
-      "last_tournament": 2024
     },
     {
       "team": "Tufts",
@@ -272,24 +272,24 @@
       "last_tournament": 2026
     },
     {
-      "team": "Vassar",
+      "team": "Ohio Northern",
       "overall_seed": 28,
       "seed_line": 7,
-      "conference": "LL",
-      "region": 3,
-      "bid_type": "AQ",
-      "nonconference_opponents": [],
-      "last_tournament": 2025
-    },
-    {
-      "team": "Ohio Northern",
-      "overall_seed": 29,
-      "seed_line": 8,
       "conference": "OAC",
       "region": 7,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
+    },
+    {
+      "team": "Vassar",
+      "overall_seed": 29,
+      "seed_line": 8,
+      "conference": "LL",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": [],
+      "last_tournament": 2025
     },
     {
       "team": "Stevens",
@@ -302,13 +302,13 @@
       "last_tournament": 2026
     },
     {
-      "team": "Allegheny",
+      "team": "Moravian",
       "overall_seed": 31,
       "seed_line": 8,
-      "conference": "PAC",
-      "region": 7,
+      "conference": "LAND",
+      "region": 5,
       "bid_type": "AQ",
-      "nonconference_opponents": [],
+      "nonconference_opponents": ["Stevens"],
       "last_tournament": 2026
     },
     {
@@ -322,23 +322,23 @@
       "last_tournament": 2024
     },
     {
-      "team": "Hunter",
+      "team": "Allegheny",
       "overall_seed": 33,
       "seed_line": 9,
-      "conference": "CUNYAC",
-      "region": 4,
+      "conference": "PAC",
+      "region": 7,
       "bid_type": "AQ",
       "nonconference_opponents": [],
       "last_tournament": 2026
     },
     {
-      "team": "Moravian",
+      "team": "Hunter",
       "overall_seed": 34,
       "seed_line": 9,
-      "conference": "LAND",
-      "region": 5,
+      "conference": "CUNYAC",
+      "region": 4,
       "bid_type": "AQ",
-      "nonconference_opponents": ["Stevens"],
+      "nonconference_opponents": [],
       "last_tournament": 2026
     },
     {
@@ -362,14 +362,14 @@
       "last_tournament": 2026
     },
     {
-      "team": "Manhattanville",
+      "team": "Messiah",
       "overall_seed": 37,
       "seed_line": 10,
-      "conference": "SKY",
-      "region": 3,
+      "conference": "MACC",
+      "region": 5,
       "bid_type": "AQ",
       "nonconference_opponents": [],
-      "last_tournament": 2026
+      "last_tournament": 2019
     },
     {
       "team": "NC Wesleyan",
@@ -382,14 +382,14 @@
       "last_tournament": 2026
     },
     {
-      "team": "Messiah",
+      "team": "Manhattanville",
       "overall_seed": 39,
       "seed_line": 10,
-      "conference": "MACC",
-      "region": 5,
+      "conference": "SKY",
+      "region": 3,
       "bid_type": "AQ",
       "nonconference_opponents": [],
-      "last_tournament": 2019
+      "last_tournament": 2026
     },
     {
       "team": "SUNY Geneseo",
@@ -2105,5 +2105,5 @@
   },
   "no_conference_first_game": true,
   "site_size": 8,
-  "field_updated": "2026-12-27T14:16:26Z"
+  "field_updated": "2026-12-28T14:12:11Z"
 }

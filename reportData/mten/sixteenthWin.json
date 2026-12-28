@@ -4,7 +4,7 @@
   "sport": "Men's Tennis",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-28T08:00:00-05:00",
+  "updated": "2026-12-28T09:14:00-05:00",
   "minimumWins": 8,
   "lowAlwyniNpiRank": 44,
   "lowAlwyniBelow": 15.0,
@@ -270,19 +270,19 @@
       "npi": 58.397,
       "npiRank": 22,
       "lowestWin": 56.66,
-      "remainingSos": 47.4,
+      "remainingSos": 47.64,
       "nextGames": [
+        {
+          "opponent": "Ohio Northern",
+          "location": "away",
+          "date": "2027-02-06",
+          "winChance": 7
+        },
         {
           "opponent": "Capital",
           "location": "away",
           "date": "2027-02-20",
           "winChance": 75
-        },
-        {
-          "opponent": "Houghton",
-          "location": "away",
-          "date": "2027-03-13",
-          "winChance": 100
         }
       ],
       "status": "open",
@@ -368,6 +368,42 @@
       "almostCertainBy": "2027-04-14",
       "alwyni": 0.0,
       "lowAlwyni": false
+    },
+    {
+      "team": "Moravian",
+      "wins": 3,
+      "losses": 0,
+      "ties": 0,
+      "countedWins": 3.0,
+      "npi": 66.09,
+      "npiRank": 1,
+      "lowestWin": 60.07,
+      "remainingSos": 50.23,
+      "nextGames": [
+        {
+          "opponent": "Muhlenberg",
+          "location": "home",
+          "date": "2027-02-28",
+          "winChance": 73
+        },
+        {
+          "opponent": "Wheaton (MA)",
+          "location": "neutral",
+          "date": "2027-03-07",
+          "winChance": 42
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-04-10",
+      "win16Npi": 53.712,
+      "delta16": 0.0,
+      "likelyBy17": "2027-04-13",
+      "win17Npi": 61.819,
+      "delta17": 0.58,
+      "deltaSum": 0.58,
+      "almostCertainBy": "2027-04-21",
+      "alwyni": 0.0,
+      "lowAlwyni": true
     },
     {
       "team": "York (PA)",
@@ -1090,42 +1126,6 @@
       "lowAlwyni": false
     },
     {
-      "team": "Moravian",
-      "wins": 3,
-      "losses": 0,
-      "ties": 0,
-      "countedWins": 3.0,
-      "npi": 66.09,
-      "npiRank": 1,
-      "lowestWin": 60.07,
-      "remainingSos": 49.47,
-      "nextGames": [
-        {
-          "opponent": "Muhlenberg",
-          "location": "home",
-          "date": "2027-02-28",
-          "winChance": 73
-        },
-        {
-          "opponent": "Covenant",
-          "location": "neutral",
-          "date": "2027-03-08",
-          "winChance": 15
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-04-24",
-      "win16Npi": 63.088,
-      "delta16": 1.01,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": true
-    },
-    {
       "team": "Babson",
       "wins": 1,
       "losses": 0,
@@ -1350,7 +1350,7 @@
       "npi": 54.02,
       "npiRank": 46,
       "lowestWin": 49.73,
-      "remainingSos": 49.57,
+      "remainingSos": 51.64,
       "nextGames": [
         {
           "opponent": "Salisbury",
@@ -1674,7 +1674,7 @@
       "npi": 58.854,
       "npiRank": 18,
       "lowestWin": 53.71,
-      "remainingSos": 51.29,
+      "remainingSos": 52.35,
       "nextGames": [
         {
           "opponent": "SUNY Oneonta",
@@ -1818,7 +1818,7 @@
       "npi": 57.143,
       "npiRank": 31,
       "lowestWin": 57.14,
-      "remainingSos": 50.94,
+      "remainingSos": 50.79,
       "nextGames": [
         {
           "opponent": "Wooster",
@@ -1854,7 +1854,7 @@
       "npi": 57.143,
       "npiRank": 32,
       "lowestWin": 57.14,
-      "remainingSos": 53.22,
+      "remainingSos": 52.95,
       "nextGames": [
         {
           "opponent": "Rochester",
@@ -2142,19 +2142,19 @@
       "npi": 52.362,
       "npiRank": 49,
       "lowestWin": 55.5,
-      "remainingSos": 48.6,
+      "remainingSos": 50.79,
       "nextGames": [
+        {
+          "opponent": "Moravian",
+          "location": "away",
+          "date": "2027-03-20",
+          "winChance": 0
+        },
         {
           "opponent": "DeSales",
           "location": "home",
           "date": "2027-03-21",
           "winChance": 85
-        },
-        {
-          "opponent": "Wilkes",
-          "location": "away",
-          "date": "2027-04-03",
-          "winChance": 8
         }
       ],
       "status": "open",
@@ -2610,7 +2610,7 @@
       "npi": 48.098,
       "npiRank": 69,
       "lowestWin": 53.71,
-      "remainingSos": 48.92,
+      "remainingSos": 51.78,
       "nextGames": [
         {
           "opponent": "St. Mary's (MN)",
@@ -2898,7 +2898,7 @@
       "npi": 46.948,
       "npiRank": 78,
       "lowestWin": 55.85,
-      "remainingSos": 51.81,
+      "remainingSos": 52.83,
       "nextGames": [
         {
           "opponent": "Rensselaer",
@@ -3303,9 +3303,9 @@
           "winChance": 38
         },
         {
-          "opponent": "Oberlin",
+          "opponent": "Ohio Northern",
           "location": "away",
-          "date": "2027-02-07",
+          "date": "2027-02-06",
           "winChance": 0
         }
       ],

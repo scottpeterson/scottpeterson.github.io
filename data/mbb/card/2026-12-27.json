@@ -2,19 +2,82 @@
   "date": "2026-12-27",
   "games": [
     {
-      "id": "2026-12-27-mcdaniel-at-george-mason",
-      "tip": "2026-12-27T21:00:00Z",
+      "id": "2026-12-27-lyon-at-concordia-tx",
+      "tip": null,
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Lyon",
+        "division": 3,
+        "logo": "lyon.webp",
+        "ranks": {
+          "rating": 364,
+          "poll": 364,
+          "npi": 298
+        },
+        "record": [5, 5]
+      },
+      "home": {
+        "name": "Concordia (TX)",
+        "division": 3,
+        "logo": "concordia-tx.webp",
+        "ranks": {
+          "rating": 66,
+          "poll": 73,
+          "npi": 58
+        },
+        "record": [8, 1]
+      },
+      "final": [118, 66],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [60, 32],
+          [58, 34]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.934,
+      "interest": {
+        "npi": 13.5,
+        "poll": 12.3,
+        "rating": 12.7
+      },
+      "leverage": 6.0,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://athletics.concordia.edu/sports/mens-basketball/stats/2026-27/lyon-college-ark-/boxscore/7297",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#001632",
+        "homeColor": "#2d1245"
+      }
+    },
+    {
+      "id": "2026-12-27-mcdaniel-at-george-mason",
+      "tip": null,
+      "neutral": false,
+      "status": "final",
       "live": null,
       "away": {
         "name": "McDaniel",
         "division": 3,
         "logo": "mcdaniel.webp",
         "ranks": {
-          "rating": 292,
+          "rating": 291,
           "npi": 273,
-          "poll": 292
+          "poll": 291
         },
         "record": [3, 3]
       },
@@ -29,7 +92,7 @@
         },
         "record": null
       },
-      "final": null,
+      "final": [93, 33],
       "shootout": null,
       "number": null,
       "parts": null,
@@ -46,8 +109,8 @@
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://www.espn.com/watch/player/_/id/3daefcb8-3c2c-4766-851b-e5afe1917d19",
-      "stats": "https://gomason.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": null,
       "statsLabel": null,
       "chart": {
         "margin": null,
