@@ -21,9 +21,9 @@ data/distances.json
 # own line, which makes the file about 5 times larger.
 maps/
 
-# The d3-bball-npi repository writes this file with no spaces. Prettier in the commit hook
-# made it 2.1 MB in place of 0.7 MB, and each visitor of the page downloads it.
-reportData/mbb/hometownPlayers.json
+# The d3-bball-npi repository writes these files with no spaces. Prettier in the commit hook
+# made one of them 2.1 MB in place of 0.7 MB, and each visitor of the page downloads it.
+reportData/**/hometownPlayers.json
 
 # Logs
 *.log
