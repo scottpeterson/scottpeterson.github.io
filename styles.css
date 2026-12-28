@@ -2815,6 +2815,315 @@ body > footer {
   }
 }
 
+/* Division III Membership Changes page (js/membership.js draws the moves and the tables) */
+.membership-page [hidden] {
+  display: none;
+}
+
+.membership-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.membership-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand);
+}
+
+.membership-links a:focus-visible,
+.membership-scroll:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.membership-page .season {
+  white-space: nowrap;
+}
+
+.membership-hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.membership-page h3 {
+  margin: var(--space-4) 0 0;
+  font-size: 1.25rem;
+}
+
+.membership-page h4 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--fs-body);
+}
+
+.membership-page h4 span {
+  margin-left: 4px;
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.membership-page .membership-moves {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.membership-page .membership-move {
+  display: grid;
+  grid-template-columns: 208px 288px minmax(0, 1fr) 176px;
+  gap: 0 var(--space-1);
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.membership-move > div {
+  display: contents;
+}
+
+.membership-move .school {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.membership-move .note {
+  color: var(--text-3);
+}
+
+.membership-move .source a {
+  white-space: nowrap;
+}
+
+.membership-arrow {
+  margin: 0 8px;
+  vertical-align: -2px;
+}
+
+.membership-scroll {
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--space-2) 0 var(--space-3);
+  overflow-x: auto;
+}
+
+.membership-sport {
+  max-width: 352px;
+}
+
+/* The table of one sport is as wide as the bid history that opens in it. */
+.membership-scroll.is-one-sport {
+  width: min(100%, 768px);
+}
+
+.is-one-sport > .membership-table {
+  width: 100%;
+}
+
+.membership-table {
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.membership-table th,
+.membership-table td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.membership-table th {
+  color: var(--text-1);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+
+.membership-scroll > .membership-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.membership-table .stage-none {
+  color: var(--text-3);
+}
+
+.membership-table .stage-1 {
+  background: #e3eef6;
+}
+
+.membership-table .stage-2 {
+  background: #c6dded;
+}
+
+.membership-table .stage-3 {
+  background: #9dc4df;
+}
+
+.membership-table .stage-member {
+  background: var(--brand);
+  color: #fff;
+}
+
+.membership-watch > thead th:not(:first-child) {
+  min-width: 88px;
+  text-align: right;
+  white-space: normal;
+}
+
+.membership-watch > tbody > tr > th {
+  max-width: 152px;
+  vertical-align: middle;
+  white-space: normal;
+}
+
+.membership-watch > tbody > tr > td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.membership-watch > tbody > tr > td:has(> button) {
+  height: 1px;
+  padding: 0;
+}
+
+/* `relative` keeps the hidden text of a cell inside the table box. */
+.membership-watch button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.membership-watch button b {
+  font-weight: 600;
+}
+
+.membership-watch button:hover b,
+.membership-watch button[aria-expanded='true'] b {
+  text-decoration: underline;
+}
+
+.membership-watch button:active {
+  background: rgb(44 62 80 / 12%);
+}
+
+.membership-watch button:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
+
+.membership-watch .is-lost {
+  background: #f6cdb8;
+}
+
+.membership-watch .is-none {
+  background: #e1e6ea;
+}
+
+.membership-watch .is-near {
+  background: #fbeccb;
+}
+
+.membership-watch > tbody > .membership-history > td {
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+/* The script writes --box: the width of the visible part of the table. */
+.membership-history > td > div {
+  position: sticky;
+  left: 0;
+  width: var(--box);
+  padding: var(--space-2) 12px;
+}
+
+.membership-page .membership-history h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-body);
+}
+
+.membership-page .membership-history p {
+  margin: var(--space-2) 0 0;
+}
+
+.membership-history-scroll {
+  overflow-x: auto;
+}
+
+.membership-history .membership-table td {
+  vertical-align: top;
+}
+
+.membership-history .teams {
+  font-variant-numeric: tabular-nums;
+}
+
+.membership-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.membership-dots i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--border-control);
+  border-radius: 50%;
+}
+
+.membership-dots .is-filled {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+@media (max-width: 900px) {
+  .membership-page .membership-move {
+    display: block;
+  }
+
+  .membership-move > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+  }
+
+  .membership-move .move,
+  .membership-move .source {
+    text-align: right;
+  }
+
+  .membership-table th,
+  .membership-table td {
+    padding-inline: 8px;
+  }
+
+  .membership-history .bid {
+    min-width: 160px;
+    white-space: normal;
+  }
+}
+
 /* Premium Page Styles */
 .premium-container {
   max-width: 1000px;

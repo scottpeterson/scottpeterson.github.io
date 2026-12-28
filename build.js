@@ -216,6 +216,10 @@ class TemplateEngine {
         'templates/hometown-production-page.html',
         'utf8'
       );
+      this.templates.membershipPage = await fs.readFile(
+        'templates/membership-page.html',
+        'utf8'
+      );
       this.templates.privacyPage = await fs.readFile(
         'templates/privacy-page.html',
         'utf8'
@@ -973,6 +977,7 @@ ${grids}
       IS_DISTANCES_PAGE: data.isDistancesPage,
       IS_RYAN_PAGE: data.isRyanPage,
       IS_HOMETOWN_PAGE: data.isHometownPage,
+      IS_MEMBERSHIP_PAGE: data.isMembershipPage,
       IS_BRACKET_BUILDER_PAGE: data.isBracketBuilderPage,
       BRACKET_PODS: data.bracketFormat === 'pods',
       BRACKET_SITES: data.bracketFormat === 'sites',
@@ -1562,6 +1567,8 @@ ${cards.join('\n')}
         });
       } else if (pageConfig.isHometownPage) {
         tableContent = this.renderTemplate(this.templates.hometownPage, {});
+      } else if (pageConfig.isMembershipPage) {
+        tableContent = this.renderTemplate(this.templates.membershipPage, {});
       } else if (pageConfig.isBracketBuilderPage) {
         // Bracket builder: drag-and-drop field with committee checks
         tableContent = this.renderTemplate(this.templates.bracketBuilderPage, {
@@ -1723,9 +1730,11 @@ ${cards.join('\n')}
         })();
       </script>`;
 
-      // The page of a report has the season of its source file.
+      // The page of a report has the season of its source file. The membership page has
+      // many seasons.
       const report =
         pageConfig.reportSource &&
+        !pageConfig.isMembershipPage &&
         JSON.parse(await fs.readFile(pageConfig.reportSource, 'utf8'));
       const year = fieldYear || report?.season || seasonYear(pageConfig, '.');
       let fullPage = this.renderTemplate(this.templates.base, {
@@ -1773,6 +1782,7 @@ ${cards.join('\n')}
         isDistancesPage: pageConfig.isDistancesPage || false,
         isRyanPage: pageConfig.isRyanPage || false,
         isHometownPage: pageConfig.isHometownPage || false,
+        isMembershipPage: pageConfig.isMembershipPage || false,
         isBracketBuilderPage: pageConfig.isBracketBuilderPage || false,
         showBuyButton: showBuyButton,
         commandPaletteEnabled: commandPaletteEnabled,

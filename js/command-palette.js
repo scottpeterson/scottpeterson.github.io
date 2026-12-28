@@ -108,7 +108,7 @@
     },
     'reference.html': {
       icon: 'book',
-      description: 'Provisional members and NPI methodology',
+      description: 'NPI methodology',
     },
   };
 

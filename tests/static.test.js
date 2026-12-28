@@ -24,6 +24,7 @@ const {
   reportNote,
 } = require('../lib/season-year');
 const hometown = require('../js/hometown-production.js');
+const membership = require('../js/membership.js');
 const HOMETOWN = 'hometown_production';
 const KEY = 'D3StatLab2025';
 const decode = f => {
@@ -160,6 +161,7 @@ const NO_SPORT = [
   'cancel',
   'odac',
   'reports/index',
+  'membership',
 ];
 test('a page about one sport names it first in its title and heading', () => {
   const bad = [];
@@ -324,6 +326,7 @@ test('the sitemap has each page of the menu and of each sport, and no other page
     'contact.html',
     'reference.html',
     ...(HOMETOWN in config ? [`${HOMETOWN}.html`] : []),
+    ...('membership' in config ? ['membership.html'] : []),
   ];
   assert.deepEqual(
     [...found].sort(),
@@ -1943,7 +1946,8 @@ test('Bracket Builder is a menu item of every page, and no page links to ryan.ht
 
 // The daily scripts run these tests before each push. Without the file of the page, the
 // site has no such page.
-const noHometown = !(HOMETOWN in config) && 'the source file is absent';
+const noHometown =
+  !(HOMETOWN in config && 'membership' in config) && 'a source file is absent';
 
 test('Hometown Production: a build without its file has no page and no link', t => {
   const page = {
@@ -2067,7 +2071,7 @@ test(
 );
 
 test(
-  'Hometown Production: the Reports menu has it one time, for all sports',
+  'the Reports menu has each page of all sports one time',
   { skip: noHometown },
   () => {
     for (const f of [
@@ -2081,18 +2085,21 @@ test(
         .slice(1)
         .map(part => part.split('</ul>')[0]);
       assert.equal(parts.length, 2, f);
-      assert.equal(words(parts[1]), 'All Sports Hometown Production', f);
-      const [, href] = parts[1].match(/href="(.*?)"/);
-      const target = href.startsWith('/')
-        ? href.slice(1)
-        : path.join(path.dirname(f), href);
-      assert.equal(target, `${HOMETOWN}.html`, f);
+      assert.equal(
+        words(parts[1]),
+        'All Sports Hometown Production Division III Membership Changes',
+        f
+      );
+      const targets = [...parts[1].matchAll(/href="(.*?)"/g)].map(([, href]) =>
+        href.startsWith('/') ? href.slice(1) : path.join(path.dirname(f), href)
+      );
+      assert.deepEqual(targets, [`${HOMETOWN}.html`, 'membership.html'], f);
     }
   }
 );
 
 test(
-  'the Reports page has a card for each report, and one for the page of all sports',
+  'the Reports page has a card for each report, and one for each page of all sports',
   { skip: noHometown },
   () => {
     const html = readPage('reports/index.html');
@@ -2107,9 +2114,12 @@ test(
     );
     assert.deepEqual(all('h1'), ['Reports']);
     assert.deepEqual(all('h2'), ['Women\u0027s Basketball', 'All Sports']);
-    // Each file of reports/ except index.html, and Hometown Production
-    assert.equal(all('h3').length, reports.length);
-    assert.equal(all('h3').at(-1), 'Hometown Production');
+    // Each file of reports/ except index.html, and the two pages of all sports
+    assert.equal(all('h3').length, reports.length + 1);
+    assert.deepEqual(all('h3').slice(-2), [
+      'Hometown Production',
+      'Division III Membership Changes',
+    ]);
   }
 );
 
@@ -2335,4 +2345,275 @@ test('Hometown Production: the first team', () => {
   assert.equal(first('Other', 'Hope'), 'Other');
   assert.equal(first('Nobody', 'Hope'), 'Hope');
   assert.equal(first('Nobody', null), 'Near');
+});
+
+// Membership changes. The rows are literal, because the real file changes.
+const SOURCE = { name: 'NCAA', url: 'https://ncaa.example/a' };
+const OTHER_SOURCE = { name: 'Maryville', url: 'https://maryville.example/b' };
+const move = (season, school, kind, from, to, rest = {}) => ({
+  season,
+  school,
+  kind,
+  from,
+  to,
+  sports: [],
+  note: '',
+  source: SOURCE,
+  ...rest,
+});
+const watchRow = (sport, conference, teams, nextTeams, rest = {}) => ({
+  sport,
+  conference,
+  teams,
+  nextTeams,
+  bid: true,
+  grace: 0,
+  official: true,
+  unannounced: [],
+  note: '',
+  source: null,
+  ...rest,
+});
+
+test('Membership: the moves by season and group', () => {
+  const file = {
+    sports: { fb: 'Football', sb: 'Softball' },
+    moves: [
+      move('2026-27', 'Trinity (DC)', 'leave', '', '', { note: 'Last year' }),
+      move('2027-28', 'Maryville', 'conference', 'SAA', 'CCS', {
+        note: 'Second move in two years',
+      }),
+      move('2027-28', 'Maryville', 'conference', 'SAA', 'SAA', {
+        sports: ['fb', 'sb'],
+        note: 'Football stays',
+        source: OTHER_SOURCE,
+      }),
+      move('2027-28', 'Hope', 'conference', 'MIAA', 'MIAA', { sports: ['fb'] }),
+      move('2027-28', 'alma', 'conference', 'MIAA', 'NCAC'),
+      move('2027-28', 'Regent', 'join', 'NAIA', 'C2C'),
+      move('2027-28', 'Keuka', 'conference', 'E8', 'NEWMAC', {
+        sports: ['sb', 'fb'],
+        note: 'New teams',
+      }),
+      move('2027-28', 'Keuka', 'conference', 'E8', 'LEC', { sports: ['fb'] }),
+      move('2027-28', 'CUNYAC', 'rename', 'CUNYAC', 'CITY'),
+      move('2027-28', 'AEC', 'end', 'AEC', ''),
+    ],
+  };
+  const row = (school, from, to, note, sources = [SOURCE]) => ({
+    school,
+    from,
+    to,
+    note,
+    sources,
+  });
+  assert.deepEqual(membership.moveGroups(file), [
+    {
+      season: '2027-28',
+      groups: [
+        {
+          name: 'Joining Division III',
+          schools: 1,
+          rows: [row('Regent', 'NAIA', 'C2C', '')],
+        },
+        {
+          name: 'Changing conferences',
+          schools: 2,
+          rows: [
+            row('alma', 'MIAA', 'NCAC', ''),
+            row(
+              'Maryville',
+              'SAA',
+              'CCS',
+              'Second move in two years. Football stays',
+              [SOURCE, OTHER_SOURCE]
+            ),
+          ],
+        },
+        {
+          name: 'Changing conferences in some sports',
+          schools: 1,
+          rows: [
+            row('Keuka', 'E8', 'NEWMAC', 'Softball, Football. New teams'),
+            row('Keuka', 'E8', 'LEC', 'Football'),
+          ],
+        },
+        {
+          name: 'Conferences',
+          schools: 2,
+          rows: [
+            row('AEC', 'Ends after 2026-27', '', ''),
+            row('CUNYAC', 'CUNYAC', 'CITY', ''),
+          ],
+        },
+      ],
+    },
+    {
+      season: '2026-27',
+      groups: [
+        {
+          name: 'Leaving Division III',
+          schools: 1,
+          rows: [row('Trinity (DC)', '', '', 'Last year')],
+        },
+      ],
+    },
+  ]);
+});
+
+test('Membership: the status of a conference next season', () => {
+  for (const [nextTeams, bid, grace, expected] of [
+    [0, false, 0, 'Ends'],
+    [7, false, 0, 'No bid now'],
+    [5, true, 2, 'Bid ends'],
+    [5, true, 1, 'Below 6'],
+    [6, true, 0, 'At 6'],
+    [7, true, 2, undefined],
+  ]) {
+    const row = { nextTeams, bid, grace };
+    assert.equal(
+      membership.status(row)?.text,
+      expected,
+      `${nextTeams} ${bid} ${grace}`
+    );
+  }
+});
+
+test('Membership: the conferences of the watch table', () => {
+  const file = {
+    season: '2026-27',
+    sports: { wbb: 'Women\u0027s Basketball', fb: 'Football' },
+    moves: [
+      move('2027-28', 'CUNYAC', 'rename', 'CUNYAC', 'CITY'),
+      move('2026-27', 'NESCAC', 'rename', 'NESCAC', 'OLD'),
+    ],
+    watch: [
+      watchRow('wbb', 'UEC', 9, 9),
+      watchRow('wbb', 'NESCAC', 7, 6),
+      watchRow('wbb', 'CUNYAC', 6, 5),
+      watchRow('fb', 'CUNYAC', 8, 8),
+      watchRow('fb', 'SAA', 7, 6),
+      watchRow('wbb', 'SAA', 7, 6),
+    ],
+  };
+  const short = ({ codes, rows }) => [
+    codes,
+    rows.map(({ name, cells }) => [name, cells.map(c => c?.nextTeams ?? null)]),
+  ];
+  assert.deepEqual(short(membership.watchTable(file)), [
+    ['wbb', 'fb'],
+    [
+      ['SAA', [6, 6]],
+      ['CUNYAC (CITY in 2027-28)', [5, 8]],
+      ['NESCAC', [6, null]],
+    ],
+  ]);
+  assert.deepEqual(short(membership.watchTable(file, 'wbb')), [
+    ['wbb'],
+    [
+      ['CUNYAC (CITY in 2027-28)', [5]],
+      ['NESCAC', [6]],
+      ['SAA', [6]],
+    ],
+  ]);
+});
+
+test('Membership: the bid of each season', () => {
+  const url = 'https://ncaa.example/list';
+  const file = {
+    season: '2026-27',
+    history: [
+      {
+        sport: 'wbb',
+        conference: 'C2C',
+        seasons: {
+          '2022-23': 'bid',
+          '2023-24': 'grace1',
+          '2024-25': 'grace2',
+          '2025-26': 'none',
+        },
+      },
+    ],
+    bidLists: [{ sport: 'wbb', season: '2025-26', url }],
+  };
+  assert.deepEqual(
+    membership.bidSeasons(
+      file,
+      watchRow('wbb', 'C2C', 5, 7, { bid: false, official: false })
+    ),
+    [
+      ['2022-23', null, 'Automatic bid', ''],
+      ['2023-24', null, 'Automatic bid, grace year 1', ''],
+      ['2024-25', null, 'Automatic bid, grace year 2', ''],
+      ['2025-26', null, 'No automatic bid', url],
+      ['2026-27', 5, 'No automatic bid. The NCAA list is not published', ''],
+      [
+        '2027-28',
+        7,
+        'Six teams or more, after a season below six. No automatic bid',
+        '',
+      ],
+    ].map(([season, teams, bid, address]) => ({
+      season,
+      teams,
+      bid,
+      url: address,
+    }))
+  );
+  const bids = row => membership.bidSeasons(file, row).map(({ bid }) => bid);
+  // A conference with no history: a season with a list has no bid.
+  assert.deepEqual(bids(watchRow('wbb', 'NEW', 6, 6)).slice(2, 4), [
+    'No NCAA list found',
+    'No automatic bid',
+  ]);
+  for (const [teams, nextTeams, bid, grace, now, next] of [
+    [9, 0, true, 0, 'Automatic bid', 'No teams'],
+    [6, 6, true, 0, 'Automatic bid', 'Six teams or more. The bid stays'],
+    [
+      4,
+      4,
+      true,
+      2,
+      'Automatic bid, grace year 2',
+      'Below six after two grace years. The bid ends',
+    ],
+    [
+      5,
+      5,
+      true,
+      1,
+      'Automatic bid, grace year 1',
+      'Below six. The bid stays for grace year 2',
+    ],
+    [
+      6,
+      5,
+      true,
+      0,
+      'Automatic bid',
+      'Below six. The bid stays for grace year 1',
+    ],
+    [
+      5,
+      5,
+      true,
+      0,
+      'Automatic bid',
+      'Below six. The bid stays only if a grace year is left',
+    ],
+    [6, 5, false, 0, 'No automatic bid', 'Below six. No automatic bid'],
+    [
+      6,
+      6,
+      false,
+      0,
+      'No automatic bid',
+      'A bid is possible if the same six teams stay',
+    ],
+  ]) {
+    assert.deepEqual(
+      bids(watchRow('fb', 'X', teams, nextTeams, { bid, grace })).slice(4),
+      [now, next]
+    );
+  }
 });

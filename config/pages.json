@@ -976,7 +976,7 @@
   "reference": {
     "title": "Reference",
     "heading": "Reference",
-    "description": "Notes on provisional members and on how The D3 Stat Lab calculates the NPI.",
+    "description": "Notes on how The D3 Stat Lab calculates the NPI.",
     "hasSearch": false,
     "dataSource": null,
     "isReferencePage": true
@@ -1301,5 +1301,14 @@
       "field": "hometownProduction",
       "description": "The maps show where the players on each Division III {sport} team grew up and how much of the team's production comes from each town."
     }
+  },
+  "membership": {
+    "title": "Division III Membership Changes",
+    "heading": "Division III Membership Changes",
+    "description": "Division III schools join, leave, and change conferences each season. A conference needs six teams in a sport to keep its automatic bid to the NCAA tournament.",
+    "hasSearch": false,
+    "dataSource": null,
+    "reportSource": "data/membership.json",
+    "isMembershipPage": true
   }
 }

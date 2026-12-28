@@ -1,0 +1,128 @@
+<div class="membership-page">
+  <p class="membership-links">
+    <a href="#moves">Moves by season</a>
+    <a href="#path">Path to membership</a>
+    <a href="#bids">Automatic bid watch</a>
+  </p>
+  <section id="membership-message" class="table-section">
+    <p id="membership-loading">Loading membership changes...</p>
+    <p id="membership-error" role="alert"></p>
+  </section>
+  <div id="membership-content" hidden>
+    <section id="moves" class="table-section reference-section">
+      <h2>Moves by season</h2>
+      <div id="membership-moves"></div>
+    </section>
+
+    <section id="path" class="table-section reference-section">
+      <h2>Path to membership</h2>
+      <div
+        class="membership-scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Path to membership"
+      >
+        <table id="membership-path" class="membership-table"></table>
+      </div>
+      <ul>
+        <li>
+          <strong>NCAA Power Index (NPI):</strong> Games against third-year
+          provisional members and third-year reclassifying-into-Division III
+          members count. Games against first- and second-year members, all
+          members reclassifying out of Division III, and exploratory schools do
+          not count.
+        </li>
+        <li>
+          <strong>Postseason:</strong> No provisional or reclassifying member is
+          eligible for NCAA championships in any year. Eligibility begins only
+          after the school converts to active membership.
+        </li>
+      </ul>
+      <p class="reference-sources">
+        Sources:
+        <a
+          href="https://ncaaorg.s3.amazonaws.com/membership/d3/D3Mem_ReclassProvInstChampCriteria.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >NCAA Provisional &amp; Reclassifying Selection Criteria</a
+        >,
+        <a
+          href="https://ncaaorg.s3.amazonaws.com/membership/d3/D3Mem_ProvisionalMembershipProcessFAQ.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >NCAA D3 Provisional Member Process FAQ</a
+        >,
+        <a
+          href="https://www.d3hoops.com/interactive/faq/ncaatournament"
+          target="_blank"
+          rel="noopener noreferrer"
+          >d3hoops NCAA Tournament FAQ</a
+        >.
+      </p>
+    </section>
+
+    <section id="bids" class="table-section reference-section">
+      <h2 id="membership-bids-heading">Automatic bid watch</h2>
+      <div class="form-group membership-sport">
+        <label for="membership-sport">Sport</label>
+        <select id="membership-sport" class="form-select">
+          <option value="">All sports</option>
+        </select>
+      </div>
+      <p>
+        Each number is the conference's teams. Select a number for the bid
+        history.
+      </p>
+      <div
+        id="membership-watch-box"
+        class="membership-scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Automatic bid watch"
+      >
+        <table
+          id="membership-watch"
+          class="membership-table membership-watch"
+        ></table>
+      </div>
+      <ul>
+        <li>
+          <strong>To have a bid:</strong> a conference needs six teams in the
+          sport, and at least four of them are core members. A team in its third
+          provisional year counts.
+        </li>
+        <li>
+          <strong>Below six:</strong> the conference keeps its bid for two grace
+          years. With fewer than four core members, it loses the bid at once.
+        </li>
+        <li>
+          <strong>To get a bid back:</strong> the same six teams play one season
+          together first. Until August 2026, it was two seasons.
+        </li>
+        <li>
+          The grace years are the ones in the NCAA lists. Some lists have grace
+          year 1 in two or more seasons in a row.
+        </li>
+        <li>
+          No public file lists the core members of each sport, so the table does
+          not include them.
+        </li>
+      </ul>
+      <p class="reference-sources">
+        Sources:
+        <a
+          href="https://ncaaorg.s3.amazonaws.com/governance/d3/legislation/2026/2026D3Gov_LegPropQA.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >NCAA questions and answers, proposals 2026-6 and 2026-7</a
+        >,
+        <a
+          href="https://ncaaorg.s3.amazonaws.com/governance/d3/webinar/Feb2026D3Gov_Webinar.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          >NCAA results of the 2026 votes</a
+        >.
+      </p>
+    </section>
+  </div>
+</div>

@@ -174,7 +174,10 @@
     <!-- Hometown Production page logic -->
     <script src="js/format-updated.js"></script>
     <script src="js/hometown-production.js"></script>
-    {{/IS_HOMETOWN_PAGE}} {{#IS_BRACKET_BUILDER_PAGE}}
+    {{/IS_HOMETOWN_PAGE}} {{#IS_MEMBERSHIP_PAGE}}
+    <!-- Membership changes page logic -->
+    <script src="js/membership.js"></script>
+    {{/IS_MEMBERSHIP_PAGE}} {{#IS_BRACKET_BUILDER_PAGE}}
     <!-- Bracket builder page logic -->
     <!-- The address changed when the page got more sports. An old copy in a browser would show the women's field for each sport. -->
     <script src="js/bracket-builder.js?byes"></script>
