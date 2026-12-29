@@ -865,6 +865,7 @@ ${grids}
       TOP_FILTER_LABEL: data.topFilter ? data.topFilter.label : '',
       SPORT_CODE: data.sportSelect,
       CANONICAL: data.canonical,
+      REPORT_TEAM: data.reportTeam,
     };
 
     // Pre-rendered, build-generated markup, inserted verbatim. These are
@@ -1166,7 +1167,21 @@ ${grids}
     // Build sample section
     let sampleHtml = '';
     const defaultSampleHeading = 'Sample report';
-    if (product.samplePdf) {
+    if (product.sports) {
+      const buttons = product.sports
+        .map(
+          s => `
+          <a href="${s.samplePdf}" target="_blank" rel="noopener noreferrer" class="sample-button">${this.escapeHtml(`${s.name}: ${s.sampleTeam}`)}</a>`
+        )
+        .join('');
+      sampleHtml = `
+      <section class="premium-sample">
+        <h3>${this.escapeHtml(product.sampleHeading || defaultSampleHeading)}</h3>
+        <p class="sample-description">${this.escapeHtml(product.sampleDescription || '')}</p>
+        <div class="sample-buttons">${buttons}
+        </div>
+      </section>`;
+    } else if (product.samplePdf) {
       sampleHtml = `
       <section class="premium-sample">
         <h3>${this.escapeHtml(product.sampleHeading || defaultSampleHeading)}</h3>
@@ -1289,7 +1304,7 @@ ${grids}
                 placeholder="your@email.com"
                 class="form-input product-email"
               />
-              <span class="form-hint">We send your report to this email. If it does not arrive, check your spam folder. You select your team during checkout.</span>
+              <span class="form-hint">We send your report to this email. If it does not arrive, check your spam folder. At checkout, enter your school and the sport, for example Hope Women's Basketball.</span>
             </div>
 
             <div class="form-group form-checkbox-group">
@@ -1684,14 +1699,19 @@ ${cards.join('\n')}
       // Suppressed on the home page, which has its own richer .home-premium band
       // (showing both would stack two redundant premium CTAs above the footer).
       const premiumEnabled = this.isFeatureEnabled('premium');
+      const reportSports = this.config.premium.products
+        .flatMap(product => product.sports || [])
+        .map(sport => sport.code);
       const showBuyButton =
         premiumEnabled &&
         !pageConfig.isPremiumPage &&
         !pageConfig.isSimplePage &&
         // The app opens this page, so it has nothing to buy.
         !pageConfig.isPrivacyPage &&
-        // The premium report is about women's basketball.
-        !pageConfig.sportCode &&
+        // The report is on sale for these sports only. A women's basketball page has no
+        // sportCode, and a page of last season has another one, for example mten-last.
+        (!pageConfig.sportCode ||
+          reportSports.includes(pageConfig.sportCode)) &&
         pageKey !== 'index';
 
       // The build always includes the command palette. The feature flag
@@ -1820,6 +1840,8 @@ ${cards.join('\n')}
         hideDescription: pageConfig.hideDescription || false,
         isBracketBuilderPage: pageConfig.isBracketBuilderPage || false,
         showBuyButton: showBuyButton,
+        // The banner names the sport of the page
+        reportTeam: `your ${pageConfig.sport ? pageConfig.sport.toLowerCase() : 'basketball or ice hockey'} team`,
         commandPaletteEnabled: commandPaletteEnabled,
         navItems: navItems,
         headPreload: headPreload,

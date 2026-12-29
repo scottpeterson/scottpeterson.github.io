@@ -3308,6 +3308,12 @@ body > footer {
 }
 
 /* The .sample-button styles are in the BUTTON SYSTEM block (success variant). */
+.sample-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
 
 /* Premium Audience Section */
 .premium-audience {

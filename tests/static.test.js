@@ -162,6 +162,7 @@ const NO_SPORT = [
   'odac',
   'reports/index',
   'membership',
+  'premium',
 ];
 test('a page about one sport names it first in its title and heading', () => {
   const bad = [];
@@ -353,16 +354,10 @@ test('the pages about every sport say which texts are only about women\u0027s ba
     'ranks women\u0027s basketball teams before',
     'For each women\u0027s basketball team with a published roster',
     'women\u0027s basketball schedule and roster',
-    'Women\u0027s basketball PDF report',
     'Women\u0027s basketball recruiting website',
   ]) {
     assert.ok(home.includes(card), card);
   }
-  assert.ok(
-    text('distances.html').includes(
-      'report on your women\u0027s basketball team'
-    )
-  );
   // The label of Home is for every sport, so its first sentence cannot name only one.
   const label = 'Division III Sports';
   const sentence = 'This site houses Division III Women\u0027s Basketball data';
@@ -764,9 +759,77 @@ test('each sport with simulations has a page with its own name and data', () => 
       read('data')[0],
       code
     );
-    // The premium report is about women's basketball.
-    assert.ok(!html.includes('premium-cta-banner'), code);
   }
+});
+
+// ESLint wants single quotes, and Prettier changes an escaped apostrophe back to double quotes
+const APOSTROPHE = '\u0027';
+
+// The banner of the Single Team Report, or undefined
+const banner = f =>
+  fs
+    .readFileSync(path.join(ROOT, f), 'utf8')
+    .match(/<aside class="premium-cta-banner"[\s\S]*?<\/aside>/)?.[0]
+    .replace(/\s+/g, ' ');
+test('the report banner names the sport of the page, and only the four sports on sale have one', () => {
+  const sold = {
+    mbb: `men${APOSTROPHE}s basketball`,
+    mih: `men${APOSTROPHE}s ice hockey`,
+    wih: `women${APOSTROPHE}s ice hockey`,
+  };
+  const codes = allSports()
+    .map(s => s.code)
+    .filter(code => code !== 'wbb');
+  assert.ok(codes.length > 3);
+  for (const code of codes) {
+    const found = banner(`${code}/npi.html`);
+    if (code in sold) {
+      assert.ok(
+        found?.includes(`report on your ${sold[code]} team gives`),
+        code
+      );
+      assert.ok(found.includes('href="/premium.html"'), code);
+    } else {
+      assert.equal(found, undefined, code);
+    }
+  }
+  for (const [page, team] of [
+    ['npi.html', `women${APOSTROPHE}s basketball`],
+    ['contact.html', 'basketball or ice hockey'],
+  ]) {
+    assert.ok(banner(page).includes(`report on your ${team} team gives`), page);
+    assert.ok(banner(page).includes('href="premium.html"'), page);
+  }
+});
+
+test('the Premium page has one sample report for each sport on sale', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'premium.html'), 'utf8');
+  const buttons = [
+    ...html.matchAll(/<a\s([^>]*class="sample-button"[^>]*)>([^<]*)<\/a\s*>/g),
+  ].map(([, attributes, text]) => [
+    text.replace(/\s+/g, ' ').trim(),
+    attributes.match(/href="([^"]*)"/)[1],
+  ]);
+  const team = html.indexOf('id="product-single-team-report"');
+  assert.ok(team > 0 && team < html.indexOf('class="sample-buttons"'));
+  assert.deepEqual(buttons.slice(0, 4), [
+    [
+      `Women${APOSTROPHE}s Basketball: Clark`,
+      'data/Clark_wbb_2026-12-28_sample.pdf',
+    ],
+    [
+      `Men${APOSTROPHE}s Basketball: Hope`,
+      'data/Hope_mbb_2026-12-28_sample.pdf',
+    ],
+    [
+      `Men${APOSTROPHE}s Ice Hockey: Adrian`,
+      'data/Adrian_mih_2026-12-28_sample.pdf',
+    ],
+    [
+      `Women${APOSTROPHE}s Ice Hockey: Plattsburgh St.`,
+      'data/Plattsburgh_St_wih_2026-12-28_sample.pdf',
+    ],
+  ]);
 });
 
 // The unit of each sport's rating, and true if the page also has the "For" and "Against"
