@@ -291,6 +291,18 @@ test('copy image: the season is in the picture one time', async ({ page }) => {
   expect(drawn.match(/2025-26/g)).toHaveLength(1);
 });
 
+test('copy image: the picture has the time of the sport on the screen', async ({
+  page,
+}) => {
+  await visit(page, 'reports/d3hoops_schedule_report.html');
+  await page.selectOption('#scheduleSport', 'mbb');
+  await page.evaluate(() => {
+    const line = document.querySelector('.tourney-update[data-sport="mbb"]');
+    line.textContent = 'Updated January 2, 2026, 3:04 AM ET';
+  });
+  expect((await copy(page))[1]).toMatch(/Updated January 2, 2026, 3:04 AM ET$/);
+});
+
 test('copy image: two quick clicks make one picture', async ({ page }) => {
   await visit(page, 'npi.html');
   const count = await page.evaluate(async () => {

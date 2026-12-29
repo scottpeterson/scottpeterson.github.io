@@ -423,7 +423,11 @@
     const about = [
       seasonOf(title),
       [...filters, ...rows].join(', '),
-      words(document.querySelector('main')).match(UPDATED)?.[0],
+      // innerText leaves out hidden text, such as the time of the other sport.
+      document
+        .querySelector('main')
+        .innerText.replace(/\s+/g, ' ')
+        .match(UPDATED)?.[0],
     ];
     ctx.textBaseline = 'middle';
     ctx.fillStyle = color('--ink', '--text-1');
