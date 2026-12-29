@@ -2,19 +2,145 @@
   "date": "2026-12-28",
   "games": [
     {
+      "id": "2026-12-28-randolph-macon-at-babson",
+      "tip": null,
+      "neutral": true,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Randolph-Macon",
+        "division": 3,
+        "logo": "randolph-macon.webp",
+        "ranks": {
+          "rating": 4,
+          "poll": 16,
+          "npi": 9
+        },
+        "record": [7, 2]
+      },
+      "home": {
+        "name": "Babson",
+        "division": 3,
+        "logo": "babson.webp",
+        "ranks": {
+          "rating": 96,
+          "poll": 98,
+          "npi": 98
+        },
+        "record": [5, 3]
+      },
+      "final": [54, 74],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [31, 27],
+          [23, 47]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.83,
+      "interest": {
+        "npi": 32.7,
+        "poll": 32.1,
+        "rating": 33.3
+      },
+      "leverage": 19.6,
+      "upset": false,
+      "ripple": ["Randolph-Macon"],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://babsonathletics.com/sports/mens-basketball/stats/2026-27/-16-randolph-macon/boxscore/16344",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#FFCF00",
+        "homeColor": "#005236"
+      }
+    },
+    {
+      "id": "2026-12-28-st-vincent-at-benedictine",
+      "tip": null,
+      "neutral": true,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "St. Vincent",
+        "division": 3,
+        "logo": "st-vincent.webp",
+        "ranks": {
+          "rating": 53,
+          "poll": 65,
+          "npi": 122
+        },
+        "record": [5, 3]
+      },
+      "home": {
+        "name": "Benedictine",
+        "division": 3,
+        "logo": "benedictine.webp",
+        "ranks": {
+          "rating": 175,
+          "poll": 176,
+          "npi": 156
+        },
+        "record": [6, 4]
+      },
+      "final": [75, 82],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [25, 42],
+          [50, 40]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.769,
+      "interest": {
+        "npi": 22.2,
+        "poll": 24.9,
+        "rating": 26.0
+      },
+      "leverage": 7.5,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://benueagles.com/sports/mens-basketball/stats/2026-27/saint-vincent-college/boxscore/12873",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#1d5632",
+        "homeColor": "#eb1c24"
+      }
+    },
+    {
       "id": "2026-12-28-uw-la-crosse-at-cal-lutheran",
       "tip": "2026-12-29T00:00:00Z",
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "UW-La Crosse",
         "division": 3,
         "logo": "uw-la-crosse.webp",
         "ranks": {
-          "rating": 34,
+          "rating": 38,
           "poll": 29,
-          "npi": 53
+          "npi": 49
         },
         "record": [7, 2]
       },
@@ -23,36 +149,43 @@
         "division": 3,
         "logo": "cal-lutheran.webp",
         "ranks": {
-          "rating": 223,
-          "poll": 224,
-          "npi": 246
+          "rating": 208,
+          "poll": 208,
+          "npi": 256
         },
         "record": [2, 6]
       },
-      "final": null,
+      "final": [69, 71],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [32, 24],
+          [37, 47]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.201,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.799,
       "interest": {
-        "npi": 27.7,
-        "poll": 32.9,
-        "rating": 32.1
+        "npi": 34.5,
+        "poll": 38.7,
+        "rating": 37.6
       },
       "leverage": 14.2,
       "upset": false,
       "ripple": ["UW-La Crosse"],
       "heightGap": null,
-      "watch": "https://flosports.link/3VYFsxx",
-      "stats": "https://clusports.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://clusports.com/sports/mens-basketball/stats/2026-27/university-of-wisconsin-la-crosse/boxscore/12397",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#84001a",
         "homeColor": "#3B2360"
       }
@@ -61,16 +194,16 @@
       "id": "2026-12-28-luther-at-dallas",
       "tip": "2026-12-29T01:30:00Z",
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Luther",
         "division": 3,
         "logo": "luther.webp",
         "ranks": {
-          "rating": 241,
-          "poll": 242,
-          "npi": 215
+          "rating": 284,
+          "poll": 285,
+          "npi": 241
         },
         "record": [4, 5]
       },
@@ -79,36 +212,43 @@
         "division": 3,
         "logo": "dallas.webp",
         "ranks": {
-          "rating": 256,
-          "poll": 257,
-          "npi": 311
+          "rating": 214,
+          "poll": 215,
+          "npi": 275
         },
         "record": [3, 6]
       },
-      "final": null,
+      "final": [74, 58],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [29, 33],
+          [45, 25]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.583,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.583,
       "interest": {
-        "npi": 4.1,
-        "poll": 4.6,
-        "rating": 4.6
+        "npi": 3.9,
+        "poll": 4.2,
+        "rating": 4.3
       },
       "leverage": 1.4,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://flosports.link/4fMx1Mb",
-      "stats": "https://udallasathletics.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://udallasathletics.com/sports/mens-basketball/stats/2026-27/luther-college/boxscore/6126",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#004C97",
         "homeColor": "#1A3F70"
       }
@@ -117,16 +257,16 @@
       "id": "2026-12-28-brooklyn-at-desales",
       "tip": "2026-12-28T22:00:00Z",
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Brooklyn",
         "division": 3,
         "logo": "brooklyn.webp",
         "ranks": {
-          "rating": 271,
-          "poll": 272,
-          "npi": 245
+          "rating": 284,
+          "poll": 284,
+          "npi": 274
         },
         "record": [5, 5]
       },
@@ -135,54 +275,124 @@
         "division": 3,
         "logo": "desales.webp",
         "ranks": {
-          "rating": 264,
-          "poll": 264,
-          "npi": 333
+          "rating": 249,
+          "poll": 249,
+          "npi": 297
         },
         "record": [2, 4]
       },
-      "final": null,
+      "final": [72, 64],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [23, 34],
+          [49, 30]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.76,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.76,
       "interest": {
-        "npi": 3.4,
-        "poll": 4.1,
-        "rating": 4.2
+        "npi": 6.9,
+        "poll": 7.4,
+        "rating": 7.4
       },
       "leverage": 2.0,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://gomacsports.tv/desalesbulldogs/",
-      "stats": "https://athletics.desales.edu/sidearmstats/mbball/",
+      "watch": null,
+      "stats": "https://www.brooklyncollegeathletics.com/sports/mens-basketball/stats/2026-27/desales-university/boxscore/6425",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#521010",
         "homeColor": "#002855"
+      }
+    },
+    {
+      "id": "2026-12-28-ramapo-at-emmanuel",
+      "tip": null,
+      "neutral": true,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Ramapo",
+        "division": 3,
+        "logo": "ramapo.webp",
+        "ranks": {
+          "rating": 278,
+          "poll": 278,
+          "npi": 264
+        },
+        "record": [2, 7]
+      },
+      "home": {
+        "name": "Emmanuel",
+        "division": 3,
+        "logo": "emmanuel.webp",
+        "ranks": {
+          "rating": 175,
+          "poll": 177,
+          "npi": 185
+        },
+        "record": [5, 4]
+      },
+      "final": [63, 66],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [27, 34],
+          [36, 32]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.319,
+      "interest": {
+        "npi": 17.7,
+        "poll": 17.7,
+        "rating": 17.8
+      },
+      "leverage": 2.5,
+      "upset": true,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://goecsaints.com/sports/mens-basketball/stats/2026-27/ramapo-college/boxscore/15930",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#900028",
+        "homeColor": "#004B87"
       }
     },
     {
       "id": "2026-12-28-gettysburg-at-grove-city",
       "tip": "2026-12-29T00:00:00Z",
       "neutral": true,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Gettysburg",
         "division": 3,
         "logo": "gettysburg.webp",
         "ranks": {
-          "rating": 103,
-          "poll": 105,
-          "npi": 143
+          "rating": 87,
+          "poll": 92,
+          "npi": 127
         },
         "record": [4, 5]
       },
@@ -191,24 +401,31 @@
         "division": 3,
         "logo": "grove-city.webp",
         "ranks": {
-          "rating": 308,
-          "poll": 308,
-          "npi": 276
+          "rating": 325,
+          "poll": 326,
+          "npi": 290
         },
         "record": [5, 5]
       },
-      "final": null,
+      "final": [61, 79],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [27, 55],
+          [34, 24]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.158,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.842,
       "interest": {
-        "npi": 8.3,
-        "poll": 10.8,
-        "rating": 11.0
+        "npi": 7.0,
+        "poll": 8.4,
+        "rating": 8.7
       },
       "leverage": 2.0,
       "upset": false,
@@ -217,13 +434,13 @@
         "team": "Grove City",
         "inches": 1.9
       },
-      "watch": "https://gomacsports.tv/desalesbulldogs/",
-      "stats": "https://athletics.desales.edu/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://gettysburgsports.com/sports/mens-basketball/stats/2026-27/grove-city/boxscore/19487",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#1a2d5d",
         "homeColor": "#cc0000"
       }
@@ -232,15 +449,15 @@
       "id": "2026-12-28-mary-baldwin-at-guilford",
       "tip": "2026-12-29T00:30:00Z",
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Mary Baldwin",
         "division": 3,
         "logo": "mary-baldwin.webp",
         "ranks": {
-          "rating": 256,
-          "poll": 258,
+          "rating": 274,
+          "poll": 274,
           "npi": 363
         },
         "record": [1, 5]
@@ -250,110 +467,124 @@
         "division": 3,
         "logo": "guilford.webp",
         "ranks": {
-          "rating": 101,
-          "poll": 103,
-          "npi": 80
+          "rating": 82,
+          "poll": 87,
+          "npi": 78
         },
         "record": [5, 3]
       },
-      "final": null,
+      "final": [82, 55],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [43, 28],
+          [39, 27]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.948,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.948,
       "interest": {
-        "npi": 10.3,
-        "poll": 9.7,
-        "rating": 9.9
+        "npi": 10.1,
+        "poll": 10.2,
+        "rating": 10.4
       },
       "leverage": 3.5,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://flosports.link/4fFN0LJ",
-      "stats": "https://guilfordquakers.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://guilfordquakers.com/sports/mens-basketball/stats/2026-27/mary-baldwin-university/boxscore/9450",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#ffc524",
         "homeColor": "#981b36"
       }
     },
     {
-      "id": "2026-12-28-lyon-at-howard-payne",
-      "tip": "2026-12-28T21:00:00Z",
+      "id": "2026-12-28-howard-payne-at-lyon",
+      "tip": null,
       "neutral": true,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
+        "name": "Howard Payne",
+        "division": 3,
+        "logo": "howard-payne.webp",
+        "ranks": {
+          "rating": 228,
+          "poll": 228,
+          "npi": 120
+        },
+        "record": [4, 3]
+      },
+      "home": {
         "name": "Lyon",
         "division": 3,
         "logo": "lyon.webp",
         "ranks": {
           "rating": 364,
           "poll": 364,
-          "npi": 298
+          "npi": 314
         },
         "record": [5, 6]
       },
-      "home": {
-        "name": "Howard Payne",
-        "division": 3,
-        "logo": "howard-payne.webp",
-        "ranks": {
-          "rating": 238,
-          "poll": 238,
-          "npi": 129
-        },
-        "record": [4, 3]
-      },
-      "final": null,
+      "final": [87, 101],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [36, 41],
+          [51, 60]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.748,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.748,
       "interest": {
-        "npi": 9.1,
-        "poll": 2.4,
-        "rating": 2.4
+        "npi": 7.0,
+        "poll": 3.6,
+        "rating": 3.6
       },
       "leverage": 1.1,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://flosports.link/4en3Krj",
-      "stats": "https://athletics.concordia.edu/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://hpusports.com/sports/mens-basketball/stats/2026-2027/lyon-ark-/boxscore/7224",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
-        "awayColor": "#001632",
-        "homeColor": "#002159"
+        "line": true,
+        "awayColor": "#002159",
+        "homeColor": "#001632"
       }
     },
     {
       "id": "2026-12-28-ozarks-at-nebraska-wesleyan",
       "tip": "2026-12-28T19:00:00Z",
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Ozarks",
         "division": 3,
         "logo": "ozarks.webp",
         "ranks": {
-          "rating": 310,
-          "poll": 312,
-          "npi": 324
+          "rating": 291,
+          "poll": 291,
+          "npi": 330
         },
         "record": [2, 5]
       },
@@ -362,157 +593,52 @@
         "division": 3,
         "logo": "nebraska-wesleyan.webp",
         "ranks": {
-          "rating": 60,
-          "poll": 71,
-          "npi": 110
+          "rating": 63,
+          "poll": 72,
+          "npi": 107
         },
         "record": [7, 3]
       },
-      "final": null,
+      "final": [76, 64],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [32, 31],
+          [44, 33]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.934,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.934,
       "interest": {
-        "npi": 10.8,
-        "poll": 14.0,
-        "rating": 15.1
+        "npi": 16.6,
+        "poll": 19.4,
+        "rating": 20.1
       },
       "leverage": 5.8,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://team1sports.com/nebwesleyan/",
-      "stats": "https://nwusports.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://nwusports.com/sports/mens-basketball/stats/2026-27/university-of-the-ozarks/boxscore/8933",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#C8102E",
         "homeColor": "#cdb95d"
-      }
-    },
-    {
-      "id": "2026-12-28-emmanuel-at-ramapo",
-      "tip": "2026-12-29T00:00:00Z",
-      "neutral": true,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Emmanuel",
-        "division": 3,
-        "logo": "emmanuel.webp",
-        "ranks": {
-          "rating": 161,
-          "poll": 162,
-          "npi": 142
-        },
-        "record": [5, 4]
-      },
-      "home": {
-        "name": "Ramapo",
-        "division": 3,
-        "logo": "ramapo.webp",
-        "ranks": {
-          "rating": 292,
-          "poll": 292,
-          "npi": 308
-        },
-        "record": [2, 7]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.319,
-      "winnerChance": null,
-      "interest": {
-        "npi": 10.0,
-        "poll": 8.6,
-        "rating": 8.7
-      },
-      "leverage": 2.5,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://www.youtube.com/@SportToursInternational",
-      "stats": "https://stats.statbroadcast.com/broadcast/?id=691452",
-      "statsLabel": "stats on StatBroadcast",
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#004B87",
-        "homeColor": "#900028"
-      }
-    },
-    {
-      "id": "2026-12-28-babson-at-randolph-macon",
-      "tip": "2026-12-29T00:30:00Z",
-      "neutral": true,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Babson",
-        "division": 3,
-        "logo": "babson.webp",
-        "ranks": {
-          "rating": 73,
-          "poll": 79,
-          "npi": 73
-        },
-        "record": [5, 3]
-      },
-      "home": {
-        "name": "Randolph-Macon",
-        "division": 3,
-        "logo": "randolph-macon.webp",
-        "ranks": {
-          "rating": 6,
-          "poll": 16,
-          "npi": 11
-        },
-        "record": [7, 2]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.83,
-      "winnerChance": null,
-      "interest": {
-        "npi": 56.8,
-        "poll": 54.5,
-        "rating": 57.8
-      },
-      "leverage": 19.6,
-      "upset": false,
-      "ripple": ["Randolph-Macon"],
-      "heightGap": null,
-      "watch": "https://flosports.link/4iDl3a8",
-      "stats": "https://rmcathletics.com/sidearmstats/mbball/summary",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#005236",
-        "homeColor": "#FFCF00"
       }
     },
     {
       "id": "2026-12-28-christopher-newport-at-scranton",
       "tip": "2026-12-28T22:00:00Z",
       "neutral": true,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Christopher Newport",
@@ -521,7 +647,7 @@
         "ranks": {
           "rating": 19,
           "poll": 21,
-          "npi": 62
+          "npi": 48
         },
         "record": [9, 3]
       },
@@ -530,36 +656,43 @@
         "division": 3,
         "logo": "scranton.webp",
         "ranks": {
-          "rating": 175,
-          "poll": 177,
-          "npi": 128
+          "rating": 198,
+          "poll": 201,
+          "npi": 147
         },
         "record": [5, 3]
       },
-      "final": null,
+      "final": [56, 75],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [27, 31],
+          [29, 44]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.141,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.859,
       "interest": {
-        "npi": 37.4,
-        "poll": 38.3,
-        "rating": 38.8
+        "npi": 27.7,
+        "poll": 27.3,
+        "rating": 27.6
       },
       "leverage": 27.1,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://www.flocollege.com/live/289289?utm_campaign=871701scrantonvschris&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=0063m00000n3zlfaam&coverage_id=16280371&sp=conf-partner-k7p2",
-      "stats": "https://rmcathletics.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://www.cnusports.com/sports/mens-basketball/stats/2026-2027/university-of-scranton/boxscore/17663",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#005ca9",
         "homeColor": "#47176B"
       }
@@ -568,16 +701,16 @@
       "id": "2026-12-28-east-texas-baptist-at-simpson",
       "tip": "2026-12-29T00:00:00Z",
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "East Texas Baptist",
         "division": 3,
         "logo": "east-texas-baptist.webp",
         "ranks": {
-          "rating": 252,
-          "poll": 253,
-          "npi": 231
+          "rating": 238,
+          "poll": 238,
+          "npi": 242
         },
         "record": [5, 5]
       },
@@ -586,36 +719,43 @@
         "division": 3,
         "logo": "simpson.webp",
         "ranks": {
-          "rating": 91,
-          "poll": 95,
-          "npi": 122
+          "rating": 101,
+          "poll": 103,
+          "npi": 117
         },
         "record": [6, 3]
       },
-      "final": null,
+      "final": [83, 77],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [33, 36],
+          [50, 41]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.776,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.776,
       "interest": {
-        "npi": 15.4,
-        "poll": 17.3,
-        "rating": 17.8
+        "npi": 17.0,
+        "poll": 18.0,
+        "rating": 18.1
       },
       "leverage": 3.9,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://bit.ly/ETBUvsSIMPSONmbbLV26",
-      "stats": "https://bit.ly/ETBUvsSIMPSONmbbLS26",
+      "watch": null,
+      "stats": "https://goetbutigers.com/sports/mens-basketball/stats/2026-27/simpson-college/boxscore/9750",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#082342",
         "homeColor": "#EDAC09"
       }
@@ -624,16 +764,16 @@
       "id": "2026-12-28-centre-at-southern-virginia",
       "tip": "2026-12-28T22:00:00Z",
       "neutral": true,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Centre",
         "division": 3,
         "logo": "centre.webp",
         "ranks": {
-          "rating": 106,
-          "poll": 108,
-          "npi": 139
+          "rating": 73,
+          "poll": 79,
+          "npi": 130
         },
         "record": [6, 5]
       },
@@ -642,101 +782,52 @@
         "division": 3,
         "logo": "southern-virginia.webp",
         "ranks": {
-          "rating": 232,
-          "poll": 235,
-          "npi": 319
+          "rating": 287,
+          "poll": 288,
+          "npi": 327
         },
         "record": [2, 5]
       },
-      "final": null,
+      "final": [59, 89],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [27, 38],
+          [32, 51]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.332,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.668,
       "interest": {
-        "npi": 9.9,
-        "poll": 16.0,
-        "rating": 16.4
+        "npi": 5.7,
+        "poll": 8.5,
+        "rating": 8.8
       },
       "leverage": 1.5,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://www.flocollege.com/collections/16272113-2026-guilford-mens-basketball-tournament",
-      "stats": "https://guilfordquakers.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://centrecolonels.com/sports/mens-basketball/stats/2026-27/southern-virginia/boxscore/7866",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#FFCD00",
         "homeColor": "#9E1B32"
-      }
-    },
-    {
-      "id": "2026-12-28-benedictine-at-st-vincent",
-      "tip": "2026-12-28T16:00:00Z",
-      "neutral": true,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Benedictine",
-        "division": 3,
-        "logo": "benedictine.webp",
-        "ranks": {
-          "rating": 178,
-          "poll": 180,
-          "npi": 138
-        },
-        "record": [6, 4]
-      },
-      "home": {
-        "name": "St. Vincent",
-        "division": 3,
-        "logo": "st-vincent.webp",
-        "ranks": {
-          "rating": 49,
-          "poll": 61,
-          "npi": 144
-        },
-        "record": [5, 3]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.769,
-      "winnerChance": null,
-      "interest": {
-        "npi": 24.3,
-        "poll": 29.6,
-        "rating": 31.8
-      },
-      "leverage": 7.5,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://www.flocollege.com/signup?redirect=/live/282396&utm_campaign=865722stvincentcolleg&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=0063m00000ohifoaam&coverage_id=16233162&sp=",
-      "stats": null,
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#eb1c24",
-        "homeColor": "#1d5632"
       }
     },
     {
       "id": "2026-12-28-gustavus-adolphus-at-uw-eau-claire",
       "tip": "2026-12-28T23:00:00Z",
       "neutral": true,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Gustavus Adolphus",
@@ -745,7 +836,7 @@
         "ranks": {
           "rating": 8,
           "poll": 7,
-          "npi": 9
+          "npi": 10
         },
         "record": [9, 1]
       },
@@ -754,36 +845,43 @@
         "division": 3,
         "logo": "uw-eau-claire.webp",
         "ranks": {
-          "rating": 55,
-          "poll": 67,
-          "npi": 145
+          "rating": 59,
+          "poll": 70,
+          "npi": 152
         },
         "record": [5, 4]
       },
-      "final": null,
+      "final": [65, 77],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [39, 34],
+          [26, 43]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.171,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.829,
       "interest": {
-        "npi": 43.1,
-        "poll": 56.8,
-        "rating": 59.4
+        "npi": 28.6,
+        "poll": 35.5,
+        "rating": 36.5
       },
       "leverage": 10.9,
       "upset": false,
       "ripple": [],
       "heightGap": null,
       "watch": null,
-      "stats": "https://uwoshkoshtitans.com/sidearmstats/mbball/summary",
+      "stats": "https://gogusties.com/sports/mens-basketball/stats/2026-27/uw-eau-claire/boxscore/20374",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#FFCF00",
         "homeColor": "#1C295B"
       }
@@ -792,16 +890,16 @@
       "id": "2026-12-28-franklin-at-uw-oshkosh",
       "tip": "2026-12-29T01:30:00Z",
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Franklin",
         "division": 3,
         "logo": "franklin.webp",
         "ranks": {
-          "rating": 66,
-          "poll": 74,
-          "npi": 63
+          "rating": 68,
+          "poll": 75,
+          "npi": 71
         },
         "record": [6, 3]
       },
@@ -810,36 +908,43 @@
         "division": 3,
         "logo": "uw-oshkosh.webp",
         "ranks": {
-          "rating": 33,
+          "rating": 34,
           "poll": 37,
-          "npi": 25
+          "npi": 22
         },
         "record": [8, 1]
       },
-      "final": null,
+      "final": [82, 75],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [35, 37],
+          [47, 38]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.74,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.74,
       "interest": {
-        "npi": 60.7,
-        "poll": 55.8,
-        "rating": 58.4
+        "npi": 43.6,
+        "poll": 41.7,
+        "rating": 42.8
       },
       "leverage": 31.1,
       "upset": false,
       "ripple": ["UW-Oshkosh"],
       "heightGap": null,
       "watch": null,
-      "stats": "https://uwoshkoshtitans.com/sidearmstats/mbball/summary",
+      "stats": "https://franklingrizzlies.com/sports/mens-basketball/stats/2026-27/wisconsin-oshkosh/boxscore/7667",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#0c2340",
         "homeColor": "#ffcc00"
       }
@@ -848,16 +953,16 @@
       "id": "2026-12-28-hardin-simmons-at-wartburg",
       "tip": "2026-12-28T22:00:00Z",
       "neutral": true,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Hardin-Simmons",
         "division": 3,
         "logo": "hardin-simmons.webp",
         "ranks": {
-          "rating": 86,
+          "rating": 85,
           "poll": 28,
-          "npi": 61
+          "npi": 39
         },
         "record": [7, 4]
       },
@@ -866,24 +971,32 @@
         "division": 3,
         "logo": "wartburg.webp",
         "ranks": {
-          "rating": 106,
-          "poll": 109,
-          "npi": 46
+          "rating": 108,
+          "poll": 113,
+          "npi": 79
         },
         "record": [6, 2]
       },
-      "final": null,
+      "final": [87, 88],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [31, 32],
+          [42, 41],
+          [14, 15]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.379,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.621,
       "interest": {
-        "npi": 59.2,
-        "poll": 51.9,
-        "rating": 42.1
+        "npi": 49.7,
+        "poll": 46.8,
+        "rating": 41.2
       },
       "leverage": 14.7,
       "upset": false,
@@ -892,13 +1005,13 @@
         "team": "Hardin-Simmons",
         "inches": 2.4
       },
-      "watch": "https://www.flocollege.com/live/287040?utm_campaign=870175wartburgcollege&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=006px000003axflyaa&coverage_id=16270400&sp=conf-partner-k7p2",
-      "stats": "https://cctigers.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": "https://hsuathletics.com/sports/mens-basketball/stats/2026-27/wartburg/boxscore/7074",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#581483",
         "homeColor": "#f58025"
       }
@@ -907,16 +1020,16 @@
       "id": "2026-12-28-union-at-worcester-st",
       "tip": "2026-12-28T23:00:00Z",
       "neutral": true,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Union",
         "division": 3,
         "logo": "union.webp",
         "ranks": {
-          "rating": 41,
-          "poll": 55,
-          "npi": 71
+          "rating": 30,
+          "poll": 48,
+          "npi": 63
         },
         "record": [5, 3]
       },
@@ -925,36 +1038,43 @@
         "division": 3,
         "logo": "worcester-st.webp",
         "ranks": {
-          "rating": 237,
-          "poll": 237,
-          "npi": 239
+          "rating": 279,
+          "poll": 282,
+          "npi": 253
         },
         "record": [3, 7]
       },
-      "final": null,
+      "final": [59, 90],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [33, 54],
+          [26, 36]
+        ]
+      },
       "off": null,
       "label": null,
-      "homeChance": 0.183,
-      "winnerChance": null,
+      "homeChance": null,
+      "winnerChance": 0.817,
       "interest": {
-        "npi": 25.1,
-        "poll": 27.5,
-        "rating": 29.8
+        "npi": 18.5,
+        "poll": 19.0,
+        "rating": 20.4
       },
       "leverage": 13.7,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://www.youtube.com/@SportToursInternational",
-      "stats": "https://www.statbroadcast.com/events/central.php?tid=886",
-      "statsLabel": "stats on StatBroadcast",
+      "watch": null,
+      "stats": "https://unionathletics.com/sports/mens-basketball/stats/2026-27/worcester-state/boxscore/27791",
+      "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#801e2c",
         "homeColor": "#253B7D"
       }
@@ -1026,8 +1146,8 @@
         "division": 3,
         "logo": "johns-hopkins.webp",
         "ranks": {
-          "rating": 12,
-          "npi": 39,
+          "rating": 13,
+          "npi": 38,
           "poll": 35
         },
         "record": [6, 3]
@@ -1082,8 +1202,8 @@
         "division": 3,
         "logo": "lynchburg.webp",
         "ranks": {
-          "rating": 44,
-          "npi": 52,
+          "rating": 45,
+          "npi": 55,
           "poll": 59
         },
         "record": [8, 1]
@@ -1194,9 +1314,9 @@
         "division": 3,
         "logo": "notre-dame-md.webp",
         "ranks": {
-          "rating": 353,
+          "rating": 354,
           "npi": 345,
-          "poll": 354
+          "poll": 355
         },
         "record": [2, 10]
       },
@@ -1250,9 +1370,9 @@
         "division": 3,
         "logo": "pfeiffer.webp",
         "ranks": {
-          "rating": 265,
-          "npi": 257,
-          "poll": 266
+          "rating": 260,
+          "npi": 254,
+          "poll": 260
         },
         "record": [2, 4]
       },
