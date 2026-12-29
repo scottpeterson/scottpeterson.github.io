@@ -24,7 +24,7 @@
     />
     <meta
       name="description"
-      content="D3 women&#x27;s basketball games on December 29, 2026 in order of an interest score. The score uses efficiency ranks, tournament chances, and expected margin."
+      content="D3 women&#x27;s and men&#x27;s basketball games on December 29, 2026 in order of an interest score. The score uses efficiency ranks, tournament chances, and expected margin."
     />
     <title>Women's Basketball Daily Schedule</title>
     <style>
@@ -46,6 +46,7 @@
         --neg: #b3261e;
         --warn: #9a5b00;
         --link: #1f4e79;
+        --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237d8796' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
         --page-bg: #f4f3ef;
         --head-bg: #2c3e50;
         --head-ink: #ffffff;
@@ -72,6 +73,7 @@
         --neg: #f87171;
         --warn: #f59e0b;
         --link: #64ffda;
+        --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237a8499' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
         --page-bg: linear-gradient(
           135deg,
           #0f0f1a 0%,
@@ -104,6 +106,7 @@
           --neg: #f87171;
           --warn: #f59e0b;
           --link: #64ffda;
+          --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237a8499' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
           --page-bg: linear-gradient(
             135deg,
             #0f0f1a 0%,
@@ -432,10 +435,50 @@
         gap: 8px;
         margin-bottom: 8px;
       }
+      [hidden] {
+        display: none !important;
+      }
+      /* The look of the Theme label, with the same 4px to its control. */
+      .sport-label {
+        width: 240px;
+        max-width: 100%;
+        font-size: 0.75rem;
+        letter-spacing: 0.027em;
+        font-weight: 500;
+        color: var(--muted);
+        margin-bottom: -4px;
+      }
+      select#scheduleSport {
+        min-width: 240px;
+        max-width: 100%;
+        padding: 8px 40px 8px 8px;
+        font: inherit;
+        font-size: 16px;
+        color: var(--ink);
+        background-color: var(--surface);
+        border: 1px solid var(--control-line);
+        border-radius: 4px;
+        corner-shape: squircle;
+        -webkit-appearance: none;
+        appearance: none;
+        background-image: var(--chevron);
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 12px 8px;
+      }
+      @media (max-width: 600px) {
+        select#scheduleSport {
+          min-height: 44px;
+        }
+      }
+      .no-games {
+        margin: 0;
+        padding: 16px;
+      }
     </style>
     <meta
       name="ste-allow"
-      content="AEC,AMCC,ARC,ASC,C2C,CC,CCIW,CCS,CNE,CUNYAC,E8,ET,HCAC,LAND,LEC,LL,MACC,MACF,MASCAC,MD,MIAA,MIAC,MN,MSOE,MWC,NAC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,SAA,SCAC,SCIAC,SKY,SLIAC,SUNY,SUNYAC,TBA,TCNJ,TX,UAA,UEC,USAC,UW,WIAC,WPI"
+      content="AEC,AMCC,ARC,ASC,C2C,CC,CCIW,CCS,CNE,CT,CUNYAC,E8,ET,GNAC,HCAC,IL,LAND,LEC,LL,MACC,MACF,MASCAC,MD,MIAA,MIAC,MN,MSOE,MUW,MWC,NAC,NACC,NCAC,NESCAC,NEWMAC,NJAC,NWC,NYU,OAC,ODAC,PAC,RIT,SAA,SCAC,SCIAC,SKY,SLIAC,SUNY,SUNYAC,TBA,TCNJ,TX,UAA,UC,UEC,USAC,UW,VA,WIAC,WPI"
     />
   </head>
   <body>
@@ -443,6 +486,11 @@
       <div class="top">
         <h1>Women's Basketball <br />Most Interesting Games</h1>
         <div class="date-header">December 29, 2026</div>
+        <label class="sport-label" for="scheduleSport">Sport</label>
+        <select id="scheduleSport">
+          <option value="wbb">Women's Basketball</option>
+          <option value="mbb">Men's Basketball</option>
+        </select>
         <div class="theme-ctl">
           <span class="seglabel" id="lbl-theme">Theme</span>
           <div class="theme-seg" role="group" aria-labelledby="lbl-theme">
@@ -543,12 +591,16 @@
         >
         <span class="legend-item">N = Neutral site</span>
       </div>
-      <div class="tourney-update">
+      <div class="tourney-update" data-sport="wbb">
         Simulated NCAA Tournament field: Updated December 29, 2026, 8:02 AM ET
         (through Dec 28 games)
       </div>
+      <div class="tourney-update" data-sport="mbb" hidden>
+        Simulated NCAA Tournament field: Updated December 29, 2026, 8:29 AM ET
+        (through Dec 28 games)
+      </div>
       <div class="table-wrap">
-        <table id="gamesTable">
+        <table id="gamesTable" data-sport="wbb">
           <thead>
             <tr>
               <th class="num">Interest</th>
@@ -2565,11 +2617,2278 @@
             </tr>
           </tbody>
         </table>
+        <table id="gamesTableMbb" data-sport="mbb" hidden>
+          <thead>
+            <tr>
+              <th class="num">Interest</th>
+              <th>Home Team</th>
+              <th>Home<br />Conf</th>
+              <th class="num">Home<br />Tourn&nbsp;%</th>
+              <th class="num">Home<br />Win&nbsp;Prob</th>
+              <th>Away Team</th>
+              <th>Away<br />Conf</th>
+              <th class="num">Away<br />Tourn&nbsp;%</th>
+              <th class="num">Away<br />Win&nbsp;Prob</th>
+              <th class="num">Pred<br />(H&#8209;A)</th>
+              <th>Line</th>
+              <th class="center">Site</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">82</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Maryville</span
+                >
+                <span class="nw">(10-1)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>SAA</td>
+              <td class="num">82.4%</td>
+              <td class="num">52.6%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Connecticut College</span
+                >
+                <span class="nw">(10-2)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>NESCAC</td>
+              <td class="num">72.5%</td>
+              <td class="num">47.4%</td>
+              <td class="num" data-sort="115">58-57</td>
+              <td class="line" data-sort="-1">Maryville&nbsp;-1</td>
+              <td class="center">N</td>
+              <td data-sort="660">11:00 AM</td>
+            </tr>
+            <tr>
+              <td class="num">77</td>
+              <td class="team">
+                <span class="nw undefeated"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  St. Norbert</span
+                >
+                <span class="nw undefeated">(10-0)</span>
+              </td>
+              <td>NACC</td>
+              <td class="num">97.2%</td>
+              <td class="num">66.9%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Hamline</span
+                >
+                <span class="nw">(7-2)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>MIAC</td>
+              <td class="num">46.0%</td>
+              <td class="num">33.1%</td>
+              <td class="num" data-sort="147">76-71</td>
+              <td class="line" data-sort="-5.5">St. Norbert&nbsp;-5.5</td>
+              <td class="center"></td>
+              <td data-sort="1200">8:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">76</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Chapman</span
+                >
+                <span class="nw">(7-2)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>SCIAC</td>
+              <td class="num">58.2%</td>
+              <td class="num">55.2%</td>
+              <td class="team">
+                <span class="nw">UW-La Crosse</span>
+                <span class="nw">(8-2)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>WIAC</td>
+              <td class="num">31.9%</td>
+              <td class="num">44.8%</td>
+              <td class="num" data-sort="142">72-70</td>
+              <td class="line" data-sort="-1.5">Chapman&nbsp;-1.5</td>
+              <td class="center"></td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">74</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  UW-Oshkosh</span
+                >
+                <span class="nw">(9-1)</span>
+              </td>
+              <td>WIAC</td>
+              <td class="num">60.1%</td>
+              <td class="num">31.0%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Gustavus Adolphus</span
+                >
+                <span class="nw">(10-1)</span>
+              </td>
+              <td>MIAC</td>
+              <td class="num">99.5%</td>
+              <td class="num">69.0%</td>
+              <td class="num" data-sort="147">70-77</td>
+              <td class="line" data-sort="-6.5">Gustavus Adolphus&nbsp;-6.5</td>
+              <td class="center"></td>
+              <td data-sort="1230">8:30 PM</td>
+            </tr>
+            <tr>
+              <td class="num">70</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Union</span
+                >
+                <span class="nw">(6-3)</span>
+              </td>
+              <td>LL</td>
+              <td class="num">56.7%</td>
+              <td class="num">53.5%</td>
+              <td class="team">
+                <span class="nw">Rhodes</span> <span class="nw">(10-3)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>SAA</td>
+              <td class="num">20.9%</td>
+              <td class="num">46.5%</td>
+              <td class="num" data-sort="145">73-72</td>
+              <td class="line" data-sort="-1">Union&nbsp;-1</td>
+              <td class="center">N</td>
+              <td data-sort="1260">9:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">70</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Stevens</span
+                >
+                <span class="nw">(9-1)</span>
+              </td>
+              <td>MACF</td>
+              <td class="num">70.0%</td>
+              <td class="num">49.3%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Vassar</span
+                >
+                <span class="nw">(6-2)</span>
+              </td>
+              <td>LL</td>
+              <td class="num">49.4%</td>
+              <td class="num">50.7%</td>
+              <td class="num" data-sort="150">75-75</td>
+              <td class="line" data-sort="-0.5">Vassar&nbsp;-0.5</td>
+              <td class="center"></td>
+              <td data-sort="900">3:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">58</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Hardin-Simmons</span
+                >
+                <span class="nw">(8-4)</span>
+              </td>
+              <td>ASC</td>
+              <td class="num">39.2%</td>
+              <td class="num">37.5%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Hampden-Sydney</span
+                >
+                <span class="nw">(7-2)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>ODAC</td>
+              <td class="num">35.5%</td>
+              <td class="num">62.5%</td>
+              <td class="num" data-sort="158">77-81</td>
+              <td class="line" data-sort="-4">Hampden-Sydney&nbsp;-4</td>
+              <td class="center">N</td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">57</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Christopher Newport</span
+                >
+                <span class="nw">(10-3)</span>
+              </td>
+              <td>C2C</td>
+              <td class="num">73.2%</td>
+              <td class="num">68.9%</td>
+              <td class="team">
+                <span class="nw">Babson</span> <span class="nw">(5-4)</span>
+              </td>
+              <td>NEWMAC</td>
+              <td class="num">22.4%</td>
+              <td class="num">31.1%</td>
+              <td class="num" data-sort="124">65-59</td>
+              <td class="line" data-sort="-6.5">
+                Christopher Newport&nbsp;-6.5
+              </td>
+              <td class="center">N</td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">55</td>
+              <td class="team">
+                <span class="nw">UW-Eau Claire</span>
+                <span class="nw">(5-5)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>WIAC</td>
+              <td class="num">9.3%</td>
+              <td class="num">57.1%</td>
+              <td class="team">
+                <span class="nw">Franklin</span> <span class="nw">(6-4)</span>
+              </td>
+              <td>HCAC</td>
+              <td class="num">26.0%</td>
+              <td class="num">42.9%</td>
+              <td class="num" data-sort="158">80-78</td>
+              <td class="line" data-sort="-2.5">UW-Eau Claire&nbsp;-2.5</td>
+              <td class="center">N</td>
+              <td data-sort="930">3:30 PM</td>
+            </tr>
+            <tr>
+              <td class="num">54</td>
+              <td class="team">
+                <span class="nw">Amherst</span> <span class="nw">(7-2)</span>
+                <span class="nw"><span class="gap">+2.3&nbsp;in</span></span>
+              </td>
+              <td>NESCAC</td>
+              <td class="num">22.5%</td>
+              <td class="num">50.9%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Albertus Magnus</span
+                >
+                <span class="nw">(6-1)</span>
+              </td>
+              <td>GNAC</td>
+              <td class="num">30.0%</td>
+              <td class="num">49.1%</td>
+              <td class="num" data-sort="138">69-69</td>
+              <td class="line" data-sort="-0.5">Amherst&nbsp;-0.5</td>
+              <td class="center">N</td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">48</td>
+              <td class="team">
+                <span class="nw">Mary Hardin-Baylor</span>
+                <span class="nw">(7-4)</span>
+              </td>
+              <td>ASC</td>
+              <td class="num">25.6%</td>
+              <td class="num">58.8%</td>
+              <td class="team">
+                <span class="nw">North Central (IL)</span>
+                <span class="nw">(7-4)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>CCIW</td>
+              <td class="num">16.6%</td>
+              <td class="num">41.2%</td>
+              <td class="num" data-sort="127">65-62</td>
+              <td class="line" data-sort="-3">Mary Hardin-Baylor&nbsp;-3</td>
+              <td class="center"></td>
+              <td data-sort="900">3:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">46</td>
+              <td class="team">
+                <span class="nw undefeated"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Bridgewater (VA)</span
+                >
+                <span class="nw undefeated">(6-0)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>ODAC</td>
+              <td class="num">39.7%</td>
+              <td class="num">58.4%</td>
+              <td class="team">
+                <span class="nw">Susquehanna</span>
+                <span class="nw">(3-4)</span>
+              </td>
+              <td>LAND</td>
+              <td class="num">9.3%</td>
+              <td class="num">41.6%</td>
+              <td class="num" data-sort="128">65-63</td>
+              <td class="line" data-sort="-2.5">Bridgewater (VA)&nbsp;-2.5</td>
+              <td class="center">N</td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">45</td>
+              <td class="team">
+                <span class="nw">Misericordia</span>
+                <span class="nw">(7-3)</span>
+              </td>
+              <td>MACF</td>
+              <td class="num">17.8%</td>
+              <td class="num">22.5%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Lancaster Bible</span
+                >
+                <span class="nw">(8-3)</span>
+              </td>
+              <td>UEC</td>
+              <td class="num">46.5%</td>
+              <td class="num">77.5%</td>
+              <td class="num" data-sort="166">78-88</td>
+              <td class="line" data-sort="-9.5">Lancaster Bible&nbsp;-9.5</td>
+              <td class="center">N</td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">44</td>
+              <td class="team">
+                <span class="nw">Franklin & Marshall</span>
+                <span class="nw">(4-5)</span>
+              </td>
+              <td>CC</td>
+              <td class="num">2.5%</td>
+              <td class="num">32.4%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Montclair St.</span
+                >
+                <span class="nw">(9-1)</span>
+              </td>
+              <td>NJAC</td>
+              <td class="num">78.5%</td>
+              <td class="num">67.6%</td>
+              <td class="num" data-sort="160">77-83</td>
+              <td class="line" data-sort="-6">Montclair St.&nbsp;-6</td>
+              <td class="center"></td>
+              <td data-sort="1140">7:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">41</td>
+              <td class="team">
+                <span class="nw">Salisbury</span> <span class="nw">(4-6)</span>
+              </td>
+              <td>C2C</td>
+              <td class="num">0.1%</td>
+              <td class="num">38.2%</td>
+              <td class="team">
+                <span class="nw">Arcadia</span> <span class="nw">(7-3)</span>
+              </td>
+              <td>MACF</td>
+              <td class="num">25.2%</td>
+              <td class="num">61.8%</td>
+              <td class="num" data-sort="142">69-73</td>
+              <td class="line" data-sort="-4">Arcadia&nbsp;-4</td>
+              <td class="center">N</td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">39</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  St. Vincent</span
+                >
+                <span class="nw">(6-3)</span>
+              </td>
+              <td>PAC</td>
+              <td class="num">42.5%</td>
+              <td class="num">61.5%</td>
+              <td class="team">
+                <span class="nw">Marietta</span> <span class="nw">(6-4)</span>
+              </td>
+              <td>OAC</td>
+              <td class="num">4.9%</td>
+              <td class="num">38.5%</td>
+              <td class="num" data-sort="162">83-79</td>
+              <td class="line" data-sort="-4">St. Vincent&nbsp;-4</td>
+              <td class="center">N</td>
+              <td data-sort="660">11:00 AM</td>
+            </tr>
+            <tr>
+              <td class="num">37</td>
+              <td class="team">
+                <span class="nw">Millikin</span> <span class="nw">(6-4)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>CCIW</td>
+              <td class="num">8.6%</td>
+              <td class="num">66.5%</td>
+              <td class="team">
+                <span class="nw">Loras</span> <span class="nw">(7-2)</span>
+              </td>
+              <td>ARC</td>
+              <td class="num">13.4%</td>
+              <td class="num">33.5%</td>
+              <td class="num" data-sort="154">80-74</td>
+              <td class="line" data-sort="-5.5">Millikin&nbsp;-5.5</td>
+              <td class="center"></td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">36</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  UW-Stevens Point</span
+                >
+                <span class="nw">(9-1)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>WIAC</td>
+              <td class="num">97.5%</td>
+              <td class="num">89.8%</td>
+              <td class="team">
+                <span class="nw">MSOE</span> <span class="nw">(6-5)</span>
+              </td>
+              <td>NACC</td>
+              <td class="num">5.8%</td>
+              <td class="num">10.2%</td>
+              <td class="num" data-sort="123">70-53</td>
+              <td class="line" data-sort="-16.5">
+                UW-Stevens Point&nbsp;-16.5
+              </td>
+              <td class="center"></td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">32</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Mt. Union</span
+                >
+                <span class="nw">(7-3)</span>
+              </td>
+              <td>OAC</td>
+              <td class="num">49.8%</td>
+              <td class="num">86.6%</td>
+              <td class="team">
+                <span class="nw">Hamilton</span> <span class="nw">(4-5)</span>
+                <span class="nw"><span class="gap">+1.8&nbsp;in</span></span>
+              </td>
+              <td>NESCAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">13.4%</td>
+              <td class="num" data-sort="142">78-64</td>
+              <td class="line" data-sort="-14.5">Mt. Union&nbsp;-14.5</td>
+              <td class="center">N</td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">31</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Endicott</span
+                >
+                <span class="nw">(8-1)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>CNE</td>
+              <td class="num">55.3%</td>
+              <td class="num">72.4%</td>
+              <td class="team">
+                <span class="nw">SUNY Cortland</span>
+                <span class="nw">(4-4)</span>
+              </td>
+              <td>SUNYAC</td>
+              <td class="num">3.7%</td>
+              <td class="num">27.6%</td>
+              <td class="num" data-sort="131">69-62</td>
+              <td class="line" data-sort="-7.5">Endicott&nbsp;-7.5</td>
+              <td class="center">N</td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">31</td>
+              <td class="team">
+                <span class="nw">UW-Whitewater</span>
+                <span class="nw">(7-2)</span>
+              </td>
+              <td>WIAC</td>
+              <td class="num">19.6%</td>
+              <td class="num">69.5%</td>
+              <td class="team">
+                <span class="nw">Coe</span> <span class="nw">(5-4)</span>
+              </td>
+              <td>ARC</td>
+              <td class="num">4.0%</td>
+              <td class="num">30.5%</td>
+              <td class="num" data-sort="126">66-60</td>
+              <td class="line" data-sort="-6.5">UW-Whitewater&nbsp;-6.5</td>
+              <td class="center">N</td>
+              <td data-sort="1080">6:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">30</td>
+              <td class="team">
+                <span class="nw undefeated"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Penn St. Behrend</span
+                >
+                <span class="nw undefeated">(8-0)</span>
+              </td>
+              <td>AMCC</td>
+              <td class="num">85.5%</td>
+              <td class="num">87.5%</td>
+              <td class="team">
+                <span class="nw">Messiah</span> <span class="nw">(3-6)</span>
+              </td>
+              <td>MACC</td>
+              <td class="num">0.3%</td>
+              <td class="num">12.5%</td>
+              <td class="num" data-sort="139">77-62</td>
+              <td class="line" data-sort="-15">Penn St. Behrend&nbsp;-15</td>
+              <td class="center">N</td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">28</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Hope</span
+                >
+                <span class="nw">(7-2)</span>
+              </td>
+              <td>MIAA</td>
+              <td class="num">85.9%</td>
+              <td class="num">92.1%</td>
+              <td class="team">
+                <span class="nw">North Park</span> <span class="nw">(3-7)</span>
+              </td>
+              <td>CCIW</td>
+              <td class="num">0.0%</td>
+              <td class="num">7.9%</td>
+              <td class="num" data-sort="146">82-64</td>
+              <td class="line" data-sort="-18">Hope&nbsp;-18</td>
+              <td class="center"></td>
+              <td data-sort="1140">7:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">26</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Western Connecticut St.</span
+                >
+                <span class="nw">(7-3)</span>
+              </td>
+              <td>LEC</td>
+              <td class="num">34.0%</td>
+              <td class="num">74.8%</td>
+              <td class="team">
+                <span class="nw">TCNJ</span> <span class="nw">(4-6)</span>
+              </td>
+              <td>NJAC</td>
+              <td class="num">2.5%</td>
+              <td class="num">25.2%</td>
+              <td class="num" data-sort="135">72-63</td>
+              <td class="line" data-sort="-8.5">
+                Western Connecticut St.&nbsp;-8.5
+              </td>
+              <td class="center"></td>
+              <td data-sort="900">3:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">26</td>
+              <td class="team">
+                <span class="nw">Oberlin</span> <span class="nw">(6-5)</span>
+                <span class="nw"><span class="gap">+2.0&nbsp;in</span></span>
+              </td>
+              <td>NCAC</td>
+              <td class="num">1.8%</td>
+              <td class="num">39.3%</td>
+              <td class="team">
+                <span class="nw">Wilmington</span> <span class="nw">(6-5)</span>
+              </td>
+              <td>OAC</td>
+              <td class="num">14.5%</td>
+              <td class="num">60.7%</td>
+              <td class="num" data-sort="142">69-73</td>
+              <td class="line" data-sort="-3.5">Wilmington&nbsp;-3.5</td>
+              <td class="center"></td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">25</td>
+              <td class="team">
+                <span class="nw">Emory</span> <span class="nw">(5-3)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                  </svg>
+                  <span class="gap">+2.5&nbsp;in</span></span
+                >
+              </td>
+              <td>UAA</td>
+              <td class="num">8.8%</td>
+              <td class="num">87.8%</td>
+              <td class="team">
+                <span class="nw">UC Santa Cruz</span>
+                <span class="nw">(7-7)</span>
+              </td>
+              <td>C2C</td>
+              <td class="num">0.0%</td>
+              <td class="num">12.2%</td>
+              <td class="num" data-sort="169">92-77</td>
+              <td class="line" data-sort="-15">Emory&nbsp;-15</td>
+              <td class="center"></td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">24</td>
+              <td class="team">
+                <span class="nw">Skidmore</span> <span class="nw">(5-3)</span>
+              </td>
+              <td>LL</td>
+              <td class="num">9.2%</td>
+              <td class="num">54.8%</td>
+              <td class="team">
+                <span class="nw">Emmanuel</span> <span class="nw">(5-5)</span>
+              </td>
+              <td>GNAC</td>
+              <td class="num">6.7%</td>
+              <td class="num">45.2%</td>
+              <td class="num" data-sort="169">85-84</td>
+              <td class="line" data-sort="-1.5">Skidmore&nbsp;-1.5</td>
+              <td class="center">N</td>
+              <td data-sort="1380">11:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">23</td>
+              <td class="team">
+                <span class="nw">Concordia (TX)</span>
+                <span class="nw">(9-1)</span>
+              </td>
+              <td>SCAC</td>
+              <td class="num">20.4%</td>
+              <td class="num">87.5%</td>
+              <td class="team">
+                <span class="nw">Howard Payne</span>
+                <span class="nw">(5-3)</span>
+              </td>
+              <td>ASC</td>
+              <td class="num">5.2%</td>
+              <td class="num">12.5%</td>
+              <td class="num" data-sort="223">119-104</td>
+              <td class="line" data-sort="-15">Concordia (TX)&nbsp;-15</td>
+              <td class="center"></td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">22</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Wesleyan (CT)</span
+                >
+                <span class="nw">(9-1)</span>
+                <span class="nw"><span class="gap">+1.9&nbsp;in</span></span>
+              </td>
+              <td>NESCAC</td>
+              <td class="num">91.2%</td>
+              <td class="num">95.3%</td>
+              <td class="team">
+                <span class="nw">SUNY Potsdam</span>
+                <span class="nw">(5-5)</span>
+              </td>
+              <td>SUNYAC</td>
+              <td class="num">2.8%</td>
+              <td class="num">4.7%</td>
+              <td class="num" data-sort="156">89-67</td>
+              <td class="line" data-sort="-21.5">Wesleyan (CT)&nbsp;-21.5</td>
+              <td class="center">N</td>
+              <td data-sort="900">3:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">22</td>
+              <td class="team">
+                <span class="nw">Scranton</span> <span class="nw">(5-4)</span>
+              </td>
+              <td>LAND</td>
+              <td class="num">6.4%</td>
+              <td class="num">4.7%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Randolph-Macon</span
+                >
+                <span class="nw">(8-2)</span>
+              </td>
+              <td>ODAC</td>
+              <td class="num">99.6%</td>
+              <td class="num">95.3%</td>
+              <td class="num" data-sort="123">51-72</td>
+              <td class="line" data-sort="-21.5">Randolph-Macon&nbsp;-21.5</td>
+              <td class="center">N</td>
+              <td data-sort="1170">7:30 PM</td>
+            </tr>
+            <tr>
+              <td class="num">22</td>
+              <td class="team">
+                <span class="nw">Berry</span> <span class="nw">(4-6)</span>
+                <span class="nw"><span class="gap">+2.0&nbsp;in</span></span>
+              </td>
+              <td>SAA</td>
+              <td class="num">1.6%</td>
+              <td class="num">58.5%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Methodist</span
+                >
+                <span class="nw">(5-1)</span>
+              </td>
+              <td>USAC</td>
+              <td class="num">39.6%</td>
+              <td class="num">41.5%</td>
+              <td class="num" data-sort="125">64-61</td>
+              <td class="line" data-sort="-3">Berry&nbsp;-3</td>
+              <td class="center"></td>
+              <td data-sort="720">12:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">21</td>
+              <td class="team">
+                <span class="nw">MUW</span> <span class="nw">(2-4)</span>
+              </td>
+              <td>SLIAC</td>
+              <td class="num">28.3%</td>
+              <td class="num">24.9%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Belhaven</span
+                >
+                <span class="nw">(7-2)</span>
+              </td>
+              <td>CCS</td>
+              <td class="num">54.8%</td>
+              <td class="num">75.1%</td>
+              <td class="num" data-sort="191">91-100</td>
+              <td class="line" data-sort="-8.5">Belhaven&nbsp;-8.5</td>
+              <td class="center">N</td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">20</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Otterbein</span
+                >
+                <span class="nw">(8-2)</span>
+                <span class="nw"><span class="gap">+2.4&nbsp;in</span></span>
+              </td>
+              <td>OAC</td>
+              <td class="num">62.6%</td>
+              <td class="num">95.8%</td>
+              <td class="team">
+                <span class="nw">Geneva</span> <span class="nw">(6-3)</span>
+              </td>
+              <td>PAC</td>
+              <td class="num">0.7%</td>
+              <td class="num">4.2%</td>
+              <td class="num" data-sort="142">82-60</td>
+              <td class="line" data-sort="-22.5">Otterbein&nbsp;-22.5</td>
+              <td class="center"></td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">20</td>
+              <td class="team">
+                <span class="nw">Millsaps</span> <span class="nw">(7-6)</span>
+              </td>
+              <td>SAA</td>
+              <td class="num">0.5%</td>
+              <td class="num">44.1%</td>
+              <td class="team">
+                <span class="nw">Schreiner</span> <span class="nw">(5-8)</span>
+              </td>
+              <td>ASC</td>
+              <td class="num">25.9%</td>
+              <td class="num">55.9%</td>
+              <td class="num" data-sort="156">77-79</td>
+              <td class="line" data-sort="-2">Schreiner&nbsp;-2</td>
+              <td class="center"></td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">20</td>
+              <td class="team">
+                <span class="nw undefeated"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Carthage</span
+                >
+                <span class="nw undefeated">(11-0)</span>
+              </td>
+              <td>CCIW</td>
+              <td class="num">91.5%</td>
+              <td class="num">99.1%</td>
+              <td class="team">
+                <span class="nw">Spalding</span> <span class="nw">(3-6)</span>
+              </td>
+              <td>SLIAC</td>
+              <td class="num">0.8%</td>
+              <td class="num">0.9%</td>
+              <td class="num" data-sort="112">71-41</td>
+              <td class="line" data-sort="-30.5">Carthage&nbsp;-30.5</td>
+              <td class="center"></td>
+              <td data-sort="">TBA</td>
+            </tr>
+            <tr>
+              <td class="num">17</td>
+              <td class="team">
+                <span class="nw">Kalamazoo</span> <span class="nw">(5-4)</span>
+              </td>
+              <td>MIAA</td>
+              <td class="num">0.3%</td>
+              <td class="num">2.9%</td>
+              <td class="team">
+                <span class="nw"
+                  ><svg
+                    class="ico"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="In the simulated NCAA tournament field"
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#E0601F" />
+                    <path
+                      d="M12 2v20M2 12h20M5 4.9a10 10 0 0 1 0 14.2M19 4.9a10 10 0 0 0 0 14.2"
+                      fill="none"
+                      stroke="#3A1D0B"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  St. Thomas (TX)</span
+                >
+                <span class="nw">(8-1)</span>
+              </td>
+              <td>SCAC</td>
+              <td class="num">99.6%</td>
+              <td class="num">97.1%</td>
+              <td class="num" data-sort="136">56-80</td>
+              <td class="line" data-sort="-24.5">St. Thomas (TX)&nbsp;-24.5</td>
+              <td class="center"></td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">17</td>
+              <td class="team">
+                <span class="nw">RIT</span> <span class="nw">(5-3)</span>
+              </td>
+              <td>LL</td>
+              <td class="num">5.4%</td>
+              <td class="num">51.4%</td>
+              <td class="team">
+                <span class="nw">Piedmont</span> <span class="nw">(6-3)</span>
+              </td>
+              <td>CCS</td>
+              <td class="num">17.7%</td>
+              <td class="num">48.6%</td>
+              <td class="num" data-sort="156">78-78</td>
+              <td class="line" data-sort="-0.5">RIT&nbsp;-0.5</td>
+              <td class="center">N</td>
+              <td data-sort="1080">6:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">17</td>
+              <td class="team">
+                <span class="nw">Mary Baldwin</span>
+                <span class="nw">(1-6)</span>
+              </td>
+              <td>USAC</td>
+              <td class="num">8.8%</td>
+              <td class="num">14.3%</td>
+              <td class="team">
+                <span class="nw">Centre</span> <span class="nw">(7-5)</span>
+              </td>
+              <td>SAA</td>
+              <td class="num">10.5%</td>
+              <td class="num">85.7%</td>
+              <td class="num" data-sort="137">62-75</td>
+              <td class="line" data-sort="-13.5">Centre&nbsp;-13.5</td>
+              <td class="center">N</td>
+              <td data-sort="720">12:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">17</td>
+              <td class="team">
+                <span class="nw">Colorado College</span>
+                <span class="nw">(4-5)</span>
+              </td>
+              <td>SCAC</td>
+              <td class="num">0.4%</td>
+              <td class="num">40.0%</td>
+              <td class="team">
+                <span class="nw">Wartburg</span> <span class="nw">(6-3)</span>
+              </td>
+              <td>ARC</td>
+              <td class="num">16.5%</td>
+              <td class="num">60.0%</td>
+              <td class="num" data-sort="163">80-83</td>
+              <td class="line" data-sort="-3.5">Wartburg&nbsp;-3.5</td>
+              <td class="center"></td>
+              <td data-sort="1080">6:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">16</td>
+              <td class="team">
+                <span class="nw">Occidental</span> <span class="nw">(4-4)</span>
+              </td>
+              <td>SCIAC</td>
+              <td class="num">0.7%</td>
+              <td class="num">57.3%</td>
+              <td class="team">
+                <span class="nw">Wilkes</span> <span class="nw">(5-4)</span>
+              </td>
+              <td>LAND</td>
+              <td class="num">12.4%</td>
+              <td class="num">42.7%</td>
+              <td class="num" data-sort="136">69-67</td>
+              <td class="line" data-sort="-2.5">Occidental&nbsp;-2.5</td>
+              <td class="center"></td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">16</td>
+              <td class="team">
+                <span class="nw">Penn College</span>
+                <span class="nw">(6-2)</span>
+              </td>
+              <td>UEC</td>
+              <td class="num">11.8%</td>
+              <td class="num">16.9%</td>
+              <td class="team">
+                <span class="nw">DePauw</span> <span class="nw">(6-3)</span>
+              </td>
+              <td>NCAC</td>
+              <td class="num">5.3%</td>
+              <td class="num">83.1%</td>
+              <td class="num" data-sort="154">71-83</td>
+              <td class="line" data-sort="-12.5">DePauw&nbsp;-12.5</td>
+              <td class="center">N</td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">14</td>
+              <td class="team">
+                <span class="nw">DeSales</span> <span class="nw">(3-4)</span>
+              </td>
+              <td>MACF</td>
+              <td class="num">0.1%</td>
+              <td class="num">20.0%</td>
+              <td class="team">
+                <span class="nw">Gettysburg</span> <span class="nw">(5-5)</span>
+              </td>
+              <td>CC</td>
+              <td class="num">5.6%</td>
+              <td class="num">80.0%</td>
+              <td class="num" data-sort="107">48-59</td>
+              <td class="line" data-sort="-11">Gettysburg&nbsp;-11</td>
+              <td class="center"></td>
+              <td data-sort="1080">6:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">13</td>
+              <td class="team">
+                <span class="nw">Eastern Connecticut St.</span>
+                <span class="nw">(4-4)</span>
+              </td>
+              <td>LEC</td>
+              <td class="num">26.6%</td>
+              <td class="num">92.0%</td>
+              <td class="team">
+                <span class="nw">Baruch</span> <span class="nw">(1-9)</span>
+              </td>
+              <td>CUNYAC</td>
+              <td class="num">10.7%</td>
+              <td class="num">8.0%</td>
+              <td class="num" data-sort="128">73-55</td>
+              <td class="line" data-sort="-18">
+                Eastern Connecticut St.&nbsp;-18
+              </td>
+              <td class="center"></td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">13</td>
+              <td class="team">
+                <span class="nw">McDaniel</span> <span class="nw">(3-3)</span>
+              </td>
+              <td>CC</td>
+              <td class="num">0.0%</td>
+              <td class="num">22.4%</td>
+              <td class="team">
+                <span class="nw">Delaware Valley</span>
+                <span class="nw">(7-4)</span>
+              </td>
+              <td>MACF</td>
+              <td class="num">13.0%</td>
+              <td class="num">77.6%</td>
+              <td class="num" data-sort="156">73-83</td>
+              <td class="line" data-sort="-10">Delaware Valley&nbsp;-10</td>
+              <td class="center">N</td>
+              <td data-sort="1110">6:30 PM</td>
+            </tr>
+            <tr>
+              <td class="num">13</td>
+              <td class="team">
+                <span class="nw">Guilford</span> <span class="nw">(6-3)</span>
+              </td>
+              <td>ODAC</td>
+              <td class="num">5.9%</td>
+              <td class="num">90.9%</td>
+              <td class="team">
+                <span class="nw">Southern Virginia</span>
+                <span class="nw">(2-6)</span>
+              </td>
+              <td>USAC</td>
+              <td class="num">7.0%</td>
+              <td class="num">9.1%</td>
+              <td class="num" data-sort="197">107-90</td>
+              <td class="line" data-sort="-17">Guilford&nbsp;-17</td>
+              <td class="center"></td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">13</td>
+              <td class="team">
+                <span class="nw">UW-River Falls</span>
+                <span class="nw">(6-3)</span>
+              </td>
+              <td>WIAC</td>
+              <td class="num">1.5%</td>
+              <td class="num">58.5%</td>
+              <td class="team">
+                <span class="nw">Concordia (MN)</span>
+                <span class="nw">(6-3)</span>
+              </td>
+              <td>MIAC</td>
+              <td class="num">0.6%</td>
+              <td class="num">41.5%</td>
+              <td class="num" data-sort="127">65-62</td>
+              <td class="line" data-sort="-3">UW-River Falls&nbsp;-3</td>
+              <td class="center"></td>
+              <td data-sort="1080">6:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">13</td>
+              <td class="team">
+                <span class="nw">LaGrange</span> <span class="nw">(2-4)</span>
+              </td>
+              <td>CCS</td>
+              <td class="num">11.6%</td>
+              <td class="num">18.3%</td>
+              <td class="team">
+                <span class="nw">Illinois Wesleyan</span>
+                <span class="nw">(3-7)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>CCIW</td>
+              <td class="num">1.0%</td>
+              <td class="num">81.7%</td>
+              <td class="num" data-sort="136">62-74</td>
+              <td class="line" data-sort="-11.5">
+                Illinois Wesleyan&nbsp;-11.5
+              </td>
+              <td class="center">N</td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">10</td>
+              <td class="team">
+                <span class="nw">Central</span> <span class="nw">(5-3)</span>
+              </td>
+              <td>ARC</td>
+              <td class="num">14.6%</td>
+              <td class="num">88.6%</td>
+              <td class="team">
+                <span class="nw">St. Scholastica</span>
+                <span class="nw">(3-6)</span>
+              </td>
+              <td>MIAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">11.4%</td>
+              <td class="num" data-sort="150">83-67</td>
+              <td class="line" data-sort="-15.5">Central&nbsp;-15.5</td>
+              <td class="center"></td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">10</td>
+              <td class="team">
+                <span class="nw">McMurry</span> <span class="nw">(2-8)</span>
+              </td>
+              <td>ASC</td>
+              <td class="num">4.2%</td>
+              <td class="num">35.2%</td>
+              <td class="team">
+                <span class="nw">Augustana</span> <span class="nw">(5-6)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>CCIW</td>
+              <td class="num">0.3%</td>
+              <td class="num">64.8%</td>
+              <td class="num" data-sort="125">60-65</td>
+              <td class="line" data-sort="-5">Augustana&nbsp;-5</td>
+              <td class="center">N</td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">9</td>
+              <td class="team">
+                <span class="nw">UW-Stout</span> <span class="nw">(6-3)</span>
+              </td>
+              <td>WIAC</td>
+              <td class="num">6.2%</td>
+              <td class="num">95.5%</td>
+              <td class="team">
+                <span class="nw">Illinois Tech</span>
+                <span class="nw">(4-6)</span>
+              </td>
+              <td>NACC</td>
+              <td class="num">0.0%</td>
+              <td class="num">4.5%</td>
+              <td class="num" data-sort="136">79-57</td>
+              <td class="line" data-sort="-22">UW-Stout&nbsp;-22</td>
+              <td class="center"></td>
+              <td data-sort="">TBA</td>
+            </tr>
+            <tr>
+              <td class="num">7</td>
+              <td class="team">
+                <span class="nw">Pacific Lutheran</span>
+                <span class="nw">(3-2)</span>
+              </td>
+              <td>NWC</td>
+              <td class="num">11.8%</td>
+              <td class="num">80.4%</td>
+              <td class="team">
+                <span class="nw">Lake Forest</span>
+                <span class="nw">(3-7)</span>
+              </td>
+              <td>MWC</td>
+              <td class="num">0.0%</td>
+              <td class="num">19.6%</td>
+              <td class="num" data-sort="139">75-64</td>
+              <td class="line" data-sort="-11">Pacific Lutheran&nbsp;-11</td>
+              <td class="center"></td>
+              <td data-sort="1140">7:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">6</td>
+              <td class="team">
+                <span class="nw">Randolph</span> <span class="nw">(3-4)</span>
+              </td>
+              <td>ODAC</td>
+              <td class="num">0.1%</td>
+              <td class="num">63.3%</td>
+              <td class="team">
+                <span class="nw">Brevard</span> <span class="nw">(4-3)</span>
+              </td>
+              <td>USAC</td>
+              <td class="num">4.2%</td>
+              <td class="num">36.7%</td>
+              <td class="num" data-sort="158">81-77</td>
+              <td class="line" data-sort="-4.5">Randolph&nbsp;-4.5</td>
+              <td class="center"></td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">5</td>
+              <td class="team">
+                <span class="nw">Pomona-Pitzer</span>
+                <span class="nw">(2-6)</span>
+              </td>
+              <td>SCIAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">27.2%</td>
+              <td class="team">
+                <span class="nw">Bowdoin</span> <span class="nw">(7-4)</span>
+                <span class="nw"
+                  ><svg
+                    class="ico ripple"
+                    viewBox="0 0 24 24"
+                    role="img"
+                    aria-label="Ripple game"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    />
+                    <path
+                      d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"
+                    /></svg
+                ></span>
+              </td>
+              <td>NESCAC</td>
+              <td class="num">1.4%</td>
+              <td class="num">72.8%</td>
+              <td class="num" data-sort="150">71-79</td>
+              <td class="line" data-sort="-8">Bowdoin&nbsp;-8</td>
+              <td class="center"></td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">5</td>
+              <td class="team">
+                <span class="nw">Wooster</span> <span class="nw">(1-8)</span>
+              </td>
+              <td>NCAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">38.4%</td>
+              <td class="team">
+                <span class="nw">Edgewood</span> <span class="nw">(5-5)</span>
+              </td>
+              <td>NACC</td>
+              <td class="num">3.0%</td>
+              <td class="num">61.6%</td>
+              <td class="num" data-sort="148">72-76</td>
+              <td class="line" data-sort="-4">Edgewood&nbsp;-4</td>
+              <td class="center"></td>
+              <td data-sort="1140">7:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">5</td>
+              <td class="team">
+                <span class="nw">Juniata</span> <span class="nw">(3-4)</span>
+              </td>
+              <td>LAND</td>
+              <td class="num">4.8%</td>
+              <td class="num">83.9%</td>
+              <td class="team">
+                <span class="nw">Immaculata</span> <span class="nw">(4-6)</span>
+              </td>
+              <td>AEC</td>
+              <td class="num">15.2%</td>
+              <td class="num">16.1%</td>
+              <td class="num" data-sort="141">77-64</td>
+              <td class="line" data-sort="-13">Juniata&nbsp;-13</td>
+              <td class="center"></td>
+              <td data-sort="1140">7:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">4</td>
+              <td class="team">
+                <span class="nw">Austin</span> <span class="nw">(5-4)</span>
+              </td>
+              <td>SCAC</td>
+              <td class="num">0.7%</td>
+              <td class="num">63.3%</td>
+              <td class="team">
+                <span class="nw">Luther</span> <span class="nw">(4-6)</span>
+              </td>
+              <td>MWC</td>
+              <td class="num">2.7%</td>
+              <td class="num">36.7%</td>
+              <td class="num" data-sort="128">66-62</td>
+              <td class="line" data-sort="-4.5">Austin&nbsp;-4.5</td>
+              <td class="center"></td>
+              <td data-sort="1020">5:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">3</td>
+              <td class="team">
+                <span class="nw">Grove City</span> <span class="nw">(5-6)</span>
+                <span class="nw"><span class="gap">+2.8&nbsp;in</span></span>
+              </td>
+              <td>PAC</td>
+              <td class="num">0.5%</td>
+              <td class="num">68.3%</td>
+              <td class="team">
+                <span class="nw">Brooklyn</span> <span class="nw">(5-6)</span>
+              </td>
+              <td>CUNYAC</td>
+              <td class="num">29.3%</td>
+              <td class="num">31.7%</td>
+              <td class="num" data-sort="129">68-61</td>
+              <td class="line" data-sort="-6">Grove City&nbsp;-6</td>
+              <td class="center">N</td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">2</td>
+              <td class="team">
+                <span class="nw">Ohio Wesleyan</span>
+                <span class="nw">(3-7)</span>
+              </td>
+              <td>NCAC</td>
+              <td class="num">0.8%</td>
+              <td class="num">85.9%</td>
+              <td class="team">
+                <span class="nw winless">Manchester</span>
+                <span class="nw winless">(0-9)</span>
+              </td>
+              <td>HCAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">14.1%</td>
+              <td class="num" data-sort="124">69-55</td>
+              <td class="line" data-sort="-14">Ohio Wesleyan&nbsp;-14</td>
+              <td class="center">N</td>
+              <td data-sort="1080">6:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">2</td>
+              <td class="team">
+                <span class="nw">Worcester St.</span>
+                <span class="nw">(3-8)</span>
+              </td>
+              <td>MASCAC</td>
+              <td class="num">4.0%</td>
+              <td class="num">53.0%</td>
+              <td class="team">
+                <span class="nw">Ramapo</span> <span class="nw">(3-7)</span>
+              </td>
+              <td>NJAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">47.0%</td>
+              <td class="num" data-sort="133">67-66</td>
+              <td class="line" data-sort="-1">Worcester St.&nbsp;-1</td>
+              <td class="center">N</td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">2</td>
+              <td class="team">
+                <span class="nw">Moravian</span> <span class="nw">(4-4)</span>
+                <span class="nw"><span class="gap">+2.0&nbsp;in</span></span>
+              </td>
+              <td>LAND</td>
+              <td class="num">1.7%</td>
+              <td class="num">82.8%</td>
+              <td class="team">
+                <span class="nw">William Paterson</span>
+                <span class="nw">(4-6)</span>
+              </td>
+              <td>NJAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">17.2%</td>
+              <td class="num" data-sort="148">80-68</td>
+              <td class="line" data-sort="-12">Moravian&nbsp;-12</td>
+              <td class="center"></td>
+              <td data-sort="990">4:30 PM</td>
+            </tr>
+            <tr>
+              <td class="num">2</td>
+              <td class="team">
+                <span class="nw winless">Wilson</span>
+                <span class="nw winless">(0-11)</span>
+              </td>
+              <td>UEC</td>
+              <td class="num">0.1%</td>
+              <td class="num">14.4%</td>
+              <td class="team">
+                <span class="nw">Shenandoah</span> <span class="nw">(2-6)</span>
+              </td>
+              <td>ODAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">85.6%</td>
+              <td class="num" data-sort="150">68-82</td>
+              <td class="line" data-sort="-13.5">Shenandoah&nbsp;-13.5</td>
+              <td class="center"></td>
+              <td data-sort="900">3:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">1</td>
+              <td class="team">
+                <span class="nw">Wittenberg</span> <span class="nw">(4-7)</span>
+              </td>
+              <td>NCAC</td>
+              <td class="num">0.7%</td>
+              <td class="num">90.0%</td>
+              <td class="team">
+                <span class="nw">Waynesburg</span> <span class="nw">(1-9)</span>
+              </td>
+              <td>PAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">10.0%</td>
+              <td class="num" data-sort="152">84-68</td>
+              <td class="line" data-sort="-16.5">Wittenberg&nbsp;-16.5</td>
+              <td class="center"></td>
+              <td data-sort="720">12:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">1</td>
+              <td class="team">
+                <span class="nw">Bluffton</span> <span class="nw">(3-6)</span>
+                <span class="nw"><span class="gap">+1.8&nbsp;in</span></span>
+              </td>
+              <td>HCAC</td>
+              <td class="num">0.9%</td>
+              <td class="num">67.4%</td>
+              <td class="team">
+                <span class="nw">Adrian</span> <span class="nw">(2-7)</span>
+              </td>
+              <td>MIAA</td>
+              <td class="num">0.0%</td>
+              <td class="num">32.6%</td>
+              <td class="num" data-sort="150">78-72</td>
+              <td class="line" data-sort="-6">Bluffton&nbsp;-6</td>
+              <td class="center"></td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">1</td>
+              <td class="team">
+                <span class="nw">Penn St. Brandywine</span>
+                <span class="nw">(5-7)</span>
+              </td>
+              <td>UEC</td>
+              <td class="num">0.0%</td>
+              <td class="num">63.2%</td>
+              <td class="team">
+                <span class="nw">Alfred</span> <span class="nw">(5-3)</span>
+              </td>
+              <td>E8</td>
+              <td class="num">0.4%</td>
+              <td class="num">36.8%</td>
+              <td class="num" data-sort="125">65-60</td>
+              <td class="line" data-sort="-4.5">
+                Penn St. Brandywine&nbsp;-4.5
+              </td>
+              <td class="center">N</td>
+              <td data-sort="780">1:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">0</td>
+              <td class="team">
+                <span class="nw">Washington & Lee</span>
+                <span class="nw">(4-5)</span>
+              </td>
+              <td>ODAC</td>
+              <td class="num">0.0%</td>
+              <td class="num">67.6%</td>
+              <td class="team">
+                <span class="nw">Sewanee</span> <span class="nw">(5-6)</span>
+              </td>
+              <td>SAA</td>
+              <td class="num">0.1%</td>
+              <td class="num">32.4%</td>
+              <td class="num" data-sort="150">78-72</td>
+              <td class="line" data-sort="-6">Washington & Lee&nbsp;-6</td>
+              <td class="center"></td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">0</td>
+              <td class="team">
+                <span class="nw">Albright</span> <span class="nw">(3-7)</span>
+              </td>
+              <td>MACC</td>
+              <td class="num">0.1%</td>
+              <td class="num">80.4%</td>
+              <td class="team">
+                <span class="nw">Mt. Aloysius</span>
+                <span class="nw">(3-5)</span>
+              </td>
+              <td>AMCC</td>
+              <td class="num">0.5%</td>
+              <td class="num">19.6%</td>
+              <td class="num" data-sort="167">89-78</td>
+              <td class="line" data-sort="-11">Albright&nbsp;-11</td>
+              <td class="center"></td>
+              <td data-sort="840">2:00 PM</td>
+            </tr>
+            <tr>
+              <td class="num">0</td>
+              <td class="team">
+                <span class="nw">Oglethorpe</span> <span class="nw">(2-7)</span>
+              </td>
+              <td>SAA</td>
+              <td class="num">0.1%</td>
+              <td class="num">76.8%</td>
+              <td class="team">
+                <span class="nw">Curry</span> <span class="nw">(3-7)</span>
+              </td>
+              <td>CNE</td>
+              <td class="num">0.0%</td>
+              <td class="num">23.2%</td>
+              <td class="num" data-sort="173">91-82</td>
+              <td class="line" data-sort="-9.5">Oglethorpe&nbsp;-9.5</td>
+              <td class="center"></td>
+              <td data-sort="960">4:00 PM</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </main>
 
     <footer class="footer">
-      Updated December 29, 2026, 8:09 AM ET<br />
+      Updated December 29, 2026, 11:19 AM ET<br />
       <a href="https://thed3statlab.com" target="_blank" rel="noopener"
         >The D3 Stat Lab</a
       >
@@ -2622,6 +4941,42 @@
           paint
         );
         paint();
+      })();
+    </script>
+    <script>
+      (function () {
+        const KEY = 'd3statlab-sport-d3hoops_schedule_report';
+        const select = document.getElementById('scheduleSport'),
+          h1 = document.querySelector('h1');
+        const known = v => (v === 'wbb' || v === 'mbb' ? v : null);
+        function saved() {
+          try {
+            return known(localStorage.getItem(KEY));
+          } catch (e) {
+            return null;
+          }
+        }
+        function show(sport) {
+          document.querySelectorAll('[data-sport]').forEach(el => {
+            el.hidden = el.dataset.sport !== sport;
+          });
+          select.value = sport;
+          const sportName = select.options[select.selectedIndex].text;
+          h1.firstChild.data = sportName + ' ';
+          document.title = sportName + ' Daily Schedule';
+        }
+        function choose() {
+          show(known(location.hash.slice(1)) || saved() || 'wbb');
+        }
+        select.addEventListener('change', () => {
+          show(select.value);
+          try {
+            localStorage.setItem(KEY, select.value);
+          } catch (e) {}
+          history.replaceState(null, '', '#' + select.value);
+        });
+        window.addEventListener('hashchange', choose);
+        choose();
       })();
     </script>
     <style>
