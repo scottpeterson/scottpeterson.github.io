@@ -4,8 +4,8 @@
   "sport": "Men's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-28T13:26:00-05:00",
-  "today": "2026-12-28",
+  "updated": "2026-12-29T07:58:00-05:00",
+  "today": "2026-12-29",
   "teams": [
     {
       "bidType": "AQ",
@@ -92,7 +92,7 @@
           "opponent": "Albertus Magnus",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 87,
+          "winChance": 88,
           "mustWin": false
         },
         {
@@ -283,7 +283,7 @@
           "opponent": "Cal Lutheran",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 97,
+          "winChance": 96,
           "mustWin": true
         },
         {
@@ -328,14 +328,14 @@
           "opponent": "Eastern Mennonite",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 95,
+          "winChance": 96,
           "mustWin": true
         },
         {
           "opponent": "Randolph-Macon",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 54,
+          "winChance": 52,
           "mustWin": false
         },
         {
@@ -349,7 +349,7 @@
           "opponent": "Bridgewater (VA)",
           "location": "neutral",
           "date": "2027-01-16",
-          "winChance": 88,
+          "winChance": 89,
           "mustWin": true
         },
         {
@@ -425,7 +425,7 @@
       "inField": true,
       "team": "Randolph-Macon",
       "conference": "ODAC",
-      "wins": 7,
+      "wins": 8,
       "losses": 2,
       "ties": 0,
       "alwyni": 98.6,
@@ -433,15 +433,8 @@
       "lossesLeft": 6,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "canLose",
+      "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Babson",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 83,
-          "mustWin": false
-        },
         {
           "opponent": "Scranton",
           "location": "neutral",
@@ -453,14 +446,14 @@
           "opponent": "Lynchburg",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 77,
+          "winChance": 78,
           "mustWin": false
         },
         {
           "opponent": "Roanoke",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 46,
+          "winChance": 48,
           "mustWin": false
         },
         {
@@ -476,6 +469,13 @@
           "date": "2027-01-16",
           "winChance": 98,
           "mustWin": true
+        },
+        {
+          "opponent": "Batten",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 86,
+          "mustWin": false
         }
       ]
     },
@@ -484,7 +484,7 @@
       "inField": true,
       "team": "Gustavus Adolphus",
       "conference": "MIAC",
-      "wins": 9,
+      "wins": 10,
       "losses": 1,
       "ties": 0,
       "alwyni": 98.0,
@@ -494,13 +494,6 @@
       "thinLossTotals": [],
       "gameToday": "canLose",
       "games": [
-        {
-          "opponent": "UW-Eau Claire",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 83,
-          "mustWin": false
-        },
         {
           "opponent": "UW-Oshkosh",
           "location": "away",
@@ -527,7 +520,7 @@
           "location": "away",
           "date": "2027-01-09",
           "winChance": 88,
-          "mustWin": true
+          "mustWin": false
         },
         {
           "opponent": "Carleton",
@@ -535,6 +528,13 @@
           "date": "2027-01-13",
           "winChance": 96,
           "mustWin": true
+        },
+        {
+          "opponent": "St. John's",
+          "location": "home",
+          "date": "2027-01-20",
+          "winChance": 65,
+          "mustWin": false
         }
       ]
     },
@@ -551,7 +551,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Kalamazoo",
@@ -564,7 +564,7 @@
           "opponent": "Hope",
           "location": "away",
           "date": "2026-12-30",
-          "winChance": 59,
+          "winChance": 60,
           "mustWin": false
         },
         {
@@ -669,7 +669,7 @@
       "lossesLeft": 6,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "MSOE",
@@ -689,14 +689,14 @@
           "opponent": "UW-Oshkosh",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 56,
+          "winChance": 57,
           "mustWin": false
         },
         {
           "opponent": "UW-Platteville",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 62,
+          "winChance": 63,
           "mustWin": false
         },
         {
@@ -814,7 +814,7 @@
           "opponent": "Emory",
           "location": "away",
           "date": "2027-01-17",
-          "winChance": 53,
+          "winChance": 52,
           "mustWin": false
         },
         {
@@ -828,7 +828,7 @@
           "opponent": "NYU",
           "location": "home",
           "date": "2027-01-24",
-          "winChance": 57,
+          "winChance": 56,
           "mustWin": false
         }
       ]
@@ -846,7 +846,7 @@
       "lossesLeft": 6,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "SUNY Potsdam",
@@ -905,7 +905,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Hamline",
@@ -977,7 +977,7 @@
           "opponent": "Carroll",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 83,
+          "winChance": 84,
           "mustWin": true
         },
         {
@@ -1023,7 +1023,7 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Spalding",
@@ -1103,7 +1103,7 @@
           "location": "away",
           "date": "2027-01-09",
           "winChance": 74,
-          "mustWin": true
+          "mustWin": false
         },
         {
           "opponent": "Susquehanna",
@@ -1116,14 +1116,14 @@
           "opponent": "Scranton",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 85,
+          "winChance": 86,
           "mustWin": true
         },
         {
           "opponent": "Elizabethtown",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 84,
+          "winChance": 85,
           "mustWin": true
         }
       ]
@@ -1141,13 +1141,13 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Maryville",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 48,
+          "winChance": 47,
           "mustWin": false
         },
         {
@@ -1182,7 +1182,7 @@
           "opponent": "Middlebury",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 81,
+          "winChance": 80,
           "mustWin": true
         }
       ]
@@ -1200,13 +1200,13 @@
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Connecticut College",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 52,
+          "winChance": 53,
           "mustWin": false
         },
         {
@@ -1227,14 +1227,14 @@
           "opponent": "Centre",
           "location": "home",
           "date": "2027-01-12",
-          "winChance": 81,
+          "winChance": 78,
           "mustWin": true
         },
         {
           "opponent": "Oglethorpe",
           "location": "away",
           "date": "2027-01-15",
-          "winChance": 92,
+          "winChance": 91,
           "mustWin": true
         },
         {
@@ -1259,7 +1259,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "North Park",
@@ -1272,7 +1272,7 @@
           "opponent": "St. Thomas (TX)",
           "location": "home",
           "date": "2026-12-30",
-          "winChance": 41,
+          "winChance": 40,
           "mustWin": false
         },
         {
@@ -1310,7 +1310,7 @@
       "inField": true,
       "team": "Christopher Newport",
       "conference": "C2C",
-      "wins": 9,
+      "wins": 10,
       "losses": 3,
       "ties": 0,
       "alwyni": 66.8,
@@ -1321,17 +1321,10 @@
       "gameToday": "mustWin",
       "games": [
         {
-          "opponent": "Scranton",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 86,
-          "mustWin": true
-        },
-        {
           "opponent": "Babson",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 66,
+          "winChance": 69,
           "mustWin": true
         },
         {
@@ -1359,7 +1352,14 @@
           "opponent": "Mary Hardin-Baylor",
           "location": "away",
           "date": "2027-01-11",
-          "winChance": 66,
+          "winChance": 67,
+          "mustWin": true
+        },
+        {
+          "opponent": "Salisbury",
+          "location": "away",
+          "date": "2027-01-27",
+          "winChance": 79,
           "mustWin": true
         }
       ]
@@ -1404,7 +1404,7 @@
           "opponent": "Gettysburg",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 71,
+          "winChance": 70,
           "mustWin": false
         },
         {
@@ -1442,7 +1442,7 @@
           "opponent": "WPI",
           "location": "home",
           "date": "2027-01-01",
-          "winChance": 67,
+          "winChance": 69,
           "mustWin": false
         },
         {
@@ -1495,7 +1495,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Franklin & Marshall",
@@ -1515,7 +1515,7 @@
           "opponent": "Stockton",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 67,
+          "winChance": 66,
           "mustWin": false
         },
         {
@@ -1613,20 +1613,20 @@
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "SUNY Cortland",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 73,
+          "winChance": 72,
           "mustWin": true
         },
         {
           "opponent": "Stevens",
           "location": "away",
           "date": "2026-12-30",
-          "winChance": 47,
+          "winChance": 46,
           "mustWin": false
         },
         {
@@ -1672,13 +1672,13 @@
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "UW-La Crosse",
           "location": "home",
           "date": "2026-12-29",
-          "winChance": 53,
+          "winChance": 55,
           "mustWin": true
         },
         {
@@ -1731,7 +1731,7 @@
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "St. Norbert",
@@ -1790,7 +1790,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Vassar",
@@ -1803,21 +1803,21 @@
           "opponent": "Endicott",
           "location": "home",
           "date": "2026-12-30",
-          "winChance": 53,
+          "winChance": 54,
           "mustWin": false
         },
         {
           "opponent": "Franklin & Marshall",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 45,
+          "winChance": 46,
           "mustWin": false
         },
         {
           "opponent": "FDU-Florham",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 88,
+          "winChance": 89,
           "mustWin": true
         },
         {
@@ -1841,7 +1841,7 @@
       "inField": true,
       "team": "UW-Oshkosh",
       "conference": "WIAC",
-      "wins": 8,
+      "wins": 9,
       "losses": 1,
       "ties": 0,
       "alwyni": 44.8,
@@ -1849,15 +1849,8 @@
       "lossesLeft": 6,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": "canLose",
       "games": [
-        {
-          "opponent": "Franklin",
-          "location": "home",
-          "date": "2026-12-28",
-          "winChance": 74,
-          "mustWin": true
-        },
         {
           "opponent": "Gustavus Adolphus",
           "location": "home",
@@ -1869,14 +1862,14 @@
           "opponent": "UW-Platteville",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 48,
+          "winChance": 47,
           "mustWin": false
         },
         {
           "opponent": "UW-Stevens Point",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 44,
+          "winChance": 43,
           "mustWin": false
         },
         {
@@ -1891,6 +1884,13 @@
           "location": "away",
           "date": "2027-01-13",
           "winChance": 51,
+          "mustWin": true
+        },
+        {
+          "opponent": "UW-La Crosse",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 57,
           "mustWin": true
         }
       ]
@@ -1908,7 +1908,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Geneva",
@@ -1928,7 +1928,7 @@
           "opponent": "Baldwin Wallace",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 76,
+          "winChance": 77,
           "mustWin": true
         },
         {
@@ -1973,7 +1973,7 @@
           "opponent": "Trinity (TX)",
           "location": "away",
           "date": "2027-01-01",
-          "winChance": 33,
+          "winChance": 31,
           "mustWin": false
         },
         {
@@ -1987,7 +1987,7 @@
           "opponent": "Salve Regina",
           "location": "home",
           "date": "2027-01-12",
-          "winChance": 75,
+          "winChance": 74,
           "mustWin": true
         },
         {
@@ -2001,14 +2001,14 @@
           "opponent": "MIT",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 77,
+          "winChance": 76,
           "mustWin": true
         },
         {
           "opponent": "Emerson",
           "location": "away",
           "date": "2027-01-19",
-          "winChance": 63,
+          "winChance": 62,
           "mustWin": true
         }
       ]
@@ -2026,13 +2026,13 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Susquehanna",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 59,
+          "winChance": 58,
           "mustWin": true
         },
         {
@@ -2046,14 +2046,14 @@
           "opponent": "Guilford",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 29,
+          "winChance": 28,
           "mustWin": false
         },
         {
           "opponent": "Averett",
           "location": "neutral",
           "date": "2027-01-09",
-          "winChance": 73,
+          "winChance": 74,
           "mustWin": true
         },
         {
@@ -2067,7 +2067,7 @@
           "opponent": "Roanoke",
           "location": "neutral",
           "date": "2027-01-16",
-          "winChance": 12,
+          "winChance": 11,
           "mustWin": false
         }
       ]
@@ -2144,7 +2144,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Stevens",
@@ -2178,7 +2178,7 @@
           "opponent": "Union",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 62,
+          "winChance": 58,
           "mustWin": false
         },
         {
@@ -2262,7 +2262,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Hamilton",
@@ -2321,13 +2321,13 @@
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Hardin-Simmons",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 62,
+          "winChance": 63,
           "mustWin": true
         },
         {
@@ -2386,7 +2386,7 @@
           "opponent": "North Park",
           "location": "neutral",
           "date": "2026-12-30",
-          "winChance": 83,
+          "winChance": 84,
           "mustWin": true
         },
         {
@@ -2431,7 +2431,7 @@
       "inField": true,
       "team": "UW-La Crosse",
       "conference": "WIAC",
-      "wins": 7,
+      "wins": 8,
       "losses": 2,
       "ties": 0,
       "alwyni": 22.8,
@@ -2439,48 +2439,48 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": "canLose",
       "games": [
-        {
-          "opponent": "Cal Lutheran",
-          "location": "away",
-          "date": "2026-12-28",
-          "winChance": 80,
-          "mustWin": true
-        },
         {
           "opponent": "Chapman",
           "location": "away",
           "date": "2026-12-29",
-          "winChance": 47,
+          "winChance": 45,
           "mustWin": false
         },
         {
           "opponent": "UW-Eau Claire",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 70,
+          "winChance": 68,
           "mustWin": true
         },
         {
           "opponent": "UW-River Falls",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 70,
+          "winChance": 69,
           "mustWin": true
         },
         {
           "opponent": "UW-Whitewater",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 68,
+          "winChance": 67,
           "mustWin": true
         },
         {
           "opponent": "UW-Platteville",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 50,
+          "winChance": 48,
+          "mustWin": false
+        },
+        {
+          "opponent": "UW-Oshkosh",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 43,
           "mustWin": false
         }
       ]
@@ -2629,14 +2629,14 @@
           "opponent": "Randolph-Macon",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 23,
+          "winChance": 22,
           "mustWin": false
         },
         {
           "opponent": "Eastern Mennonite",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 66,
+          "winChance": 67,
           "mustWin": true
         },
         {
@@ -2675,7 +2675,7 @@
       "lossesLeft": 6,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Albertus Magnus",
@@ -2754,7 +2754,7 @@
           "opponent": "Neumann",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 88,
+          "winChance": 89,
           "mustWin": true
         },
         {
@@ -2785,7 +2785,7 @@
       "inField": true,
       "team": "Union",
       "conference": "LL",
-      "wins": 5,
+      "wins": 6,
       "losses": 3,
       "ties": 0,
       "alwyni": 17.8,
@@ -2793,49 +2793,49 @@
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": "canLose",
       "games": [
-        {
-          "opponent": "Worcester St.",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 82,
-          "mustWin": true
-        },
         {
           "opponent": "Rhodes",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 49,
+          "winChance": 54,
           "mustWin": false
         },
         {
           "opponent": "RIT",
           "location": "home",
           "date": "2027-01-05",
-          "winChance": 86,
+          "winChance": 88,
           "mustWin": true
         },
         {
           "opponent": "Rensselaer",
           "location": "away",
           "date": "2027-01-08",
-          "winChance": 78,
+          "winChance": 82,
           "mustWin": true
         },
         {
           "opponent": "Ithaca",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 67,
+          "winChance": 71,
           "mustWin": true
         },
         {
           "opponent": "Bard",
           "location": "away",
           "date": "2027-01-15",
-          "winChance": 97,
+          "winChance": 98,
           "mustWin": true
+        },
+        {
+          "opponent": "Vassar",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 42,
+          "mustWin": false
         }
       ]
     },
@@ -2970,20 +2970,20 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Coe",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 69,
+          "winChance": 70,
           "mustWin": true
         },
         {
           "opponent": "UW-River Falls",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 60,
+          "winChance": 61,
           "mustWin": true
         },
         {
@@ -2997,7 +2997,7 @@
           "opponent": "UW-La Crosse",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 32,
+          "winChance": 33,
           "mustWin": false
         },
         {
@@ -3122,7 +3122,7 @@
           "opponent": "Wabash",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 51,
+          "winChance": 50,
           "mustWin": true
         },
         {
@@ -3147,13 +3147,13 @@
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Howard Payne",
           "location": "home",
           "date": "2026-12-29",
-          "winChance": 88,
+          "winChance": 87,
           "mustWin": true
         },
         {
@@ -3226,14 +3226,14 @@
           "opponent": "Montclair St.",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 33,
+          "winChance": 34,
           "mustWin": false
         },
         {
           "opponent": "Rutgers-Newark",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 78,
+          "winChance": 79,
           "mustWin": true
         },
         {
@@ -3265,13 +3265,13 @@
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Union",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 51,
+          "winChance": 46,
           "mustWin": true
         },
         {
@@ -3383,7 +3383,7 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Mary Hardin-Baylor",
@@ -3501,7 +3501,7 @@
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "TCNJ",
@@ -3587,14 +3587,14 @@
           "opponent": "Babson",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 34,
+          "winChance": 36,
           "mustWin": true
         },
         {
           "opponent": "WPI",
           "location": "home",
           "date": "2027-01-19",
-          "winChance": 37,
+          "winChance": 38,
           "mustWin": true
         },
         {
@@ -3612,34 +3612,27 @@
       "team": "Babson",
       "conference": "NEWMAC",
       "wins": 5,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
       "alwyni": 8.1,
       "lossesLeftStatus": "number",
-      "lossesLeft": 3,
+      "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": "canLose",
       "games": [
         {
-          "opponent": "Randolph-Macon",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 17,
-          "mustWin": false
-        },
-        {
           "opponent": "Christopher Newport",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 34,
+          "winChance": 31,
           "mustWin": false
         },
         {
           "opponent": "Clark",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 83,
+          "winChance": 82,
           "mustWin": true
         },
         {
@@ -3653,14 +3646,21 @@
           "opponent": "Springfield",
           "location": "home",
           "date": "2027-01-12",
-          "winChance": 87,
+          "winChance": 86,
           "mustWin": true
         },
         {
           "opponent": "Wheaton (MA)",
           "location": "away",
           "date": "2027-01-14",
-          "winChance": 67,
+          "winChance": 65,
+          "mustWin": true
+        },
+        {
+          "opponent": "Emerson",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 64,
           "mustWin": true
         }
       ]
@@ -3809,7 +3809,7 @@
           "opponent": "SUNY Potsdam",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 83,
+          "winChance": 82,
           "mustWin": true
         },
         {
@@ -3823,7 +3823,7 @@
           "opponent": "Plattsburgh St.",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 94,
+          "winChance": 93,
           "mustWin": true
         },
         {
@@ -4032,7 +4032,7 @@
       "lossesLeft": 0,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Misericordia",
@@ -4091,7 +4091,7 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "UC Santa Cruz",
@@ -4118,7 +4118,7 @@
           "opponent": "Rochester",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 87,
+          "winChance": 88,
           "mustWin": true
         },
         {
@@ -4132,7 +4132,7 @@
           "opponent": "WashU",
           "location": "home",
           "date": "2027-01-17",
-          "winChance": 47,
+          "winChance": 48,
           "mustWin": true
         }
       ]
@@ -4184,7 +4184,7 @@
           "opponent": "Ramapo",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 83,
+          "winChance": 81,
           "mustWin": true
         },
         {
@@ -4327,7 +4327,7 @@
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Amherst",
@@ -4340,7 +4340,7 @@
           "opponent": "Tufts",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 13,
+          "winChance": 12,
           "mustWin": false
         },
         {
@@ -4368,7 +4368,7 @@
           "opponent": "Emmanuel",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 62,
+          "winChance": 63,
           "mustWin": true
         }
       ]
@@ -4413,7 +4413,7 @@
           "opponent": "Denison",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 49,
+          "winChance": 50,
           "mustWin": true
         },
         {
@@ -4545,7 +4545,7 @@
           "opponent": "Transylvania",
           "location": "away",
           "date": "2027-01-23",
-          "winChance": 57,
+          "winChance": 56,
           "mustWin": true
         }
       ]
@@ -4614,7 +4614,7 @@
       "inField": true,
       "team": "Nebraska Wesleyan",
       "conference": "ARC",
-      "wins": 7,
+      "wins": 8,
       "losses": 3,
       "ties": 0,
       "alwyni": 4.9,
@@ -4622,15 +4622,8 @@
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Ozarks",
-          "location": "home",
-          "date": "2026-12-28",
-          "winChance": 93,
-          "mustWin": true
-        },
         {
           "opponent": "Buena Vista",
           "location": "home",
@@ -4642,29 +4635,36 @@
           "opponent": "Wartburg",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 56,
+          "winChance": 55,
           "mustWin": true
         },
         {
           "opponent": "Coe",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 75,
+          "winChance": 74,
           "mustWin": true
         },
         {
           "opponent": "Dubuque",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 73,
+          "winChance": 72,
           "mustWin": true
         },
         {
           "opponent": "Simpson",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 55,
+          "winChance": 54,
           "mustWin": true
+        },
+        {
+          "opponent": "Loras",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 50,
+          "mustWin": false
         }
       ]
     },
@@ -4722,7 +4722,7 @@
           "opponent": "Grove City",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 85,
+          "winChance": 86,
           "mustWin": true
         }
       ]
@@ -4740,20 +4740,20 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Loras",
           "location": "home",
           "date": "2026-12-29",
-          "winChance": 66,
+          "winChance": 67,
           "mustWin": true
         },
         {
           "opponent": "Illinois College",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 63,
+          "winChance": 64,
           "mustWin": true
         },
         {
@@ -4792,22 +4792,15 @@
       "team": "Franklin",
       "conference": "HCAC",
       "wins": 6,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
       "alwyni": 4.4,
       "lossesLeftStatus": "number",
-      "lossesLeft": 2,
+      "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": "canLose",
       "games": [
-        {
-          "opponent": "UW-Oshkosh",
-          "location": "away",
-          "date": "2026-12-28",
-          "winChance": 26,
-          "mustWin": false
-        },
         {
           "opponent": "UW-Eau Claire",
           "location": "neutral",
@@ -4842,6 +4835,13 @@
           "date": "2027-01-16",
           "winChance": 60,
           "mustWin": true
+        },
+        {
+          "opponent": "Manchester",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 91,
+          "mustWin": true
         }
       ]
     },
@@ -4871,7 +4871,7 @@
           "opponent": "UW-Oshkosh",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 52,
+          "winChance": 53,
           "mustWin": true
         },
         {
@@ -4885,14 +4885,14 @@
           "opponent": "UW-Stevens Point",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 38,
+          "winChance": 37,
           "mustWin": true
         },
         {
           "opponent": "UW-La Crosse",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 50,
+          "winChance": 52,
           "mustWin": true
         },
         {
@@ -4969,22 +4969,15 @@
       "team": "UW-Eau Claire",
       "conference": "WIAC",
       "wins": 5,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
       "alwyni": 3.9,
       "lossesLeftStatus": "number",
-      "lossesLeft": 4,
+      "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "canLose",
+      "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Gustavus Adolphus",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 17,
-          "mustWin": false
-        },
         {
           "opponent": "Franklin",
           "location": "neutral",
@@ -4996,7 +4989,7 @@
           "opponent": "UW-La Crosse",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 30,
+          "winChance": 32,
           "mustWin": false
         },
         {
@@ -5019,6 +5012,13 @@
           "date": "2027-01-13",
           "winChance": 49,
           "mustWin": true
+        },
+        {
+          "opponent": "UW-Stevens Point",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 20,
+          "mustWin": false
         }
       ]
     },
@@ -5086,7 +5086,7 @@
       "inField": true,
       "team": "St. Vincent",
       "conference": "PAC",
-      "wins": 5,
+      "wins": 6,
       "losses": 3,
       "ties": 0,
       "alwyni": 3.7,
@@ -5096,13 +5096,6 @@
       "thinLossTotals": [],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Benedictine",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 77,
-          "mustWin": true
-        },
         {
           "opponent": "Marietta",
           "location": "neutral",
@@ -5121,7 +5114,7 @@
           "opponent": "Hiram",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 86,
+          "winChance": 85,
           "mustWin": true
         },
         {
@@ -5136,6 +5129,13 @@
           "location": "home",
           "date": "2027-01-13",
           "winChance": 97,
+          "mustWin": true
+        },
+        {
+          "opponent": "Washington & Jefferson",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 57,
           "mustWin": true
         }
       ]
@@ -5153,7 +5153,7 @@
       "lossesLeft": 0,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Salisbury",
@@ -5232,7 +5232,7 @@
           "opponent": "Nazareth",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 49,
+          "winChance": 48,
           "mustWin": true
         },
         {
@@ -5264,22 +5264,15 @@
       "team": "Wartburg",
       "conference": "ARC",
       "wins": 6,
-      "losses": 2,
+      "losses": 3,
       "ties": 0,
       "alwyni": 3.7,
       "lossesLeftStatus": "number",
-      "lossesLeft": 2,
+      "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Hardin-Simmons",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 38,
-          "mustWin": true
-        },
         {
           "opponent": "Colorado College",
           "location": "away",
@@ -5291,7 +5284,7 @@
           "opponent": "Cornell",
           "location": "away",
           "date": "2027-01-03",
-          "winChance": 78,
+          "winChance": 79,
           "mustWin": true
         },
         {
@@ -5305,14 +5298,21 @@
           "opponent": "Nebraska Wesleyan",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 44,
+          "winChance": 45,
           "mustWin": true
         },
         {
           "opponent": "Simpson",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 57,
+          "winChance": 58,
+          "mustWin": true
+        },
+        {
+          "opponent": "Coe",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 46,
           "mustWin": true
         }
       ]
@@ -5381,7 +5381,7 @@
       "inField": true,
       "team": "Hardin-Simmons",
       "conference": "ASC",
-      "wins": 7,
+      "wins": 8,
       "losses": 4,
       "ties": 0,
       "alwyni": 3.3,
@@ -5389,20 +5389,13 @@
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": "canLose",
       "games": [
-        {
-          "opponent": "Wartburg",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 62,
-          "mustWin": true
-        },
         {
           "opponent": "Hampden-Sydney",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 38,
+          "winChance": 37,
           "mustWin": false
         },
         {
@@ -5416,14 +5409,14 @@
           "opponent": "Howard Payne",
           "location": "away",
           "date": "2027-01-21",
-          "winChance": 71,
+          "winChance": 69,
           "mustWin": true
         },
         {
           "opponent": "Schreiner",
           "location": "away",
           "date": "2027-01-23",
-          "winChance": 57,
+          "winChance": 56,
           "mustWin": true
         },
         {
@@ -5431,6 +5424,13 @@
           "location": "home",
           "date": "2027-01-28",
           "winChance": 60,
+          "mustWin": true
+        },
+        {
+          "opponent": "East Texas Baptist",
+          "location": "home",
+          "date": "2027-01-30",
+          "winChance": 84,
           "mustWin": true
         }
       ]
@@ -5440,7 +5440,7 @@
       "inField": false,
       "team": "Guilford",
       "conference": "ODAC",
-      "wins": 5,
+      "wins": 6,
       "losses": 3,
       "ties": 0,
       "alwyni": 2.8,
@@ -5451,45 +5451,45 @@
       "gameToday": "mustWin",
       "games": [
         {
-          "opponent": "Mary Baldwin",
-          "location": "home",
-          "date": "2026-12-28",
-          "winChance": 95,
-          "mustWin": true
-        },
-        {
           "opponent": "Southern Virginia",
           "location": "home",
           "date": "2026-12-29",
-          "winChance": 88,
+          "winChance": 91,
           "mustWin": true
         },
         {
           "opponent": "Bridgewater (VA)",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 71,
+          "winChance": 72,
           "mustWin": true
         },
         {
           "opponent": "Batten",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 68,
+          "winChance": 69,
           "mustWin": true
         },
         {
           "opponent": "Eastern Mennonite",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 66,
+          "winChance": 67,
           "mustWin": true
         },
         {
           "opponent": "Washington & Lee",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 84,
+          "winChance": 85,
+          "mustWin": true
+        },
+        {
+          "opponent": "Averett",
+          "location": "home",
+          "date": "2027-01-20",
+          "winChance": 89,
           "mustWin": true
         }
       ]
@@ -5548,7 +5548,7 @@
           "opponent": "Rose-Hulman",
           "location": "home",
           "date": "2027-01-23",
-          "winChance": 43,
+          "winChance": 44,
           "mustWin": true
         }
       ]
@@ -5566,7 +5566,7 @@
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Illinois Tech",
@@ -5693,7 +5693,7 @@
           "simulations": 47
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "MUW",
@@ -5817,7 +5817,7 @@
           "opponent": "Emmanuel",
           "location": "home",
           "date": "2027-01-05",
-          "winChance": 76,
+          "winChance": 78,
           "mustWin": true
         },
         {
@@ -5938,7 +5938,7 @@
           "simulations": 49
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Berry",
@@ -5965,7 +5965,7 @@
           "opponent": "Southern Virginia",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 50,
+          "winChance": 56,
           "mustWin": true
         },
         {
@@ -5979,7 +5979,7 @@
           "opponent": "Mary Baldwin",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 81,
+          "winChance": 83,
           "mustWin": true
         }
       ]
@@ -6011,7 +6011,7 @@
           "simulations": 32
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Pomona-Pitzer",
@@ -6090,21 +6090,21 @@
           "opponent": "Roanoke",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 5,
+          "winChance": 4,
           "mustWin": true
         },
         {
           "opponent": "Lynchburg",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 34,
+          "winChance": 33,
           "mustWin": true
         },
         {
           "opponent": "Guilford",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 34,
+          "winChance": 33,
           "mustWin": true
         },
         {
@@ -6118,7 +6118,7 @@
           "opponent": "Shenandoah",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 53,
+          "winChance": 52,
           "mustWin": true
         },
         {
@@ -6152,7 +6152,7 @@
           "simulations": 18
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Aurora",
@@ -6172,7 +6172,7 @@
           "opponent": "Grinnell",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 45,
+          "winChance": 46,
           "mustWin": true
         },
         {
@@ -6279,7 +6279,7 @@
           "simulations": 39
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Baruch",
@@ -6430,13 +6430,13 @@
           "simulations": 46
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Millikin",
           "location": "away",
           "date": "2026-12-29",
-          "winChance": 34,
+          "winChance": 33,
           "mustWin": true
         },
         {
@@ -6471,7 +6471,7 @@
           "opponent": "Simpson",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 45,
+          "winChance": 46,
           "mustWin": true
         }
       ]
@@ -6498,7 +6498,7 @@
           "simulations": 20
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Lancaster Bible",
@@ -6571,7 +6571,7 @@
           "simulations": 25
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Oberlin",
@@ -6730,7 +6730,7 @@
           "opponent": "Westfield St.",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 66,
+          "winChance": 65,
           "mustWin": true
         },
         {
@@ -6744,14 +6744,14 @@
           "opponent": "Clark",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 66,
+          "winChance": 67,
           "mustWin": true
         },
         {
           "opponent": "WPI",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 25,
+          "winChance": 26,
           "mustWin": true
         },
         {
@@ -6817,14 +6817,14 @@
           "opponent": "Union",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 33,
+          "winChance": 29,
           "mustWin": true
         },
         {
           "opponent": "Rensselaer",
           "location": "away",
           "date": "2027-01-15",
-          "winChance": 71,
+          "winChance": 72,
           "mustWin": true
         },
         {
@@ -6863,13 +6863,13 @@
           "simulations": 39
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Emmanuel",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 53,
+          "winChance": 55,
           "mustWin": true
         },
         {
@@ -6956,7 +6956,7 @@
           "opponent": "Guilford",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 32,
+          "winChance": 31,
           "mustWin": true
         },
         {
@@ -6977,7 +6977,7 @@
           "opponent": "Randolph-Macon",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 15,
+          "winChance": 14,
           "mustWin": true
         }
       ]
@@ -7014,7 +7014,7 @@
           "simulations": 29
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Concordia (MN)",
@@ -7034,14 +7034,14 @@
           "opponent": "UW-Whitewater",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 40,
+          "winChance": 39,
           "mustWin": true
         },
         {
           "opponent": "UW-La Crosse",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 30,
+          "winChance": 31,
           "mustWin": true
         },
         {
@@ -7160,7 +7160,7 @@
           "simulations": 18
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "UW-River Falls",
@@ -7201,7 +7201,7 @@
           "opponent": "Bethel",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 66,
+          "winChance": 65,
           "mustWin": true
         }
       ]
@@ -7253,7 +7253,7 @@
           "opponent": "Scranton",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 42,
+          "winChance": 44,
           "mustWin": true
         },
         {
@@ -7380,7 +7380,7 @@
           "opponent": "Middlebury",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 72,
+          "winChance": 71,
           "mustWin": true
         },
         {
@@ -7447,27 +7447,27 @@
           "simulations": 24
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "St. Scholastica",
           "location": "home",
           "date": "2026-12-29",
-          "winChance": 88,
+          "winChance": 89,
           "mustWin": true
         },
         {
           "opponent": "East Texas Baptist",
           "location": "home",
           "date": "2026-12-31",
-          "winChance": 77,
+          "winChance": 76,
           "mustWin": true
         },
         {
           "opponent": "Simpson",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 57,
+          "winChance": 58,
           "mustWin": true
         },
         {
@@ -7515,7 +7515,7 @@
           "simulations": 12
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "McDaniel",
@@ -7583,7 +7583,7 @@
           "simulations": 8
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "North Central (IL)",
@@ -7610,7 +7610,7 @@
           "opponent": "Christopher Newport",
           "location": "home",
           "date": "2027-01-11",
-          "winChance": 34,
+          "winChance": 33,
           "mustWin": true
         },
         {
@@ -7624,7 +7624,7 @@
           "opponent": "Howard Payne",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 83,
+          "winChance": 82,
           "mustWin": true
         }
       ]
@@ -7683,7 +7683,7 @@
           "opponent": "Sage",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 51,
+          "winChance": 52,
           "mustWin": true
         },
         {
@@ -7707,7 +7707,7 @@
       "inField": false,
       "team": "Simpson",
       "conference": "ARC",
-      "wins": 6,
+      "wins": 7,
       "losses": 3,
       "ties": 0,
       "alwyni": 0.4,
@@ -7724,48 +7724,48 @@
           "simulations": 13
         }
       ],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "East Texas Baptist",
-          "location": "home",
-          "date": "2026-12-28",
-          "winChance": 78,
-          "mustWin": true
-        },
         {
           "opponent": "Central",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 43,
+          "winChance": 42,
           "mustWin": true
         },
         {
           "opponent": "Coe",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 64,
+          "winChance": 63,
           "mustWin": true
         },
         {
           "opponent": "Wartburg",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 43,
+          "winChance": 42,
           "mustWin": true
         },
         {
           "opponent": "Loras",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 55,
+          "winChance": 54,
           "mustWin": true
         },
         {
           "opponent": "Nebraska Wesleyan",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 45,
+          "winChance": 46,
+          "mustWin": true
+        },
+        {
+          "opponent": "Dubuque",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 44,
           "mustWin": true
         }
       ]
@@ -7878,7 +7878,7 @@
           "opponent": "Norwich",
           "location": "home",
           "date": "2027-01-07",
-          "winChance": 72,
+          "winChance": 73,
           "mustWin": true
         },
         {
@@ -8006,7 +8006,7 @@
           "simulations": 12
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "St. Vincent",
@@ -8019,7 +8019,7 @@
           "opponent": "Benedictine",
           "location": "neutral",
           "date": "2026-12-30",
-          "winChance": 67,
+          "winChance": 66,
           "mustWin": true
         },
         {
@@ -8099,21 +8099,21 @@
           "opponent": "William Paterson",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 84,
+          "winChance": 83,
           "mustWin": true
         },
         {
           "opponent": "Stockton",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 22,
+          "winChance": 21,
           "mustWin": true
         },
         {
           "opponent": "Ramapo",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 72,
+          "winChance": 70,
           "mustWin": true
         },
         {
@@ -8130,7 +8130,7 @@
       "inField": false,
       "team": "Gettysburg",
       "conference": "CC",
-      "wins": 4,
+      "wins": 5,
       "losses": 5,
       "ties": 0,
       "alwyni": 0.2,
@@ -8147,15 +8147,8 @@
           "simulations": 3
         }
       ],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Grove City",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 84,
-          "mustWin": true
-        },
         {
           "opponent": "Wilson",
           "location": "home",
@@ -8167,28 +8160,35 @@
           "opponent": "Haverford",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 83,
+          "winChance": 84,
           "mustWin": true
         },
         {
           "opponent": "Dickinson",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 57,
+          "winChance": 58,
           "mustWin": true
         },
         {
           "opponent": "Johns Hopkins",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 29,
+          "winChance": 30,
           "mustWin": true
         },
         {
           "opponent": "Franklin & Marshall",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 50,
+          "winChance": 51,
+          "mustWin": true
+        },
+        {
+          "opponent": "Muhlenberg",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 76,
           "mustWin": true
         }
       ]
@@ -8228,7 +8228,7 @@
           "opponent": "Goucher",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 73,
+          "winChance": 74,
           "mustWin": true
         },
         {
@@ -8242,7 +8242,7 @@
           "opponent": "Gettysburg",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 17,
+          "winChance": 16,
           "mustWin": true
         },
         {
@@ -8317,7 +8317,7 @@
           "opponent": "Union",
           "location": "away",
           "date": "2027-01-22",
-          "winChance": 24,
+          "winChance": 21,
           "mustWin": true
         },
         {
@@ -8351,7 +8351,7 @@
           "simulations": 2
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "UW-Stevens Point",
@@ -8419,7 +8419,7 @@
           "simulations": 5
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Lake Forest",
@@ -8446,7 +8446,7 @@
           "opponent": "Lewis & Clark",
           "location": "away",
           "date": "2027-01-15",
-          "winChance": 37,
+          "winChance": 36,
           "mustWin": true
         },
         {
@@ -8512,7 +8512,7 @@
           "opponent": "Emory",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 13,
+          "winChance": 12,
           "mustWin": true
         },
         {
@@ -8678,7 +8678,7 @@
       "inField": false,
       "team": "Centre",
       "conference": "SAA",
-      "wins": 6,
+      "wins": 7,
       "losses": 5,
       "ties": 0,
       "alwyni": 0.1,
@@ -8698,45 +8698,45 @@
       "gameToday": "mustWin",
       "games": [
         {
-          "opponent": "Southern Virginia",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 67,
-          "mustWin": true
-        },
-        {
           "opponent": "Mary Baldwin",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 82,
+          "winChance": 86,
           "mustWin": true
         },
         {
           "opponent": "Asbury",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 85,
+          "winChance": 88,
           "mustWin": true
         },
         {
           "opponent": "Maryville",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 19,
+          "winChance": 22,
           "mustWin": true
         },
         {
           "opponent": "Oglethorpe",
           "location": "away",
           "date": "2027-01-17",
-          "winChance": 76,
+          "winChance": 79,
           "mustWin": true
         },
         {
           "opponent": "Sewanee",
           "location": "away",
           "date": "2027-01-22",
-          "winChance": 64,
+          "winChance": 68,
+          "mustWin": true
+        },
+        {
+          "opponent": "Berry",
+          "location": "away",
+          "date": "2027-01-24",
+          "winChance": 55,
           "mustWin": true
         }
       ]
@@ -8836,7 +8836,7 @@
           "simulations": 9
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Penn College",
@@ -8870,7 +8870,7 @@
           "opponent": "Oberlin",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 71,
+          "winChance": 72,
           "mustWin": true
         },
         {
@@ -8911,14 +8911,14 @@
           "opponent": "Franklin & Marshall",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 35,
+          "winChance": 34,
           "mustWin": true
         },
         {
           "opponent": "Gettysburg",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 43,
+          "winChance": 42,
           "mustWin": true
         },
         {
@@ -8966,7 +8966,7 @@
           "simulations": 5
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Montclair St.",
@@ -8979,14 +8979,14 @@
           "opponent": "Stevens",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 55,
+          "winChance": 54,
           "mustWin": true
         },
         {
           "opponent": "Dickinson",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 65,
+          "winChance": 66,
           "mustWin": true
         },
         {
@@ -9007,7 +9007,7 @@
           "opponent": "Gettysburg",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 50,
+          "winChance": 49,
           "mustWin": true
         }
       ]
@@ -9039,7 +9039,7 @@
           "simulations": 4
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Mt. Union",
@@ -9052,7 +9052,7 @@
           "opponent": "Plattsburgh St.",
           "location": "home",
           "date": "2027-01-03",
-          "winChance": 81,
+          "winChance": 80,
           "mustWin": true
         },
         {
@@ -9066,7 +9066,7 @@
           "opponent": "Nichols",
           "location": "home",
           "date": "2027-01-10",
-          "winChance": 57,
+          "winChance": 58,
           "mustWin": true
         },
         {
@@ -9182,7 +9182,7 @@
           "opponent": "Cal Lutheran",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 65,
+          "winChance": 63,
           "mustWin": true
         },
         {
@@ -9435,7 +9435,7 @@
         "losses": 4
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "DePauw",
@@ -9565,7 +9565,7 @@
           "simulations": 3
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Piedmont",
@@ -9585,7 +9585,7 @@
           "opponent": "Union",
           "location": "away",
           "date": "2027-01-05",
-          "winChance": 14,
+          "winChance": 12,
           "mustWin": true
         },
         {
@@ -9633,7 +9633,7 @@
           "simulations": 1
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Arcadia",
@@ -9674,7 +9674,7 @@
           "opponent": "Christopher Newport",
           "location": "home",
           "date": "2027-01-27",
-          "winChance": 22,
+          "winChance": 21,
           "mustWin": true
         }
       ]
@@ -9685,7 +9685,7 @@
       "team": "Scranton",
       "conference": "LAND",
       "wins": 5,
-      "losses": 3,
+      "losses": 4,
       "ties": 0,
       "alwyni": 0.1,
       "lossesLeftStatus": "none",
@@ -9709,13 +9709,6 @@
       "gameToday": "mustWin",
       "games": [
         {
-          "opponent": "Christopher Newport",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 14,
-          "mustWin": true
-        },
-        {
           "opponent": "Randolph-Macon",
           "location": "neutral",
           "date": "2026-12-29",
@@ -9726,28 +9719,35 @@
           "opponent": "Centenary (NJ)",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 89,
+          "winChance": 88,
           "mustWin": true
         },
         {
           "opponent": "Elizabethtown",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 58,
+          "winChance": 56,
           "mustWin": true
         },
         {
           "opponent": "Susquehanna",
           "location": "neutral",
           "date": "2027-01-10",
-          "winChance": 47,
+          "winChance": 46,
           "mustWin": true
         },
         {
           "opponent": "Lycoming",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 70,
+          "winChance": 69,
+          "mustWin": true
+        },
+        {
+          "opponent": "Catholic",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 14,
           "mustWin": true
         }
       ]
@@ -9774,13 +9774,13 @@
           "simulations": 3
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Bridgewater (VA)",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 41,
+          "winChance": 42,
           "mustWin": true
         },
         {
@@ -9808,7 +9808,7 @@
           "opponent": "Scranton",
           "location": "neutral",
           "date": "2027-01-10",
-          "winChance": 53,
+          "winChance": 54,
           "mustWin": true
         },
         {
@@ -9836,7 +9836,7 @@
         "losses": 9
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Emory",
@@ -9904,7 +9904,7 @@
           "opponent": "Gordon",
           "location": "away",
           "date": "2026-12-30",
-          "winChance": 69,
+          "winChance": 70,
           "mustWin": true
         },
         {
@@ -9932,7 +9932,7 @@
           "opponent": "Babson",
           "location": "home",
           "date": "2027-01-14",
-          "winChance": 33,
+          "winChance": 35,
           "mustWin": true
         },
         {
@@ -10159,7 +10159,7 @@
           "opponent": "Husson",
           "location": "home",
           "date": "2027-01-10",
-          "winChance": 75,
+          "winChance": 76,
           "mustWin": null
         },
         {
@@ -10669,7 +10669,7 @@
           "opponent": "Grove City",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 44,
+          "winChance": 45,
           "mustWin": null
         },
         {
@@ -10910,14 +10910,14 @@
           "opponent": "Centre",
           "location": "away",
           "date": "2027-01-08",
-          "winChance": 15,
+          "winChance": 12,
           "mustWin": null
         },
         {
           "opponent": "Huntingdon",
           "location": "away",
           "date": "2027-01-15",
-          "winChance": 36,
+          "winChance": 35,
           "mustWin": null
         },
         {
@@ -11082,7 +11082,7 @@
           "opponent": "Luther",
           "location": "home",
           "date": "2026-12-29",
-          "winChance": 60,
+          "winChance": 63,
           "mustWin": null
         },
         {
@@ -11096,7 +11096,7 @@
           "opponent": "LeTourneau",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 42,
+          "winChance": 43,
           "mustWin": null
         },
         {
@@ -11117,7 +11117,7 @@
           "opponent": "Dallas",
           "location": "away",
           "date": "2027-01-23",
-          "winChance": 43,
+          "winChance": 41,
           "mustWin": null
         }
       ]
@@ -11144,7 +11144,7 @@
           "opponent": "St. Mary's (MD)",
           "location": "away",
           "date": "2027-01-03",
-          "winChance": 54,
+          "winChance": 53,
           "mustWin": null
         },
         {
@@ -11158,7 +11158,7 @@
           "opponent": "Bridgewater (VA)",
           "location": "neutral",
           "date": "2027-01-09",
-          "winChance": 27,
+          "winChance": 26,
           "mustWin": null
         },
         {
@@ -11172,14 +11172,14 @@
           "opponent": "Shenandoah",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 56,
+          "winChance": 55,
           "mustWin": null
         },
         {
           "opponent": "Guilford",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 12,
+          "winChance": 11,
           "mustWin": null
         }
       ]
@@ -11220,7 +11220,7 @@
           "opponent": "Otterbein",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 24,
+          "winChance": 23,
           "mustWin": null
         },
         {
@@ -11282,7 +11282,7 @@
           "opponent": "Union",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 3,
+          "winChance": 2,
           "mustWin": null
         },
         {
@@ -11489,7 +11489,7 @@
           "opponent": "Luther",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 26,
+          "winChance": 29,
           "mustWin": null
         }
       ]
@@ -11500,7 +11500,7 @@
       "team": "Benedictine",
       "conference": "NACC",
       "wins": 6,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -11513,17 +11513,10 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "St. Vincent",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 23,
-          "mustWin": null
-        },
-        {
           "opponent": "Marietta",
           "location": "neutral",
           "date": "2026-12-30",
-          "winChance": 33,
+          "winChance": 34,
           "mustWin": null
         },
         {
@@ -11551,7 +11544,14 @@
           "opponent": "Illinois Tech",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 75,
+          "winChance": 76,
+          "mustWin": null
+        },
+        {
+          "opponent": "MSOE",
+          "location": "home",
+          "date": "2027-01-23",
+          "winChance": 44,
           "mustWin": null
         }
       ]
@@ -11606,14 +11606,14 @@
           "opponent": "Hanover",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 21,
+          "winChance": 22,
           "mustWin": null
         },
         {
           "opponent": "Bluffton",
           "location": "away",
           "date": "2027-01-23",
-          "winChance": 39,
+          "winChance": 40,
           "mustWin": null
         }
       ]
@@ -11702,7 +11702,7 @@
           "opponent": "Macalester",
           "location": "home",
           "date": "2026-12-30",
-          "winChance": 72,
+          "winChance": 73,
           "mustWin": null
         },
         {
@@ -11792,7 +11792,7 @@
           "opponent": "Concordia (MN)",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 34,
+          "winChance": 35,
           "mustWin": null
         },
         {
@@ -11840,7 +11840,7 @@
           "opponent": "Spalding",
           "location": "home",
           "date": "2027-01-07",
-          "winChance": 64,
+          "winChance": 63,
           "mustWin": null
         },
         {
@@ -11950,7 +11950,7 @@
           "opponent": "Randolph",
           "location": "away",
           "date": "2026-12-29",
-          "winChance": 36,
+          "winChance": 37,
           "mustWin": null
         },
         {
@@ -11964,14 +11964,14 @@
           "opponent": "Southern Virginia",
           "location": "home",
           "date": "2027-01-05",
-          "winChance": 37,
+          "winChance": 43,
           "mustWin": null
         },
         {
           "opponent": "Mary Baldwin",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 39,
+          "winChance": 41,
           "mustWin": null
         },
         {
@@ -12058,7 +12058,7 @@
       "team": "Brooklyn",
       "conference": "CUNYAC",
       "wins": 5,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -12070,13 +12070,6 @@
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
-        {
-          "opponent": "DeSales",
-          "location": "away",
-          "date": "2026-12-28",
-          "winChance": 24,
-          "mustWin": null
-        },
         {
           "opponent": "Lehman",
           "location": "away",
@@ -12110,6 +12103,13 @@
           "location": "away",
           "date": "2027-01-20",
           "winChance": 58,
+          "mustWin": null
+        },
+        {
+          "opponent": "York (NY)",
+          "location": "away",
+          "date": "2027-01-22",
+          "winChance": 60,
           "mustWin": null
         }
       ]
@@ -12171,7 +12171,7 @@
           "opponent": "Coe",
           "location": "home",
           "date": "2027-01-23",
-          "winChance": 30,
+          "winChance": 31,
           "mustWin": null
         }
       ]
@@ -12219,7 +12219,7 @@
           "opponent": "Plattsburgh St.",
           "location": "home",
           "date": "2027-01-22",
-          "winChance": 52,
+          "winChance": 51,
           "mustWin": null
         },
         {
@@ -12306,7 +12306,7 @@
       "team": "Cal Lutheran",
       "conference": "SCIAC",
       "wins": 2,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -12319,45 +12319,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "UW-La Crosse",
-          "location": "home",
-          "date": "2026-12-28",
-          "winChance": 20,
-          "mustWin": null
-        },
-        {
           "opponent": "MIT",
           "location": "home",
           "date": "2026-12-30",
-          "winChance": 65,
+          "winChance": 67,
           "mustWin": null
         },
         {
           "opponent": "Occidental",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 49,
+          "winChance": 51,
           "mustWin": null
         },
         {
           "opponent": "La Verne",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 35,
+          "winChance": 37,
           "mustWin": null
         },
         {
           "opponent": "Claremont-Mudd-Scripps",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 3,
+          "winChance": 4,
           "mustWin": null
         },
         {
           "opponent": "Pomona-Pitzer",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 73,
+          "winChance": 75,
+          "mustWin": null
+        },
+        {
+          "opponent": "Redlands",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 6,
           "mustWin": null
         }
       ]
@@ -12459,7 +12459,7 @@
           "opponent": "Colorado College",
           "location": "away",
           "date": "2026-12-31",
-          "winChance": 65,
+          "winChance": 64,
           "mustWin": null
         },
         {
@@ -12645,7 +12645,7 @@
           "opponent": "Wheaton (IL)",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 17,
+          "winChance": 16,
           "mustWin": null
         },
         {
@@ -12714,7 +12714,7 @@
           "opponent": "Dallas",
           "location": "away",
           "date": "2027-01-08",
-          "winChance": 52,
+          "winChance": 49,
           "mustWin": null
         },
         {
@@ -12728,7 +12728,7 @@
           "opponent": "Ozarks",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 80,
+          "winChance": 79,
           "mustWin": null
         },
         {
@@ -12769,7 +12769,7 @@
           "opponent": "Scranton",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 11,
+          "winChance": 12,
           "mustWin": null
         },
         {
@@ -12845,7 +12845,7 @@
           "opponent": "Grove City",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 50,
+          "winChance": 51,
           "mustWin": null
         },
         {
@@ -12893,14 +12893,14 @@
           "opponent": "Babson",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 17,
+          "winChance": 18,
           "mustWin": null
         },
         {
           "opponent": "Salve Regina",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 34,
+          "winChance": 33,
           "mustWin": null
         },
         {
@@ -13010,7 +13010,7 @@
           "opponent": "UW-Whitewater",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 31,
+          "winChance": 30,
           "mustWin": null
         },
         {
@@ -13031,14 +13031,14 @@
           "opponent": "Simpson",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 36,
+          "winChance": 37,
           "mustWin": null
         },
         {
           "opponent": "Nebraska Wesleyan",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 25,
+          "winChance": 26,
           "mustWin": null
         },
         {
@@ -13141,7 +13141,7 @@
           "opponent": "Calvin",
           "location": "home",
           "date": "2026-12-31",
-          "winChance": 35,
+          "winChance": 36,
           "mustWin": null
         },
         {
@@ -13169,7 +13169,7 @@
           "opponent": "Dallas",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 62,
+          "winChance": 59,
           "mustWin": null
         }
       ]
@@ -13320,7 +13320,7 @@
           "opponent": "Wartburg",
           "location": "home",
           "date": "2027-01-03",
-          "winChance": 22,
+          "winChance": 21,
           "mustWin": null
         },
         {
@@ -13348,7 +13348,7 @@
           "opponent": "Luther",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 41,
+          "winChance": 44,
           "mustWin": null
         },
         {
@@ -13417,7 +13417,7 @@
           "opponent": "Warren Wilson",
           "location": "away",
           "date": "2027-01-19",
-          "winChance": 69,
+          "winChance": 70,
           "mustWin": null
         }
       ]
@@ -13551,7 +13551,7 @@
       "inField": false,
       "team": "Dallas",
       "conference": "SCAC",
-      "wins": 3,
+      "wins": 4,
       "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
@@ -13565,45 +13565,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Luther",
-          "location": "home",
-          "date": "2026-12-28",
-          "winChance": 58,
-          "mustWin": null
-        },
-        {
           "opponent": "Hendrix",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 79,
+          "winChance": 81,
           "mustWin": null
         },
         {
           "opponent": "Ozarks",
           "location": "away",
           "date": "2027-01-03",
-          "winChance": 56,
+          "winChance": 57,
           "mustWin": null
         },
         {
           "opponent": "Centenary (LA)",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 48,
+          "winChance": 51,
           "mustWin": null
         },
         {
           "opponent": "LeTourneau",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 41,
+          "winChance": 43,
           "mustWin": null
         },
         {
           "opponent": "Colorado College",
           "location": "away",
           "date": "2027-01-15",
-          "winChance": 38,
+          "winChance": 41,
+          "mustWin": null
+        },
+        {
+          "opponent": "St. Thomas (TX)",
+          "location": "away",
+          "date": "2027-01-17",
+          "winChance": 2,
           "mustWin": null
         }
       ]
@@ -13613,7 +13613,7 @@
       "inField": false,
       "team": "DeSales",
       "conference": "MACF",
-      "wins": 2,
+      "wins": 3,
       "losses": 4,
       "ties": 0,
       "alwyni": 0.0,
@@ -13626,13 +13626,6 @@
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
-        {
-          "opponent": "Brooklyn",
-          "location": "home",
-          "date": "2026-12-28",
-          "winChance": 76,
-          "mustWin": null
-        },
         {
           "opponent": "King's",
           "location": "away",
@@ -13665,6 +13658,13 @@
           "opponent": "Stevens",
           "location": "home",
           "date": "2027-01-16",
+          "winChance": 24,
+          "mustWin": null
+        },
+        {
+          "opponent": "Arcadia",
+          "location": "home",
+          "date": "2027-01-20",
           "winChance": 24,
           "mustWin": null
         }
@@ -13850,14 +13850,14 @@
           "opponent": "Nebraska Wesleyan",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 27,
+          "winChance": 28,
           "mustWin": null
         },
         {
           "opponent": "Loras",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 35,
+          "winChance": 36,
           "mustWin": null
         }
       ]
@@ -13930,7 +13930,7 @@
       "team": "East Texas Baptist",
       "conference": "ASC",
       "wins": 5,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -13943,24 +13943,17 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Simpson",
-          "location": "away",
-          "date": "2026-12-28",
-          "winChance": 22,
-          "mustWin": null
-        },
-        {
           "opponent": "Grinnell",
           "location": "away",
           "date": "2026-12-30",
-          "winChance": 29,
+          "winChance": 30,
           "mustWin": null
         },
         {
           "opponent": "Central",
           "location": "away",
           "date": "2026-12-31",
-          "winChance": 23,
+          "winChance": 24,
           "mustWin": null
         },
         {
@@ -13981,7 +13974,14 @@
           "opponent": "Mary Hardin-Baylor",
           "location": "away",
           "date": "2027-01-23",
-          "winChance": 16,
+          "winChance": 17,
+          "mustWin": null
+        },
+        {
+          "opponent": "McMurry",
+          "location": "away",
+          "date": "2027-01-28",
+          "winChance": 39,
           "mustWin": null
         }
       ]
@@ -14083,7 +14083,7 @@
           "opponent": "Lakeland",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 76,
+          "winChance": 77,
           "mustWin": null
         },
         {
@@ -14207,7 +14207,7 @@
           "opponent": "Emmanuel",
           "location": "away",
           "date": "2027-01-07",
-          "winChance": 16,
+          "winChance": 17,
           "mustWin": null
         },
         {
@@ -14246,7 +14246,7 @@
       "team": "Emmanuel",
       "conference": "GNAC",
       "wins": 5,
-      "losses": 4,
+      "losses": 5,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -14259,45 +14259,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Ramapo",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 68,
-          "mustWin": null
-        },
-        {
           "opponent": "Skidmore",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 47,
+          "winChance": 45,
           "mustWin": null
         },
         {
           "opponent": "St. Joseph's (ME)",
           "location": "away",
           "date": "2027-01-05",
-          "winChance": 24,
+          "winChance": 22,
           "mustWin": null
         },
         {
           "opponent": "Elms",
           "location": "home",
           "date": "2027-01-07",
-          "winChance": 84,
+          "winChance": 83,
           "mustWin": null
         },
         {
           "opponent": "Albertus Magnus",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 38,
+          "winChance": 37,
           "mustWin": null
         },
         {
           "opponent": "New England College",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 72,
+          "winChance": 70,
+          "mustWin": null
+        },
+        {
+          "opponent": "Rivier",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 68,
           "mustWin": null
         }
       ]
@@ -14400,7 +14400,7 @@
           "opponent": "Stevens",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 12,
+          "winChance": 11,
           "mustWin": null
         },
         {
@@ -14476,7 +14476,7 @@
           "opponent": "Worcester St.",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 58,
+          "winChance": 61,
           "mustWin": null
         },
         {
@@ -14531,7 +14531,7 @@
           "opponent": "Worcester St.",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 24,
+          "winChance": 27,
           "mustWin": null
         },
         {
@@ -14607,7 +14607,7 @@
           "opponent": "Grove City",
           "location": "home",
           "date": "2027-01-23",
-          "winChance": 76,
+          "winChance": 77,
           "mustWin": null
         }
       ]
@@ -14669,7 +14669,7 @@
           "opponent": "Plattsburgh St.",
           "location": "home",
           "date": "2027-01-23",
-          "winChance": 35,
+          "winChance": 34,
           "mustWin": null
         }
       ]
@@ -14888,14 +14888,14 @@
           "opponent": "Wheaton (MA)",
           "location": "home",
           "date": "2026-12-30",
-          "winChance": 31,
+          "winChance": 30,
           "mustWin": null
         },
         {
           "opponent": "Wentworth",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 48,
+          "winChance": 47,
           "mustWin": null
         },
         {
@@ -14950,7 +14950,7 @@
           "opponent": "Haverford",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 27,
+          "winChance": 26,
           "mustWin": null
         },
         {
@@ -14964,7 +14964,7 @@
           "opponent": "Juniata",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 36,
+          "winChance": 37,
           "mustWin": null
         },
         {
@@ -15026,14 +15026,14 @@
           "opponent": "Mary Baldwin",
           "location": "home",
           "date": "2027-01-12",
-          "winChance": 62,
+          "winChance": 64,
           "mustWin": null
         },
         {
           "opponent": "Pfeiffer",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 50,
+          "winChance": 49,
           "mustWin": null
         },
         {
@@ -15047,7 +15047,7 @@
           "opponent": "Mary Baldwin",
           "location": "away",
           "date": "2027-01-23",
-          "winChance": 46,
+          "winChance": 47,
           "mustWin": null
         }
       ]
@@ -15095,7 +15095,7 @@
           "opponent": "Principia",
           "location": "home",
           "date": "2027-01-12",
-          "winChance": 70,
+          "winChance": 69,
           "mustWin": null
         },
         {
@@ -15109,7 +15109,7 @@
           "opponent": "Spalding",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 46,
+          "winChance": 45,
           "mustWin": null
         }
       ]
@@ -15142,7 +15142,7 @@
           "opponent": "East Texas Baptist",
           "location": "home",
           "date": "2026-12-30",
-          "winChance": 71,
+          "winChance": 70,
           "mustWin": null
         },
         {
@@ -15156,7 +15156,7 @@
           "opponent": "Monmouth",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 55,
+          "winChance": 54,
           "mustWin": null
         },
         {
@@ -15170,7 +15170,7 @@
           "opponent": "Luther",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 57,
+          "winChance": 60,
           "mustWin": null
         },
         {
@@ -15188,7 +15188,7 @@
       "team": "Grove City",
       "conference": "PAC",
       "wins": 5,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -15201,45 +15201,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Gettysburg",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 16,
-          "mustWin": null
-        },
-        {
           "opponent": "Waynesburg",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 67,
+          "winChance": 66,
           "mustWin": null
         },
         {
           "opponent": "Chatham",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 50,
+          "winChance": 49,
           "mustWin": null
         },
         {
           "opponent": "Allegheny",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 56,
+          "winChance": 55,
           "mustWin": null
         },
         {
           "opponent": "Washington & Jefferson",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 22,
+          "winChance": 21,
           "mustWin": null
         },
         {
           "opponent": "Westminster (PA)",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 15,
+          "winChance": 14,
+          "mustWin": null
+        },
+        {
+          "opponent": "Franciscan",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 23,
           "mustWin": null
         }
       ]
@@ -15356,7 +15356,7 @@
           "opponent": "Berea",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 79,
+          "winChance": 78,
           "mustWin": null
         },
         {
@@ -15514,7 +15514,7 @@
           "opponent": "Dallas",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 21,
+          "winChance": 19,
           "mustWin": null
         },
         {
@@ -15528,7 +15528,7 @@
           "opponent": "Ozarks",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 33,
+          "winChance": 32,
           "mustWin": null
         },
         {
@@ -15590,7 +15590,7 @@
           "opponent": "St. Vincent",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 14,
+          "winChance": 15,
           "mustWin": null
         },
         {
@@ -15683,7 +15683,7 @@
       "inField": false,
       "team": "Howard Payne",
       "conference": "ASC",
-      "wins": 4,
+      "wins": 5,
       "losses": 3,
       "ties": 0,
       "alwyni": 0.0,
@@ -15703,45 +15703,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Lyon",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 75,
-          "mustWin": null
-        },
-        {
           "opponent": "Concordia (TX)",
           "location": "away",
           "date": "2026-12-29",
-          "winChance": 12,
+          "winChance": 13,
           "mustWin": null
         },
         {
           "opponent": "Southwestern",
           "location": "away",
           "date": "2027-01-03",
-          "winChance": 39,
+          "winChance": 40,
           "mustWin": null
         },
         {
           "opponent": "Mary Hardin-Baylor",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 17,
+          "winChance": 18,
           "mustWin": null
         },
         {
           "opponent": "Hardin-Simmons",
           "location": "home",
           "date": "2027-01-21",
-          "winChance": 29,
+          "winChance": 31,
           "mustWin": null
         },
         {
           "opponent": "McMurry",
           "location": "home",
           "date": "2027-01-23",
-          "winChance": 57,
+          "winChance": 59,
+          "mustWin": null
+        },
+        {
+          "opponent": "Schreiner",
+          "location": "home",
+          "date": "2027-01-30",
+          "winChance": 45,
           "mustWin": null
         }
       ]
@@ -15844,7 +15844,7 @@
           "opponent": "Asbury",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 64,
+          "winChance": 65,
           "mustWin": null
         },
         {
@@ -15892,14 +15892,14 @@
           "opponent": "Maine Maritime",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 52,
+          "winChance": 51,
           "mustWin": null
         },
         {
           "opponent": "Maine Farmington",
           "location": "away",
           "date": "2027-01-10",
-          "winChance": 25,
+          "winChance": 24,
           "mustWin": null
         },
         {
@@ -15927,7 +15927,7 @@
           "opponent": "Lesley",
           "location": "away",
           "date": "2027-01-22",
-          "winChance": 64,
+          "winChance": 63,
           "mustWin": null
         }
       ]
@@ -15961,21 +15961,21 @@
           "opponent": "Millikin",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 37,
+          "winChance": 36,
           "mustWin": null
         },
         {
           "opponent": "Luther",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 55,
+          "winChance": 58,
           "mustWin": null
         },
         {
           "opponent": "Ripon",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 77,
+          "winChance": 78,
           "mustWin": null
         },
         {
@@ -16208,7 +16208,7 @@
           "opponent": "Mt. St. Mary",
           "location": "away",
           "date": "2026-12-30",
-          "winChance": 51,
+          "winChance": 50,
           "mustWin": null
         },
         {
@@ -16353,7 +16353,7 @@
           "opponent": "Goucher",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 64,
+          "winChance": 63,
           "mustWin": null
         },
         {
@@ -16718,7 +16718,7 @@
           "opponent": "Luther",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 20,
+          "winChance": 22,
           "mustWin": null
         },
         {
@@ -16732,7 +16732,7 @@
           "opponent": "Lake Forest",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 43,
+          "winChance": 44,
           "mustWin": null
         },
         {
@@ -16849,7 +16849,7 @@
           "opponent": "Warren Wilson",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 77,
+          "winChance": 78,
           "mustWin": null
         },
         {
@@ -16925,7 +16925,7 @@
           "opponent": "Knox",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 57,
+          "winChance": 56,
           "mustWin": null
         }
       ]
@@ -16959,7 +16959,7 @@
           "opponent": "Edgewood",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 24,
+          "winChance": 23,
           "mustWin": null
         },
         {
@@ -17145,21 +17145,21 @@
           "opponent": "Texas Lutheran",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 90,
+          "winChance": 89,
           "mustWin": null
         },
         {
           "opponent": "Austin",
           "location": "away",
           "date": "2027-01-08",
-          "winChance": 58,
+          "winChance": 57,
           "mustWin": null
         },
         {
           "opponent": "Dallas",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 59,
+          "winChance": 57,
           "mustWin": null
         },
         {
@@ -17173,7 +17173,7 @@
           "opponent": "Ozarks",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 85,
+          "winChance": 84,
           "mustWin": null
         }
       ]
@@ -17290,7 +17290,7 @@
           "opponent": "Husson",
           "location": "home",
           "date": "2027-01-22",
-          "winChance": 36,
+          "winChance": 37,
           "mustWin": null
         },
         {
@@ -17345,7 +17345,7 @@
           "opponent": "Pacific Lutheran",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 63,
+          "winChance": 64,
           "mustWin": null
         },
         {
@@ -17370,7 +17370,7 @@
       "team": "Luther",
       "conference": "MWC",
       "wins": 4,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -17383,45 +17383,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Dallas",
-          "location": "away",
-          "date": "2026-12-28",
-          "winChance": 42,
-          "mustWin": null
-        },
-        {
           "opponent": "Austin",
           "location": "away",
           "date": "2026-12-29",
-          "winChance": 40,
+          "winChance": 37,
           "mustWin": null
         },
         {
           "opponent": "Illinois College",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 45,
+          "winChance": 42,
           "mustWin": null
         },
         {
           "opponent": "Knox",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 80,
+          "winChance": 78,
           "mustWin": null
         },
         {
           "opponent": "Grinnell",
           "location": "home",
           "date": "2027-01-12",
-          "winChance": 43,
+          "winChance": 40,
           "mustWin": null
         },
         {
           "opponent": "Cornell",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 59,
+          "winChance": 56,
+          "mustWin": null
+        },
+        {
+          "opponent": "Beloit",
+          "location": "home",
+          "date": "2027-01-20",
+          "winChance": 71,
           "mustWin": null
         }
       ]
@@ -17469,7 +17469,7 @@
           "opponent": "Scranton",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 30,
+          "winChance": 31,
           "mustWin": null
         },
         {
@@ -17494,7 +17494,7 @@
       "team": "Lyon",
       "conference": "SLIAC",
       "wins": 5,
-      "losses": 6,
+      "losses": 7,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -17507,17 +17507,10 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Howard Payne",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 25,
-          "mustWin": null
-        },
-        {
           "opponent": "MUW",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 33,
+          "winChance": 32,
           "mustWin": null
         },
         {
@@ -17531,14 +17524,14 @@
           "opponent": "Principia",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 54,
+          "winChance": 53,
           "mustWin": null
         },
         {
           "opponent": "Spalding",
           "location": "home",
           "date": "2027-01-14",
-          "winChance": 63,
+          "winChance": 62,
           "mustWin": null
         },
         {
@@ -17546,6 +17539,13 @@
           "location": "away",
           "date": "2027-01-21",
           "winChance": 13,
+          "mustWin": null
+        },
+        {
+          "opponent": "Blackburn",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 40,
           "mustWin": null
         }
       ]
@@ -17572,14 +17572,14 @@
           "opponent": "VTSU Lyndon",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 75,
+          "winChance": 76,
           "mustWin": null
         },
         {
           "opponent": "Worcester St.",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 22,
+          "winChance": 25,
           "mustWin": null
         },
         {
@@ -17634,7 +17634,7 @@
           "opponent": "Cal Lutheran",
           "location": "away",
           "date": "2026-12-30",
-          "winChance": 35,
+          "winChance": 33,
           "mustWin": null
         },
         {
@@ -17669,7 +17669,7 @@
           "opponent": "WPI",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 23,
+          "winChance": 24,
           "mustWin": null
         }
       ]
@@ -17703,28 +17703,28 @@
           "opponent": "Millsaps",
           "location": "away",
           "date": "2026-12-30",
-          "winChance": 41,
+          "winChance": 40,
           "mustWin": null
         },
         {
           "opponent": "Lyon",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 67,
+          "winChance": 68,
           "mustWin": null
         },
         {
           "opponent": "Principia",
           "location": "away",
           "date": "2027-01-07",
-          "winChance": 78,
+          "winChance": 77,
           "mustWin": null
         },
         {
           "opponent": "Westminster (MO)",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 76,
+          "winChance": 77,
           "mustWin": null
         },
         {
@@ -17758,7 +17758,7 @@
           "opponent": "Bethany Lutheran",
           "location": "away",
           "date": "2026-12-30",
-          "winChance": 28,
+          "winChance": 27,
           "mustWin": null
         },
         {
@@ -17841,7 +17841,7 @@
           "opponent": "Husson",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 48,
+          "winChance": 49,
           "mustWin": null
         },
         {
@@ -18041,7 +18041,7 @@
           "opponent": "SUNY Maritime",
           "location": "home",
           "date": "2027-01-19",
-          "winChance": 57,
+          "winChance": 56,
           "mustWin": null
         }
       ]
@@ -18231,7 +18231,7 @@
       "team": "Mary Baldwin",
       "conference": "USAC",
       "wins": 1,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -18244,45 +18244,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Guilford",
-          "location": "away",
-          "date": "2026-12-28",
-          "winChance": 5,
-          "mustWin": null
-        },
-        {
           "opponent": "Centre",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 18,
+          "winChance": 14,
           "mustWin": null
         },
         {
           "opponent": "William Peace",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 78,
+          "winChance": 76,
           "mustWin": null
         },
         {
           "opponent": "Pfeiffer",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 30,
+          "winChance": 28,
           "mustWin": null
         },
         {
           "opponent": "Brevard",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 61,
+          "winChance": 59,
           "mustWin": null
         },
         {
           "opponent": "Greensboro",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 38,
+          "winChance": 36,
+          "mustWin": null
+        },
+        {
+          "opponent": "Methodist",
+          "location": "away",
+          "date": "2027-01-16",
+          "winChance": 17,
           "mustWin": null
         }
       ]
@@ -18461,7 +18461,7 @@
           "opponent": "Howard Payne",
           "location": "away",
           "date": "2027-01-23",
-          "winChance": 43,
+          "winChance": 41,
           "mustWin": null
         },
         {
@@ -18695,7 +18695,7 @@
           "opponent": "Brandeis",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 28,
+          "winChance": 29,
           "mustWin": null
         },
         {
@@ -18756,7 +18756,7 @@
           "opponent": "MUW",
           "location": "home",
           "date": "2026-12-30",
-          "winChance": 59,
+          "winChance": 60,
           "mustWin": null
         },
         {
@@ -18997,7 +18997,7 @@
           "opponent": "John Jay",
           "location": "home",
           "date": "2026-12-30",
-          "winChance": 49,
+          "winChance": 50,
           "mustWin": null
         },
         {
@@ -19149,7 +19149,7 @@
           "opponent": "Gettysburg",
           "location": "home",
           "date": "2027-01-23",
-          "winChance": 25,
+          "winChance": 24,
           "mustWin": null
         },
         {
@@ -19197,7 +19197,7 @@
           "opponent": "Southern Virginia",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 49,
+          "winChance": 56,
           "mustWin": null
         },
         {
@@ -19259,7 +19259,7 @@
           "opponent": "Hood",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 12,
+          "winChance": 11,
           "mustWin": null
         },
         {
@@ -19342,7 +19342,7 @@
           "opponent": "Emmanuel",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 28,
+          "winChance": 30,
           "mustWin": null
         }
       ]
@@ -19390,7 +19390,7 @@
           "opponent": "Hamilton",
           "location": "away",
           "date": "2027-01-10",
-          "winChance": 43,
+          "winChance": 42,
           "mustWin": null
         },
         {
@@ -19459,7 +19459,7 @@
           "opponent": "Northwestern (MN)",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 37,
+          "winChance": 38,
           "mustWin": null
         },
         {
@@ -19500,7 +19500,7 @@
           "opponent": "Olivet",
           "location": "neutral",
           "date": "2026-12-30",
-          "winChance": 17,
+          "winChance": 16,
           "mustWin": null
         },
         {
@@ -19576,14 +19576,14 @@
           "opponent": "North Central (MN)",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 63,
+          "winChance": 62,
           "mustWin": null
         },
         {
           "opponent": "UW-Superior",
           "location": "home",
           "date": "2027-01-20",
-          "winChance": 43,
+          "winChance": 44,
           "mustWin": null
         },
         {
@@ -19624,7 +19624,7 @@
           "opponent": "Dean",
           "location": "away",
           "date": "2027-01-07",
-          "winChance": 28,
+          "winChance": 27,
           "mustWin": null
         },
         {
@@ -19769,7 +19769,7 @@
           "opponent": "DePauw",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 29,
+          "winChance": 28,
           "mustWin": null
         },
         {
@@ -19810,7 +19810,7 @@
           "opponent": "Cal Lutheran",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 51,
+          "winChance": 49,
           "mustWin": null
         },
         {
@@ -19838,7 +19838,7 @@
           "opponent": "Cal Lutheran",
           "location": "home",
           "date": "2027-01-18",
-          "winChance": 67,
+          "winChance": 65,
           "mustWin": null
         }
       ]
@@ -19900,7 +19900,7 @@
           "opponent": "Maryville",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 8,
+          "winChance": 9,
           "mustWin": null
         }
       ]
@@ -19973,7 +19973,7 @@
       "team": "Ozarks",
       "conference": "SCAC",
       "wins": 2,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -19986,45 +19986,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Nebraska Wesleyan",
-          "location": "away",
-          "date": "2026-12-28",
-          "winChance": 7,
-          "mustWin": null
-        },
-        {
           "opponent": "Dallas",
           "location": "home",
           "date": "2027-01-03",
-          "winChance": 44,
+          "winChance": 43,
           "mustWin": null
         },
         {
           "opponent": "Hendrix",
           "location": "away",
           "date": "2027-01-08",
-          "winChance": 67,
+          "winChance": 68,
           "mustWin": null
         },
         {
           "opponent": "Centenary (LA)",
           "location": "away",
           "date": "2027-01-15",
-          "winChance": 20,
+          "winChance": 21,
           "mustWin": null
         },
         {
           "opponent": "LeTourneau",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 15,
+          "winChance": 16,
           "mustWin": null
         },
         {
           "opponent": "Concordia (TX)",
           "location": "home",
           "date": "2027-01-22",
-          "winChance": 11,
+          "winChance": 12,
+          "mustWin": null
+        },
+        {
+          "opponent": "Texas Lutheran",
+          "location": "home",
+          "date": "2027-01-23",
+          "winChance": 68,
           "mustWin": null
         }
       ]
@@ -20361,14 +20361,14 @@
           "opponent": "Southern Virginia",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 52,
+          "winChance": 59,
           "mustWin": null
         },
         {
           "opponent": "Mary Baldwin",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 70,
+          "winChance": 72,
           "mustWin": null
         },
         {
@@ -20389,7 +20389,7 @@
           "opponent": "Greensboro",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 50,
+          "winChance": 51,
           "mustWin": null
         },
         {
@@ -20616,7 +20616,7 @@
           "opponent": "Hamilton",
           "location": "away",
           "date": "2027-01-03",
-          "winChance": 19,
+          "winChance": 20,
           "mustWin": null
         },
         {
@@ -20630,21 +20630,21 @@
           "opponent": "SUNY Cobleskill",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 56,
+          "winChance": 57,
           "mustWin": null
         },
         {
           "opponent": "SUNY Delhi",
           "location": "away",
           "date": "2027-01-15",
-          "winChance": 46,
+          "winChance": 47,
           "mustWin": null
         },
         {
           "opponent": "SUNY Oneonta",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 6,
+          "winChance": 7,
           "mustWin": null
         }
       ]
@@ -20761,7 +20761,7 @@
           "opponent": "Cal Lutheran",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 27,
+          "winChance": 25,
           "mustWin": null
         },
         {
@@ -20864,21 +20864,21 @@
           "opponent": "MUW",
           "location": "home",
           "date": "2027-01-07",
-          "winChance": 22,
+          "winChance": 23,
           "mustWin": null
         },
         {
           "opponent": "Lyon",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 46,
+          "winChance": 47,
           "mustWin": null
         },
         {
           "opponent": "Greenville",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 30,
+          "winChance": 31,
           "mustWin": null
         },
         {
@@ -20964,7 +20964,7 @@
       "inField": false,
       "team": "Ramapo",
       "conference": "NJAC",
-      "wins": 2,
+      "wins": 3,
       "losses": 7,
       "ties": 0,
       "alwyni": 0.0,
@@ -20978,17 +20978,10 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Emmanuel",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 32,
-          "mustWin": null
-        },
-        {
           "opponent": "Worcester St.",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 41,
+          "winChance": 47,
           "mustWin": null
         },
         {
@@ -21002,21 +20995,28 @@
           "opponent": "Rutgers-Camden",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 60,
+          "winChance": 62,
           "mustWin": null
         },
         {
           "opponent": "TCNJ",
           "location": "home",
           "date": "2027-01-13",
-          "winChance": 36,
+          "winChance": 38,
           "mustWin": null
         },
         {
           "opponent": "Rutgers-Newark",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 28,
+          "winChance": 30,
+          "mustWin": null
+        },
+        {
+          "opponent": "SUNY New Paltz",
+          "location": "away",
+          "date": "2027-01-20",
+          "winChance": 19,
           "mustWin": null
         }
       ]
@@ -21043,7 +21043,7 @@
           "opponent": "Brevard",
           "location": "home",
           "date": "2026-12-29",
-          "winChance": 64,
+          "winChance": 63,
           "mustWin": null
         },
         {
@@ -21174,7 +21174,7 @@
           "opponent": "Union",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 22,
+          "winChance": 18,
           "mustWin": null
         },
         {
@@ -21188,14 +21188,14 @@
           "opponent": "Ithaca",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 29,
+          "winChance": 28,
           "mustWin": null
         },
         {
           "opponent": "RIT",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 54,
+          "winChance": 53,
           "mustWin": null
         },
         {
@@ -21298,7 +21298,7 @@
           "opponent": "Illinois College",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 23,
+          "winChance": 22,
           "mustWin": null
         },
         {
@@ -21546,7 +21546,7 @@
           "opponent": "Ramapo",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 40,
+          "winChance": 38,
           "mustWin": null
         },
         {
@@ -21677,7 +21677,7 @@
           "opponent": "Plattsburgh St.",
           "location": "home",
           "date": "2027-01-12",
-          "winChance": 44,
+          "winChance": 43,
           "mustWin": null
         },
         {
@@ -21731,7 +21731,7 @@
           "opponent": "Endicott",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 27,
+          "winChance": 28,
           "mustWin": null
         },
         {
@@ -21807,7 +21807,7 @@
           "opponent": "Plattsburgh St.",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 54,
+          "winChance": 53,
           "mustWin": null
         },
         {
@@ -22055,7 +22055,7 @@
           "opponent": "SUNY Oneonta",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 17,
+          "winChance": 18,
           "mustWin": null
         },
         {
@@ -22131,7 +22131,7 @@
           "opponent": "St. Joseph's Long Island",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 50,
+          "winChance": 51,
           "mustWin": null
         },
         {
@@ -22193,14 +22193,14 @@
           "opponent": "Hardin-Simmons",
           "location": "home",
           "date": "2027-01-23",
-          "winChance": 43,
+          "winChance": 44,
           "mustWin": null
         },
         {
           "opponent": "Howard Payne",
           "location": "away",
           "date": "2027-01-30",
-          "winChance": 57,
+          "winChance": 55,
           "mustWin": null
         }
       ]
@@ -22262,7 +22262,7 @@
           "opponent": "Centre",
           "location": "home",
           "date": "2027-01-22",
-          "winChance": 36,
+          "winChance": 32,
           "mustWin": null
         }
       ]
@@ -22324,7 +22324,7 @@
           "opponent": "Averett",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 44,
+          "winChance": 45,
           "mustWin": null
         }
       ]
@@ -22335,7 +22335,7 @@
       "team": "Southern Virginia",
       "conference": "USAC",
       "wins": 2,
-      "losses": 5,
+      "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -22348,45 +22348,45 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Centre",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 33,
-          "mustWin": null
-        },
-        {
           "opponent": "Guilford",
           "location": "away",
           "date": "2026-12-29",
-          "winChance": 12,
+          "winChance": 9,
           "mustWin": null
         },
         {
           "opponent": "Pfeiffer",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 48,
+          "winChance": 41,
           "mustWin": null
         },
         {
           "opponent": "Brevard",
           "location": "away",
           "date": "2027-01-05",
-          "winChance": 63,
+          "winChance": 57,
           "mustWin": null
         },
         {
           "opponent": "Methodist",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 50,
+          "winChance": 44,
           "mustWin": null
         },
         {
           "opponent": "NC Wesleyan",
           "location": "home",
           "date": "2027-01-12",
-          "winChance": 51,
+          "winChance": 44,
+          "mustWin": null
+        },
+        {
+          "opponent": "William Peace",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 86,
           "mustWin": null
         }
       ]
@@ -22413,7 +22413,7 @@
           "opponent": "Howard Payne",
           "location": "home",
           "date": "2027-01-03",
-          "winChance": 61,
+          "winChance": 60,
           "mustWin": null
         },
         {
@@ -22489,7 +22489,7 @@
           "opponent": "Blackburn",
           "location": "away",
           "date": "2027-01-07",
-          "winChance": 36,
+          "winChance": 37,
           "mustWin": null
         },
         {
@@ -22503,7 +22503,7 @@
           "opponent": "Lyon",
           "location": "away",
           "date": "2027-01-14",
-          "winChance": 37,
+          "winChance": 38,
           "mustWin": null
         },
         {
@@ -22558,7 +22558,7 @@
           "opponent": "Babson",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 13,
+          "winChance": 14,
           "mustWin": null
         },
         {
@@ -22820,7 +22820,7 @@
           "opponent": "Sarah Lawrence",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 50,
+          "winChance": 49,
           "mustWin": null
         }
       ]
@@ -22854,7 +22854,7 @@
           "opponent": "Utica",
           "location": "neutral",
           "date": "2026-12-31",
-          "winChance": 47,
+          "winChance": 48,
           "mustWin": null
         },
         {
@@ -22916,7 +22916,7 @@
           "opponent": "Averett",
           "location": "home",
           "date": "2027-01-03",
-          "winChance": 46,
+          "winChance": 47,
           "mustWin": null
         },
         {
@@ -23095,7 +23095,7 @@
           "opponent": "Central",
           "location": "away",
           "date": "2026-12-29",
-          "winChance": 12,
+          "winChance": 11,
           "mustWin": null
         },
         {
@@ -23240,7 +23240,7 @@
           "opponent": "Ramapo",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 64,
+          "winChance": 62,
           "mustWin": null
         },
         {
@@ -23288,7 +23288,7 @@
           "opponent": "LeTourneau",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 10,
+          "winChance": 11,
           "mustWin": null
         },
         {
@@ -23412,7 +23412,7 @@
           "opponent": "VTSU Lyndon",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 75,
+          "winChance": 76,
           "mustWin": null
         },
         {
@@ -23481,7 +23481,7 @@
           "opponent": "UMass Dartmouth",
           "location": "home",
           "date": "2027-01-07",
-          "winChance": 55,
+          "winChance": 56,
           "mustWin": null
         },
         {
@@ -23543,7 +23543,7 @@
           "opponent": "UMass Boston",
           "location": "away",
           "date": "2027-01-07",
-          "winChance": 45,
+          "winChance": 44,
           "mustWin": null
         },
         {
@@ -23619,7 +23619,7 @@
           "opponent": "Northwestern (MN)",
           "location": "away",
           "date": "2027-01-20",
-          "winChance": 57,
+          "winChance": 56,
           "mustWin": null
         },
         {
@@ -23715,7 +23715,7 @@
           "opponent": "St. Lawrence",
           "location": "neutral",
           "date": "2026-12-31",
-          "winChance": 53,
+          "winChance": 52,
           "mustWin": null
         },
         {
@@ -23901,14 +23901,14 @@
           "opponent": "MCLA",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 25,
+          "winChance": 24,
           "mustWin": null
         },
         {
           "opponent": "Thomas",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 25,
+          "winChance": 24,
           "mustWin": null
         },
         {
@@ -23970,14 +23970,14 @@
           "opponent": "LaGrange",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 23,
+          "winChance": 22,
           "mustWin": null
         },
         {
           "opponent": "Covenant",
           "location": "home",
           "date": "2027-01-19",
-          "winChance": 31,
+          "winChance": 30,
           "mustWin": null
         },
         {
@@ -23998,7 +23998,7 @@
           "opponent": "Covenant",
           "location": "away",
           "date": "2027-02-16",
-          "winChance": 18,
+          "winChance": 17,
           "mustWin": null
         }
       ]
@@ -24060,7 +24060,7 @@
           "opponent": "Grove City",
           "location": "home",
           "date": "2027-01-16",
-          "winChance": 78,
+          "winChance": 79,
           "mustWin": null
         }
       ]
@@ -24115,7 +24115,7 @@
           "opponent": "Guilford",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 16,
+          "winChance": 15,
           "mustWin": null
         },
         {
@@ -24225,7 +24225,7 @@
           "opponent": "Grove City",
           "location": "home",
           "date": "2027-01-06",
-          "winChance": 33,
+          "winChance": 34,
           "mustWin": null
         },
         {
@@ -24273,7 +24273,7 @@
           "opponent": "Gordon",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 52,
+          "winChance": 53,
           "mustWin": null
         },
         {
@@ -24342,7 +24342,7 @@
           "opponent": "Salve Regina",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 34,
+          "winChance": 35,
           "mustWin": null
         },
         {
@@ -24356,7 +24356,7 @@
           "opponent": "Worcester St.",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 54,
+          "winChance": 58,
           "mustWin": null
         },
         {
@@ -24411,7 +24411,7 @@
           "opponent": "MUW",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 24,
+          "winChance": 23,
           "mustWin": null
         },
         {
@@ -24665,7 +24665,7 @@
           "opponent": "Rutgers-Newark",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 16,
+          "winChance": 17,
           "mustWin": null
         },
         {
@@ -24713,7 +24713,7 @@
           "opponent": "Mary Baldwin",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 22,
+          "winChance": 24,
           "mustWin": null
         },
         {
@@ -24734,7 +24734,7 @@
           "opponent": "Southern Virginia",
           "location": "away",
           "date": "2027-01-16",
-          "winChance": 11,
+          "winChance": 14,
           "mustWin": null
         },
         {
@@ -24945,7 +24945,7 @@
       "team": "Worcester St.",
       "conference": "MASCAC",
       "wins": 3,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
       "alwyni": 0.0,
       "lossesLeftStatus": "none",
@@ -24958,17 +24958,10 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Union",
-          "location": "neutral",
-          "date": "2026-12-28",
-          "winChance": 18,
-          "mustWin": null
-        },
-        {
           "opponent": "Ramapo",
           "location": "neutral",
           "date": "2026-12-29",
-          "winChance": 59,
+          "winChance": 53,
           "mustWin": null
         },
         {
@@ -24982,21 +24975,28 @@
           "opponent": "MCLA",
           "location": "away",
           "date": "2027-01-06",
-          "winChance": 78,
+          "winChance": 75,
           "mustWin": null
         },
         {
           "opponent": "Westfield St.",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 46,
+          "winChance": 42,
           "mustWin": null
         },
         {
           "opponent": "Fitchburg St.",
           "location": "away",
           "date": "2027-01-13",
-          "winChance": 42,
+          "winChance": 39,
+          "mustWin": null
+        },
+        {
+          "opponent": "Framingham St.",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 73,
           "mustWin": null
         }
       ]
