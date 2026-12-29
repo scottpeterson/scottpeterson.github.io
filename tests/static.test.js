@@ -208,8 +208,9 @@ test('the Reports menu names the sport once, above the reports', () => {
       m[1].replace(/<[^>]+>/g, '').trim()
     );
     assert.equal(items[0], 'Women\u0027s Basketball', f);
-    // The heading is in the menu, and index.html is not.
-    assert.equal(items.length, reports.length, f);
+    // The heading is in the menu. index.html is not, and the daily schedule is
+    // below All Sports.
+    assert.equal(items.length, reports.length - 1, f);
     assert.deepEqual(
       items.slice(1).filter(i => /^(D3 )?Women's Basketball/.test(i)),
       [],
@@ -2085,15 +2086,24 @@ test(
         .slice(1)
         .map(part => part.split('</ul>')[0]);
       assert.equal(parts.length, 2, f);
+      assert.doesNotMatch(parts[0], /d3hoops_schedule_report\.html/, f);
       assert.equal(
         words(parts[1]),
-        'All Sports Hometown Production Division III Membership Changes',
+        'All Sports Basketball Daily Schedule Hometown Production Division III Membership Changes',
         f
       );
       const targets = [...parts[1].matchAll(/href="(.*?)"/g)].map(([, href]) =>
         href.startsWith('/') ? href.slice(1) : path.join(path.dirname(f), href)
       );
-      assert.deepEqual(targets, [`${HOMETOWN}.html`, 'membership.html'], f);
+      assert.deepEqual(
+        targets,
+        [
+          'reports/d3hoops_schedule_report.html',
+          `${HOMETOWN}.html`,
+          'membership.html',
+        ],
+        f
+      );
     }
   }
 );
@@ -2114,9 +2124,11 @@ test(
     );
     assert.deepEqual(all('h1'), ['Reports']);
     assert.deepEqual(all('h2'), ['Women\u0027s Basketball', 'All Sports']);
-    // Each file of reports/ except index.html, and the two pages of all sports
+    // Each file of reports/ except index.html, and the two pages with a report source.
+    // The daily schedule is a file of reports/ with its card below All Sports.
     assert.equal(all('h3').length, reports.length + 1);
-    assert.deepEqual(all('h3').slice(-2), [
+    assert.deepEqual(all('h3').slice(-3), [
+      'Basketball Daily Schedule',
       'Hometown Production',
       'Division III Membership Changes',
     ]);

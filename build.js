@@ -37,6 +37,12 @@ const SITE_URL = 'https://thed3statlab.com';
 const pageAddress = key =>
   key === 'index' ? `${SITE_URL}/` : `${SITE_URL}/${key}.html`;
 
+// The reports of reports/ about more than one sport, with their names in the menu.
+// They are below the heading All Sports.
+const ALL_SPORTS_REPORTS = {
+  'd3hoops_schedule_report.html': 'Basketball Daily Schedule',
+};
+
 class TemplateEngine {
   constructor() {
     this.templates = {};
@@ -565,8 +571,9 @@ ${links}
     }
   }
 
-  // Every report of reports/ is about women's basketball. The menu and the Reports
-  // page name the sport once, above the list, so each name leaves it out.
+  // The reports of reports/ are about women's basketball, except those of
+  // ALL_SPORTS_REPORTS. The menu and the Reports page name the sport once, above the
+  // list, so each name leaves it out.
   shortReportTitles(reports) {
     return reports
       .map(r => ({
@@ -574,6 +581,17 @@ ${links}
         title: r.title.replace(/^(D3 )?Women's Basketball /, ''),
       }))
       .sort((a, b) => a.title.localeCompare(b.title));
+  }
+
+  // Divides the reports of reports/ into the two lists of the menu and of the Reports
+  // page. The reports of ALL_SPORTS_REPORTS get their names from it.
+  divideReports(reports) {
+    return {
+      womens: reports.filter(r => !Object.hasOwn(ALL_SPORTS_REPORTS, r.file)),
+      allSports: Object.entries(ALL_SPORTS_REPORTS).flatMap(([file, title]) =>
+        reports.filter(r => r.file === file).map(r => ({ ...r, title }))
+      ),
+    };
   }
 
   // The pages with a `reportSource`: [{ href, title }]. They are in the Reports menu and
@@ -603,13 +621,20 @@ ${links}
     const pfx = absolute ? '/' : '';
 
     // Build dropdown items from report files
-    const dropdownItems = reportList
+    const { womens, allSports: sharedReports } = this.divideReports(reportList);
+    const dropdownItems = womens
       .map(
         r =>
           `              <li><a href="${pfx}reports/${r.file}">${this.escapeHtml(r.title)}</a></li>`
       )
       .join('\n');
-    const links = this.sourceReports().map(
+    const links = [
+      ...sharedReports.map(r => ({
+        href: `reports/${r.file}`,
+        title: r.title,
+      })),
+      ...this.sourceReports(),
+    ].map(
       ({ href, title }) => `
               <li><a href="${pfx}${href}">${this.escapeHtml(title)}</a></li>`
     );
@@ -643,13 +668,17 @@ ${dropdownItems}${allSports}
     }
 
     // Generate the report cards
-    const sourceReports = this.sourceReports();
+    const { womens, allSports } = this.divideReports(reports);
+    const card = r => ({ href: `${r.slug}.html`, title: r.title });
     const grids = [
+      ['Women\u0027s Basketball', womens.map(card)],
       [
-        'Women\u0027s Basketball',
-        reports.map(r => ({ href: `${r.slug}.html`, title: r.title })),
+        'All Sports',
+        [
+          ...allSports.map(card),
+          ...this.sourceReports().map(p => ({ ...p, href: `/${p.href}` })),
+        ],
       ],
-      ['All Sports', sourceReports.map(p => ({ ...p, href: `/${p.href}` }))],
     ]
       .filter(([, pages]) => pages.length > 0)
       .map(([sport, pages]) => {
