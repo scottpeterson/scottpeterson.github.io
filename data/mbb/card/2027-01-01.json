@@ -229,62 +229,6 @@
       }
     },
     {
-      "id": "2027-01-01-umass-dartmouth-at-thomas",
-      "tip": "2027-01-02T00:30:00Z",
-      "neutral": true,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "UMass Dartmouth",
-        "division": 3,
-        "logo": "umass-dartmouth.webp",
-        "ranks": {
-          "rating": 329,
-          "poll": 329,
-          "npi": 277
-        },
-        "record": [3, 6]
-      },
-      "home": {
-        "name": "Thomas",
-        "division": 3,
-        "logo": "thomas.webp",
-        "ranks": {
-          "rating": 359,
-          "poll": 359,
-          "npi": 396
-        },
-        "record": [0, 5]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.2,
-      "winnerChance": null,
-      "interest": {
-        "npi": 3.0,
-        "poll": 2.4,
-        "rating": 2.4
-      },
-      "leverage": 0.4,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://www.flocollege.com/signup?redirect=%2Flive%2F286340&utm_campaign=870012thomasmevsumass&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=0063m00000ufap2aaa&coverage_id=16269283&sp=conf-partner-k7p2",
-      "stats": "https://springfieldcollegepride.com/sidearmstats/mbball/summary",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#003058",
-        "homeColor": "#b52c1f"
-      }
-    },
-    {
       "id": "2027-01-01-wpi-at-trinity-tx",
       "tip": "2027-01-02T01:00:00Z",
       "neutral": false,
@@ -338,6 +282,62 @@
         "line": false,
         "awayColor": "#AC2B37",
         "homeColor": "#6a2e2b"
+      }
+    },
+    {
+      "id": "2027-01-01-thomas-at-umass-dartmouth",
+      "tip": "2027-01-02T00:30:00Z",
+      "neutral": true,
+      "status": "scheduled",
+      "live": null,
+      "away": {
+        "name": "Thomas",
+        "division": 3,
+        "logo": "thomas.webp",
+        "ranks": {
+          "rating": 359,
+          "poll": 359,
+          "npi": 396
+        },
+        "record": [0, 5]
+      },
+      "home": {
+        "name": "UMass Dartmouth",
+        "division": 3,
+        "logo": "umass-dartmouth.webp",
+        "ranks": {
+          "rating": 329,
+          "poll": 329,
+          "npi": 277
+        },
+        "record": [3, 6]
+      },
+      "final": null,
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": 0.8,
+      "winnerChance": null,
+      "interest": {
+        "npi": 3.0,
+        "poll": 2.4,
+        "rating": 2.4
+      },
+      "leverage": 0.4,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": "https://www.flocollege.com/live/286340?utm_campaign=870012thomasmevsumass&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=0063m00000ufap2aaa&coverage_id=16269283&sp=conf-partner-k7p2",
+      "stats": "https://springfieldcollegepride.com/sidearmstats/mbball/summary",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": "#b52c1f",
+        "homeColor": "#003058"
       }
     },
     {

@@ -2,62 +2,6 @@
   "date": "2027-01-03",
   "games": [
     {
-      "id": "2027-01-03-stockton-at-batten",
-      "tip": "2027-01-03T19:00:00Z",
-      "neutral": true,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Stockton",
-        "division": 3,
-        "logo": "stockton.webp",
-        "ranks": {
-          "rating": 116,
-          "poll": 31,
-          "npi": 27
-        },
-        "record": [8, 2]
-      },
-      "home": {
-        "name": "Batten",
-        "division": 3,
-        "logo": "batten.webp",
-        "ranks": {
-          "rating": 82,
-          "poll": 87,
-          "npi": 211
-        },
-        "record": [2, 5]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.52,
-      "winnerChance": null,
-      "interest": {
-        "npi": 40.4,
-        "poll": 58.8,
-        "rating": 42.9
-      },
-      "leverage": 15.8,
-      "upset": false,
-      "ripple": ["Batten"],
-      "heightGap": null,
-      "watch": null,
-      "stats": null,
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#65b2e9",
-        "homeColor": "#003861"
-      }
-    },
-    {
       "id": "2027-01-03-adrian-at-capital",
       "tip": "2027-01-03T19:00:00Z",
       "neutral": false,
@@ -1128,6 +1072,62 @@
         "line": false,
         "awayColor": "#002b5c",
         "homeColor": "#00205C"
+      }
+    },
+    {
+      "id": "2027-01-03-batten-at-stockton",
+      "tip": "2027-01-03T19:00:00Z",
+      "neutral": true,
+      "status": "scheduled",
+      "live": null,
+      "away": {
+        "name": "Batten",
+        "division": 3,
+        "logo": "batten.webp",
+        "ranks": {
+          "rating": 82,
+          "poll": 87,
+          "npi": 211
+        },
+        "record": [2, 5]
+      },
+      "home": {
+        "name": "Stockton",
+        "division": 3,
+        "logo": "stockton.webp",
+        "ranks": {
+          "rating": 116,
+          "poll": 31,
+          "npi": 27
+        },
+        "record": [8, 2]
+      },
+      "final": null,
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": 0.48,
+      "winnerChance": null,
+      "interest": {
+        "npi": 40.4,
+        "poll": 58.8,
+        "rating": 42.9
+      },
+      "leverage": 15.8,
+      "upset": false,
+      "ripple": ["Batten"],
+      "heightGap": null,
+      "watch": null,
+      "stats": null,
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": "#003861",
+        "homeColor": "#65b2e9"
       }
     },
     {
