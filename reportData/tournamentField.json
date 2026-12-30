@@ -4,14 +4,14 @@
   "sport": "Women's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-29T08:12:00-05:00",
+  "updated": "2026-12-30T08:12:00-05:00",
   "final": false,
   "automaticBids": 43,
   "atLargeBids": 21,
   "teams": [
     {
-      "team": "Amherst",
-      "conference": "NESCAC",
+      "team": "NYU",
+      "conference": "UAA",
       "bidType": "AQ",
       "seed": 1,
       "line": 1,
@@ -26,8 +26,8 @@
       "alwyni": 100.0
     },
     {
-      "team": "NYU",
-      "conference": "UAA",
+      "team": "Amherst",
+      "conference": "NESCAC",
       "bidType": "AQ",
       "seed": 3,
       "line": 1,
@@ -42,16 +42,16 @@
       "alwyni": 100.0
     },
     {
-      "team": "Scranton",
-      "conference": "LAND",
+      "team": "Randolph-Macon",
+      "conference": "ODAC",
       "bidType": "AQ",
       "seed": 5,
       "line": 2,
       "alwyni": 100.0
     },
     {
-      "team": "Christopher Newport",
-      "conference": "C2C",
+      "team": "Scranton",
+      "conference": "LAND",
       "bidType": "AQ",
       "seed": 6,
       "line": 2,
@@ -66,26 +66,18 @@
       "alwyni": 100.0
     },
     {
-      "team": "Randolph-Macon",
-      "conference": "ODAC",
+      "team": "Denison",
+      "conference": "NCAC",
       "bidType": "AQ",
       "seed": 8,
       "line": 2,
-      "alwyni": 99.9
-    },
-    {
-      "team": "Gettysburg",
-      "conference": "CC",
-      "bidType": "AQ",
-      "seed": 9,
-      "line": 3,
       "alwyni": 100.0
     },
     {
-      "team": "Wartburg",
-      "conference": "ARC",
+      "team": "Christopher Newport",
+      "conference": "C2C",
       "bidType": "AQ",
-      "seed": 10,
+      "seed": 9,
       "line": 3,
       "alwyni": 100.0
     },
@@ -93,17 +85,25 @@
       "team": "Hope",
       "conference": "MIAA",
       "bidType": "AQ",
-      "seed": 11,
+      "seed": 10,
       "line": 3,
       "alwyni": 99.9
     },
     {
-      "team": "Denison",
-      "conference": "NCAC",
+      "team": "Wartburg",
+      "conference": "ARC",
+      "bidType": "AQ",
+      "seed": 11,
+      "line": 3,
+      "alwyni": 100.0
+    },
+    {
+      "team": "Gettysburg",
+      "conference": "CC",
       "bidType": "AQ",
       "seed": 12,
       "line": 3,
-      "alwyni": 99.9
+      "alwyni": 100.0
     },
     {
       "team": "Babson",
@@ -111,7 +111,7 @@
       "bidType": "AQ",
       "seed": 13,
       "line": 4,
-      "alwyni": 97.2
+      "alwyni": 97.0
     },
     {
       "team": "UW-Whitewater",
@@ -119,87 +119,87 @@
       "bidType": "AL-03",
       "seed": 14,
       "line": 4,
-      "alwyni": 98.3
-    },
-    {
-      "team": "Ripon",
-      "conference": "MWC",
-      "bidType": "AQ",
-      "seed": 15,
-      "line": 4,
-      "alwyni": 95.4
-    },
-    {
-      "team": "Gustavus Adolphus",
-      "conference": "MIAC",
-      "bidType": "AQ",
-      "seed": 16,
-      "line": 4,
-      "alwyni": 89.0
+      "alwyni": 98.7
     },
     {
       "team": "Chicago",
       "conference": "UAA",
       "bidType": "AL-04",
+      "seed": 15,
+      "line": 4,
+      "alwyni": 96.5
+    },
+    {
+      "team": "Ripon",
+      "conference": "MWC",
+      "bidType": "AQ",
+      "seed": 16,
+      "line": 4,
+      "alwyni": 91.6
+    },
+    {
+      "team": "Hardin-Simmons",
+      "conference": "ASC",
+      "bidType": "AQ",
       "seed": 17,
       "line": 5,
-      "alwyni": 95.6
+      "alwyni": 87.2
     },
     {
-      "team": "Trine",
-      "conference": "MIAA",
-      "bidType": "AL-05",
+      "team": "Gustavus Adolphus",
+      "conference": "MIAC",
+      "bidType": "AQ",
       "seed": 18,
       "line": 5,
-      "alwyni": 95.3
-    },
-    {
-      "team": "Otterbein",
-      "conference": "OAC",
-      "bidType": "AQ",
-      "seed": 19,
-      "line": 5,
-      "alwyni": 90.9
+      "alwyni": 82.1
     },
     {
       "team": "Johnson & Wales Providence",
       "conference": "CNE",
       "bidType": "AQ",
+      "seed": 19,
+      "line": 5,
+      "alwyni": 89.1
+    },
+    {
+      "team": "Washington & Lee",
+      "conference": "ODAC",
+      "bidType": "AL-05",
       "seed": 20,
       "line": 5,
-      "alwyni": 91.2
+      "alwyni": 89.4
+    },
+    {
+      "team": "Otterbein",
+      "conference": "OAC",
+      "bidType": "AQ",
+      "seed": 21,
+      "line": 6,
+      "alwyni": 86.0
     },
     {
       "team": "Clark",
       "conference": "NEWMAC",
       "bidType": "AL-06",
-      "seed": 21,
-      "line": 6,
-      "alwyni": 91.1
-    },
-    {
-      "team": "Washington & Lee",
-      "conference": "ODAC",
-      "bidType": "AL-08",
       "seed": 22,
       "line": 6,
-      "alwyni": 86.3
-    },
-    {
-      "team": "Messiah",
-      "conference": "MACC",
-      "bidType": "AQ",
-      "seed": 23,
-      "line": 6,
-      "alwyni": 71.0
+      "alwyni": 89.3
     },
     {
       "team": "Bates",
       "conference": "NESCAC",
       "bidType": "AL-07",
+      "seed": 23,
+      "line": 6,
+      "alwyni": 86.6
+    },
+    {
+      "team": "Messiah",
+      "conference": "MACC",
+      "bidType": "AQ",
       "seed": 24,
       "line": 6,
-      "alwyni": 87.5
+      "alwyni": 68.5
     },
     {
       "team": "St. Joseph's Long Island",
@@ -207,79 +207,79 @@
       "bidType": "AQ",
       "seed": 25,
       "line": 7,
-      "alwyni": 81.6
-    },
-    {
-      "team": "Berry",
-      "conference": "SAA",
-      "bidType": "AQ",
-      "seed": 26,
-      "line": 7,
-      "alwyni": 68.9
-    },
-    {
-      "team": "Williams",
-      "conference": "NESCAC",
-      "bidType": "AL-09",
-      "seed": 27,
-      "line": 7,
-      "alwyni": 85.1
-    },
-    {
-      "team": "Emmanuel",
-      "conference": "GNAC",
-      "bidType": "AQ",
-      "seed": 28,
-      "line": 7,
-      "alwyni": 54.1
-    },
-    {
-      "team": "WashU",
-      "conference": "UAA",
-      "bidType": "AL-10",
-      "seed": 29,
-      "line": 8,
-      "alwyni": 77.4
-    },
-    {
-      "team": "Redlands",
-      "conference": "SCIAC",
-      "bidType": "AQ",
-      "seed": 30,
-      "line": 8,
-      "alwyni": 65.0
-    },
-    {
-      "team": "Transylvania",
-      "conference": "HCAC",
-      "bidType": "AQ",
-      "seed": 31,
-      "line": 8,
-      "alwyni": 69.1
+      "alwyni": 80.0
     },
     {
       "team": "Illinois Wesleyan",
       "conference": "CCIW",
       "bidType": "AQ",
-      "seed": 32,
-      "line": 8,
-      "alwyni": 45.6
+      "seed": 26,
+      "line": 7,
+      "alwyni": 62.5
     },
     {
-      "team": "Hardin-Simmons",
-      "conference": "ASC",
-      "bidType": "AL-13",
-      "seed": 33,
-      "line": 9,
-      "alwyni": 56.9
+      "team": "WashU",
+      "conference": "UAA",
+      "bidType": "AL-10",
+      "seed": 27,
+      "line": 7,
+      "alwyni": 79.9
+    },
+    {
+      "team": "Transylvania",
+      "conference": "HCAC",
+      "bidType": "AQ",
+      "seed": 28,
+      "line": 7,
+      "alwyni": 79.3
+    },
+    {
+      "team": "Trine",
+      "conference": "MIAA",
+      "bidType": "AL-08",
+      "seed": 29,
+      "line": 8,
+      "alwyni": 83.9
+    },
+    {
+      "team": "Williams",
+      "conference": "NESCAC",
+      "bidType": "AL-09",
+      "seed": 30,
+      "line": 8,
+      "alwyni": 81.7
+    },
+    {
+      "team": "Emmanuel",
+      "conference": "GNAC",
+      "bidType": "AQ",
+      "seed": 31,
+      "line": 8,
+      "alwyni": 47.9
+    },
+    {
+      "team": "Redlands",
+      "conference": "SCIAC",
+      "bidType": "AQ",
+      "seed": 32,
+      "line": 8,
+      "alwyni": 53.4
     },
     {
       "team": "Smith",
       "conference": "NEWMAC",
+      "bidType": "AL-12",
+      "seed": 33,
+      "line": 9,
+      "alwyni": 66.0
+    },
+    {
+      "team": "Catholic",
+      "conference": "LAND",
       "bidType": "AL-11",
       "seed": 34,
       "line": 9,
-      "alwyni": 68.9
+      "alwyni": 72.5
     },
     {
       "team": "Washington & Jefferson",
@@ -287,39 +287,39 @@
       "bidType": "AQ",
       "seed": 35,
       "line": 9,
-      "alwyni": 30.6
+      "alwyni": 27.5
     },
     {
-      "team": "Catholic",
-      "conference": "LAND",
-      "bidType": "AL-12",
+      "team": "Colby",
+      "conference": "NESCAC",
+      "bidType": "AL-13",
       "seed": 36,
       "line": 9,
-      "alwyni": 63.3
+      "alwyni": 62.2
+    },
+    {
+      "team": "Western New England",
+      "conference": "CNE",
+      "bidType": "AL-15",
+      "seed": 37,
+      "line": 10,
+      "alwyni": 51.4
+    },
+    {
+      "team": "Berry",
+      "conference": "SAA",
+      "bidType": "AQ",
+      "seed": 38,
+      "line": 10,
+      "alwyni": 33.1
     },
     {
       "team": "Middlebury",
       "conference": "NESCAC",
       "bidType": "AL-14",
-      "seed": 37,
-      "line": 10,
-      "alwyni": 56.5
-    },
-    {
-      "team": "Western New England",
-      "conference": "CNE",
-      "bidType": "AL-16",
-      "seed": 38,
-      "line": 10,
-      "alwyni": 50.6
-    },
-    {
-      "team": "Carnegie Mellon",
-      "conference": "UAA",
-      "bidType": "AL-15",
       "seed": 39,
       "line": 10,
-      "alwyni": 54.3
+      "alwyni": 51.7
     },
     {
       "team": "TCNJ",
@@ -327,7 +327,7 @@
       "bidType": "AL-17",
       "seed": 40,
       "line": 10,
-      "alwyni": 39.3
+      "alwyni": 40.8
     },
     {
       "team": "Whitman",
@@ -335,39 +335,39 @@
       "bidType": "AQ",
       "seed": 41,
       "line": 11,
-      "alwyni": 10.7
+      "alwyni": 9.8
     },
     {
-      "team": "East Texas Baptist",
-      "conference": "ASC",
-      "bidType": "AQ",
+      "team": "Carnegie Mellon",
+      "conference": "UAA",
+      "bidType": "AL-16",
       "seed": 42,
       "line": 11,
-      "alwyni": 16.6
+      "alwyni": 44.6
     },
     {
       "team": "Batten",
       "conference": "ODAC",
-      "bidType": "AL-19",
+      "bidType": "AL-18",
       "seed": 43,
       "line": 11,
-      "alwyni": 33.6
+      "alwyni": 37.4
     },
     {
-      "team": "Colby",
-      "conference": "NESCAC",
-      "bidType": "AL-18",
+      "team": "WPI",
+      "conference": "NEWMAC",
+      "bidType": "AL-19",
       "seed": 44,
       "line": 11,
-      "alwyni": 37.8
+      "alwyni": 37.0
     },
     {
-      "team": "UW-Stevens Point",
-      "conference": "WIAC",
+      "team": "Emory",
+      "conference": "UAA",
       "bidType": "AL-20",
       "seed": 45,
       "line": 12,
-      "alwyni": 33.5
+      "alwyni": 36.1
     },
     {
       "team": "SUNY Cobleskill",
@@ -375,47 +375,47 @@
       "bidType": "AQ",
       "seed": 46,
       "line": 12,
-      "alwyni": 18.3
+      "alwyni": 18.4
     },
     {
-      "team": "Emory",
-      "conference": "UAA",
+      "team": "Tufts",
+      "conference": "NESCAC",
       "bidType": "AL-21",
       "seed": 47,
       "line": 12,
-      "alwyni": 33.0
-    },
-    {
-      "team": "Keene St.",
-      "conference": "LEC",
-      "bidType": "AQ",
-      "seed": 48,
-      "line": 12,
-      "alwyni": 7.6
+      "alwyni": 33.5
     },
     {
       "team": "Rowan",
       "conference": "NJAC",
       "bidType": "AQ",
-      "seed": 49,
-      "line": 13,
-      "alwyni": 7.5
+      "seed": 48,
+      "line": 12,
+      "alwyni": 8.0
     },
     {
-      "team": "Webster",
-      "conference": "SLIAC",
+      "team": "Keene St.",
+      "conference": "LEC",
       "bidType": "AQ",
-      "seed": 50,
+      "seed": 49,
       "line": 13,
-      "alwyni": 0.0
+      "alwyni": 6.6
     },
     {
       "team": "Immaculata",
       "conference": "AEC",
       "bidType": "AQ",
+      "seed": 50,
+      "line": 13,
+      "alwyni": 0.5
+    },
+    {
+      "team": "Webster",
+      "conference": "SLIAC",
+      "bidType": "AQ",
       "seed": 51,
       "line": 13,
-      "alwyni": 0.4
+      "alwyni": 0.0
     },
     {
       "team": "Pfeiffer",
@@ -423,23 +423,23 @@
       "bidType": "AQ",
       "seed": 52,
       "line": 13,
+      "alwyni": 0.1
+    },
+    {
+      "team": "Wisconsin Lutheran",
+      "conference": "NACC",
+      "bidType": "AQ",
+      "seed": 53,
+      "line": 14,
       "alwyni": 0.2
     },
     {
       "team": "Nazareth",
       "conference": "E8",
       "bidType": "AQ",
-      "seed": 53,
-      "line": 14,
-      "alwyni": 0.4
-    },
-    {
-      "team": "St. Lawrence",
-      "conference": "LL",
-      "bidType": "AQ",
       "seed": 54,
       "line": 14,
-      "alwyni": 1.6
+      "alwyni": 0.2
     },
     {
       "team": "Hendrix",
@@ -455,7 +455,7 @@
       "bidType": "AQ",
       "seed": 56,
       "line": 14,
-      "alwyni": 0.0
+      "alwyni": 0.1
     },
     {
       "team": "Maine Maritime",
@@ -466,16 +466,16 @@
       "alwyni": 0.0
     },
     {
-      "team": "MSOE",
-      "conference": "NACC",
+      "team": "Piedmont",
+      "conference": "CCS",
       "bidType": "AQ",
       "seed": 58,
       "line": 15,
       "alwyni": 0.0
     },
     {
-      "team": "Piedmont",
-      "conference": "CCS",
+      "team": "Rensselaer",
+      "conference": "LL",
       "bidType": "AQ",
       "seed": 59,
       "line": 15,
@@ -490,16 +490,16 @@
       "alwyni": 0.0
     },
     {
-      "team": "Mt. Aloysius",
-      "conference": "AMCC",
+      "team": "Bethany Lutheran",
+      "conference": "UMAC",
       "bidType": "AQ",
       "seed": 61,
       "line": 16,
       "alwyni": 0.0
     },
     {
-      "team": "Bethany Lutheran",
-      "conference": "UMAC",
+      "team": "Mt. Aloysius",
+      "conference": "AMCC",
       "bidType": "AQ",
       "seed": 62,
       "line": 16,
@@ -524,94 +524,94 @@
   ],
   "teamsOut": [
     {
-      "team": "Hamilton",
-      "conference": "NESCAC",
+      "team": "UW-Stevens Point",
+      "conference": "WIAC",
       "bidType": "AL-22",
-      "alwyni": 31.2
+      "alwyni": 33.2
     },
     {
-      "team": "WPI",
-      "conference": "NEWMAC",
+      "team": "Hamilton",
+      "conference": "NESCAC",
       "bidType": "AL-23",
-      "alwyni": 28.4
+      "alwyni": 28.1
     },
     {
       "team": "University of New England",
       "conference": "CNE",
       "bidType": "AL-24",
-      "alwyni": 26.3
+      "alwyni": 24.6
     },
     {
-      "team": "St. Mary's (MN)",
-      "conference": "MIAC",
+      "team": "East Texas Baptist",
+      "conference": "ASC",
       "bidType": "AL-25",
-      "alwyni": 24.5
-    },
-    {
-      "team": "Rochester",
-      "conference": "UAA",
-      "bidType": "AL-26",
-      "alwyni": 24.2
+      "alwyni": 24.4
     },
     {
       "team": "Hollins",
       "conference": "ODAC",
-      "bidType": "AL-27",
-      "alwyni": 23.5
-    },
-    {
-      "team": "Connecticut College",
-      "conference": "NESCAC",
-      "bidType": "AL-28",
-      "alwyni": 23.1
+      "bidType": "AL-26",
+      "alwyni": 22.5
     },
     {
       "team": "Endicott",
       "conference": "CNE",
-      "bidType": "AL-29",
-      "alwyni": 20.0
+      "bidType": "AL-27",
+      "alwyni": 20.7
     },
     {
-      "team": "Drew",
-      "conference": "LAND",
-      "bidType": "AL-30",
+      "team": "Montclair St.",
+      "conference": "NJAC",
+      "bidType": "AL-28",
+      "alwyni": 19.1
+    },
+    {
+      "team": "UW-Eau Claire",
+      "conference": "WIAC",
+      "bidType": "AL-29",
       "alwyni": 18.9
+    },
+    {
+      "team": "William Paterson",
+      "conference": "NJAC",
+      "bidType": "AL-30",
+      "alwyni": 18.6
     },
     {
       "team": "Ohio Wesleyan",
       "conference": "NCAC",
       "bidType": "AL-31",
-      "alwyni": 17.7
+      "alwyni": 17.8
+    },
+    {
+      "team": "Rochester",
+      "conference": "UAA",
+      "bidType": "AL-32",
+      "alwyni": 17.5
     },
     {
       "team": "UW-Stout",
       "conference": "WIAC",
-      "bidType": "AL-32",
-      "alwyni": 17.6
-    },
-    {
-      "team": "William Paterson",
-      "conference": "NJAC",
       "bidType": "AL-33",
-      "alwyni": 16.3
+      "alwyni": 16.8
     },
     {
       "team": "McDaniel",
       "conference": "CC",
       "bidType": "AL-34",
-      "alwyni": 13.3
+      "alwyni": 14.9
     },
     {
-      "team": "Tufts",
+      "team": "Connecticut College",
       "conference": "NESCAC",
       "bidType": "AL-35",
-      "alwyni": 13.1
+      "alwyni": 12.4
     },
     {
       "team": "Hamline",
       "conference": "MIAC",
       "bidType": "AL-36",
-      "alwyni": 11.2
+      "alwyni": 11.8
     }
   ]
 }
