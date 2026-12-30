@@ -4,65 +4,23 @@
   "sport": "Men's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-29T09:12:00-05:00",
-  "today": "2026-12-29",
+  "updated": "2026-12-30T07:58:00-05:00",
+  "today": "2026-12-30",
   "undefeatedTeams": 15,
-  "playingToday": 4,
+  "playingToday": 6,
   "teams": [
-    {
-      "team": "Bridgewater (VA)",
-      "conference": "ODAC",
-      "wins": 6,
-      "losses": 0,
-      "ties": 0,
-      "tournamentChance": 39.7,
-      "nextGame": {
-        "opponent": "Susquehanna",
-        "location": "neutral",
-        "date": "2026-12-29",
-        "winChance": 58
-      }
-    },
     {
       "team": "St. Norbert",
       "conference": "NACC",
-      "wins": 10,
+      "wins": 11,
       "losses": 0,
       "ties": 0,
       "tournamentChance": 97.2,
       "nextGame": {
-        "opponent": "Hamline",
+        "opponent": "Coe",
         "location": "home",
-        "date": "2026-12-29",
-        "winChance": 67
-      }
-    },
-    {
-      "team": "Penn St. Behrend",
-      "conference": "AMCC",
-      "wins": 8,
-      "losses": 0,
-      "ties": 0,
-      "tournamentChance": 85.5,
-      "nextGame": {
-        "opponent": "Messiah",
-        "location": "neutral",
-        "date": "2026-12-29",
-        "winChance": 88
-      }
-    },
-    {
-      "team": "Carthage",
-      "conference": "CCIW",
-      "wins": 11,
-      "losses": 0,
-      "ties": 0,
-      "tournamentChance": 91.5,
-      "nextGame": {
-        "opponent": "Spalding",
-        "location": "home",
-        "date": "2026-12-29",
-        "winChance": 99
+        "date": "2026-12-30",
+        "winChance": 85
       }
     },
     {
@@ -76,21 +34,7 @@
         "opponent": "Bowdoin",
         "location": "home",
         "date": "2026-12-30",
-        "winChance": 92
-      }
-    },
-    {
-      "team": "Roanoke",
-      "conference": "ODAC",
-      "wins": 9,
-      "losses": 0,
-      "ties": 0,
-      "tournamentChance": 99.5,
-      "nextGame": {
-        "opponent": "Susquehanna",
-        "location": "home",
-        "date": "2026-12-30",
-        "winChance": 95
+        "winChance": 94
       }
     },
     {
@@ -102,6 +46,20 @@
       "tournamentChance": 100.0,
       "nextGame": {
         "opponent": "Oswego St.",
+        "location": "home",
+        "date": "2026-12-30",
+        "winChance": 96
+      }
+    },
+    {
+      "team": "Roanoke",
+      "conference": "ODAC",
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "tournamentChance": 99.5,
+      "nextGame": {
+        "opponent": "Susquehanna",
         "location": "home",
         "date": "2026-12-30",
         "winChance": 96
@@ -146,7 +104,7 @@
         "opponent": "Williams",
         "location": "neutral",
         "date": "2027-01-01",
-        "winChance": 73
+        "winChance": 72
       }
     },
     {
@@ -161,6 +119,20 @@
         "location": "neutral",
         "date": "2027-01-01",
         "winChance": 93
+      }
+    },
+    {
+      "team": "Penn St. Behrend",
+      "conference": "AMCC",
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "tournamentChance": 85.5,
+      "nextGame": {
+        "opponent": "Case Western",
+        "location": "away",
+        "date": "2027-01-02",
+        "winChance": 36
       }
     },
     {
@@ -206,6 +178,20 @@
       }
     },
     {
+      "team": "Bridgewater (VA)",
+      "conference": "ODAC",
+      "wins": 7,
+      "losses": 0,
+      "ties": 0,
+      "tournamentChance": 39.7,
+      "nextGame": {
+        "opponent": "Penn St. Harrisburg",
+        "location": "away",
+        "date": "2027-01-03",
+        "winChance": 48
+      }
+    },
+    {
       "team": "SUNY Poly",
       "conference": "E8",
       "wins": 9,
@@ -216,7 +202,21 @@
         "opponent": "SUNY Geneseo",
         "location": "away",
         "date": "2027-01-05",
-        "winChance": 36
+        "winChance": 34
+      }
+    },
+    {
+      "team": "Carthage",
+      "conference": "CCIW",
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "tournamentChance": 91.5,
+      "nextGame": {
+        "opponent": "North Central (IL)",
+        "location": "home",
+        "date": "2027-01-06",
+        "winChance": 82
       }
     }
   ]
