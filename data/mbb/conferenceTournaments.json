@@ -8,6 +8,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-22", "2027-02-24", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 5,
@@ -30,20 +31,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Immaculata",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Centenary (NJ)",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-22"
         },
         {
           "name": "Semifinals",
@@ -55,7 +57,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Marymount",
                   "text": null,
                   "from": null
                 },
@@ -73,20 +75,21 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Pratt",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Gwynedd Mercy",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-24"
         },
         {
           "name": "Final",
@@ -111,9 +114,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2024-25",
         "complete": true,
@@ -139,38 +145,11 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Centenary (NJ)",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [5, 8],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Gwynedd Mercy",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [5, 6],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Immaculata",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [4, 8],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
           "team": "Marymount",
           "division": null,
           "conference": [0, 0],
           "overall": [4, 8],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -179,7 +158,34 @@
           "division": null,
           "conference": [0, 0],
           "overall": [6, 4],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Gwynedd Mercy",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 6],
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Immaculata",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [4, 8],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Centenary (NJ)",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 8],
+          "seed": "5"
         },
         {
           "place": 1,
@@ -198,6 +204,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -220,13 +227,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Pitt-Greensburg",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Penn St. Altoona",
                   "text": null,
                   "from": null
                 }
@@ -238,20 +245,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "La Roche",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Mt. Aloysius",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-23"
         },
         {
           "name": "Semifinals",
@@ -263,7 +271,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Penn St. Behrend",
                   "text": null,
                   "from": null
                 },
@@ -281,7 +289,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Hilbert",
                   "text": null,
                   "from": null
                 },
@@ -294,7 +302,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-26"
         },
         {
           "name": "Final",
@@ -319,19 +328,22 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
         {
           "place": 1,
           "tied": true,
-          "team": "Carlow",
+          "team": "Penn St. Behrend",
           "division": null,
           "conference": [0, 0],
-          "overall": [0, 7],
-          "seed": null
+          "overall": [9, 0],
+          "seed": "1"
         },
         {
           "place": 1,
@@ -340,7 +352,16 @@
           "division": null,
           "conference": [0, 0],
           "overall": [9, 1],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Pitt-Greensburg",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 6],
+          "seed": "3"
         },
         {
           "place": 1,
@@ -349,7 +370,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [1, 10],
-          "seed": null
+          "seed": "4"
         },
         {
           "place": 1,
@@ -358,7 +379,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [3, 7],
-          "seed": null
+          "seed": "5"
         },
         {
           "place": 1,
@@ -367,16 +388,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [2, 7],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Penn St. Behrend",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [9, 0],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 1,
@@ -390,10 +402,10 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Pitt-Greensburg",
+          "team": "Carlow",
           "division": null,
           "conference": [0, 0],
-          "overall": [5, 6],
+          "overall": [0, 7],
           "seed": null
         }
       ]
@@ -404,6 +416,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://rollrivers.com/sports/2026/3/26/2627_champdates.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -426,13 +439,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Wartburg",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Central",
                   "text": null,
                   "from": null
                 }
@@ -444,20 +457,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Loras",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Dubuque",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -469,7 +483,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Nebraska Wesleyan",
                   "text": null,
                   "from": null
                 },
@@ -487,7 +501,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Simpson",
                   "text": null,
                   "from": null
                 },
@@ -500,7 +514,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -525,9 +540,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2018-19",
         "complete": true,
@@ -553,11 +571,47 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Buena Vista",
+          "team": "Nebraska Wesleyan",
           "division": null,
           "conference": [0, 0],
-          "overall": [2, 8],
-          "seed": null
+          "overall": [8, 3],
+          "seed": "1"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Simpson",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [7, 3],
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Wartburg",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [7, 3],
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Loras",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [7, 3],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Dubuque",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [6, 5],
+          "seed": "5"
         },
         {
           "place": 1,
@@ -566,7 +620,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [5, 4],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 1,
@@ -580,46 +634,10 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Dubuque",
+          "team": "Buena Vista",
           "division": null,
           "conference": [0, 0],
-          "overall": [6, 5],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Loras",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [7, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Nebraska Wesleyan",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [8, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Simpson",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [7, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Wartburg",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [7, 3],
+          "overall": [2, 8],
           "seed": null
         }
       ]
@@ -630,10 +648,13 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "datesSource": "https://ascsports.org/sports/2026/8/10/_0810265756.aspx",
+      "expectedDates": [],
       "format": null,
       "reason": "The tournament has one more round than last season. We did not find the number of teams.",
       "hosts": null,
       "rounds": null,
+      "simulatedSeeds": [],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -659,10 +680,10 @@
         {
           "place": 1,
           "tied": true,
-          "team": "East Texas Baptist",
+          "team": "Mary Hardin-Baylor",
           "division": null,
           "conference": [0, 0],
-          "overall": [5, 7],
+          "overall": [9, 4],
           "seed": null
         },
         {
@@ -677,19 +698,19 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Howard Payne",
+          "team": "Schreiner",
           "division": null,
           "conference": [0, 0],
-          "overall": [5, 4],
+          "overall": [6, 9],
           "seed": null
         },
         {
           "place": 1,
           "tied": true,
-          "team": "Mary Hardin-Baylor",
+          "team": "Howard Payne",
           "division": null,
           "conference": [0, 0],
-          "overall": [9, 4],
+          "overall": [5, 4],
           "seed": null
         },
         {
@@ -704,10 +725,10 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Schreiner",
+          "team": "East Texas Baptist",
           "division": null,
           "conference": [0, 0],
-          "overall": [6, 9],
+          "overall": [5, 7],
           "seed": null
         }
       ]
@@ -718,21 +739,15 @@
       "champion": null,
       "dates": ["2027-02-25", "2027-02-26", "2027-02-27"],
       "datesSource": "https://www.c2csports.com/information/championships/index",
+      "expectedDates": [],
       "format": null,
       "reason": "We did not find how the conference seeds the tournament.",
       "hosts": null,
       "rounds": null,
+      "simulatedSeeds": [],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Christopher Newport",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [11, 3],
-          "seed": null
-        },
         {
           "place": 1,
           "tied": true,
@@ -740,6 +755,15 @@
           "division": null,
           "conference": [0, 0],
           "overall": [11, 1],
+          "seed": null
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Christopher Newport",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [11, 3],
           "seed": null
         },
         {
@@ -777,6 +801,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-26", "2027-02-28"],
       "datesSource": "https://centennial.org/sports/2026/6/30/2026-27-cc-championship-dates-info.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 6,
@@ -799,13 +824,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Gettysburg",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Franklin & Marshall",
                   "text": null,
                   "from": null
                 }
@@ -817,20 +842,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Swarthmore",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Dickinson",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -842,7 +868,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Johns Hopkins",
                   "text": null,
                   "from": null
                 },
@@ -860,7 +886,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Ursinus",
                   "text": null,
                   "from": null
                 },
@@ -873,7 +899,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -898,9 +925,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2026-27",
         "complete": true,
@@ -926,20 +956,20 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Dickinson",
+          "team": "Johns Hopkins",
           "division": null,
           "conference": [0, 0],
-          "overall": [6, 4],
-          "seed": null
+          "overall": [6, 3],
+          "seed": "1"
         },
         {
           "place": 1,
           "tied": true,
-          "team": "Franklin & Marshall",
+          "team": "Ursinus",
           "division": null,
           "conference": [0, 0],
-          "overall": [5, 6],
-          "seed": null
+          "overall": [9, 2],
+          "seed": "2"
         },
         {
           "place": 1,
@@ -948,7 +978,34 @@
           "division": null,
           "conference": [0, 0],
           "overall": [6, 5],
-          "seed": null
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Swarthmore",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [8, 2],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Dickinson",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [6, 4],
+          "seed": "5"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Franklin & Marshall",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 6],
+          "seed": "6"
         },
         {
           "place": 1,
@@ -957,24 +1014,6 @@
           "division": null,
           "conference": [0, 0],
           "overall": [6, 4],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Johns Hopkins",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [6, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "McDaniel",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [3, 5],
           "seed": null
         },
         {
@@ -989,28 +1028,19 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Swarthmore",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [8, 2],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Ursinus",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [9, 2],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
           "team": "Washington College",
           "division": null,
           "conference": [0, 0],
           "overall": [7, 4],
+          "seed": null
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "McDaniel",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [3, 5],
           "seed": null
         }
       ]
@@ -1021,6 +1051,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "datesSource": "https://cciw.org/news/2026/9/3/general-cciw-announces-2026-27-championship-schedule.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -1074,7 +1105,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -1086,7 +1118,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Carthage",
                   "text": null,
                   "from": null
                 },
@@ -1104,7 +1136,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Wheaton (IL)",
                   "text": null,
                   "from": null
                 },
@@ -1117,7 +1149,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -1142,9 +1175,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2019-20",
         "complete": true,
@@ -1178,7 +1214,7 @@
           "division": null,
           "conference": [3, 0],
           "overall": [12, 0],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -1187,7 +1223,7 @@
           "division": null,
           "conference": [3, 0],
           "overall": [10, 0],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 3,
@@ -1260,6 +1296,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -1282,13 +1319,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "LaGrange",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Huntingdon",
                   "text": null,
                   "from": null
                 }
@@ -1300,20 +1337,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Asbury",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Covenant",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-23"
         },
         {
           "name": "Semifinals",
@@ -1325,7 +1363,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Belhaven",
                   "text": null,
                   "from": null
                 },
@@ -1343,7 +1381,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Piedmont",
                   "text": null,
                   "from": null
                 },
@@ -1356,7 +1394,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-26"
         },
         {
           "name": "Final",
@@ -1381,9 +1420,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2024-25",
         "complete": false,
@@ -1396,47 +1438,11 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Asbury",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [5, 4],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
           "team": "Belhaven",
           "division": null,
           "conference": [0, 0],
           "overall": [9, 2],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Covenant",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [2, 6],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Huntingdon",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [2, 4],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "LaGrange",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [2, 6],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -1445,7 +1451,43 @@
           "division": null,
           "conference": [0, 0],
           "overall": [7, 4],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "LaGrange",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [2, 6],
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Asbury",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 4],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Covenant",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [2, 6],
+          "seed": "5"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Huntingdon",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [2, 4],
+          "seed": "6"
         }
       ]
     },
@@ -1455,6 +1497,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://cnesports.org/sports/2026/7/31/2026-27-CNE-Champs.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -1477,13 +1520,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Gordon",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Suffolk",
                   "text": null,
                   "from": null
                 }
@@ -1495,20 +1538,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Wentworth",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Nichols",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -1520,7 +1564,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Western New England",
                   "text": null,
                   "from": null
                 },
@@ -1538,7 +1582,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Endicott",
                   "text": null,
                   "from": null
                 },
@@ -1551,7 +1595,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -1576,20 +1621,14 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Endicott",
-          "division": null,
-          "conference": [2, 0],
-          "overall": [10, 1],
-          "seed": null
-        },
         {
           "place": 1,
           "tied": true,
@@ -1597,7 +1636,16 @@
           "division": null,
           "conference": [2, 0],
           "overall": [10, 0],
-          "seed": null
+          "seed": "1"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Endicott",
+          "division": null,
+          "conference": [2, 0],
+          "overall": [10, 1],
+          "seed": "2"
         },
         {
           "place": 3,
@@ -1606,16 +1654,7 @@
           "division": null,
           "conference": [2, 1],
           "overall": [8, 4],
-          "seed": null
-        },
-        {
-          "place": 3,
-          "tied": true,
-          "team": "Nichols",
-          "division": null,
-          "conference": [2, 1],
-          "overall": [6, 5],
-          "seed": null
+          "seed": "3"
         },
         {
           "place": 3,
@@ -1624,16 +1663,16 @@
           "division": null,
           "conference": [2, 1],
           "overall": [5, 6],
-          "seed": null
+          "seed": "4"
         },
         {
-          "place": 6,
+          "place": 3,
           "tied": true,
-          "team": "Roger Williams",
+          "team": "Nichols",
           "division": null,
-          "conference": [1, 1],
-          "overall": [5, 5],
-          "seed": null
+          "conference": [2, 1],
+          "overall": [6, 5],
+          "seed": "5"
         },
         {
           "place": 6,
@@ -1642,6 +1681,15 @@
           "division": null,
           "conference": [1, 1],
           "overall": [8, 3],
+          "seed": "6"
+        },
+        {
+          "place": 6,
+          "tied": true,
+          "team": "Roger Williams",
+          "division": null,
+          "conference": [1, 1],
+          "overall": [5, 5],
           "seed": null
         },
         {
@@ -1688,6 +1736,7 @@
       "champion": null,
       "dates": ["2027-02-20", "2027-02-23", "2027-02-26"],
       "datesSource": "https://s3.amazonaws.com/sidearm.sites/cunyathletics.com/documents/2026/7/2/Section_2_2026_27_Sports_By_Laws.pdf",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 6,
@@ -1710,13 +1759,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Baruch",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "York (NY)",
                   "text": null,
                   "from": null
                 }
@@ -1728,20 +1777,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Medgar Evers",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "CCNY",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -1753,7 +1803,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Lehman",
                   "text": null,
                   "from": null
                 },
@@ -1771,7 +1821,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Brooklyn",
                   "text": null,
                   "from": null
                 },
@@ -1784,7 +1834,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -1809,9 +1860,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2026-27",
         "complete": true,
@@ -1841,11 +1895,11 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Baruch",
+          "team": "Lehman",
           "division": null,
           "conference": [1, 0],
-          "overall": [2, 10],
-          "seed": null
+          "overall": [6, 5],
+          "seed": "1"
         },
         {
           "place": 1,
@@ -1854,16 +1908,16 @@
           "division": null,
           "conference": [1, 0],
           "overall": [5, 7],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 1,
           "tied": true,
-          "team": "Lehman",
+          "team": "Baruch",
           "division": null,
           "conference": [1, 0],
-          "overall": [6, 5],
-          "seed": null
+          "overall": [2, 10],
+          "seed": "3"
         },
         {
           "place": 1,
@@ -1872,7 +1926,7 @@
           "division": null,
           "conference": [1, 0],
           "overall": [1, 7],
-          "seed": null
+          "seed": "4"
         },
         {
           "place": 5,
@@ -1881,16 +1935,16 @@
           "division": null,
           "conference": [0, 1],
           "overall": [5, 5],
-          "seed": null
+          "seed": "5"
         },
         {
           "place": 5,
           "tied": true,
-          "team": "Hunter",
+          "team": "York (NY)",
           "division": null,
           "conference": [0, 1],
-          "overall": [3, 9],
-          "seed": null
+          "overall": [0, 10],
+          "seed": "6"
         },
         {
           "place": 5,
@@ -1904,10 +1958,10 @@
         {
           "place": 5,
           "tied": true,
-          "team": "York (NY)",
+          "team": "Hunter",
           "division": null,
           "conference": [0, 1],
-          "overall": [0, 10],
+          "overall": [3, 9],
           "seed": null
         }
       ]
@@ -1918,6 +1972,7 @@
       "champion": null,
       "dates": ["2027-02-20", "2027-02-24", "2027-02-27"],
       "datesSource": "https://empire8.com/sports/2026/7/31/2026-27_E8Championship_Dates.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 8,
@@ -2007,7 +2062,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -2050,7 +2106,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -2075,9 +2132,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -2216,6 +2276,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 8,
@@ -2238,13 +2299,13 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Albertus Magnus",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "8",
-                  "team": null,
+                  "team": "New England College",
                   "text": null,
                   "from": null
                 }
@@ -2256,13 +2317,13 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "St. Joseph's (ME)",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "7",
-                  "team": null,
+                  "team": "St. Joseph (CT)",
                   "text": null,
                   "from": null
                 }
@@ -2274,13 +2335,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Lasell",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Dean",
                   "text": null,
                   "from": null
                 }
@@ -2292,7 +2353,7 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Norwich",
                   "text": null,
                   "from": null
                 },
@@ -2305,7 +2366,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-23"
         },
         {
           "name": "Semifinals",
@@ -2348,7 +2410,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-25"
         },
         {
           "name": "Final",
@@ -2373,9 +2436,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "6", "7", "8"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2024-25",
         "complete": true,
@@ -2405,25 +2471,7 @@
           "division": null,
           "conference": [2, 0],
           "overall": [7, 2],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Lasell",
-          "division": null,
-          "conference": [2, 0],
-          "overall": [5, 5],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Norwich",
-          "division": null,
-          "conference": [2, 0],
-          "overall": [5, 3],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -2432,7 +2480,25 @@
           "division": null,
           "conference": [2, 0],
           "overall": [8, 3],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Lasell",
+          "division": null,
+          "conference": [2, 0],
+          "overall": [5, 5],
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Norwich",
+          "division": null,
+          "conference": [2, 0],
+          "overall": [5, 3],
+          "seed": "4"
         },
         {
           "place": 5,
@@ -2450,16 +2516,7 @@
           "division": null,
           "conference": [1, 1],
           "overall": [5, 2],
-          "seed": null
-        },
-        {
-          "place": 6,
-          "tied": true,
-          "team": "New England College",
-          "division": null,
-          "conference": [1, 1],
-          "overall": [5, 3],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 6,
@@ -2468,7 +2525,16 @@
           "division": null,
           "conference": [1, 1],
           "overall": [4, 7],
-          "seed": null
+          "seed": "7"
+        },
+        {
+          "place": 6,
+          "tied": true,
+          "team": "New England College",
+          "division": null,
+          "conference": [1, 1],
+          "overall": [5, 3],
+          "seed": "8"
         },
         {
           "place": 9,
@@ -2477,15 +2543,6 @@
           "division": null,
           "conference": [1, 2],
           "overall": [5, 6],
-          "seed": null
-        },
-        {
-          "place": 10,
-          "tied": true,
-          "team": "Colby-Sawyer",
-          "division": null,
-          "conference": [0, 2],
-          "overall": [4, 7],
           "seed": null
         },
         {
@@ -2500,10 +2557,10 @@
         {
           "place": 10,
           "tied": true,
-          "team": "Mitchell",
+          "team": "Colby-Sawyer",
           "division": null,
           "conference": [0, 2],
-          "overall": [2, 8],
+          "overall": [4, 7],
           "seed": null
         },
         {
@@ -2514,6 +2571,15 @@
           "conference": [0, 3],
           "overall": [3, 8],
           "seed": null
+        },
+        {
+          "place": 10,
+          "tied": true,
+          "team": "Mitchell",
+          "division": null,
+          "conference": [0, 2],
+          "overall": [2, 8],
+          "seed": null
         }
       ]
     },
@@ -2523,6 +2589,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-26", "2027-02-27", "2027-02-28"],
       "format": {
         "season": "2025-26",
         "teams": 8,
@@ -2612,7 +2679,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-26"
         },
         {
           "name": "Semifinals",
@@ -2655,7 +2723,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         },
         {
           "name": "Final",
@@ -2680,9 +2749,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-28"
         }
       ],
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": "2025-26",
         "complete": true,
@@ -2797,6 +2869,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://landmarkconference.org/sports/2025/7/15/26-27-championship-schedule.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -2850,7 +2923,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -2893,7 +2967,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -2918,9 +2993,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -3045,6 +3123,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -3073,7 +3152,7 @@
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "UMass Boston",
                   "text": null,
                   "from": null
                 }
@@ -3085,20 +3164,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Southern Maine",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Keene St.",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-23"
         },
         {
           "name": "Semifinals",
@@ -3110,7 +3190,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Eastern Connecticut St.",
                   "text": null,
                   "from": null
                 },
@@ -3128,7 +3208,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Rhode Island College",
                   "text": null,
                   "from": null
                 },
@@ -3141,7 +3221,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-25"
         },
         {
           "name": "Final",
@@ -3166,9 +3247,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
         {
@@ -3178,7 +3262,7 @@
           "division": null,
           "conference": [1, 0],
           "overall": [5, 5],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -3187,7 +3271,7 @@
           "division": null,
           "conference": [3, 0],
           "overall": [4, 5],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 3,
@@ -3201,20 +3285,20 @@
         {
           "place": 4,
           "tied": true,
-          "team": "Keene St.",
-          "division": null,
-          "conference": [1, 1],
-          "overall": [5, 6],
-          "seed": null
-        },
-        {
-          "place": 4,
-          "tied": true,
           "team": "Southern Maine",
           "division": null,
           "conference": [1, 1],
           "overall": [9, 2],
-          "seed": null
+          "seed": "4"
+        },
+        {
+          "place": 4,
+          "tied": true,
+          "team": "Keene St.",
+          "division": null,
+          "conference": [1, 1],
+          "overall": [5, 6],
+          "seed": "5"
         },
         {
           "place": 4,
@@ -3223,7 +3307,7 @@
           "division": null,
           "conference": [1, 1],
           "overall": [4, 7],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 4,
@@ -3260,6 +3344,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-26", "2027-02-28"],
       "datesSource": "https://libertyleagueathletics.com/sports/2023/6/16/GEN_0616234449.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -3282,13 +3367,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Hobart",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Ithaca",
                   "text": null,
                   "from": null
                 }
@@ -3300,20 +3385,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "RIT",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Clarkson",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -3325,7 +3411,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Union",
                   "text": null,
                   "from": null
                 },
@@ -3343,7 +3429,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Vassar",
                   "text": null,
                   "from": null
                 },
@@ -3356,7 +3442,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -3381,9 +3468,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2025-26",
         "complete": false,
@@ -3400,7 +3490,7 @@
           "division": null,
           "conference": [3, 0],
           "overall": [7, 3],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -3409,16 +3499,7 @@
           "division": null,
           "conference": [3, 0],
           "overall": [7, 3],
-          "seed": null
-        },
-        {
-          "place": 3,
-          "tied": true,
-          "team": "Clarkson",
-          "division": null,
-          "conference": [2, 1],
-          "overall": [5, 3],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 3,
@@ -3427,7 +3508,7 @@
           "division": null,
           "conference": [2, 1],
           "overall": [6, 4],
-          "seed": null
+          "seed": "3"
         },
         {
           "place": 3,
@@ -3436,7 +3517,16 @@
           "division": null,
           "conference": [2, 1],
           "overall": [7, 3],
-          "seed": null
+          "seed": "4"
+        },
+        {
+          "place": 3,
+          "tied": true,
+          "team": "Clarkson",
+          "division": null,
+          "conference": [2, 1],
+          "overall": [5, 3],
+          "seed": "5"
         },
         {
           "place": 6,
@@ -3445,7 +3535,7 @@
           "division": null,
           "conference": [1, 2],
           "overall": [6, 3],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 6,
@@ -3468,19 +3558,19 @@
         {
           "place": 9,
           "tied": true,
-          "team": "Bard",
+          "team": "Skidmore",
           "division": null,
           "conference": [0, 3],
-          "overall": [2, 8],
+          "overall": [5, 5],
           "seed": null
         },
         {
           "place": 9,
           "tied": true,
-          "team": "Skidmore",
+          "team": "Bard",
           "division": null,
           "conference": [0, 3],
-          "overall": [5, 5],
+          "overall": [2, 8],
           "seed": null
         }
       ]
@@ -3491,10 +3581,13 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-22", "2027-02-24", "2027-02-27"],
       "format": null,
       "reason": "The tournament has one more round than last season. We did not find the number of teams.",
       "hosts": null,
       "rounds": null,
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -3604,10 +3697,13 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-22", "2027-02-24", "2027-02-27"],
       "format": null,
       "reason": "The tournament has one more round than last season. We did not find the number of teams.",
       "hosts": null,
       "rounds": null,
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -3717,6 +3813,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://www.mascac.com/information/championships/Championship_Central",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -3739,13 +3836,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Fitchburg St.",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Framingham St.",
                   "text": null,
                   "from": null
                 }
@@ -3757,20 +3854,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Bridgewater St.",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Worcester St.",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -3782,7 +3880,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Salem St.",
                   "text": null,
                   "from": null
                 },
@@ -3800,7 +3898,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Westfield St.",
                   "text": null,
                   "from": null
                 },
@@ -3813,7 +3911,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -3838,47 +3937,14 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Bridgewater St.",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [5, 5],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Fitchburg St.",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [5, 7],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Framingham St.",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [4, 6],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "MCLA",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [1, 11],
-          "seed": null
-        },
         {
           "place": 1,
           "tied": true,
@@ -3886,7 +3952,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [5, 5],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -3895,7 +3961,25 @@
           "division": null,
           "conference": [0, 0],
           "overall": [5, 4],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Fitchburg St.",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 7],
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Bridgewater St.",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 5],
+          "seed": "4"
         },
         {
           "place": 1,
@@ -3904,6 +3988,24 @@
           "division": null,
           "conference": [0, 0],
           "overall": [3, 9],
+          "seed": "5"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Framingham St.",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [4, 6],
+          "seed": "6"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "MCLA",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [1, 11],
           "seed": null
         }
       ]
@@ -3914,6 +4016,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -3936,13 +4039,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Trine",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Adrian",
                   "text": null,
                   "from": null
                 }
@@ -3954,20 +4057,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Calvin",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Kalamazoo",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-23"
         },
         {
           "name": "Semifinals",
@@ -3979,7 +4083,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Hope",
                   "text": null,
                   "from": null
                 },
@@ -3997,7 +4101,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Olivet",
                   "text": null,
                   "from": null
                 },
@@ -4010,7 +4114,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-25"
         },
         {
           "name": "Final",
@@ -4035,11 +4140,59 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Hope",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [9, 2],
+          "seed": "1"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Olivet",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [8, 3],
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Trine",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 6],
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Calvin",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [4, 6],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Kalamazoo",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [5, 5],
+          "seed": "5"
+        },
         {
           "place": 1,
           "tied": true,
@@ -4047,7 +4200,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [3, 7],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 1,
@@ -4066,51 +4219,6 @@
           "conference": [0, 0],
           "overall": [4, 7],
           "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Calvin",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [4, 6],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Hope",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [9, 2],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Kalamazoo",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [5, 5],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Olivet",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [8, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Trine",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [5, 6],
-          "seed": null
         }
       ]
     },
@@ -4120,6 +4228,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://miac_ftp.sidearmsports.com/custompages/policy_book/2627PolicyBook.pdf",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 6,
@@ -4148,7 +4257,7 @@
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Macalester",
                   "text": null,
                   "from": null
                 }
@@ -4166,14 +4275,15 @@
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Augsburg",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -4185,7 +4295,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Gustavus Adolphus",
                   "text": null,
                   "from": null
                 },
@@ -4203,7 +4313,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "St. John's",
                   "text": null,
                   "from": null
                 },
@@ -4216,7 +4326,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -4241,9 +4352,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2026-27",
         "complete": true,
@@ -4270,7 +4384,7 @@
           "division": null,
           "conference": [3, 0],
           "overall": [11, 1],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -4279,7 +4393,7 @@
           "division": null,
           "conference": [2, 0],
           "overall": [11, 0],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 3,
@@ -4306,16 +4420,7 @@
           "division": null,
           "conference": [1, 1],
           "overall": [7, 4],
-          "seed": null
-        },
-        {
-          "place": 5,
-          "tied": true,
-          "team": "Bethel",
-          "division": null,
-          "conference": [1, 1],
-          "overall": [4, 6],
-          "seed": null
+          "seed": "5"
         },
         {
           "place": 5,
@@ -4324,6 +4429,15 @@
           "division": null,
           "conference": [1, 1],
           "overall": [4, 7],
+          "seed": "6"
+        },
+        {
+          "place": 5,
+          "tied": true,
+          "team": "Bethel",
+          "division": null,
+          "conference": [1, 1],
+          "overall": [4, 6],
           "seed": null
         },
         {
@@ -4338,19 +4452,19 @@
         {
           "place": 9,
           "tied": true,
-          "team": "Carleton",
+          "team": "Hamline",
           "division": null,
           "conference": [0, 2],
-          "overall": [5, 6],
+          "overall": [8, 3],
           "seed": null
         },
         {
           "place": 9,
           "tied": true,
-          "team": "Hamline",
+          "team": "Carleton",
           "division": null,
           "conference": [0, 2],
-          "overall": [8, 3],
+          "overall": [5, 6],
           "seed": null
         },
         {
@@ -4370,6 +4484,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "datesSource": "https://midwestconference.org/news/2026/10/26/general-grinnell-college-picked-to-repeat-as-mwc-mens-basketball-preseason-poll-is-announced.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 6,
@@ -4392,13 +4507,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Grinnell",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Ripon",
                   "text": null,
                   "from": null
                 }
@@ -4410,20 +4525,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Lawrence",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Luther",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -4453,7 +4569,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Illinois College",
                   "text": null,
                   "from": null
                 },
@@ -4466,7 +4582,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -4491,9 +4608,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2013-14",
         "complete": true,
@@ -4528,20 +4648,20 @@
         {
           "place": 2,
           "tied": true,
-          "team": "Grinnell",
-          "division": null,
-          "conference": [4, 1],
-          "overall": [8, 2],
-          "seed": null
-        },
-        {
-          "place": 2,
-          "tied": true,
           "team": "Illinois College",
           "division": null,
           "conference": [4, 1],
           "overall": [6, 5],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 2,
+          "tied": true,
+          "team": "Grinnell",
+          "division": null,
+          "conference": [4, 1],
+          "overall": [8, 2],
+          "seed": "3"
         },
         {
           "place": 4,
@@ -4550,7 +4670,7 @@
           "division": null,
           "conference": [3, 2],
           "overall": [6, 5],
-          "seed": null
+          "seed": "4"
         },
         {
           "place": 4,
@@ -4559,7 +4679,7 @@
           "division": null,
           "conference": [3, 2],
           "overall": [4, 7],
-          "seed": null
+          "seed": "5"
         },
         {
           "place": 4,
@@ -4568,7 +4688,7 @@
           "division": null,
           "conference": [3, 2],
           "overall": [4, 8],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 7,
@@ -4614,6 +4734,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -4636,13 +4757,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Maine Presque Isle",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Thomas",
                   "text": null,
                   "from": null
                 }
@@ -4654,20 +4775,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Maine Maritime",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Husson",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-23"
         },
         {
           "name": "Semifinals",
@@ -4679,7 +4801,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Maine Farmington",
                   "text": null,
                   "from": null
                 },
@@ -4697,7 +4819,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Lesley",
                   "text": null,
                   "from": null
                 },
@@ -4710,7 +4832,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-26"
         },
         {
           "name": "Final",
@@ -4735,9 +4858,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2025-26",
         "complete": false,
@@ -4750,11 +4876,11 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Husson",
+          "team": "Maine Farmington",
           "division": null,
           "conference": [0, 0],
-          "overall": [2, 7],
-          "seed": null
+          "overall": [3, 5],
+          "seed": "1"
         },
         {
           "place": 1,
@@ -4763,25 +4889,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [4, 5],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Maine Farmington",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [3, 5],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Maine Maritime",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [3, 5],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 1,
@@ -4790,7 +4898,25 @@
           "division": null,
           "conference": [0, 0],
           "overall": [2, 3],
-          "seed": null
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Maine Maritime",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [3, 5],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Husson",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [2, 7],
+          "seed": "5"
         },
         {
           "place": 1,
@@ -4799,6 +4925,15 @@
           "division": null,
           "conference": [0, 0],
           "overall": [0, 5],
+          "seed": "6"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "VTSU Lyndon",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [1, 6],
           "seed": null
         },
         {
@@ -4809,15 +4944,6 @@
           "conference": [0, 0],
           "overall": [0, 6],
           "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "VTSU Lyndon",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [1, 6],
-          "seed": null
         }
       ]
     },
@@ -4827,6 +4953,7 @@
       "champion": null,
       "dates": ["2027-02-24", "2027-02-26", "2027-02-28"],
       "datesSource": "https://naccsports.org/sports/2026/5/12/championships-2627.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 8,
@@ -4855,7 +4982,7 @@
                 },
                 {
                   "seed": "8",
-                  "team": null,
+                  "team": "Concordia (IL)",
                   "text": null,
                   "from": null
                 }
@@ -4867,13 +4994,13 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "MSOE",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "7",
-                  "team": null,
+                  "team": "Concordia (WI)",
                   "text": null,
                   "from": null
                 }
@@ -4885,13 +5012,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Edgewood",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Marian",
                   "text": null,
                   "from": null
                 }
@@ -4903,20 +5030,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Wisconsin Lutheran",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Benedictine",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -4959,7 +5087,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -4984,9 +5113,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["2", "3", "4", "5", "6", "7", "8"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -5024,29 +5156,20 @@
         {
           "place": 2,
           "tied": true,
-          "team": "Edgewood",
-          "division": null,
-          "conference": [4, 1],
-          "overall": [5, 7],
-          "seed": null
-        },
-        {
-          "place": 2,
-          "tied": true,
           "team": "MSOE",
           "division": null,
           "conference": [4, 1],
           "overall": [6, 6],
-          "seed": null
+          "seed": "2"
         },
         {
-          "place": 4,
+          "place": 2,
           "tied": true,
-          "team": "Benedictine",
+          "team": "Edgewood",
           "division": null,
           "conference": [4, 1],
-          "overall": [6, 6],
-          "seed": null
+          "overall": [5, 7],
+          "seed": "3"
         },
         {
           "place": 4,
@@ -5055,34 +5178,16 @@
           "division": null,
           "conference": [4, 1],
           "overall": [8, 2],
-          "seed": null
+          "seed": "4"
         },
         {
-          "place": 6,
+          "place": 4,
           "tied": true,
-          "team": "Concordia (IL)",
+          "team": "Benedictine",
           "division": null,
-          "conference": [2, 3],
-          "overall": [4, 7],
-          "seed": null
-        },
-        {
-          "place": 6,
-          "tied": true,
-          "team": "Concordia (WI)",
-          "division": null,
-          "conference": [2, 3],
-          "overall": [5, 7],
-          "seed": null
-        },
-        {
-          "place": 6,
-          "tied": true,
-          "team": "Illinois Tech",
-          "division": null,
-          "conference": [2, 3],
-          "overall": [4, 8],
-          "seed": null
+          "conference": [4, 1],
+          "overall": [6, 6],
+          "seed": "5"
         },
         {
           "place": 6,
@@ -5091,6 +5196,33 @@
           "division": null,
           "conference": [2, 3],
           "overall": [6, 5],
+          "seed": "6"
+        },
+        {
+          "place": 6,
+          "tied": true,
+          "team": "Concordia (WI)",
+          "division": null,
+          "conference": [2, 3],
+          "overall": [5, 7],
+          "seed": "7"
+        },
+        {
+          "place": 6,
+          "tied": true,
+          "team": "Concordia (IL)",
+          "division": null,
+          "conference": [2, 3],
+          "overall": [4, 7],
+          "seed": "8"
+        },
+        {
+          "place": 6,
+          "tied": true,
+          "team": "Illinois Tech",
+          "division": null,
+          "conference": [2, 3],
+          "overall": [4, 8],
           "seed": null
         },
         {
@@ -5105,19 +5237,19 @@
         {
           "place": 10,
           "tied": true,
-          "team": "Lakeland",
+          "team": "Rockford",
           "division": null,
           "conference": [1, 4],
-          "overall": [1, 8],
+          "overall": [3, 7],
           "seed": null
         },
         {
           "place": 10,
           "tied": true,
-          "team": "Rockford",
+          "team": "Lakeland",
           "division": null,
           "conference": [1, 4],
-          "overall": [3, 7],
+          "overall": [1, 8],
           "seed": null
         },
         {
@@ -5137,6 +5269,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "datesSource": "https://northcoast.org/sports/2026/6/23/2627calendar.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -5159,13 +5292,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Wabash",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Kenyon",
                   "text": null,
                   "from": null
                 }
@@ -5177,20 +5310,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Oberlin",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "John Carroll",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -5202,7 +5336,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Denison",
                   "text": null,
                   "from": null
                 },
@@ -5220,7 +5354,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "DePauw",
                   "text": null,
                   "from": null
                 },
@@ -5233,7 +5367,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -5258,20 +5393,14 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
-        {
-          "place": 1,
-          "tied": true,
-          "team": "DePauw",
-          "division": null,
-          "conference": [2, 0],
-          "overall": [8, 3],
-          "seed": null
-        },
         {
           "place": 1,
           "tied": true,
@@ -5279,16 +5408,16 @@
           "division": null,
           "conference": [3, 0],
           "overall": [7, 4],
-          "seed": null
+          "seed": "1"
         },
         {
-          "place": 3,
+          "place": 1,
           "tied": true,
-          "team": "Oberlin",
+          "team": "DePauw",
           "division": null,
-          "conference": [2, 1],
-          "overall": [6, 6],
-          "seed": null
+          "conference": [2, 0],
+          "overall": [8, 3],
+          "seed": "2"
         },
         {
           "place": 3,
@@ -5297,7 +5426,16 @@
           "division": null,
           "conference": [2, 1],
           "overall": [9, 3],
-          "seed": null
+          "seed": "3"
+        },
+        {
+          "place": 3,
+          "tied": true,
+          "team": "Oberlin",
+          "division": null,
+          "conference": [2, 1],
+          "overall": [6, 6],
+          "seed": "4"
         },
         {
           "place": 5,
@@ -5306,7 +5444,7 @@
           "division": null,
           "conference": [1, 1],
           "overall": [7, 4],
-          "seed": null
+          "seed": "5"
         },
         {
           "place": 5,
@@ -5315,7 +5453,7 @@
           "division": null,
           "conference": [1, 1],
           "overall": [3, 8],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 7,
@@ -5352,6 +5490,7 @@
       "champion": null,
       "dates": ["2027-02-20", "2027-02-27", "2027-02-28"],
       "datesSource": "https://nescac.com/sports/2025/10/13/2627-Champ-Dates-Sites.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 8,
@@ -5374,13 +5513,13 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Trinity (CT)",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "8",
-                  "team": null,
+                  "team": "Middlebury",
                   "text": null,
                   "from": null
                 }
@@ -5392,13 +5531,13 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Tufts",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "7",
-                  "team": null,
+                  "team": "Colby",
                   "text": null,
                   "from": null
                 }
@@ -5410,13 +5549,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Wesleyan (CT)",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Amherst",
                   "text": null,
                   "from": null
                 }
@@ -5428,20 +5567,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Connecticut College",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Williams",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -5484,7 +5624,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -5509,9 +5650,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2025-26",
         "complete": false,
@@ -5524,10 +5668,82 @@
         {
           "place": 1,
           "tied": true,
+          "team": "Trinity (CT)",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [11, 0],
+          "seed": "1"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Tufts",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [12, 0],
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Wesleyan (CT)",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [11, 1],
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Connecticut College",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [12, 2],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Williams",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [7, 3],
+          "seed": "5"
+        },
+        {
+          "place": 1,
+          "tied": true,
           "team": "Amherst",
           "division": null,
           "conference": [0, 0],
           "overall": [8, 3],
+          "seed": "6"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Colby",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [6, 4],
+          "seed": "7"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Middlebury",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [3, 7],
+          "seed": "8"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Bowdoin",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [7, 6],
           "seed": null
         },
         {
@@ -5542,82 +5758,10 @@
         {
           "place": 1,
           "tied": true,
-          "team": "Bowdoin",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [7, 6],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Colby",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [6, 4],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Connecticut College",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [12, 2],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
           "team": "Hamilton",
           "division": null,
           "conference": [0, 0],
           "overall": [5, 6],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Middlebury",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [3, 7],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Trinity (CT)",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [11, 0],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Tufts",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [12, 0],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Wesleyan (CT)",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [11, 1],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Williams",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [7, 3],
           "seed": null
         }
       ]
@@ -5628,6 +5772,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://newmacsports.com/sports/2026/8/8/Champs2627.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 6,
@@ -5650,13 +5795,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Salve Regina",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Springfield",
                   "text": null,
                   "from": null
                 }
@@ -5668,20 +5813,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Wheaton (MA)",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "MIT",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -5693,7 +5839,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "WPI",
                   "text": null,
                   "from": null
                 },
@@ -5711,7 +5857,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Emerson",
                   "text": null,
                   "from": null
                 },
@@ -5724,7 +5870,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -5749,11 +5896,23 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
+        {
+          "place": 1,
+          "tied": true,
+          "team": "WPI",
+          "division": null,
+          "conference": [2, 0],
+          "overall": [7, 1],
+          "seed": "1"
+        },
         {
           "place": 1,
           "tied": true,
@@ -5761,7 +5920,7 @@
           "division": null,
           "conference": [2, 0],
           "overall": [7, 3],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 1,
@@ -5770,34 +5929,7 @@
           "division": null,
           "conference": [1, 0],
           "overall": [5, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "WPI",
-          "division": null,
-          "conference": [2, 0],
-          "overall": [7, 1],
-          "seed": null
-        },
-        {
-          "place": 4,
-          "tied": true,
-          "team": "MIT",
-          "division": null,
-          "conference": [1, 1],
-          "overall": [4, 6],
-          "seed": null
-        },
-        {
-          "place": 4,
-          "tied": true,
-          "team": "Springfield",
-          "division": null,
-          "conference": [1, 1],
-          "overall": [4, 5],
-          "seed": null
+          "seed": "3"
         },
         {
           "place": 4,
@@ -5806,7 +5938,25 @@
           "division": null,
           "conference": [1, 1],
           "overall": [5, 5],
-          "seed": null
+          "seed": "4"
+        },
+        {
+          "place": 4,
+          "tied": true,
+          "team": "MIT",
+          "division": null,
+          "conference": [1, 1],
+          "overall": [4, 6],
+          "seed": "5"
+        },
+        {
+          "place": 4,
+          "tied": true,
+          "team": "Springfield",
+          "division": null,
+          "conference": [1, 1],
+          "overall": [4, 5],
+          "seed": "6"
         },
         {
           "place": 7,
@@ -5843,6 +5993,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-20", "2027-02-23", "2027-02-26"],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -5865,13 +6016,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "SUNY New Paltz",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "TCNJ",
                   "text": null,
                   "from": null
                 }
@@ -5883,20 +6034,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Rutgers-Newark",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Rowan",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-20"
         },
         {
           "name": "Semifinals",
@@ -5939,7 +6091,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-23"
         },
         {
           "name": "Final",
@@ -5964,9 +6117,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-26"
         }
       ],
+      "simulatedSeeds": ["3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2014-15",
         "complete": true,
@@ -6006,11 +6162,11 @@
         {
           "place": 3,
           "tied": true,
-          "team": "Rowan",
+          "team": "SUNY New Paltz",
           "division": null,
           "conference": [3, 2],
-          "overall": [7, 3],
-          "seed": null
+          "overall": [8, 4],
+          "seed": "3"
         },
         {
           "place": 3,
@@ -6019,16 +6175,16 @@
           "division": null,
           "conference": [3, 2],
           "overall": [8, 4],
-          "seed": null
+          "seed": "4"
         },
         {
           "place": 3,
           "tied": true,
-          "team": "SUNY New Paltz",
+          "team": "Rowan",
           "division": null,
           "conference": [3, 2],
-          "overall": [8, 4],
-          "seed": null
+          "overall": [7, 3],
+          "seed": "5"
         },
         {
           "place": 3,
@@ -6037,7 +6193,7 @@
           "division": null,
           "conference": [3, 2],
           "overall": [4, 8],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 7,
@@ -6083,6 +6239,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-26", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 4,
@@ -6105,7 +6262,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Willamette",
                   "text": null,
                   "from": null
                 },
@@ -6123,20 +6280,21 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Puget Sound",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Linfield",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-26"
         },
         {
           "name": "Final",
@@ -6161,19 +6319,22 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "3"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
         {
           "place": 1,
           "tied": true,
-          "team": "Linfield",
+          "team": "Willamette",
           "division": null,
-          "conference": [2, 0],
-          "overall": [3, 2],
-          "seed": null
+          "conference": [1, 0],
+          "overall": [4, 4],
+          "seed": "1"
         },
         {
           "place": 1,
@@ -6182,16 +6343,16 @@
           "division": null,
           "conference": [2, 0],
           "overall": [5, 4],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 1,
           "tied": true,
-          "team": "Willamette",
+          "team": "Linfield",
           "division": null,
-          "conference": [1, 0],
-          "overall": [4, 4],
-          "seed": null
+          "conference": [2, 0],
+          "overall": [3, 2],
+          "seed": "3"
         },
         {
           "place": 4,
@@ -6205,19 +6366,19 @@
         {
           "place": 5,
           "tied": true,
-          "team": "Pacific Lutheran",
+          "team": "Whitworth",
           "division": null,
           "conference": [1, 1],
-          "overall": [4, 2],
+          "overall": [3, 6],
           "seed": null
         },
         {
           "place": 5,
           "tied": true,
-          "team": "Whitworth",
+          "team": "Pacific Lutheran",
           "division": null,
           "conference": [1, 1],
-          "overall": [3, 6],
+          "overall": [4, 2],
           "seed": null
         },
         {
@@ -6255,6 +6416,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://oac.org/sports/2026/6/30/Championship%20Dates%2026-27.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -6277,13 +6439,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Otterbein",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Ohio Northern",
                   "text": null,
                   "from": null
                 }
@@ -6295,20 +6457,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Wilmington",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Muskingum",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -6351,7 +6514,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -6376,9 +6540,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
         {
@@ -6406,7 +6573,7 @@
           "division": null,
           "conference": [2, 1],
           "overall": [10, 2],
-          "seed": null
+          "seed": "3"
         },
         {
           "place": 3,
@@ -6415,7 +6582,7 @@
           "division": null,
           "conference": [2, 1],
           "overall": [7, 5],
-          "seed": null
+          "seed": "4"
         },
         {
           "place": 5,
@@ -6424,7 +6591,7 @@
           "division": null,
           "conference": [2, 2],
           "overall": [10, 3],
-          "seed": null
+          "seed": "5"
         },
         {
           "place": 5,
@@ -6433,7 +6600,7 @@
           "division": null,
           "conference": [1, 1],
           "overall": [9, 2],
-          "seed": null
+          "seed": "6"
         },
         {
           "place": 7,
@@ -6470,6 +6637,7 @@
       "champion": null,
       "dates": ["2027-02-24", "2027-02-27", "2027-02-28"],
       "datesSource": "https://s3.amazonaws.com/odaconline.com/documents/2024/9/12/MBKB_2026_2027.pdf",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 8,
@@ -6559,7 +6727,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -6602,7 +6771,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -6627,9 +6797,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": "2026-27",
         "complete": true,
@@ -6766,6 +6939,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://pacathletics.org/sports/2026/7/6/GEN_070626.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 8,
@@ -6855,7 +7029,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -6898,7 +7073,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -6923,9 +7099,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": "2025-26",
         "complete": true,
@@ -7057,6 +7236,7 @@
       "champion": null,
       "dates": ["2027-02-25", "2027-02-26", "2027-02-27"],
       "datesSource": "https://saa-sports.com/sports/2024/6/6/GEN_0606240553.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -7079,7 +7259,7 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Centre",
                   "text": null,
                   "from": null
                 },
@@ -7110,7 +7290,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -7140,7 +7321,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Maryville",
                   "text": null,
                   "from": null
                 },
@@ -7153,7 +7334,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -7178,9 +7360,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["2", "3"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -7212,20 +7397,20 @@
         {
           "place": 2,
           "tied": true,
-          "team": "Centre",
-          "division": null,
-          "conference": [5, 1],
-          "overall": [8, 5],
-          "seed": null
-        },
-        {
-          "place": 2,
-          "tied": true,
           "team": "Maryville",
           "division": null,
           "conference": [5, 1],
           "overall": [11, 2],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 2,
+          "tied": true,
+          "team": "Centre",
+          "division": null,
+          "conference": [5, 1],
+          "overall": [8, 5],
+          "seed": "3"
         },
         {
           "place": 4,
@@ -7289,21 +7474,15 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-26", "2027-02-27", "2027-02-28"],
       "format": null,
       "reason": "Last season, two divisions gave the seeds. Two teams left, and we did not find the divisions of this season.",
       "hosts": null,
       "rounds": null,
+      "simulatedSeeds": [],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Concordia (TX)",
-          "division": null,
-          "conference": [4, 0],
-          "overall": [10, 1],
-          "seed": null
-        },
         {
           "place": 1,
           "tied": true,
@@ -7311,6 +7490,15 @@
           "division": null,
           "conference": [4, 0],
           "overall": [9, 2],
+          "seed": null
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Concordia (TX)",
+          "division": null,
+          "conference": [4, 0],
+          "overall": [10, 1],
           "seed": null
         },
         {
@@ -7334,15 +7522,6 @@
         {
           "place": 5,
           "tied": true,
-          "team": "Dallas",
-          "division": null,
-          "conference": [1, 2],
-          "overall": [4, 6],
-          "seed": null
-        },
-        {
-          "place": 5,
-          "tied": true,
           "team": "LeTourneau",
           "division": null,
           "conference": [1, 2],
@@ -7350,12 +7529,12 @@
           "seed": null
         },
         {
-          "place": 7,
+          "place": 5,
           "tied": true,
-          "team": "Hendrix",
+          "team": "Dallas",
           "division": null,
-          "conference": [1, 3],
-          "overall": [1, 9],
+          "conference": [1, 2],
+          "overall": [4, 6],
           "seed": null
         },
         {
@@ -7365,6 +7544,15 @@
           "division": null,
           "conference": [1, 3],
           "overall": [2, 6],
+          "seed": null
+        },
+        {
+          "place": 7,
+          "tied": true,
+          "team": "Hendrix",
+          "division": null,
+          "conference": [1, 3],
+          "overall": [1, 9],
           "seed": null
         },
         {
@@ -7393,6 +7581,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://thesciac.org/sports/2026/7/17/sciac-championships-and-tournaments.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 5,
@@ -7415,20 +7604,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Whittier",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "La Verne",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -7440,7 +7630,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Claremont-Mudd-Scripps",
                   "text": null,
                   "from": null
                 },
@@ -7458,20 +7648,21 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Redlands",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Chapman",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -7496,20 +7687,14 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Chapman",
-          "division": null,
-          "conference": [2, 0],
-          "overall": [8, 2],
-          "seed": null
-        },
         {
           "place": 1,
           "tied": true,
@@ -7517,7 +7702,7 @@
           "division": null,
           "conference": [1, 0],
           "overall": [9, 0],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -7526,7 +7711,16 @@
           "division": null,
           "conference": [1, 0],
           "overall": [9, 0],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Chapman",
+          "division": null,
+          "conference": [2, 0],
+          "overall": [8, 2],
+          "seed": "3"
         },
         {
           "place": 1,
@@ -7535,16 +7729,7 @@
           "division": null,
           "conference": [2, 0],
           "overall": [5, 2],
-          "seed": null
-        },
-        {
-          "place": 5,
-          "tied": true,
-          "team": "Cal Lutheran",
-          "division": null,
-          "conference": [1, 1],
-          "overall": [3, 7],
-          "seed": null
+          "seed": "4"
         },
         {
           "place": 5,
@@ -7553,15 +7738,15 @@
           "division": null,
           "conference": [1, 1],
           "overall": [5, 4],
-          "seed": null
+          "seed": "5"
         },
         {
-          "place": 7,
+          "place": 5,
           "tied": true,
-          "team": "Caltech",
+          "team": "Cal Lutheran",
           "division": null,
-          "conference": [0, 2],
-          "overall": [1, 9],
+          "conference": [1, 1],
+          "overall": [3, 7],
           "seed": null
         },
         {
@@ -7581,6 +7766,15 @@
           "conference": [0, 2],
           "overall": [3, 6],
           "seed": null
+        },
+        {
+          "place": 7,
+          "tied": true,
+          "team": "Caltech",
+          "division": null,
+          "conference": [0, 2],
+          "overall": [1, 9],
+          "seed": null
         }
       ]
     },
@@ -7590,6 +7784,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 8,
@@ -7612,13 +7807,13 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Farmingdale St.",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "8",
-                  "team": null,
+                  "team": "SUNY Old Westbury",
                   "text": null,
                   "from": null
                 }
@@ -7630,13 +7825,13 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "Sarah Lawrence",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "7",
-                  "team": null,
+                  "team": "Purchase",
                   "text": null,
                   "from": null
                 }
@@ -7648,13 +7843,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Mt. St. Vincent",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "St. Joseph's Brooklyn",
                   "text": null,
                   "from": null
                 }
@@ -7666,20 +7861,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "St. Joseph's Long Island",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Yeshiva",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-23"
         },
         {
           "name": "Semifinals",
@@ -7722,7 +7918,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-25"
         },
         {
           "name": "Final",
@@ -7747,9 +7944,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2024-25",
         "complete": true,
@@ -7776,16 +7976,7 @@
           "division": "Black",
           "conference": [1, 0],
           "overall": [8, 2],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "St. Joseph's Brooklyn",
-          "division": "Black",
-          "conference": [1, 0],
-          "overall": [5, 5],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -7794,16 +7985,25 @@
           "division": "Black",
           "conference": [1, 0],
           "overall": [5, 5],
-          "seed": null
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "St. Joseph's Brooklyn",
+          "division": "Black",
+          "conference": [1, 0],
+          "overall": [5, 5],
+          "seed": "6"
         },
         {
           "place": 4,
           "tied": true,
-          "team": "Merchant Marine",
+          "team": "SUNY Old Westbury",
           "division": "Black",
           "conference": [0, 1],
-          "overall": [3, 7],
-          "seed": null
+          "overall": [4, 5],
+          "seed": "8"
         },
         {
           "place": 4,
@@ -7817,19 +8017,10 @@
         {
           "place": 4,
           "tied": true,
-          "team": "SUNY Old Westbury",
+          "team": "Merchant Marine",
           "division": "Black",
           "conference": [0, 1],
-          "overall": [4, 5],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Mt. St. Vincent",
-          "division": "Gold",
-          "conference": [1, 0],
-          "overall": [5, 3],
+          "overall": [3, 7],
           "seed": null
         },
         {
@@ -7839,7 +8030,16 @@
           "division": "Gold",
           "conference": [1, 0],
           "overall": [7, 3],
-          "seed": null
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Mt. St. Vincent",
+          "division": "Gold",
+          "conference": [1, 0],
+          "overall": [5, 3],
+          "seed": "3"
         },
         {
           "place": 1,
@@ -7848,7 +8048,16 @@
           "division": "Gold",
           "conference": [1, 0],
           "overall": [3, 7],
-          "seed": null
+          "seed": "5"
+        },
+        {
+          "place": 4,
+          "tied": true,
+          "team": "Purchase",
+          "division": "Gold",
+          "conference": [0, 1],
+          "overall": [4, 6],
+          "seed": "7"
         },
         {
           "place": 4,
@@ -7867,15 +8076,6 @@
           "conference": [0, 1],
           "overall": [3, 7],
           "seed": null
-        },
-        {
-          "place": 4,
-          "tied": true,
-          "team": "Purchase",
-          "division": "Gold",
-          "conference": [0, 1],
-          "overall": [4, 6],
-          "seed": null
         }
       ]
     },
@@ -7885,6 +8085,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-24", "2027-02-26", "2027-02-28"],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -7938,7 +8139,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-24"
         },
         {
           "name": "Semifinals",
@@ -7981,7 +8183,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-26"
         },
         {
           "name": "Final",
@@ -8006,9 +8209,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-28"
         }
       ],
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": null,
         "complete": true,
@@ -8123,10 +8329,13 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-23", "2027-02-26", "2027-02-27"],
       "format": null,
       "reason": "The conference has two divisions this season. We did not find how it seeds the tournament.",
       "hosts": null,
       "rounds": null,
+      "simulatedSeeds": [],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2025-26",
         "complete": false,
@@ -8136,6 +8345,15 @@
         "source": "https://nphawks.com/news/2026/2/23/womens-basketball-suny-new-paltz-basketball-hosts-sunyac-tournament-games-in-the-hawk-center.aspx"
       },
       "standings": [
+        {
+          "place": 1,
+          "tied": true,
+          "team": "SUNY Oneonta",
+          "division": null,
+          "conference": [2, 0],
+          "overall": [8, 3],
+          "seed": null
+        },
         {
           "place": 1,
           "tied": true,
@@ -8155,12 +8373,12 @@
           "seed": null
         },
         {
-          "place": 1,
+          "place": 4,
           "tied": true,
-          "team": "SUNY Oneonta",
+          "team": "SUNY Potsdam",
           "division": null,
-          "conference": [2, 0],
-          "overall": [8, 3],
+          "conference": [2, 1],
+          "overall": [5, 7],
           "seed": null
         },
         {
@@ -8173,12 +8391,12 @@
           "seed": null
         },
         {
-          "place": 4,
+          "place": 6,
           "tied": true,
-          "team": "SUNY Potsdam",
+          "team": "SUNY Delhi",
           "division": null,
-          "conference": [2, 1],
-          "overall": [5, 7],
+          "conference": [1, 1],
+          "overall": [3, 7],
           "seed": null
         },
         {
@@ -8191,12 +8409,12 @@
           "seed": null
         },
         {
-          "place": 6,
+          "place": 8,
           "tied": true,
-          "team": "SUNY Delhi",
+          "team": "SUNY Morrisville",
           "division": null,
-          "conference": [1, 1],
-          "overall": [3, 7],
+          "conference": [1, 2],
+          "overall": [2, 9],
           "seed": null
         },
         {
@@ -8206,15 +8424,6 @@
           "division": null,
           "conference": [1, 2],
           "overall": [3, 9],
-          "seed": null
-        },
-        {
-          "place": 8,
-          "tied": true,
-          "team": "SUNY Morrisville",
-          "division": null,
-          "conference": [1, 2],
-          "overall": [2, 9],
           "seed": null
         },
         {
@@ -8229,19 +8438,19 @@
         {
           "place": 10,
           "tied": true,
-          "team": "Fredonia St.",
+          "team": "SUNY Cobleskill",
           "division": null,
-          "conference": [0, 3],
-          "overall": [0, 8],
+          "conference": [0, 2],
+          "overall": [3, 7],
           "seed": null
         },
         {
           "place": 10,
           "tied": true,
-          "team": "SUNY Cobleskill",
+          "team": "Fredonia St.",
           "division": null,
-          "conference": [0, 2],
-          "overall": [3, 7],
+          "conference": [0, 3],
+          "overall": [0, 8],
           "seed": null
         }
       ]
@@ -8252,34 +8461,37 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": [],
       "format": null,
       "reason": null,
       "hosts": null,
       "rounds": null,
+      "simulatedSeeds": [],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
         {
           "place": 1,
           "tied": true,
-          "team": "Brandeis",
+          "team": "NYU",
           "division": null,
           "conference": [0, 0],
-          "overall": [5, 4],
+          "overall": [9, 0],
+          "seed": null
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "WashU",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [9, 0],
           "seed": null
         },
         {
           "place": 1,
           "tied": true,
           "team": "Carnegie Mellon",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [7, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Case Western",
           "division": null,
           "conference": [0, 0],
           "overall": [7, 3],
@@ -8297,6 +8509,15 @@
         {
           "place": 1,
           "tied": true,
+          "team": "Case Western",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [7, 3],
+          "seed": null
+        },
+        {
+          "place": 1,
+          "tied": true,
           "team": "Emory",
           "division": null,
           "conference": [0, 0],
@@ -8306,10 +8527,10 @@
         {
           "place": 1,
           "tied": true,
-          "team": "NYU",
+          "team": "Brandeis",
           "division": null,
           "conference": [0, 0],
-          "overall": [9, 0],
+          "overall": [5, 4],
           "seed": null
         },
         {
@@ -8320,15 +8541,6 @@
           "conference": [0, 0],
           "overall": [6, 3],
           "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "WashU",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [9, 0],
-          "seed": null
         }
       ]
     },
@@ -8338,6 +8550,7 @@
       "champion": null,
       "dates": [],
       "datesSource": null,
+      "expectedDates": ["2027-02-16", "2027-02-20", "2027-02-24", "2027-02-27"],
       "format": {
         "season": "2025-26",
         "teams": 10,
@@ -8366,7 +8579,7 @@
                 },
                 {
                   "seed": "10",
-                  "team": null,
+                  "team": "Wilson",
                   "text": null,
                   "from": null
                 }
@@ -8378,20 +8591,21 @@
               "sides": [
                 {
                   "seed": "8",
-                  "team": null,
+                  "team": "Penn St. Brandywine",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "9",
-                  "team": null,
+                  "team": "Penn St. Berks",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-16"
         },
         {
           "name": "Quarterfinals",
@@ -8439,7 +8653,7 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Penn St. Harrisburg",
                   "text": null,
                   "from": null
                 },
@@ -8457,7 +8671,7 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Penn St. Abington",
                   "text": null,
                   "from": null
                 },
@@ -8470,7 +8684,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-20"
         },
         {
           "name": "Semifinals",
@@ -8513,7 +8728,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-24"
         },
         {
           "name": "Final",
@@ -8538,9 +8754,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": "2027-02-27"
         }
       ],
+      "simulatedSeeds": ["3", "4", "8", "9", "10"],
+      "tiesBySimulation": true,
       "tiebreakers": {
         "season": "2024-25",
         "complete": true,
@@ -8580,20 +8799,20 @@
         {
           "place": 3,
           "tied": true,
-          "team": "Penn St. Abington",
-          "division": null,
-          "conference": [2, 0],
-          "overall": [3, 10],
-          "seed": null
-        },
-        {
-          "place": 3,
-          "tied": true,
           "team": "Penn St. Harrisburg",
           "division": null,
           "conference": [2, 0],
           "overall": [10, 3],
-          "seed": null
+          "seed": "3"
+        },
+        {
+          "place": 3,
+          "tied": true,
+          "team": "Penn St. Abington",
+          "division": null,
+          "conference": [2, 0],
+          "overall": [3, 10],
+          "seed": "4"
         },
         {
           "place": 5,
@@ -8625,20 +8844,20 @@
         {
           "place": 8,
           "tied": true,
-          "team": "Penn St. Berks",
-          "division": null,
-          "conference": [0, 2],
-          "overall": [2, 10],
-          "seed": null
-        },
-        {
-          "place": 8,
-          "tied": true,
           "team": "Penn St. Brandywine",
           "division": null,
           "conference": [0, 1],
           "overall": [6, 8],
-          "seed": null
+          "seed": "8"
+        },
+        {
+          "place": 8,
+          "tied": true,
+          "team": "Penn St. Berks",
+          "division": null,
+          "conference": [0, 2],
+          "overall": [2, 10],
+          "seed": "9"
         },
         {
           "place": 8,
@@ -8647,6 +8866,15 @@
           "division": null,
           "conference": [0, 2],
           "overall": [0, 13],
+          "seed": "10"
+        },
+        {
+          "place": 11,
+          "tied": true,
+          "team": "Keystone",
+          "division": null,
+          "conference": [0, 1],
+          "overall": [5, 7],
           "seed": null
         },
         {
@@ -8657,15 +8885,6 @@
           "conference": [0, 1],
           "overall": [0, 11],
           "seed": null
-        },
-        {
-          "place": 11,
-          "tied": true,
-          "team": "Keystone",
-          "division": null,
-          "conference": [0, 1],
-          "overall": [5, 7],
-          "seed": null
         }
       ]
     },
@@ -8675,6 +8894,7 @@
       "champion": null,
       "dates": ["2027-02-24", "2027-02-27"],
       "datesSource": "https://umacathletics.com/sports/2026/7/31/GEN_0731263617.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2026-27",
         "teams": 4,
@@ -8728,7 +8948,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -8753,9 +8974,12 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": [],
+      "tiesBySimulation": false,
       "tiebreakers": {
         "season": "2021-22",
         "complete": true,
@@ -8851,6 +9075,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://usasouth.net/sports/2023/4/28/championships-championship-dates.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -8873,13 +9098,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "Pfeiffer",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "Southern Virginia",
                   "text": null,
                   "from": null
                 }
@@ -8891,20 +9116,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "Mary Baldwin",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "Greensboro",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -8916,7 +9142,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "Methodist",
                   "text": null,
                   "from": null
                 },
@@ -8934,7 +9160,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "NC Wesleyan",
                   "text": null,
                   "from": null
                 },
@@ -8947,7 +9173,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -8972,38 +9199,14 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Brevard",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [4, 4],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Greensboro",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [3, 4],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "Mary Baldwin",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [1, 7],
-          "seed": null
-        },
         {
           "place": 1,
           "tied": true,
@@ -9011,7 +9214,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [5, 2],
-          "seed": null
+          "seed": "1"
         },
         {
           "place": 1,
@@ -9020,7 +9223,7 @@
           "division": null,
           "conference": [0, 0],
           "overall": [1, 6],
-          "seed": null
+          "seed": "2"
         },
         {
           "place": 1,
@@ -9029,7 +9232,25 @@
           "division": null,
           "conference": [0, 0],
           "overall": [2, 4],
-          "seed": null
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Mary Baldwin",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [1, 7],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Greensboro",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [3, 4],
+          "seed": "5"
         },
         {
           "place": 1,
@@ -9038,6 +9259,15 @@
           "division": null,
           "conference": [0, 0],
           "overall": [2, 7],
+          "seed": "6"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "Brevard",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [4, 4],
           "seed": null
         },
         {
@@ -9057,6 +9287,7 @@
       "champion": null,
       "dates": ["2027-02-23", "2027-02-25", "2027-02-27"],
       "datesSource": "https://wiacsports.com/sports/2026/7/28/GEN_0728261543.aspx",
+      "expectedDates": [],
       "format": {
         "season": "2025-26",
         "teams": 6,
@@ -9079,13 +9310,13 @@
               "sides": [
                 {
                   "seed": "3",
-                  "team": null,
+                  "team": "UW-La Crosse",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "6",
-                  "team": null,
+                  "team": "UW-Stout",
                   "text": null,
                   "from": null
                 }
@@ -9097,20 +9328,21 @@
               "sides": [
                 {
                   "seed": "4",
-                  "team": null,
+                  "team": "UW-Platteville",
                   "text": null,
                   "from": null
                 },
                 {
                   "seed": "5",
-                  "team": null,
+                  "team": "UW-Whitewater",
                   "text": null,
                   "from": null
                 }
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Semifinals",
@@ -9122,7 +9354,7 @@
               "sides": [
                 {
                   "seed": "1",
-                  "team": null,
+                  "team": "UW-Stevens Point",
                   "text": null,
                   "from": null
                 },
@@ -9140,7 +9372,7 @@
               "sides": [
                 {
                   "seed": "2",
-                  "team": null,
+                  "team": "UW-Oshkosh",
                   "text": null,
                   "from": null
                 },
@@ -9153,7 +9385,8 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         },
         {
           "name": "Final",
@@ -9178,11 +9411,68 @@
               ],
               "score": null
             }
-          ]
+          ],
+          "expectedDate": null
         }
       ],
+      "simulatedSeeds": ["1", "2", "3", "4", "5", "6"],
+      "tiesBySimulation": true,
       "tiebreakers": null,
       "standings": [
+        {
+          "place": 1,
+          "tied": true,
+          "team": "UW-Stevens Point",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [10, 1],
+          "seed": "1"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "UW-Oshkosh",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [9, 2],
+          "seed": "2"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "UW-La Crosse",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [8, 3],
+          "seed": "3"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "UW-Platteville",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [6, 5],
+          "seed": "4"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "UW-Whitewater",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [8, 3],
+          "seed": "5"
+        },
+        {
+          "place": 1,
+          "tied": true,
+          "team": "UW-Stout",
+          "division": null,
+          "conference": [0, 0],
+          "overall": [7, 3],
+          "seed": "6"
+        },
         {
           "place": 1,
           "tied": true,
@@ -9195,61 +9485,7 @@
         {
           "place": 1,
           "tied": true,
-          "team": "UW-La Crosse",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [8, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "UW-Oshkosh",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [9, 2],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "UW-Platteville",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [6, 5],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
           "team": "UW-River Falls",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [8, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "UW-Stevens Point",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [10, 1],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "UW-Stout",
-          "division": null,
-          "conference": [0, 0],
-          "overall": [7, 3],
-          "seed": null
-        },
-        {
-          "place": 1,
-          "tied": true,
-          "team": "UW-Whitewater",
           "division": null,
           "conference": [0, 0],
           "overall": [8, 3],
