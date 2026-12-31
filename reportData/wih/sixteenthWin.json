@@ -4,47 +4,11 @@
   "sport": "Women's Ice Hockey",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-30T09:12:00-05:00",
+  "updated": "2026-12-31T07:58:00-05:00",
   "minimumWins": 9.0,
   "lowAlwyniNpiRank": 13,
   "lowAlwyniBelow": 15.0,
   "teams": [
-    {
-      "team": "Amherst",
-      "wins": 7,
-      "losses": 0,
-      "ties": 1,
-      "countedWins": 7.1,
-      "npi": 66.206,
-      "npiRank": 1,
-      "lowestWin": 58.49,
-      "remainingSos": 57.18,
-      "nextGames": [
-        {
-          "opponent": "UMass Boston",
-          "location": "away",
-          "date": "2026-12-30",
-          "winChance": 92
-        },
-        {
-          "opponent": "Oswego St.",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 83
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-05",
-      "win16Npi": 69.149,
-      "delta16": 1.28,
-      "likelyBy17": "2027-01-09",
-      "win17Npi": 74.171,
-      "delta17": 1.37,
-      "deltaSum": 2.64,
-      "almostCertainBy": "2027-01-09",
-      "alwyni": 88.9,
-      "lowAlwyni": false
-    },
     {
       "team": "Lebanon Valley",
       "wins": 8,
@@ -259,6 +223,42 @@
       "deltaSum": 0.0,
       "almostCertainBy": "2027-01-09",
       "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Amherst",
+      "wins": 7,
+      "losses": 0,
+      "ties": 1,
+      "countedWins": 7.1,
+      "npi": 66.206,
+      "npiRank": 1,
+      "lowestWin": 58.49,
+      "remainingSos": 57.94,
+      "nextGames": [
+        {
+          "opponent": "Oswego St.",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 83
+        },
+        {
+          "opponent": "Bowdoin",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 73
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-09",
+      "win16Npi": 74.171,
+      "delta16": 1.88,
+      "likelyBy17": "2027-01-15",
+      "win17Npi": 68.464,
+      "delta17": 0.68,
+      "deltaSum": 2.56,
+      "almostCertainBy": "2027-01-22",
+      "alwyni": 88.9,
       "lowAlwyni": false
     },
     {
@@ -982,42 +982,6 @@
       "lowAlwyni": false
     },
     {
-      "team": "Bowdoin",
-      "wins": 5,
-      "losses": 1,
-      "ties": 0,
-      "countedWins": 4.7,
-      "npi": 60.537,
-      "npiRank": 8,
-      "lowestWin": 60.91,
-      "remainingSos": 57.86,
-      "nextGames": [
-        {
-          "opponent": "Manhattanville",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 94
-        },
-        {
-          "opponent": "Amherst",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 27
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-29",
-      "win16Npi": 64.654,
-      "delta16": 0.57,
-      "likelyBy17": "2027-02-05",
-      "win17Npi": 72.698,
-      "delta17": 1.4,
-      "deltaSum": 1.97,
-      "almostCertainBy": "2027-02-12",
-      "alwyni": 17.3,
-      "lowAlwyni": false
-    },
-    {
       "team": "Oswego St.",
       "wins": 6,
       "losses": 2,
@@ -1134,18 +1098,18 @@
       "npi": 54.251,
       "npiRank": 23,
       "lowestWin": 57.1,
-      "remainingSos": 51.39,
+      "remainingSos": 50.78,
       "nextGames": [
-        {
-          "opponent": "Bowdoin",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 6
-        },
         {
           "opponent": "SUNY Cortland",
           "location": "home",
           "date": "2027-01-08",
+          "winChance": 10
+        },
+        {
+          "opponent": "SUNY Cortland",
+          "location": "home",
+          "date": "2027-01-09",
           "winChance": 10
         }
       ],
@@ -1195,6 +1159,42 @@
       "deltaSum": 0.77,
       "almostCertainBy": "2027-02-06",
       "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Bowdoin",
+      "wins": 5,
+      "losses": 1,
+      "ties": 0,
+      "countedWins": 4.7,
+      "npi": 60.537,
+      "npiRank": 8,
+      "lowestWin": 60.91,
+      "remainingSos": 58.1,
+      "nextGames": [
+        {
+          "opponent": "Amherst",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 27
+        },
+        {
+          "opponent": "Amherst",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 27
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-02-05",
+      "win16Npi": 72.698,
+      "delta16": 1.79,
+      "likelyBy17": "2027-02-12",
+      "win17Npi": 63.141,
+      "delta17": 0.22,
+      "deltaSum": 2.01,
+      "almostCertainBy": "2027-02-13",
+      "alwyni": 17.3,
       "lowAlwyni": false
     },
     {
@@ -1458,19 +1458,19 @@
       "npi": 46.47,
       "npiRank": 58,
       "lowestWin": 52.91,
-      "remainingSos": 50.03,
+      "remainingSos": 48.88,
       "nextGames": [
-        {
-          "opponent": "Amherst",
-          "location": "home",
-          "date": "2026-12-30",
-          "winChance": 8
-        },
         {
           "opponent": "University of New England",
           "location": "away",
           "date": "2027-01-05",
           "winChance": 44
+        },
+        {
+          "opponent": "Western Connecticut St.",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 91
         }
       ],
       "status": "open",

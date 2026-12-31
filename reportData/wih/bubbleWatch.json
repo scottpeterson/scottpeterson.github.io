@@ -4,8 +4,8 @@
   "sport": "Women's Ice Hockey",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-30T09:12:00-05:00",
-  "today": "2026-12-30",
+  "updated": "2026-12-31T07:58:00-05:00",
+  "today": "2026-12-31",
   "teams": [
     {
       "bidType": "AQ",
@@ -20,15 +20,8 @@
       "lossesLeft": 5,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "UMass Boston",
-          "location": "away",
-          "date": "2026-12-30",
-          "winChance": 92,
-          "mustWin": true
-        },
         {
           "opponent": "Oswego St.",
           "location": "away",
@@ -61,6 +54,13 @@
           "opponent": "Wesleyan (CT)",
           "location": "away",
           "date": "2027-01-22",
+          "winChance": 83,
+          "mustWin": true
+        },
+        {
+          "opponent": "Wesleyan (CT)",
+          "location": "away",
+          "date": "2027-01-23",
           "winChance": 83,
           "mustWin": true
         }
@@ -669,15 +669,8 @@
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Manhattanville",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 94,
-          "mustWin": true
-        },
         {
           "opponent": "Amherst",
           "location": "away",
@@ -712,6 +705,13 @@
           "date": "2027-01-16",
           "winChance": 71,
           "mustWin": true
+        },
+        {
+          "opponent": "Middlebury",
+          "location": "away",
+          "date": "2027-01-22",
+          "winChance": 31,
+          "mustWin": false
         }
       ]
     },
@@ -3096,13 +3096,6 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Bowdoin",
-          "location": "neutral",
-          "date": "2026-12-30",
-          "winChance": 6,
-          "mustWin": null
-        },
-        {
           "opponent": "SUNY Cortland",
           "location": "home",
           "date": "2027-01-08",
@@ -3135,6 +3128,13 @@
           "location": "home",
           "date": "2027-01-19",
           "winChance": 62,
+          "mustWin": null
+        },
+        {
+          "opponent": "St. John Fisher",
+          "location": "home",
+          "date": "2027-01-22",
+          "winChance": 51,
           "mustWin": null
         }
       ]
@@ -4522,13 +4522,6 @@
       "gameToday": null,
       "games": [
         {
-          "opponent": "Amherst",
-          "location": "home",
-          "date": "2026-12-30",
-          "winChance": 8,
-          "mustWin": null
-        },
-        {
           "opponent": "University of New England",
           "location": "away",
           "date": "2027-01-05",
@@ -4561,6 +4554,13 @@
           "location": "away",
           "date": "2027-01-16",
           "winChance": 31,
+          "mustWin": null
+        },
+        {
+          "opponent": "VTSU Castleton",
+          "location": "away",
+          "date": "2027-01-22",
+          "winChance": 44,
           "mustWin": null
         }
       ]
