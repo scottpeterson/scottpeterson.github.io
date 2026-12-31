@@ -3129,6 +3129,156 @@ body > footer {
   }
 }
 
+/* Division III Head Coaching Changes page (js/coaching-changes.js draws the tables) */
+.coaching-page [hidden] {
+  display: none;
+}
+
+.coaching-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.coaching-controls .form-group {
+  width: 260px;
+  margin: 0;
+}
+
+.coaching-controls .form-select,
+.coaching-controls .form-input {
+  height: 52px;
+}
+
+.coaching-page .is-hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.coaching-page h2 {
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+.coaching-page h2 span {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--text-2);
+  background: var(--border);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.027em;
+  vertical-align: middle;
+}
+
+.coaching-table {
+  width: 100%;
+  max-width: 816px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.coaching-table.has-seasons {
+  max-width: 928px;
+}
+
+.coaching-table .school-column,
+.coaching-table .new-column {
+  width: 220px;
+}
+
+.coaching-table .season-column {
+  width: 112px;
+}
+
+.coaching-table th,
+.coaching-table td {
+  padding: 8px 24px 8px 0;
+  color: var(--text-2);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+
+.coaching-table th {
+  color: var(--text-1);
+}
+
+.coaching-table tbody th {
+  color: var(--text-2);
+}
+
+.coaching-table .label {
+  display: none;
+}
+
+.coaching-table .label,
+.coaching-table .gray {
+  color: var(--text-3);
+}
+
+.coaching-table .season {
+  white-space: nowrap;
+}
+
+/* The last column needs space for two seasons. */
+@media (max-width: 900px) {
+  .coaching-table .school-column {
+    width: 26%;
+  }
+
+  .coaching-table .season-column {
+    width: 84px;
+  }
+
+  .coaching-table .new-column {
+    width: 24%;
+  }
+
+  .coaching-table th,
+  .coaching-table td {
+    padding-right: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .coaching-controls .form-group {
+    width: 100%;
+  }
+
+  .coaching-table,
+  .coaching-table tbody {
+    display: block;
+  }
+
+  .coaching-table thead,
+  .coaching-table td:empty {
+    display: none;
+  }
+
+  .coaching-table tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .coaching-table th,
+  .coaching-table td {
+    display: block;
+    padding: 0 0 4px;
+    border: 0;
+  }
+
+  .coaching-table .label {
+    display: inline;
+  }
+}
+
 /* Premium Page Styles */
 .premium-container {
   max-width: 1000px;

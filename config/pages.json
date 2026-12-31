@@ -1341,5 +1341,15 @@
     "dataSource": null,
     "reportSource": "data/membership.json",
     "isMembershipPage": true
+  },
+  "coaching_changes": {
+    "title": "Division III Head Coaching Changes",
+    "heading": "Division III Head Coaching Changes",
+    "description": "The head coaching changes of each Division III school in 16 sports, by season.",
+    "hideDescription": true,
+    "hasSearch": false,
+    "dataSource": null,
+    "reportSource": "data/coachingChanges.json",
+    "isCoachingChangesPage": true
   }
 }

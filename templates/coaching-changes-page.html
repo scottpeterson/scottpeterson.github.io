@@ -1,0 +1,30 @@
+<section class="table-section coaching-page">
+  <p id="coaching-loading">Loading head coaching changes...</p>
+  <p id="coaching-error" role="alert"></p>
+  <div id="coaching-content" hidden>
+    <div class="coaching-controls">
+      <div class="form-group">
+        <label for="coaching-season">Season</label>
+        <select id="coaching-season" class="form-select"></select>
+      </div>
+      <div class="form-group">
+        <label for="coaching-sport">Sport</label>
+        <select id="coaching-sport" class="form-select">
+          <option value="">All sports</option>
+          {{SPORT_OPTIONS}}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="coaching-search">School or coach</label>
+        <input
+          type="search"
+          id="coaching-search"
+          class="form-input"
+          placeholder="For example, Hope"
+        />
+      </div>
+    </div>
+    <p id="coaching-status" role="status"></p>
+    <div id="coaching-sections"></div>
+  </div>
+</section>

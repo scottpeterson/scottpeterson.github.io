@@ -25,6 +25,7 @@ const {
 } = require('../lib/season-year');
 const hometown = require('../js/hometown-production.js');
 const membership = require('../js/membership.js');
+const coaching = require('../js/coaching-changes.js');
 const HOMETOWN = 'hometown_production';
 const KEY = 'D3StatLab2025';
 const decode = f => {
@@ -162,6 +163,7 @@ const NO_SPORT = [
   'odac',
   'reports/index',
   'membership',
+  'coaching_changes',
   'premium',
 ];
 test('a page about one sport names it first in its title and heading', () => {
@@ -329,6 +331,7 @@ test('the sitemap has each page of the menu and of each sport, and no other page
     'reference.html',
     ...(HOMETOWN in config ? [`${HOMETOWN}.html`] : []),
     ...('membership' in config ? ['membership.html'] : []),
+    ...('coaching_changes' in config ? ['coaching_changes.html'] : []),
   ];
   assert.deepEqual(
     [...found].sort(),
@@ -2011,7 +2014,8 @@ test('Bracket Builder is a menu item of every page, and no page links to ryan.ht
 // The daily scripts run these tests before each push. Without the file of the page, the
 // site has no such page.
 const noHometown =
-  !(HOMETOWN in config && 'membership' in config) && 'a source file is absent';
+  ![HOMETOWN, 'membership', 'coaching_changes'].every(key => key in config) &&
+  'a source file is absent';
 
 test('Hometown Production: a build without its file has no page and no link', t => {
   const page = {
@@ -2152,7 +2156,7 @@ test(
       assert.doesNotMatch(parts[0], /d3hoops_schedule_report\.html/, f);
       assert.equal(
         words(parts[1]),
-        'All Sports Basketball Daily Schedule Hometown Production Division III Membership Changes',
+        'All Sports Basketball Daily Schedule Hometown Production Division III Membership Changes Division III Head Coaching Changes',
         f
       );
       const targets = [...parts[1].matchAll(/href="(.*?)"/g)].map(([, href]) =>
@@ -2164,6 +2168,7 @@ test(
           'reports/d3hoops_schedule_report.html',
           `${HOMETOWN}.html`,
           'membership.html',
+          'coaching_changes.html',
         ],
         f
       );
@@ -2187,14 +2192,31 @@ test(
     );
     assert.deepEqual(all('h1'), ['Reports']);
     assert.deepEqual(all('h2'), ['Women\u0027s Basketball', 'All Sports']);
-    // Each file of reports/ except index.html, and the two pages with a report source.
+    // Each file of reports/ except index.html, and the three pages with a report source.
     // The daily schedule is a file of reports/ with its card below All Sports.
-    assert.equal(all('h3').length, reports.length + 1);
-    assert.deepEqual(all('h3').slice(-3), [
+    assert.equal(all('h3').length, reports.length + 2);
+    assert.deepEqual(all('h3').slice(-4), [
       'Basketball Daily Schedule',
       'Hometown Production',
       'Division III Membership Changes',
+      'Division III Head Coaching Changes',
     ]);
+  }
+);
+
+test(
+  'Coaching changes page: the list of sports has each sport one time',
+  { skip: noHometown },
+  () => {
+    const html = readPage('coaching_changes.html');
+    const list = html.match(/<select[^>]*id="coaching-sport".*?<\/select>/s)[0];
+    const options = [...list.matchAll(/<option value="(.*?)"/g)].map(m => m[1]);
+    assert.equal(new Set(options).size, 17);
+    assert.equal(options.length, 17);
+    assert.deepEqual(
+      options.filter(code => code.endsWith('-last')),
+      []
+    );
   }
 );
 
@@ -2697,4 +2719,199 @@ test('Membership: the bid of each season', () => {
       [now, next]
     );
   }
+});
+
+// Head coaching changes. The rows are literal, because the real file changes.
+const coach = (name, from, to, rest = {}) => ({ name, from, to, ...rest });
+const coachingChange = (season, names, previous, rest = {}) => ({
+  season,
+  new: names.map(name => ({ name })),
+  previous,
+  ...rest,
+});
+
+test('Coaching: the lines of the two cells of a change', () => {
+  const gray = text => ({ text: '', gray: text });
+  for (const [change, newLines, previousLines] of [
+    [
+      coachingChange(
+        '2023-24',
+        ['Kyle Erha', 'Shanna Trone'],
+        [coach('Tod Gugino', '1993-94', '1995-96')]
+      ),
+      [{ text: 'Kyle Erha, Shanna Trone', gray: '' }],
+      [{ text: 'Tod Gugino', gray: '1993-94 to 1995-96' }],
+    ],
+    [
+      coachingChange(
+        '2026-27',
+        ['A'],
+        [
+          coach('Bill Mosca', '2025-26', '2025-26'),
+          coach('Keith Bateman', '2008-09', '2025-26', { sinceAtLeast: true }),
+          coach('Marcy Huck', '2021-22', '2021-22', { sinceAtLeast: true }),
+        ],
+        { duringSeason: true, missingSeasons: 1 }
+      ),
+      [{ text: 'A', gray: '' }],
+      [
+        { text: 'Bill Mosca', gray: '2025-26' },
+        { text: 'Keith Bateman', gray: '2008-09 or earlier to 2025-26' },
+        { text: 'Marcy Huck', gray: '2021-22 or earlier' },
+        gray('During the season'),
+        gray('1 season between with no coach in our data'),
+      ],
+    ],
+    [
+      coachingChange('2024-25', [], [coach('B', '2023-24', '2023-24')], {
+        with: [{ name: 'Kyle Erha' }],
+      }),
+      [gray('Kyle Erha stays')],
+      [{ text: 'B', gray: '2023-24' }],
+    ],
+    [
+      coachingChange('2024-25', ['C'], [coach('B', '2023-24', '2023-24')], {
+        with: [{ name: 'Kyle Erha' }],
+      }),
+      [{ text: 'C', gray: '' }, gray('Kyle Erha stays')],
+      [{ text: 'B', gray: '2023-24' }],
+    ],
+    [
+      coachingChange('2024-25', ['D'], [], {
+        with: [{ name: 'Kathi Quinn' }],
+        missingSeasons: 5,
+      }),
+      [{ text: 'D', gray: '' }],
+      [
+        gray('Joins Kathi Quinn'),
+        gray('5 seasons between with no coach in our data'),
+      ],
+    ],
+    [
+      coachingChange('2026-27', ['E'], [], {
+        with: [{ name: 'David Chadbourne', onLeave: true }],
+      }),
+      [{ text: 'E', gray: '' }],
+      [gray('Joins David Chadbourne, who is on leave')],
+    ],
+  ]) {
+    assert.deepEqual(coaching.cells(change), {
+      new: newLines,
+      previous: previousLines,
+    });
+  }
+  // The page ignores this field of a new coach.
+  const late = coachingChange(
+    '2026-27',
+    [],
+    [coach('F', '2024-25', '2025-26')]
+  );
+  late.new = [{ name: 'G', sinceAtLeast: true }];
+  assert.deepEqual(coaching.cells(late).new, [{ text: 'G', gray: '' }]);
+});
+
+test('Coaching: a search matches the start of words in the school or one coach', () => {
+  const change = (name, previous = 'Pat Doe', rest = {}) =>
+    coachingChange(
+      '2026-27',
+      [name],
+      [coach(previous, '2025-26', '2025-26')],
+      rest
+    );
+  for (const [query, school, row, expected] of [
+    ['hope', 'Hope', change('A B'), true],
+    ['hope', 'Johns Hopkins', change('A B'), false],
+    ['kins', 'Johns Hopkins', change('A B'), false],
+    ['hope', 'Alma', change('Ann Hopewell'), true],
+    ['obrien', 'Alma', change('Matt O\u0027Brien'), true],
+    ['obrien', 'Alma', change('Matt O\u2019Brien'), true],
+    ['O\u2019Brien', 'Alma', change('Matt O\u0027Brien'), true],
+    ['jesus', 'Alma', change('Jes\u00fas Ruiz'), true],
+    ['jj', 'Alma', change('J.J. Smith'), true],
+    ['st. joseph', 'St. Joseph\u0027s (ME)', change('A B'), true],
+    ['doe', 'Alma', change('A B'), true],
+    [
+      'quinn',
+      'Alma',
+      change('A B', 'C D', { with: [{ name: 'K Quinn' }] }),
+      true,
+    ],
+    ['quinn', 'Alma', change('A B'), false],
+    ['ann doe', 'Alma', change('Ann Lee', 'Pat Doe'), false],
+    ['lee ann', 'Alma', change('Ann Lee', 'Pat Doe'), true],
+  ]) {
+    assert.equal(
+      coaching.matches(query, school, row),
+      expected,
+      `${query}: ${school}, ${row.new[0].name}`
+    );
+  }
+});
+
+test('Coaching: the sections of a season and of a search', () => {
+  const previous = [coach('Pat Doe', '2020-21', '2021-22')];
+  const change = (season, name) => coachingChange(season, [name], previous);
+  const file = {
+    sports: {
+      wbb: {
+        'UW-Stout': [change('2026-27', 'A One')],
+        elms: [change('2026-27', 'B Two'), change('2023-24', 'C Three')],
+        Hope: [change('2026-27', 'D Four'), change('2024-25', 'E Five')],
+      },
+      bsb: { Hope: [change('2026-27', 'F Six')] },
+      fb: { Hope: [change('2022-23', 'G Seven')] },
+    },
+  };
+  const names = {
+    wbb: 'Women\u0027s Basketball',
+    bsb: 'Baseball',
+    fb: 'Football',
+  };
+  const short = values =>
+    coaching
+      .sections(file, names, {
+        season: '2026-27',
+        sport: '',
+        query: '',
+        ...values,
+      })
+      .map(({ name, count, rows }) => [
+        name,
+        count,
+        rows.map(r => `${r.school} ${r.change.season}`),
+      ]);
+  const season = [
+    ['Baseball', 1, ['Hope 2026-27']],
+    [
+      'Women\u0027s Basketball',
+      3,
+      ['elms 2026-27', 'Hope 2026-27', 'UW-Stout 2026-27'],
+    ],
+  ];
+  assert.deepEqual(short({}), season);
+  // One letter is no search.
+  assert.deepEqual(short({ query: 'h.' }), season);
+  assert.deepEqual(short({ sport: 'bsb' }), season.slice(0, 1));
+  assert.deepEqual(short({ sport: 'fb' }), []);
+  assert.deepEqual(short({ sport: 'wbb', query: 'doe' }), [
+    [
+      'Women\u0027s Basketball',
+      5,
+      [
+        'elms 2026-27',
+        'Hope 2026-27',
+        'UW-Stout 2026-27',
+        'Hope 2024-25',
+        'elms 2023-24',
+      ],
+    ],
+  ]);
+  assert.deepEqual(
+    short({ query: 'hope' }).map(([name, count]) => [name, count]),
+    [
+      ['Baseball', 1],
+      ['Football', 1],
+      ['Women\u0027s Basketball', 2],
+    ]
+  );
 });

@@ -226,6 +226,10 @@ class TemplateEngine {
         'templates/membership-page.html',
         'utf8'
       );
+      this.templates.coachingChangesPage = await fs.readFile(
+        'templates/coaching-changes-page.html',
+        'utf8'
+      );
       this.templates.privacyPage = await fs.readFile(
         'templates/privacy-page.html',
         'utf8'
@@ -886,6 +890,7 @@ ${grids}
       STE_DIRECTIVES: data.steDirectives || '',
       SELECTS_HTML: this.renderSelects(data.selects),
       TOP_FILTER_OPTIONS: data.topFilterOptions || '',
+      SPORT_OPTIONS: data.sportOptions || '',
     };
 
     for (const [key, value] of Object.entries(textMappings)) {
@@ -903,6 +908,18 @@ ${grids}
     }
 
     return result;
+  }
+
+  // One option for each sport of data/sports.json, in alphabetical order
+  sportOptions(groups) {
+    return groups
+      .flatMap(({ sports }) => sports)
+      .sort((a, b) => (a.name < b.name ? -1 : 1))
+      .map(
+        ({ code, name }) =>
+          `<option value="${this.escapeHtml(code)}">${this.escapeHtml(name)}</option>`
+      )
+      .join('\n');
   }
 
   // The dropdowns of a table page that choose rows by the value of one field, such as the
@@ -1013,6 +1030,7 @@ ${grids}
       IS_RYAN_PAGE: data.isRyanPage,
       IS_HOMETOWN_PAGE: data.isHometownPage,
       IS_MEMBERSHIP_PAGE: data.isMembershipPage,
+      IS_COACHING_CHANGES_PAGE: data.isCoachingChangesPage,
       IS_BRACKET_BUILDER_PAGE: data.isBracketBuilderPage,
       BRACKET_PODS: data.bracketFormat === 'pods',
       BRACKET_SITES: data.bracketFormat === 'sites',
@@ -1618,6 +1636,11 @@ ${cards.join('\n')}
         tableContent = this.renderTemplate(this.templates.hometownPage, {});
       } else if (pageConfig.isMembershipPage) {
         tableContent = this.renderTemplate(this.templates.membershipPage, {});
+      } else if (pageConfig.isCoachingChangesPage) {
+        const file = await fs.readFile('data/sports.json', 'utf8');
+        tableContent = this.renderTemplate(this.templates.coachingChangesPage, {
+          sportOptions: this.sportOptions(JSON.parse(file)),
+        });
       } else if (pageConfig.isBracketBuilderPage) {
         // Bracket builder: drag-and-drop field with committee checks
         tableContent = this.renderTemplate(this.templates.bracketBuilderPage, {
@@ -1784,11 +1807,12 @@ ${cards.join('\n')}
         })();
       </script>`;
 
-      // The page of a report has the season of its source file. The membership page has
-      // many seasons.
+      // The page of a report has the season of its source file. The membership page and
+      // the coaching changes page have many seasons.
       const report =
         pageConfig.reportSource &&
         !pageConfig.isMembershipPage &&
+        !pageConfig.isCoachingChangesPage &&
         JSON.parse(await fs.readFile(pageConfig.reportSource, 'utf8'));
       const year = fieldYear || report?.season || seasonYear(pageConfig, '.');
       let fullPage = this.renderTemplate(this.templates.base, {
@@ -1837,6 +1861,7 @@ ${cards.join('\n')}
         isRyanPage: pageConfig.isRyanPage || false,
         isHometownPage: pageConfig.isHometownPage || false,
         isMembershipPage: pageConfig.isMembershipPage || false,
+        isCoachingChangesPage: pageConfig.isCoachingChangesPage || false,
         hideDescription: pageConfig.hideDescription || false,
         isBracketBuilderPage: pageConfig.isBracketBuilderPage || false,
         showBuyButton: showBuyButton,
