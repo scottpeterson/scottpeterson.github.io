@@ -2,6 +2,582 @@
   "date": "2026-12-31",
   "games": [
     {
+      "id": "2026-12-31-carroll-at-marian",
+      "tip": "2026-12-31T19:00:00Z",
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Carroll",
+        "division": 3,
+        "logo": "carroll.webp",
+        "ranks": {
+          "rating": 262,
+          "poll": 263,
+          "npi": 290
+        },
+        "record": [4, 8]
+      },
+      "home": {
+        "name": "Marian",
+        "division": 3,
+        "logo": "marian.webp",
+        "ranks": {
+          "rating": 177,
+          "poll": 178,
+          "npi": 183
+        },
+        "record": [6, 5]
+      },
+      "final": [73, 69],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [38, 41],
+          [35, 28]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.562,
+      "interest": {
+        "npi": 8.2,
+        "poll": 8.7,
+        "rating": 8.8
+      },
+      "leverage": 0.8,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://gopios.com/sports/mens-basketball/stats/2026-27/marian-university/boxscore/17106",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#f26722",
+        "homeColor": "#000000"
+      }
+    },
+    {
+      "id": "2026-12-31-plattsburgh-st-at-middlebury",
+      "tip": "2026-12-31T19:00:00Z",
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Plattsburgh St.",
+        "division": 3,
+        "logo": "plattsburgh-st.webp",
+        "ranks": {
+          "rating": 384,
+          "poll": 384,
+          "npi": 348
+        },
+        "record": [2, 7]
+      },
+      "home": {
+        "name": "Middlebury",
+        "division": 3,
+        "logo": "middlebury.webp",
+        "ranks": {
+          "rating": 137,
+          "poll": 139,
+          "npi": 274
+        },
+        "record": [3, 7]
+      },
+      "final": [102, 48],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [58, 24],
+          [44, 24]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.871,
+      "interest": {
+        "npi": 0.2,
+        "poll": 1.7,
+        "rating": 1.7
+      },
+      "leverage": 0.0,
+      "upset": false,
+      "ripple": [],
+      "heightGap": {
+        "team": "Middlebury",
+        "inches": 1.8
+      },
+      "watch": null,
+      "stats": "https://athletics.middlebury.edu/sports/mens-basketball/stats/2026-27/plattsburgh-state/boxscore/16447",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#262626",
+        "homeColor": "#0D395F"
+      }
+    },
+    {
+      "id": "2026-12-31-gwynedd-mercy-at-nyu",
+      "tip": "2026-12-31T20:00:00Z",
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Gwynedd Mercy",
+        "division": 3,
+        "logo": "gwynedd-mercy.webp",
+        "ranks": {
+          "rating": 294,
+          "poll": 294,
+          "npi": 267
+        },
+        "record": [5, 6]
+      },
+      "home": {
+        "name": "NYU",
+        "division": 3,
+        "logo": "nyu.webp",
+        "ranks": {
+          "rating": 15,
+          "poll": 10,
+          "npi": 17
+        },
+        "record": [9, 0]
+      },
+      "final": [105, 95],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [53, 40],
+          [52, 55]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.991,
+      "interest": {
+        "npi": 35.0,
+        "poll": 35.4,
+        "rating": 34.8
+      },
+      "leverage": 15.8,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://gonyuathletics.com/sports/mens-basketball/stats/2026-27/gwynedd-mercy-university/boxscore/15147",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#d7a900",
+        "homeColor": "#522e91"
+      }
+    },
+    {
+      "id": "2026-12-31-ccny-at-oswego-st",
+      "tip": null,
+      "neutral": true,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "CCNY",
+        "division": 3,
+        "logo": "ccny.webp",
+        "ranks": {
+          "rating": 246,
+          "poll": 246,
+          "npi": 212
+        },
+        "record": [5, 5]
+      },
+      "home": {
+        "name": "Oswego St.",
+        "division": 3,
+        "logo": "oswego-st.webp",
+        "ranks": {
+          "rating": 47,
+          "poll": 36,
+          "npi": 50
+        },
+        "record": [8, 2]
+      },
+      "final": [55, 41],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [21, 20],
+          [34, 21]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.918,
+      "interest": {
+        "npi": 26.6,
+        "poll": 26.8,
+        "rating": 25.8
+      },
+      "leverage": 17.5,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://ccnyathletics.com/sports/mens-basketball/stats/2026-27/oswego-state/boxscore/9733",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#563580",
+        "homeColor": "#046330"
+      }
+    },
+    {
+      "id": "2026-12-31-salve-regina-at-roger-williams",
+      "tip": "2026-12-31T17:00:00Z",
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Salve Regina",
+        "division": 3,
+        "logo": "salve-regina.webp",
+        "ranks": {
+          "rating": 149,
+          "poll": 150,
+          "npi": 172
+        },
+        "record": [5, 3]
+      },
+      "home": {
+        "name": "Roger Williams",
+        "division": 3,
+        "logo": "roger-williams.webp",
+        "ranks": {
+          "rating": 133,
+          "poll": 137,
+          "npi": 166
+        },
+        "record": [5, 5]
+      },
+      "final": [93, 83],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [38, 44],
+          [55, 39]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.508,
+      "interest": {
+        "npi": 14.1,
+        "poll": 16.5,
+        "rating": 16.7
+      },
+      "leverage": 5.1,
+      "upset": false,
+      "ripple": [],
+      "heightGap": {
+        "team": "Salve Regina",
+        "inches": 3.0
+      },
+      "watch": null,
+      "stats": "https://rwuhawks.com/sports/mens-basketball/stats/2026-27/salve-regina/boxscore/21558",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#002D58",
+        "homeColor": "#003d6e"
+      }
+    },
+    {
+      "id": "2026-12-31-rhode-island-college-at-suny-maritime",
+      "tip": "2026-12-31T18:00:00Z",
+      "neutral": true,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Rhode Island College",
+        "division": 3,
+        "logo": "rhode-island-college.webp",
+        "ranks": {
+          "rating": 205,
+          "poll": 205,
+          "npi": 220
+        },
+        "record": [4, 5]
+      },
+      "home": {
+        "name": "SUNY Maritime",
+        "division": 3,
+        "logo": "suny-maritime.webp",
+        "ranks": {
+          "rating": 318,
+          "poll": 318,
+          "npi": 354
+        },
+        "record": [1, 8]
+      },
+      "final": [69, 80],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [28, 40],
+          [41, 40]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.772,
+      "interest": {
+        "npi": 6.1,
+        "poll": 6.5,
+        "rating": 6.5
+      },
+      "leverage": 2.7,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://goanchormen.com/sports/mens-basketball/stats/2026-27/maritime-college/boxscore/3968",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#602233",
+        "homeColor": "#00275d"
+      }
+    },
+    {
+      "id": "2026-12-31-asbury-at-spalding",
+      "tip": "2026-12-31T19:00:00Z",
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Asbury",
+        "division": 3,
+        "logo": "asbury.webp",
+        "ranks": {
+          "rating": 297,
+          "poll": 297,
+          "npi": 266
+        },
+        "record": [5, 4]
+      },
+      "home": {
+        "name": "Spalding",
+        "division": 3,
+        "logo": "spalding.webp",
+        "ranks": {
+          "rating": 364,
+          "poll": 364,
+          "npi": 286
+        },
+        "record": [3, 7]
+      },
+      "final": [65, 56],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [34, 33],
+          [31, 23]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.448,
+      "interest": {
+        "npi": 11.0,
+        "poll": 10.0,
+        "rating": 10.0
+      },
+      "leverage": 1.4,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://asburyeagles.com/sports/mens-basketball/stats/2026-27/spalding-university-ky-/boxscore/8194",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#49176D",
+        "homeColor": "#0e1e82"
+      }
+    },
+    {
+      "id": "2026-12-31-westfield-st-at-trinity-ct",
+      "tip": "2026-12-31T19:30:00Z",
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Westfield St.",
+        "division": 3,
+        "logo": "westfield-st.webp",
+        "ranks": {
+          "rating": 159,
+          "poll": 160,
+          "npi": 165
+        },
+        "record": [5, 4]
+      },
+      "home": {
+        "name": "Trinity (CT)",
+        "division": 3,
+        "logo": "trinity-ct.webp",
+        "ranks": {
+          "rating": 1,
+          "poll": 2,
+          "npi": 9
+        },
+        "record": [11, 0]
+      },
+      "final": [100, 51],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [40, 18],
+          [60, 33]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.987,
+      "interest": {
+        "npi": 19.0,
+        "poll": 19.9,
+        "rating": 20.0
+      },
+      "leverage": 3.8,
+      "upset": false,
+      "ripple": [],
+      "heightGap": {
+        "team": "Trinity (CT)",
+        "inches": 3.1
+      },
+      "watch": null,
+      "stats": "https://bantamsports.com/sports/mens-basketball/stats/2026-27/westfield-state-university/boxscore/10969",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#004990",
+        "homeColor": "#003057"
+      }
+    },
+    {
+      "id": "2026-12-31-st-lawrence-at-utica",
+      "tip": "2026-12-31T17:00:00Z",
+      "neutral": true,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "St. Lawrence",
+        "division": 3,
+        "logo": "st-lawrence.webp",
+        "ranks": {
+          "rating": 348,
+          "poll": 348,
+          "npi": 360
+        },
+        "record": [1, 8]
+      },
+      "home": {
+        "name": "Utica",
+        "division": 3,
+        "logo": "utica.webp",
+        "ranks": {
+          "rating": 240,
+          "poll": 240,
+          "npi": 202
+        },
+        "record": [4, 4]
+      },
+      "final": [55, 54],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [24, 23],
+          [31, 31]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.622,
+      "interest": {
+        "npi": 10.9,
+        "poll": 10.0,
+        "rating": 10.0
+      },
+      "leverage": 0.7,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://saintsathletics.com/sports/mens-basketball/stats/2026-27/utica-university/boxscore/32856",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#aa2023",
+        "homeColor": "#f15c22"
+      }
+    },
+    {
       "id": "2026-12-31-east-texas-baptist-at-central",
       "tip": "2026-12-31T21:00:00Z",
       "neutral": false,
@@ -12,8 +588,8 @@
         "division": 3,
         "logo": "east-texas-baptist.webp",
         "ranks": {
-          "rating": 237,
-          "poll": 237,
+          "rating": 236,
+          "poll": 236,
           "npi": 258
         },
         "record": [5, 7]
@@ -25,7 +601,7 @@
         "ranks": {
           "rating": 153,
           "poll": 155,
-          "npi": 162
+          "npi": 160
         },
         "record": [5, 4]
       },
@@ -38,8 +614,8 @@
       "homeChance": 0.733,
       "winnerChance": null,
       "interest": {
-        "npi": 9.0,
-        "poll": 10.5,
+        "npi": 9.2,
+        "poll": 10.6,
         "rating": 10.7
       },
       "leverage": 1.7,
@@ -68,9 +644,9 @@
         "division": 3,
         "logo": "calvin.webp",
         "ranks": {
-          "rating": 137,
-          "poll": 138,
-          "npi": 191
+          "rating": 139,
+          "poll": 140,
+          "npi": 193
         },
         "record": [4, 6]
       },
@@ -81,7 +657,7 @@
         "ranks": {
           "rating": 242,
           "poll": 243,
-          "npi": 212
+          "npi": 213
         },
         "record": [4, 6]
       },
@@ -94,9 +670,9 @@
       "homeChance": 0.364,
       "winnerChance": null,
       "interest": {
-        "npi": 6.7,
-        "poll": 8.2,
-        "rating": 8.3
+        "npi": 6.5,
+        "poll": 8.1,
+        "rating": 8.2
       },
       "leverage": 0.5,
       "upset": false,
@@ -124,8 +700,8 @@
         "division": 3,
         "logo": "mit.webp",
         "ranks": {
-          "rating": 204,
-          "poll": 205,
+          "rating": 198,
+          "poll": 198,
           "npi": 245
         },
         "record": [4, 6]
@@ -135,9 +711,9 @@
         "division": 3,
         "logo": "la-verne.webp",
         "ranks": {
-          "rating": 104,
-          "poll": 106,
-          "npi": 170
+          "rating": 106,
+          "poll": 108,
+          "npi": 169
         },
         "record": [5, 4]
       },
@@ -150,9 +726,9 @@
       "homeChance": 0.72,
       "winnerChance": null,
       "interest": {
-        "npi": 9.1,
-        "poll": 16.7,
-        "rating": 17.0
+        "npi": 9.2,
+        "poll": 17.0,
+        "rating": 17.2
       },
       "leverage": 3.1,
       "upset": false,
@@ -170,519 +746,6 @@
       }
     },
     {
-      "id": "2026-12-31-carroll-at-marian",
-      "tip": "2026-12-31T19:00:00Z",
-      "neutral": false,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Carroll",
-        "division": 3,
-        "logo": "carroll.webp",
-        "ranks": {
-          "rating": 273,
-          "poll": 274,
-          "npi": 276
-        },
-        "record": [4, 8]
-      },
-      "home": {
-        "name": "Marian",
-        "division": 3,
-        "logo": "marian.webp",
-        "ranks": {
-          "rating": 169,
-          "poll": 170,
-          "npi": 196
-        },
-        "record": [6, 5]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.562,
-      "winnerChance": null,
-      "interest": {
-        "npi": 5.0,
-        "poll": 6.5,
-        "rating": 6.6
-      },
-      "leverage": 0.8,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://sabreathletics.com/watch/",
-      "stats": "https://sabreathletics.com/sidearmstats/mbball/summary",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#f26722",
-        "homeColor": "#000000"
-      }
-    },
-    {
-      "id": "2026-12-31-plattsburgh-st-at-middlebury",
-      "tip": "2026-12-31T19:00:00Z",
-      "neutral": false,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Plattsburgh St.",
-        "division": 3,
-        "logo": "plattsburgh-st.webp",
-        "ranks": {
-          "rating": 366,
-          "poll": 366,
-          "npi": 343
-        },
-        "record": [2, 7]
-      },
-      "home": {
-        "name": "Middlebury",
-        "division": 3,
-        "logo": "middlebury.webp",
-        "ranks": {
-          "rating": 178,
-          "poll": 180,
-          "npi": 289
-        },
-        "record": [3, 7]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.871,
-      "winnerChance": null,
-      "interest": {
-        "npi": 0.0,
-        "poll": 0.0,
-        "rating": 0.0
-      },
-      "leverage": 0.0,
-      "upset": false,
-      "ripple": [],
-      "heightGap": {
-        "team": "Middlebury",
-        "inches": 1.8
-      },
-      "watch": "https://www.nsnsports.net/colleges/middlebury/",
-      "stats": "https://athletics.middlebury.edu/sidearmstats/mbball/",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#262626",
-        "homeColor": "#0D395F"
-      }
-    },
-    {
-      "id": "2026-12-31-gwynedd-mercy-at-nyu",
-      "tip": "2026-12-31T20:00:00Z",
-      "neutral": false,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Gwynedd Mercy",
-        "division": 3,
-        "logo": "gwynedd-mercy.webp",
-        "ranks": {
-          "rating": 325,
-          "poll": 325,
-          "npi": 267
-        },
-        "record": [5, 6]
-      },
-      "home": {
-        "name": "NYU",
-        "division": 3,
-        "logo": "nyu.webp",
-        "ranks": {
-          "rating": 9,
-          "poll": 10,
-          "npi": 15
-        },
-        "record": [9, 0]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.991,
-      "winnerChance": null,
-      "interest": {
-        "npi": 18.9,
-        "poll": 18.8,
-        "rating": 18.8
-      },
-      "leverage": 15.8,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": null,
-      "stats": null,
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#d7a900",
-        "homeColor": "#522e91"
-      }
-    },
-    {
-      "id": "2026-12-31-ccny-at-oswego-st",
-      "tip": null,
-      "neutral": true,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "CCNY",
-        "division": 3,
-        "logo": "ccny.webp",
-        "ranks": {
-          "rating": 255,
-          "poll": 255,
-          "npi": 198
-        },
-        "record": [5, 5]
-      },
-      "home": {
-        "name": "Oswego St.",
-        "division": 3,
-        "logo": "oswego-st.webp",
-        "ranks": {
-          "rating": 47,
-          "poll": 36,
-          "npi": 55
-        },
-        "record": [8, 2]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.918,
-      "winnerChance": null,
-      "interest": {
-        "npi": 24.3,
-        "poll": 24.1,
-        "rating": 22.8
-      },
-      "leverage": 17.5,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://www.nsnsports.net/colleges/trinity/",
-      "stats": "https://bantamsports.com/sidearmstats/mbball/summary",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#563580",
-        "homeColor": "#046330"
-      }
-    },
-    {
-      "id": "2026-12-31-salve-regina-at-roger-williams",
-      "tip": "2026-12-31T17:00:00Z",
-      "neutral": false,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Salve Regina",
-        "division": 3,
-        "logo": "salve-regina.webp",
-        "ranks": {
-          "rating": 139,
-          "poll": 140,
-          "npi": 141
-        },
-        "record": [5, 3]
-      },
-      "home": {
-        "name": "Roger Williams",
-        "division": 3,
-        "logo": "roger-williams.webp",
-        "ranks": {
-          "rating": 146,
-          "poll": 147,
-          "npi": 192
-        },
-        "record": [5, 5]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.508,
-      "winnerChance": null,
-      "interest": {
-        "npi": 19.8,
-        "poll": 25.7,
-        "rating": 26.0
-      },
-      "leverage": 5.1,
-      "upset": false,
-      "ripple": [],
-      "heightGap": {
-        "team": "Salve Regina",
-        "inches": 3.0
-      },
-      "watch": "https://www.cnesportsnet.com/",
-      "stats": "http://www.sidearmstats.com/rwu/mbball/",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#002D58",
-        "homeColor": "#003d6e"
-      }
-    },
-    {
-      "id": "2026-12-31-rhode-island-college-at-suny-maritime",
-      "tip": "2026-12-31T18:00:00Z",
-      "neutral": true,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Rhode Island College",
-        "division": 3,
-        "logo": "rhode-island-college.webp",
-        "ranks": {
-          "rating": 220,
-          "poll": 223,
-          "npi": 231
-        },
-        "record": [4, 5]
-      },
-      "home": {
-        "name": "SUNY Maritime",
-        "division": 3,
-        "logo": "suny-maritime.webp",
-        "ranks": {
-          "rating": 300,
-          "poll": 300,
-          "npi": 348
-        },
-        "record": [1, 8]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.228,
-      "winnerChance": null,
-      "interest": {
-        "npi": 3.7,
-        "poll": 4.5,
-        "rating": 4.6
-      },
-      "leverage": 2.7,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://www.flocollege.com/live/288083?utm_campaign=871267nyumensholidayt&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=006px000005mtotyaw&coverage_id=16275559&sp=conf-partner-k7p2",
-      "stats": "https://gonyuathletics.com/sidearmstats/mbball/summary",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#602233",
-        "homeColor": "#00275d"
-      }
-    },
-    {
-      "id": "2026-12-31-asbury-at-spalding",
-      "tip": "2026-12-31T19:00:00Z",
-      "neutral": false,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Asbury",
-        "division": 3,
-        "logo": "asbury.webp",
-        "ranks": {
-          "rating": 268,
-          "poll": 268,
-          "npi": 239
-        },
-        "record": [5, 4]
-      },
-      "home": {
-        "name": "Spalding",
-        "division": 3,
-        "logo": "spalding.webp",
-        "ranks": {
-          "rating": 370,
-          "poll": 372,
-          "npi": 315
-        },
-        "record": [3, 7]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.448,
-      "winnerChance": null,
-      "interest": {
-        "npi": 3.4,
-        "poll": 2.1,
-        "rating": 2.1
-      },
-      "leverage": 1.4,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://spaldingathletics.com/sports/2018/8/13/spalding-sports-network.aspx",
-      "stats": null,
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#49176D",
-        "homeColor": "#0e1e82"
-      }
-    },
-    {
-      "id": "2026-12-31-westfield-st-at-trinity-ct",
-      "tip": "2026-12-31T19:30:00Z",
-      "neutral": false,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "Westfield St.",
-        "division": 3,
-        "logo": "westfield-st.webp",
-        "ranks": {
-          "rating": 131,
-          "poll": 134,
-          "npi": 157
-        },
-        "record": [5, 4]
-      },
-      "home": {
-        "name": "Trinity (CT)",
-        "division": 3,
-        "logo": "trinity-ct.webp",
-        "ranks": {
-          "rating": 1,
-          "poll": 2,
-          "npi": 9
-        },
-        "record": [11, 0]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.987,
-      "winnerChance": null,
-      "interest": {
-        "npi": 18.8,
-        "poll": 20.7,
-        "rating": 21.0
-      },
-      "leverage": 3.8,
-      "upset": false,
-      "ripple": [],
-      "heightGap": {
-        "team": "Trinity (CT)",
-        "inches": 3.1
-      },
-      "watch": "https://www.nsnsports.net/colleges/trinity/",
-      "stats": "https://bantamsports.com/sidearmstats/mbball/summary",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#004990",
-        "homeColor": "#003057"
-      }
-    },
-    {
-      "id": "2026-12-31-st-lawrence-at-utica",
-      "tip": "2026-12-31T17:00:00Z",
-      "neutral": true,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "St. Lawrence",
-        "division": 3,
-        "logo": "st-lawrence.webp",
-        "ranks": {
-          "rating": 353,
-          "poll": 354,
-          "npi": 350
-        },
-        "record": [1, 8]
-      },
-      "home": {
-        "name": "Utica",
-        "division": 3,
-        "logo": "utica.webp",
-        "ranks": {
-          "rating": 224,
-          "poll": 225,
-          "npi": 213
-        },
-        "record": [4, 4]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.622,
-      "winnerChance": null,
-      "interest": {
-        "npi": 3.2,
-        "poll": 2.7,
-        "rating": 2.8
-      },
-      "leverage": 0.7,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://www.nsnsports.net/colleges/middlebury/",
-      "stats": "https://athletics.middlebury.edu/sidearmstats/mbball/summary",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#aa2023",
-        "homeColor": "#f15c22"
-      }
-    },
-    {
       "id": "2026-12-31-sarah-lawrence-at-columbia",
       "tip": "2026-12-31T18:00:00Z",
       "neutral": false,
@@ -694,8 +757,8 @@
         "logo": "sarah-lawrence.webp",
         "ranks": {
           "rating": 231,
-          "npi": 153,
-          "poll": 232
+          "npi": 155,
+          "poll": 231
         },
         "record": [7, 3]
       },

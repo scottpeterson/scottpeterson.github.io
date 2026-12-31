@@ -13,10 +13,10 @@
     "Conf": "UAA",
     "Rank": 2,
     "Region": null,
-    "Win": 55,
+    "Win": 56,
     "Loss": 21,
-    "Win%": 0.7237,
-    "Wins": 181.04,
+    "Win%": 0.7273,
+    "Wins": 181.98,
     "STAT": 3.75
   },
   {
@@ -44,10 +44,10 @@
     "Rank": 5,
     "Region": 8,
     "Win": 47,
-    "Loss": 29,
-    "Win%": 0.6184,
+    "Loss": 30,
+    "Win%": 0.6104,
     "Wins": 177.66,
-    "STAT": 3.08
+    "STAT": 3.03
   },
   {
     "Conf": "MIAC",
@@ -63,11 +63,11 @@
     "Conf": "NESCAC",
     "Rank": 7,
     "Region": 1,
-    "Win": 84,
+    "Win": 86,
     "Loss": 34,
-    "Win%": 0.7119,
-    "Wins": 222.57,
-    "STAT": 2.42
+    "Win%": 0.7167,
+    "Wins": 223.15,
+    "STAT": 2.44
   },
   {
     "Conf": "ODAC",
@@ -77,7 +77,7 @@
     "Loss": 24,
     "Win%": 0.7176,
     "Wins": 225.72,
-    "STAT": 2.36
+    "STAT": 2.37
   },
   {
     "Conf": "C2C",
@@ -170,8 +170,18 @@
     "STAT": 0.69
   },
   {
-    "Conf": "NJAC",
+    "Conf": "NACC",
     "Rank": 18,
+    "Region": 8,
+    "Win": 36,
+    "Loss": 47,
+    "Win%": 0.4337,
+    "Wins": 223.58,
+    "STAT": 0.36
+  },
+  {
+    "Conf": "NJAC",
+    "Rank": 19,
     "Region": 4,
     "Win": 38,
     "Loss": 25,
@@ -181,7 +191,7 @@
   },
   {
     "Conf": "CC",
-    "Rank": 19,
+    "Rank": 20,
     "Region": 5,
     "Win": 59,
     "Loss": 40,
@@ -190,34 +200,24 @@
     "STAT": 0.27
   },
   {
-    "Conf": "NACC",
-    "Rank": 20,
-    "Region": 8,
-    "Win": 35,
-    "Loss": 47,
-    "Win%": 0.4268,
-    "Wins": 225.14,
-    "STAT": 0.26
-  },
-  {
     "Conf": "CNE",
     "Rank": 21,
     "Region": 2,
-    "Win": 46,
+    "Win": 47,
     "Loss": 45,
-    "Win%": 0.5055,
-    "Wins": 247.61,
-    "STAT": 0.16
+    "Win%": 0.5109,
+    "Wins": 246.36,
+    "STAT": 0.24
   },
   {
     "Conf": "LL",
     "Rank": 22,
     "Region": 3,
     "Win": 35,
-    "Loss": 31,
-    "Win%": 0.5303,
+    "Loss": 32,
+    "Win%": 0.5224,
     "Wins": 268.2,
-    "STAT": -0.28
+    "STAT": -0.34
   },
   {
     "Conf": "MACC",
@@ -240,18 +240,8 @@
     "STAT": -0.47
   },
   {
-    "Conf": "NEWMAC",
-    "Rank": 25,
-    "Region": 2,
-    "Win": 34,
-    "Loss": 37,
-    "Win%": 0.4789,
-    "Wins": 262.41,
-    "STAT": -0.48
-  },
-  {
     "Conf": "MACF",
-    "Rank": 26,
+    "Rank": 25,
     "Region": 4,
     "Win": 42,
     "Loss": 30,
@@ -261,23 +251,33 @@
   },
   {
     "Conf": "LEC",
+    "Rank": 26,
+    "Region": 2,
+    "Win": 39,
+    "Loss": 34,
+    "Win%": 0.5342,
+    "Wins": 276.46,
+    "STAT": -0.5
+  },
+  {
+    "Conf": "NEWMAC",
     "Rank": 27,
     "Region": 2,
-    "Win": 38,
-    "Loss": 34,
-    "Win%": 0.5278,
-    "Wins": 274.5,
-    "STAT": -0.49
+    "Win": 34,
+    "Loss": 38,
+    "Win%": 0.4722,
+    "Wins": 262.41,
+    "STAT": -0.53
   },
   {
     "Conf": "CCS",
     "Rank": 28,
     "Region": 6,
     "Win": 27,
-    "Loss": 26,
-    "Win%": 0.5094,
+    "Loss": 27,
+    "Win%": 0.5,
     "Wins": 270.26,
-    "STAT": -0.49
+    "STAT": -0.56
   },
   {
     "Conf": "GNAC",
@@ -293,21 +293,21 @@
     "Conf": "E8",
     "Rank": 30,
     "Region": 3,
-    "Win": 56,
+    "Win": 57,
     "Loss": 46,
-    "Win%": 0.549,
-    "Wins": 307.2,
-    "STAT": -1.31
+    "Win%": 0.5534,
+    "Wins": 306.96,
+    "STAT": -1.27
   },
   {
     "Conf": "MASCAC",
     "Rank": 31,
     "Region": 1,
     "Win": 28,
-    "Loss": 47,
-    "Win%": 0.3733,
+    "Loss": 48,
+    "Win%": 0.3684,
     "Wins": 267.43,
-    "STAT": -1.4
+    "STAT": -1.44
   },
   {
     "Conf": "PAC",
@@ -347,16 +347,16 @@
     "Loss": 41,
     "Win%": 0.3051,
     "Wins": 271.56,
-    "STAT": -2.02
+    "STAT": -2.03
   },
   {
     "Conf": "SUNYAC",
     "Rank": 36,
     "Region": 3,
-    "Win": 30,
-    "Loss": 63,
-    "Win%": 0.3226,
-    "Wins": 284.43,
+    "Win": 31,
+    "Loss": 64,
+    "Win%": 0.3263,
+    "Wins": 285.29,
     "STAT": -2.28
   },
   {
@@ -364,10 +364,10 @@
     "Rank": 37,
     "Region": 5,
     "Win": 28,
-    "Loss": 43,
-    "Win%": 0.3944,
+    "Loss": 44,
+    "Win%": 0.3889,
     "Wins": 310.96,
-    "STAT": -2.56
+    "STAT": -2.6
   },
   {
     "Conf": "MWC",
@@ -393,21 +393,21 @@
     "Conf": "SLIAC",
     "Rank": 40,
     "Region": 8,
-    "Win": 14,
+    "Win": 15,
     "Loss": 52,
-    "Win%": 0.2121,
-    "Wins": 283.86,
-    "STAT": -3.07
+    "Win%": 0.2239,
+    "Wins": 282.4,
+    "STAT": -2.94
   },
   {
     "Conf": "SKY",
     "Rank": 41,
     "Region": 3,
     "Win": 45,
-    "Loss": 59,
-    "Win%": 0.4327,
+    "Loss": 60,
+    "Win%": 0.4286,
     "Wins": 340.07,
-    "STAT": -3.15
+    "STAT": -3.18
   },
   {
     "Conf": "NAC",
@@ -424,9 +424,9 @@
     "Rank": 43,
     "Region": 4,
     "Win": 20,
-    "Loss": 58,
-    "Win%": 0.2564,
+    "Loss": 59,
+    "Win%": 0.2532,
     "Wins": 329.7,
-    "STAT": -4.13
+    "STAT": -4.15
   }
 ]
