@@ -2,6 +2,69 @@
   "date": "2026-12-31",
   "games": [
     {
+      "id": "2026-12-31-east-texas-baptist-at-central",
+      "tip": "2026-12-31T21:00:00Z",
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "East Texas Baptist",
+        "division": 3,
+        "logo": "east-texas-baptist.webp",
+        "ranks": {
+          "rating": 251,
+          "poll": 252,
+          "npi": 273
+        },
+        "record": [5, 7]
+      },
+      "home": {
+        "name": "Central",
+        "division": 3,
+        "logo": "central.webp",
+        "ranks": {
+          "rating": 142,
+          "poll": 143,
+          "npi": 143
+        },
+        "record": [5, 4]
+      },
+      "final": [85, 69],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [39, 32],
+          [46, 37]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.733,
+      "interest": {
+        "npi": 7.0,
+        "poll": 7.4,
+        "rating": 7.4
+      },
+      "leverage": 1.7,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://goetbutigers.com/sports/mens-basketball/stats/2026-27/central-college/boxscore/9752",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#082342",
+        "homeColor": "#cb2026"
+      }
+    },
+    {
       "id": "2026-12-31-carroll-at-marian",
       "tip": "2026-12-31T19:00:00Z",
       "neutral": false,
@@ -25,7 +88,7 @@
         "ranks": {
           "rating": 177,
           "poll": 178,
-          "npi": 183
+          "npi": 182
         },
         "record": [6, 5]
       },
@@ -143,7 +206,7 @@
         "ranks": {
           "rating": 294,
           "poll": 294,
-          "npi": 267
+          "npi": 266
         },
         "record": [5, 6]
       },
@@ -174,7 +237,7 @@
       "homeChance": null,
       "winnerChance": 0.991,
       "interest": {
-        "npi": 35.0,
+        "npi": 35.1,
         "poll": 35.4,
         "rating": 34.8
       },
@@ -204,8 +267,8 @@
         "division": 3,
         "logo": "ccny.webp",
         "ranks": {
-          "rating": 246,
-          "poll": 246,
+          "rating": 245,
+          "poll": 245,
           "npi": 212
         },
         "record": [5, 5]
@@ -267,8 +330,8 @@
         "division": 3,
         "logo": "salve-regina.webp",
         "ranks": {
-          "rating": 149,
-          "poll": 150,
+          "rating": 150,
+          "poll": 151,
           "npi": 172
         },
         "record": [5, 3]
@@ -301,7 +364,7 @@
       "winnerChance": 0.508,
       "interest": {
         "npi": 14.1,
-        "poll": 16.5,
+        "poll": 16.4,
         "rating": 16.7
       },
       "leverage": 5.1,
@@ -346,7 +409,7 @@
         "ranks": {
           "rating": 318,
           "poll": 318,
-          "npi": 354
+          "npi": 355
         },
         "record": [1, 8]
       },
@@ -398,7 +461,7 @@
         "ranks": {
           "rating": 297,
           "poll": 297,
-          "npi": 266
+          "npi": 265
         },
         "record": [5, 4]
       },
@@ -536,8 +599,8 @@
         "division": 3,
         "logo": "utica.webp",
         "ranks": {
-          "rating": 240,
-          "poll": 240,
+          "rating": 239,
+          "poll": 239,
           "npi": 202
         },
         "record": [4, 4]
@@ -578,62 +641,6 @@
       }
     },
     {
-      "id": "2026-12-31-east-texas-baptist-at-central",
-      "tip": "2026-12-31T21:00:00Z",
-      "neutral": false,
-      "status": "scheduled",
-      "live": null,
-      "away": {
-        "name": "East Texas Baptist",
-        "division": 3,
-        "logo": "east-texas-baptist.webp",
-        "ranks": {
-          "rating": 236,
-          "poll": 236,
-          "npi": 258
-        },
-        "record": [5, 7]
-      },
-      "home": {
-        "name": "Central",
-        "division": 3,
-        "logo": "central.webp",
-        "ranks": {
-          "rating": 153,
-          "poll": 155,
-          "npi": 160
-        },
-        "record": [5, 4]
-      },
-      "final": null,
-      "shootout": null,
-      "number": null,
-      "parts": null,
-      "off": null,
-      "label": null,
-      "homeChance": 0.733,
-      "winnerChance": null,
-      "interest": {
-        "npi": 9.2,
-        "poll": 10.6,
-        "rating": 10.7
-      },
-      "leverage": 1.7,
-      "upset": false,
-      "ripple": [],
-      "heightGap": null,
-      "watch": "https://www.centraldutchnetwork.com/centraldutchsports/",
-      "stats": "https://athletics.central.edu/sidearmstats/mbball/summary",
-      "statsLabel": null,
-      "chart": {
-        "margin": null,
-        "plays": false,
-        "line": false,
-        "awayColor": "#082342",
-        "homeColor": "#cb2026"
-      }
-    },
-    {
       "id": "2026-12-31-calvin-at-colorado-college",
       "tip": "2026-12-31T22:00:00Z",
       "neutral": false,
@@ -655,8 +662,8 @@
         "division": 3,
         "logo": "colorado-college.webp",
         "ranks": {
-          "rating": 242,
-          "poll": 243,
+          "rating": 241,
+          "poll": 242,
           "npi": 213
         },
         "record": [4, 6]
