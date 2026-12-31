@@ -4,7 +4,7 @@
   "sport": "Women's Tennis",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-31T07:58:00-05:00",
+  "updated": "2026-12-31T09:07:00-05:00",
   "minimumWins": 8,
   "lowAlwyniNpiRank": 49,
   "lowAlwyniBelow": 15.0,
@@ -18,12 +18,12 @@
       "npi": 52.253,
       "npiRank": 64,
       "lowestWin": 42.21,
-      "remainingSos": 48.74,
+      "remainingSos": 48.09,
       "nextGames": [
         {
           "opponent": "UW-Stevens Point",
           "location": "neutral",
-          "date": "2027-01-31",
+          "date": "2027-01-30",
           "winChance": 2
         },
         {
@@ -37,10 +37,10 @@
       "likelyBy16": "2027-02-12",
       "win16Npi": 51.042,
       "delta16": 1.1,
-      "likelyBy17": "2027-04-03",
-      "win17Npi": 44.886,
-      "delta17": 0.0,
-      "deltaSum": 1.1,
+      "likelyBy17": "2027-04-02",
+      "win17Npi": 53.258,
+      "delta17": 0.69,
+      "deltaSum": 1.79,
       "almostCertainBy": "2027-02-12",
       "alwyni": 0.0,
       "lowAlwyni": false
@@ -203,7 +203,7 @@
         {
           "opponent": "Concordia (WI)",
           "location": "neutral",
-          "date": "2027-01-31",
+          "date": "2027-01-30",
           "winChance": 98
         },
         {
@@ -3927,14 +3927,8 @@
       "npi": 43.751,
       "npiRank": 143,
       "lowestWin": 43.91,
-      "remainingSos": 51.93,
+      "remainingSos": 53.87,
       "nextGames": [
-        {
-          "opponent": "Trinity (CT)",
-          "location": "away",
-          "date": "2027-03-07",
-          "winChance": 1
-        },
         {
           "opponent": "UMass Boston",
           "location": "home",
@@ -3999,19 +3993,19 @@
       "npi": 43.471,
       "npiRank": 145,
       "lowestWin": 47.82,
-      "remainingSos": 49.5,
+      "remainingSos": 49.44,
       "nextGames": [
-        {
-          "opponent": "Transylvania",
-          "location": "neutral",
-          "date": "2027-03-17",
-          "winChance": 14
-        },
         {
           "opponent": "Webster",
           "location": "neutral",
           "date": "2027-03-17",
           "winChance": 97
+        },
+        {
+          "opponent": "Northwestern (MN)",
+          "location": "away",
+          "date": "2027-04-03",
+          "winChance": 72
         }
       ],
       "status": "open",
@@ -4386,7 +4380,7 @@
       "npi": 41.573,
       "npiRank": 157,
       "lowestWin": 46.61,
-      "remainingSos": 46.63,
+      "remainingSos": 47.14,
       "nextGames": [
         {
           "opponent": "Hendrix",
@@ -6295,8 +6289,15 @@
       "npi": 55.701,
       "npiRank": 36,
       "lowestWin": 49.89,
-      "remainingSos": null,
-      "nextGames": [],
+      "remainingSos": 50.0,
+      "nextGames": [
+        {
+          "opponent": "Trinity (CT)",
+          "location": "neutral",
+          "date": "2027-03-17",
+          "winChance": 35
+        }
+      ],
       "status": "achieved",
       "likelyBy16": null,
       "win16Npi": null,
@@ -6456,13 +6457,19 @@
       "npi": 53.867,
       "npiRank": 49,
       "lowestWin": 54.05,
-      "remainingSos": 43.75,
+      "remainingSos": 46.88,
       "nextGames": [
         {
           "opponent": "Nichols",
           "location": "away",
           "date": "2027-04-07",
           "winChance": 93
+        },
+        {
+          "opponent": "Trinity (CT)",
+          "location": "away",
+          "date": "2027-04-25",
+          "winChance": 10
         }
       ],
       "status": "achieved",

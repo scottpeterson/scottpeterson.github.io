@@ -12,9 +12,9 @@
         "division": 3,
         "logo": "east-texas-baptist.webp",
         "ranks": {
-          "rating": 238,
-          "poll": 238,
-          "npi": 257
+          "rating": 237,
+          "poll": 237,
+          "npi": 258
         },
         "record": [5, 7]
       },
@@ -23,9 +23,9 @@
         "division": 3,
         "logo": "central.webp",
         "ranks": {
-          "rating": 154,
-          "poll": 156,
-          "npi": 164
+          "rating": 153,
+          "poll": 155,
+          "npi": 162
         },
         "record": [5, 4]
       },
@@ -38,11 +38,11 @@
       "homeChance": 0.733,
       "winnerChance": null,
       "interest": {
-        "npi": 9.7,
-        "poll": 11.2,
-        "rating": 11.3
+        "npi": 9.0,
+        "poll": 10.5,
+        "rating": 10.7
       },
-      "leverage": 3.0,
+      "leverage": 1.7,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -68,9 +68,9 @@
         "division": 3,
         "logo": "calvin.webp",
         "ranks": {
-          "rating": 138,
-          "poll": 139,
-          "npi": 192
+          "rating": 137,
+          "poll": 138,
+          "npi": 191
         },
         "record": [4, 6]
       },
@@ -80,8 +80,8 @@
         "logo": "colorado-college.webp",
         "ranks": {
           "rating": 242,
-          "poll": 242,
-          "npi": 214
+          "poll": 243,
+          "npi": 212
         },
         "record": [4, 6]
       },
@@ -94,11 +94,11 @@
       "homeChance": 0.364,
       "winnerChance": null,
       "interest": {
-        "npi": 6.5,
-        "poll": 8.1,
-        "rating": 8.2
+        "npi": 6.7,
+        "poll": 8.2,
+        "rating": 8.3
       },
-      "leverage": 0.6,
+      "leverage": 0.5,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -124,8 +124,8 @@
         "division": 3,
         "logo": "mit.webp",
         "ranks": {
-          "rating": 201,
-          "poll": 202,
+          "rating": 204,
+          "poll": 205,
           "npi": 245
         },
         "record": [4, 6]
@@ -135,9 +135,9 @@
         "division": 3,
         "logo": "la-verne.webp",
         "ranks": {
-          "rating": 103,
-          "poll": 105,
-          "npi": 168
+          "rating": 104,
+          "poll": 106,
+          "npi": 170
         },
         "record": [5, 4]
       },
@@ -147,14 +147,14 @@
       "parts": null,
       "off": null,
       "label": null,
-      "homeChance": 0.719,
+      "homeChance": 0.72,
       "winnerChance": null,
       "interest": {
-        "npi": 8.7,
-        "poll": 16.5,
-        "rating": 16.7
+        "npi": 9.1,
+        "poll": 16.7,
+        "rating": 17.0
       },
-      "leverage": 2.1,
+      "leverage": 3.1,
       "upset": false,
       "ripple": ["La Verne"],
       "heightGap": null,
@@ -180,8 +180,8 @@
         "division": 3,
         "logo": "carroll.webp",
         "ranks": {
-          "rating": 271,
-          "poll": 271,
+          "rating": 273,
+          "poll": 274,
           "npi": 276
         },
         "record": [4, 8]
@@ -193,7 +193,7 @@
         "ranks": {
           "rating": 169,
           "poll": 170,
-          "npi": 200
+          "npi": 196
         },
         "record": [6, 5]
       },
@@ -206,11 +206,11 @@
       "homeChance": 0.562,
       "winnerChance": null,
       "interest": {
-        "npi": 4.6,
-        "poll": 6.4,
-        "rating": 6.5
+        "npi": 5.0,
+        "poll": 6.5,
+        "rating": 6.6
       },
-      "leverage": 0.6,
+      "leverage": 0.8,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -236,9 +236,9 @@
         "division": 3,
         "logo": "plattsburgh-st.webp",
         "ranks": {
-          "rating": 364,
-          "poll": 365,
-          "npi": 340
+          "rating": 366,
+          "poll": 366,
+          "npi": 343
         },
         "record": [2, 7]
       },
@@ -248,7 +248,7 @@
         "logo": "middlebury.webp",
         "ranks": {
           "rating": 178,
-          "poll": 179,
+          "poll": 180,
           "npi": 289
         },
         "record": [3, 7]
@@ -259,17 +259,20 @@
       "parts": null,
       "off": null,
       "label": null,
-      "homeChance": 0.87,
+      "homeChance": 0.871,
       "winnerChance": null,
       "interest": {
-        "npi": 0.1,
-        "poll": 0.4,
-        "rating": 0.4
+        "npi": 0.0,
+        "poll": 0.0,
+        "rating": 0.0
       },
       "leverage": 0.0,
       "upset": false,
       "ripple": [],
-      "heightGap": null,
+      "heightGap": {
+        "team": "Middlebury",
+        "inches": 1.8
+      },
       "watch": "https://www.nsnsports.net/colleges/middlebury/",
       "stats": "https://athletics.middlebury.edu/sidearmstats/mbball/",
       "statsLabel": null,
@@ -279,6 +282,118 @@
         "line": false,
         "awayColor": "#262626",
         "homeColor": "#0D395F"
+      }
+    },
+    {
+      "id": "2026-12-31-gwynedd-mercy-at-nyu",
+      "tip": "2026-12-31T20:00:00Z",
+      "neutral": false,
+      "status": "scheduled",
+      "live": null,
+      "away": {
+        "name": "Gwynedd Mercy",
+        "division": 3,
+        "logo": "gwynedd-mercy.webp",
+        "ranks": {
+          "rating": 325,
+          "poll": 325,
+          "npi": 267
+        },
+        "record": [5, 6]
+      },
+      "home": {
+        "name": "NYU",
+        "division": 3,
+        "logo": "nyu.webp",
+        "ranks": {
+          "rating": 9,
+          "poll": 10,
+          "npi": 15
+        },
+        "record": [9, 0]
+      },
+      "final": null,
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": 0.991,
+      "winnerChance": null,
+      "interest": {
+        "npi": 18.9,
+        "poll": 18.8,
+        "rating": 18.8
+      },
+      "leverage": 15.8,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": null,
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": "#d7a900",
+        "homeColor": "#522e91"
+      }
+    },
+    {
+      "id": "2026-12-31-ccny-at-oswego-st",
+      "tip": null,
+      "neutral": true,
+      "status": "scheduled",
+      "live": null,
+      "away": {
+        "name": "CCNY",
+        "division": 3,
+        "logo": "ccny.webp",
+        "ranks": {
+          "rating": 255,
+          "poll": 255,
+          "npi": 198
+        },
+        "record": [5, 5]
+      },
+      "home": {
+        "name": "Oswego St.",
+        "division": 3,
+        "logo": "oswego-st.webp",
+        "ranks": {
+          "rating": 47,
+          "poll": 36,
+          "npi": 55
+        },
+        "record": [8, 2]
+      },
+      "final": null,
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": 0.918,
+      "winnerChance": null,
+      "interest": {
+        "npi": 24.3,
+        "poll": 24.1,
+        "rating": 22.8
+      },
+      "leverage": 17.5,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": "https://www.nsnsports.net/colleges/trinity/",
+      "stats": "https://bantamsports.com/sidearmstats/mbball/summary",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": "#563580",
+        "homeColor": "#046330"
       }
     },
     {
@@ -292,9 +407,9 @@
         "division": 3,
         "logo": "salve-regina.webp",
         "ranks": {
-          "rating": 140,
-          "poll": 142,
-          "npi": 140
+          "rating": 139,
+          "poll": 140,
+          "npi": 141
         },
         "record": [5, 3]
       },
@@ -303,9 +418,9 @@
         "division": 3,
         "logo": "roger-williams.webp",
         "ranks": {
-          "rating": 147,
-          "poll": 148,
-          "npi": 193
+          "rating": 146,
+          "poll": 147,
+          "npi": 192
         },
         "record": [5, 5]
       },
@@ -318,11 +433,11 @@
       "homeChance": 0.508,
       "winnerChance": null,
       "interest": {
-        "npi": 19.0,
-        "poll": 24.5,
-        "rating": 24.9
+        "npi": 19.8,
+        "poll": 25.7,
+        "rating": 26.0
       },
-      "leverage": 3.6,
+      "leverage": 5.1,
       "upset": false,
       "ripple": [],
       "heightGap": {
@@ -341,28 +456,28 @@
       }
     },
     {
-      "id": "2026-12-31-gwynedd-mercy-at-suny-maritime",
-      "tip": null,
+      "id": "2026-12-31-rhode-island-college-at-suny-maritime",
+      "tip": "2026-12-31T18:00:00Z",
       "neutral": true,
       "status": "scheduled",
       "live": null,
       "away": {
-        "name": "Gwynedd Mercy",
+        "name": "Rhode Island College",
         "division": 3,
-        "logo": "gwynedd-mercy.webp",
+        "logo": "rhode-island-college.webp",
         "ranks": {
-          "rating": 323,
-          "poll": 324,
-          "npi": 267
+          "rating": 220,
+          "poll": 223,
+          "npi": 231
         },
-        "record": [5, 6]
+        "record": [4, 5]
       },
       "home": {
         "name": "SUNY Maritime",
         "division": 3,
         "logo": "suny-maritime.webp",
         "ranks": {
-          "rating": 298,
+          "rating": 300,
           "poll": 300,
           "npi": 348
         },
@@ -374,25 +489,25 @@
       "parts": null,
       "off": null,
       "label": null,
-      "homeChance": 0.398,
+      "homeChance": 0.228,
       "winnerChance": null,
       "interest": {
-        "npi": 2.6,
-        "poll": 2.2,
-        "rating": 2.2
+        "npi": 3.7,
+        "poll": 4.5,
+        "rating": 4.6
       },
-      "leverage": 1.9,
+      "leverage": 2.7,
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": null,
-      "stats": null,
+      "watch": "https://www.flocollege.com/live/288083?utm_campaign=871267nyumensholidayt&utm_medium=partner&utm_source=multiple&utm_content=signup&contract_id=006px000005mtotyaw&coverage_id=16275559&sp=conf-partner-k7p2",
+      "stats": "https://gonyuathletics.com/sidearmstats/mbball/summary",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
         "line": false,
-        "awayColor": "#d7a900",
+        "awayColor": "#602233",
         "homeColor": "#00275d"
       }
     },
@@ -418,9 +533,9 @@
         "division": 3,
         "logo": "spalding.webp",
         "ranks": {
-          "rating": 372,
+          "rating": 370,
           "poll": 372,
-          "npi": 314
+          "npi": 315
         },
         "record": [3, 7]
       },
@@ -433,11 +548,11 @@
       "homeChance": 0.448,
       "winnerChance": null,
       "interest": {
-        "npi": 3.6,
-        "poll": 2.2,
-        "rating": 2.2
+        "npi": 3.4,
+        "poll": 2.1,
+        "rating": 2.1
       },
-      "leverage": 1.6,
+      "leverage": 1.4,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -453,6 +568,65 @@
       }
     },
     {
+      "id": "2026-12-31-westfield-st-at-trinity-ct",
+      "tip": "2026-12-31T19:30:00Z",
+      "neutral": false,
+      "status": "scheduled",
+      "live": null,
+      "away": {
+        "name": "Westfield St.",
+        "division": 3,
+        "logo": "westfield-st.webp",
+        "ranks": {
+          "rating": 131,
+          "poll": 134,
+          "npi": 157
+        },
+        "record": [5, 4]
+      },
+      "home": {
+        "name": "Trinity (CT)",
+        "division": 3,
+        "logo": "trinity-ct.webp",
+        "ranks": {
+          "rating": 1,
+          "poll": 2,
+          "npi": 9
+        },
+        "record": [11, 0]
+      },
+      "final": null,
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": 0.987,
+      "winnerChance": null,
+      "interest": {
+        "npi": 18.8,
+        "poll": 20.7,
+        "rating": 21.0
+      },
+      "leverage": 3.8,
+      "upset": false,
+      "ripple": [],
+      "heightGap": {
+        "team": "Trinity (CT)",
+        "inches": 3.1
+      },
+      "watch": "https://www.nsnsports.net/colleges/trinity/",
+      "stats": "https://bantamsports.com/sidearmstats/mbball/summary",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": "#004990",
+        "homeColor": "#003057"
+      }
+    },
+    {
       "id": "2026-12-31-st-lawrence-at-utica",
       "tip": "2026-12-31T17:00:00Z",
       "neutral": true,
@@ -463,8 +637,8 @@
         "division": 3,
         "logo": "st-lawrence.webp",
         "ranks": {
-          "rating": 352,
-          "poll": 355,
+          "rating": 353,
+          "poll": 354,
           "npi": 350
         },
         "record": [1, 8]
@@ -474,8 +648,8 @@
         "division": 3,
         "logo": "utica.webp",
         "ranks": {
-          "rating": 225,
-          "poll": 226,
+          "rating": 224,
+          "poll": 225,
           "npi": 213
         },
         "record": [4, 4]
@@ -489,11 +663,11 @@
       "homeChance": 0.622,
       "winnerChance": null,
       "interest": {
-        "npi": 1.8,
-        "poll": 1.5,
-        "rating": 1.5
+        "npi": 3.2,
+        "poll": 2.7,
+        "rating": 2.8
       },
-      "leverage": 0.1,
+      "leverage": 0.7,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -566,7 +740,7 @@
     },
     {
       "id": "2026-12-31-thiel-at-fairmont-state",
-      "tip": null,
+      "tip": "2026-12-31T21:00:00Z",
       "neutral": false,
       "status": "scheduled",
       "live": null,

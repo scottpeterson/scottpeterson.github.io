@@ -23,9 +23,9 @@
         "division": 3,
         "logo": "centenary-la.webp",
         "ranks": {
-          "rating": 181,
-          "poll": 182,
-          "npi": 238
+          "rating": 180,
+          "poll": 181,
+          "npi": 237
         },
         "record": [3, 6]
       },
@@ -38,11 +38,11 @@
       "homeChance": 0.858,
       "winnerChance": null,
       "interest": {
-        "npi": 1.1,
-        "poll": 2.4,
-        "rating": 2.4
+        "npi": 1.2,
+        "poll": 2.6,
+        "rating": 2.6
       },
-      "leverage": 0.2,
+      "leverage": 0.3,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -68,9 +68,9 @@
         "division": 3,
         "logo": "rockford.webp",
         "ranks": {
-          "rating": 345,
-          "poll": 345,
-          "npi": 337
+          "rating": 344,
+          "poll": 344,
+          "npi": 336
         },
         "record": [3, 7]
       },
@@ -79,7 +79,7 @@
         "division": 3,
         "logo": "grinnell.webp",
         "ranks": {
-          "rating": 188,
+          "rating": 185,
           "poll": 41,
           "npi": 103
         },
@@ -94,16 +94,16 @@
       "homeChance": 0.877,
       "winnerChance": null,
       "interest": {
-        "npi": 10.8,
-        "poll": 18.0,
-        "rating": 4.7
+        "npi": 12.5,
+        "poll": 19.7,
+        "rating": 6.5
       },
-      "leverage": 1.6,
+      "leverage": 4.1,
       "upset": false,
       "ripple": [],
       "heightGap": {
         "team": "Grinnell",
-        "inches": 1.9
+        "inches": 2.0
       },
       "watch": "https://watchmidwestsports.com/grinnellpioneers/?B=4789598",
       "stats": "https://pioneers.grinnell.edu/sidearmstats/mbball/summary",
@@ -114,6 +114,62 @@
         "line": false,
         "awayColor": "#5B3F99",
         "homeColor": "#8b1411"
+      }
+    },
+    {
+      "id": "2027-01-01-hardin-simmons-at-johns-hopkins",
+      "tip": "2027-01-01T20:00:00Z",
+      "neutral": true,
+      "status": "scheduled",
+      "live": null,
+      "away": {
+        "name": "Hardin-Simmons",
+        "division": 3,
+        "logo": "hardin-simmons.webp",
+        "ranks": {
+          "rating": 82,
+          "poll": 28,
+          "npi": 60
+        },
+        "record": [8, 5]
+      },
+      "home": {
+        "name": "Johns Hopkins",
+        "division": 3,
+        "logo": "johns-hopkins.webp",
+        "ranks": {
+          "rating": 12,
+          "poll": 35,
+          "npi": 42
+        },
+        "record": [6, 3]
+      },
+      "final": null,
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": 0.787,
+      "winnerChance": null,
+      "interest": {
+        "npi": 54.4,
+        "poll": 63.3,
+        "rating": 55.2
+      },
+      "leverage": 13.9,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": "https://www.youtube.com/live/KsXXDy-6Xk4",
+      "stats": "https://stats.statbroadcast.com/broadcast/?id=696256",
+      "statsLabel": "stats on StatBroadcast",
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": "#581483",
+        "homeColor": "#68AEE0"
       }
     },
     {
@@ -153,11 +209,11 @@
       "homeChance": 0.336,
       "winnerChance": null,
       "interest": {
-        "npi": 41.1,
-        "poll": 31.2,
-        "rating": 33.1
+        "npi": 40.0,
+        "poll": 30.2,
+        "rating": 32.1
       },
-      "leverage": 13.6,
+      "leverage": 10.5,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -196,7 +252,7 @@
         "ranks": {
           "rating": 211,
           "poll": 211,
-          "npi": 170
+          "npi": 168
         },
         "record": [4, 5]
       },
@@ -209,11 +265,11 @@
       "homeChance": 0.707,
       "winnerChance": null,
       "interest": {
-        "npi": 13.9,
-        "poll": 6.4,
-        "rating": 6.4
+        "npi": 13.1,
+        "poll": 5.8,
+        "rating": 5.8
       },
-      "leverage": 1.9,
+      "leverage": 1.5,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -252,7 +308,7 @@
         "ranks": {
           "rating": 31,
           "poll": 42,
-          "npi": 27
+          "npi": 26
         },
         "record": [8, 3]
       },
@@ -265,13 +321,13 @@
       "homeChance": 0.692,
       "winnerChance": null,
       "interest": {
-        "npi": 71.2,
+        "npi": 71.3,
         "poll": 69.4,
         "rating": 63.7
       },
-      "leverage": 44.0,
+      "leverage": 44.4,
       "upset": false,
-      "ripple": [],
+      "ripple": ["Trinity (TX)"],
       "heightGap": null,
       "watch": "https://www.youtube.com/live/6zSxFZi1uJY",
       "stats": "https://stats.statbroadcast.com/broadcast/?id=696258",
@@ -295,8 +351,8 @@
         "division": 3,
         "logo": "thomas.webp",
         "ranks": {
-          "rating": 356,
-          "poll": 357,
+          "rating": 355,
+          "poll": 356,
           "npi": 395
         },
         "record": [0, 5]
@@ -306,7 +362,7 @@
         "division": 3,
         "logo": "umass-dartmouth.webp",
         "ranks": {
-          "rating": 328,
+          "rating": 327,
           "poll": 329,
           "npi": 286
         },
@@ -318,14 +374,14 @@
       "parts": null,
       "off": null,
       "label": null,
-      "homeChance": 0.792,
+      "homeChance": 0.791,
       "winnerChance": null,
       "interest": {
-        "npi": 3.1,
-        "poll": 2.7,
-        "rating": 2.7
+        "npi": 3.3,
+        "poll": 2.9,
+        "rating": 2.9
       },
-      "leverage": 0.7,
+      "leverage": 1.0,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -351,9 +407,9 @@
         "division": 3,
         "logo": "clarkson.webp",
         "ranks": {
-          "rating": 163,
-          "poll": 164,
-          "npi": 139
+          "rating": 164,
+          "poll": 165,
+          "npi": 140
         },
         "record": [5, 3]
       },
@@ -374,14 +430,14 @@
       "parts": null,
       "off": null,
       "label": null,
-      "homeChance": 0.937,
+      "homeChance": 0.938,
       "winnerChance": null,
       "interest": {
         "npi": 31.0,
         "poll": 29.6,
         "rating": 28.0
       },
-      "leverage": 10.7,
+      "leverage": 10.8,
       "upset": false,
       "ripple": [],
       "heightGap": null,
@@ -420,7 +476,7 @@
         "ranks": {
           "rating": 65,
           "poll": 39,
-          "npi": 76
+          "npi": 77
         },
         "record": [7, 3]
       },
@@ -430,14 +486,14 @@
       "parts": null,
       "off": null,
       "label": null,
-      "homeChance": 0.273,
+      "homeChance": 0.272,
       "winnerChance": null,
       "interest": {
-        "npi": 65.9,
-        "poll": 73.2,
-        "rating": 64.2
+        "npi": 65.4,
+        "poll": 73.0,
+        "rating": 64.0
       },
-      "leverage": 38.0,
+      "leverage": 34.8,
       "upset": false,
       "ripple": ["Wheaton (IL)", "Williams"],
       "heightGap": null,

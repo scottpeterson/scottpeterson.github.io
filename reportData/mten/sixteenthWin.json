@@ -4,7 +4,7 @@
   "sport": "Men's Tennis",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-31T07:58:00-05:00",
+  "updated": "2026-12-31T09:07:00-05:00",
   "minimumWins": 8,
   "lowAlwyniNpiRank": 44,
   "lowAlwyniBelow": 15.0,
@@ -1306,6 +1306,42 @@
       "lowAlwyni": true
     },
     {
+      "team": "Concordia (WI)",
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "countedWins": 1.0,
+      "npi": 57.143,
+      "npiRank": 27,
+      "lowestWin": 57.14,
+      "remainingSos": 46.75,
+      "nextGames": [
+        {
+          "opponent": "UW-Stevens Point",
+          "location": "neutral",
+          "date": "2027-01-30",
+          "winChance": 89
+        },
+        {
+          "opponent": "Carroll",
+          "location": "away",
+          "date": "2027-02-05",
+          "winChance": 74
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-04-24",
+      "win16Npi": 62.5,
+      "delta16": 5.36,
+      "likelyBy17": "2027-04-25",
+      "win17Npi": 62.5,
+      "delta17": 0.0,
+      "deltaSum": 5.36,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
+      "lowAlwyni": true
+    },
+    {
       "team": "Methodist",
       "wins": 1,
       "losses": 0,
@@ -1448,42 +1484,6 @@
       "almostCertainBy": null,
       "alwyni": 0.0,
       "lowAlwyni": false
-    },
-    {
-      "team": "Concordia (WI)",
-      "wins": 1,
-      "losses": 0,
-      "ties": 0,
-      "countedWins": 1.0,
-      "npi": 57.143,
-      "npiRank": 27,
-      "lowestWin": 57.14,
-      "remainingSos": 46.21,
-      "nextGames": [
-        {
-          "opponent": "UW-Stevens Point",
-          "location": "neutral",
-          "date": "2027-01-31",
-          "winChance": 89
-        },
-        {
-          "opponent": "Carroll",
-          "location": "away",
-          "date": "2027-02-05",
-          "winChance": 74
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-04-25",
-      "win16Npi": 62.5,
-      "delta16": 5.36,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": true
     },
     {
       "team": "Manhattanville",
@@ -3767,7 +3767,7 @@
         {
           "opponent": "Concordia (WI)",
           "location": "neutral",
-          "date": "2027-01-31",
+          "date": "2027-01-30",
           "winChance": 11
         },
         {

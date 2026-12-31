@@ -4,18 +4,46 @@
   "sport": "Men's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-31T07:58:00-05:00",
+  "updated": "2026-12-31T09:07:00-05:00",
   "today": "2026-12-31",
   "undefeatedTeams": 15,
-  "playingToday": 0,
+  "playingToday": 2,
   "teams": [
+    {
+      "team": "Trinity (CT)",
+      "conference": "NESCAC",
+      "wins": 11,
+      "losses": 0,
+      "ties": 0,
+      "tournamentChance": 100.0,
+      "nextGame": {
+        "opponent": "Westfield St.",
+        "location": "home",
+        "date": "2026-12-31",
+        "winChance": 99
+      }
+    },
+    {
+      "team": "NYU",
+      "conference": "UAA",
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "tournamentChance": 97.2,
+      "nextGame": {
+        "opponent": "Gwynedd Mercy",
+        "location": "home",
+        "date": "2026-12-31",
+        "winChance": 99
+      }
+    },
     {
       "team": "Wheaton (IL)",
       "conference": "CCIW",
       "wins": 10,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 90.6,
+      "tournamentChance": 89.7,
       "nextGame": {
         "opponent": "Williams",
         "location": "neutral",
@@ -29,7 +57,7 @@
       "wins": 9,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 94.8,
+      "tournamentChance": 94.1,
       "nextGame": {
         "opponent": "Clarkson",
         "location": "neutral",
@@ -43,7 +71,7 @@
       "wins": 9,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 86.7,
+      "tournamentChance": 86.3,
       "nextGame": {
         "opponent": "Case Western",
         "location": "away",
@@ -85,7 +113,7 @@
       "wins": 9,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 95.1,
+      "tournamentChance": 95.4,
       "nextGame": {
         "opponent": "Whittier",
         "location": "home",
@@ -127,7 +155,7 @@
       "wins": 7,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 69.0,
+      "tournamentChance": 69.8,
       "nextGame": {
         "opponent": "Penn St. Harrisburg",
         "location": "away",
@@ -136,40 +164,12 @@
       }
     },
     {
-      "team": "NYU",
-      "conference": "UAA",
-      "wins": 9,
-      "losses": 0,
-      "ties": 0,
-      "tournamentChance": 97.3,
-      "nextGame": {
-        "opponent": "CCNY",
-        "location": "away",
-        "date": "2027-01-04",
-        "winChance": 98
-      }
-    },
-    {
-      "team": "Trinity (CT)",
-      "conference": "NESCAC",
-      "wins": 11,
-      "losses": 0,
-      "ties": 0,
-      "tournamentChance": 100.0,
-      "nextGame": {
-        "opponent": "Worcester St.",
-        "location": "home",
-        "date": "2027-01-04",
-        "winChance": 100
-      }
-    },
-    {
       "team": "SUNY Poly",
       "conference": "E8",
       "wins": 9,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 34.1,
+      "tournamentChance": 29.3,
       "nextGame": {
         "opponent": "SUNY Geneseo",
         "location": "away",
@@ -180,10 +180,10 @@
     {
       "team": "St. Norbert",
       "conference": "NACC",
-      "wins": 11,
+      "wins": 12,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 98.4,
+      "tournamentChance": 99.1,
       "nextGame": {
         "opponent": "Marian",
         "location": "away",
@@ -197,7 +197,7 @@
       "wins": 12,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 93.5,
+      "tournamentChance": 93.0,
       "nextGame": {
         "opponent": "North Central (IL)",
         "location": "home",
@@ -211,7 +211,7 @@
       "wins": 10,
       "losses": 0,
       "ties": 0,
-      "tournamentChance": 99.8,
+      "tournamentChance": 99.9,
       "nextGame": {
         "opponent": "Eastern Mennonite",
         "location": "home",
