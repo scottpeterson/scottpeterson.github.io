@@ -73,7 +73,7 @@
     },
     'team_ratings.html': {
       icon: 'chart',
-      description: 'Each team compared with an average D3 team',
+      description: 'Teams compared with an average D3 team',
     },
     'strength_of_schedule.html': {
       icon: 'ranking',

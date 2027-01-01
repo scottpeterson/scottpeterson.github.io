@@ -692,7 +692,7 @@
           'warn',
           top4.length === 0
             ? 'No top-4 seed in this quadrant.'
-            : `${top4.length} top-4 seeds in this quadrant. Each quadrant usually has one.`
+            : `${top4.length} top-4 seeds in this quadrant. A quadrant usually has one.`
         )
       );
     }
@@ -1250,7 +1250,7 @@
         'left',
         'No longer in the field',
         gone,
-        ` Each slot is empty. If a team returns, the page puts it back, unless ${unless}.`,
+        ` The bracket has an empty slot for each team. If a team returns, the page puts it back, unless ${unless}.`,
       ],
       [
         'bye',

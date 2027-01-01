@@ -20,8 +20,6 @@
       content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
     />
     <!-- ste-allow: ODAC,NPI,QWB,III,SUNY,UC -->
-    <!-- ste-keep: cliche Every ODAC team = Fixed name -->
-    <!-- ste-keep: cliche Every game a league game = Fixed name -->
 
     <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
          client does not fetch config/pages.json on every navigation. The data
@@ -1096,7 +1094,7 @@
             <details class="group" open>
               <summary><h2>League games and opponent strength</h2></summary>
               <p class="lede">
-                Each dot is the average strength of one ODAC team's opponents,
+                A dot is the average strength of one ODAC team's opponents,
                 league and non-conference together.
               </p>
               <p class="lede">
@@ -1267,8 +1265,7 @@
               </div>
               <h3>Which games count</h3>
               <p class="lede small">
-                Each bar is the game NPI of one game. The dark line is the team
-                NPI.
+                The bars are game NPIs. The dark line is the team NPI.
               </p>
               <p class="lede small">
                 A label gives each gap of 1.0 or more between two wins.
@@ -1377,7 +1374,7 @@
               <div class="chart" id="pk-chart"></div>
               <h3>Best opponent by team rank</h3>
               <p class="lede small">
-                Each row uses a neutral site and the wins setting above.
+                The table uses a neutral site and the wins setting above.
               </p>
               <p class="lede small">
                 The last column gives the opponent ranks that are worth more
@@ -1406,8 +1403,8 @@
                     twice in the regular season.
                   </p>
                   <p>
-                    It removes the later meeting from both schedules. Each team
-                    plays the replacement opponent in its place.
+                    It removes the later meeting from both schedules. Both teams
+                    play the replacement opponent in its place.
                   </p>
                   <p>
                     A team that plays each league opponent at most once loses no
@@ -1429,8 +1426,8 @@
                 <dt>More league games</dt>
                 <dd>
                   <p>
-                    Every ODAC team adds the chosen number of league games, from
-                    1 to 5.
+                    ODAC teams add the chosen number of league games, from 1 to
+                    5.
                   </p>
                   <p>
                     For each league game it adds, a team drops one
@@ -4907,7 +4904,7 @@
                   ]
                 }
               ],
-              "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 54 adds 0.5 points per NPI point above it. Every game weighs the same, home or road. At least 8 wins always count.",
+              "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 54 adds 0.5 points per NPI point above it. Home and road games have the same weight. At least 8 wins always count.",
               "chances": {
                 "slope": 0.3985618315495389,
                 "home": 0.19173951325970023,
@@ -8138,7 +8135,7 @@
                   ]
                 }
               ],
-              "weightsText": "The result counts 15% and the opponent's NPI counts 85%. A win over a team above 54 adds 0.75 points per NPI point above it. Every game weighs the same, home or road. At least 10 wins always count.",
+              "weightsText": "The result counts 15% and the opponent's NPI counts 85%. A win over a team above 54 adds 0.75 points per NPI point above it. Home and road games have the same weight. At least 10 wins always count.",
               "chances": {
                 "slope": 0.4371428978349412,
                 "home": 0.20724841330813323,
@@ -12598,7 +12595,7 @@
                   ]
                 }
               ],
-              "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 55.5 adds 0.6 points per NPI point above it. Every game weighs the same, home or road. At least 10 wins always count.",
+              "weightsText": "The result counts 20% and the opponent's NPI counts 80%. A win over a team above 55.5 adds 0.6 points per NPI point above it. Home and road games have the same weight. At least 10 wins always count.",
               "chances": {
                 "slope": 0.42040427376415357,
                 "home": 0.2590583594839134,
@@ -17331,7 +17328,7 @@
               )
               .join('');
             $('removed').innerHTML =
-              '<p class="lede">Each removed game is the later of two regular-season meetings.</p><p class="lede">In its place, both teams play the ' +
+              '<p class="lede">A removed game is the later of two regular-season meetings.</p><p class="lede">In its place, both teams play the ' +
               esc(ref.toLowerCase()) +
               ' on the same date and site. A team wins that game when its NPI is higher.</p>' +
               wrap(
@@ -17458,7 +17455,7 @@
               "If each ODAC team plays only league games, and plays each other ODAC team equally often, its opponents' winning percentage is " +
                 fmtM(m.fullHigh) +
                 '.',
-              'Each game among the other ODAC teams gives one win, and each of those teams plays the same number of those games.',
+              'A game between two other ODAC teams gives one win, and each of those teams plays the same number of those games.',
               "This season, league opponents' records include their non-conference games, so a team's league opponents range from " +
                 fmtM(Math.min(...league)) +
                 ' to ' +
@@ -17568,8 +17565,8 @@
             const once = F.teams - 1,
               twice = 2 * once;
             [
-              [once, 'Every ODAC team once'],
-              [twice, 'Every ODAC team twice'],
+              [once, 'All ODAC teams once'],
+              [twice, 'All ODAC teams twice'],
             ].forEach(([k, label]) => {
               if (k < G)
                 svg +=
@@ -17766,15 +17763,15 @@
               k === 0
                 ? 'No league games'
                 : k === G
-                  ? 'Every game a league game'
+                  ? 'Only league games'
                   : k === now && k === once
-                    ? 'Now: every ODAC team once'
+                    ? 'Now: all ODAC teams once'
                     : k === now
                       ? 'Now'
                       : k === once
-                        ? 'Every ODAC team once'
+                        ? 'All ODAC teams once'
                         : k === twice
-                          ? 'Every ODAC team twice'
+                          ? 'All ODAC teams twice'
                           : '';
             $('funnel-table').innerHTML = wrap(
               '<tr><th class="lead">League games of ' +
@@ -17813,7 +17810,7 @@
                 ' to ' +
                 fmtM(top(now / G)) +
                 '.',
-              'Each dot is one ODAC team this season, at its own share of league games. The dots count only regular-season games against Division III teams.',
+              'The dots are the ODAC teams this season, at their own share of league games. The dots count only regular-season games against Division III teams.',
               'The table uses a ' +
                 G +
                 '-game season, the number of games of the middle ODAC team.',
@@ -18154,7 +18151,7 @@
                 sc.rank[focus] +
                 '. ' +
                 atLargeText(sc.rank[focus])
-              : 'No changes. Every game shows its real result.';
+              : 'No changes. All results are real.';
             const teamRows = sport.teams
               .map(x => {
                 const now = recordOf(x.games),
@@ -18574,7 +18571,7 @@
                   ' points, or about ' +
                   per(gl.ev) +
                   '.',
-              'Each value is a shortcut: the game NPI of each result minus the team NPI, weighted by the chance of that result. The shortcut omits the rule that the worst loss always counts.',
+              'The values are a shortcut: the game NPI of each result minus the team NPI, weighted by the chance of that result. The shortcut omits the rule that the worst loss always counts.',
             ]);
             // Range around the best opponent that beats an average league opponent.
             const bi = curve.indexOf(best);

@@ -342,7 +342,7 @@
     },
     "legend": {
       "Rank": "Rank orders teams by STAT.",
-      "Value of Results": "Value of Results is the sum of the team's game values so far. Each game's value comes from the opponent's current Massey rank, the site, and the number of days since the game.",
+      "Value of Results": "Value of Results is the sum of the team's game values so far. The value of a game comes from the opponent's current Massey rank, the site, and the number of days since the game.",
       "TOP 50 W": "TOP 50 W is the number of wins over teams in the current Massey top 50.",
       "OUT OF TOP 30 L": "OUT OF TOP 30 L is the number of losses to teams outside the current Massey top 30.",
       "Overall Wins Massey": "Overall Wins Massey is the average current Massey rank of the teams this team beat. A team with no wins gets 450.",
@@ -363,7 +363,7 @@
       },
       "legend": {
         "Rank": "Rank orders teams by STAT.",
-        "Value of Results": "Value of Results is the sum of the team's {game} values. Each {game}'s value comes from the result, the opponent's current {rank}, the site, and the age of the {game} in days. The age stops at the last {game} of the season.{tieValue}",
+        "Value of Results": "Value of Results is the sum of the team's {game} values. The value of a {game} comes from the result, the opponent's current {rank}, the site, and the age of the {game} in days. The age stops at the last {game} of the season.{tieValue}",
         "TOP {topWin} W": "TOP {topWin} W is the number of wins over teams with a current {rank} of {topWin} or better.",
         "OUT OF TOP {topLoss} L": "OUT OF TOP {topLoss} L is the number of losses to teams with a current {rank} worse than {topLoss}.",
         "Overall Wins Massey": "Overall Wins Massey is the average current Massey rank of the teams this team beat. A team with no wins gets 450.",
@@ -582,7 +582,7 @@
       "Pre AdjEM": "Pre AdjEM is the team's preseason projection, from last season's rating and its roster and coaching changes.",
       "EM Change": "EM Change is AdjEM minus Pre AdjEM.",
       "Rank Change": "Rank Change is Pre Rank minus AdjEM Rank. A positive number means the team moved up.",
-      "Season Weight": "Season Weight is the share of AdjEM, AdjO, AdjD, and Tempo that comes from this season's box scores. Each game with a box score adds 12.5%, up to 100% after 8 games.",
+      "Season Weight": "Season Weight is the share of AdjEM, AdjO, AdjD, and Tempo that comes from this season's box scores. A game with a box score adds 12.5%, up to 100% after 8 games.",
       "Preseason Weight": "Preseason Weight is the share that still comes from the preseason projection (Pre AdjEM)."
     }
   },
@@ -598,7 +598,7 @@
     "title": "Strength of Schedule",
     "heading": "Strength of Schedule",
     "steKeep": ["undefined-abbreviation NC = Fixed name"],
-    "description": "Each SOS value is the average AdjEM of a team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.",
+    "description": "SOS is the average AdjEM of a team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.",
     "sectionTitle": "Strength of Schedule",
     "hasSearch": true,
     "searchPlaceholder": "Search teams",
@@ -612,7 +612,7 @@
     },
     "sportPages": {
       "field": "strengthOfSchedule",
-      "description": "Each SOS value is the average AdjEM of a D3 {sport} team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.",
+      "description": "SOS is the average AdjEM of a D3 {sport} team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.",
       "optional": [
         "SOS",
         "SOS Rank",
@@ -627,7 +627,7 @@
         "Games Left"
       ],
       "otherTable": {
-        "description": "Each SOS value is the average {Unit} Rating of a D3 {sport} team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.{through}",
+        "description": "SOS is the average {Unit} Rating of a D3 {sport} team's opponents, from the Team Ratings page. A higher value means a harder schedule. The averages do not adjust for home, road, or neutral sites.{through}",
         "omit": [
           {
             "sports": ["mvb", "wvb", "mten", "wten", "msoc", "wsoc"],
@@ -1104,7 +1104,7 @@
           }
         ],
         "sampleHeading": "Sample reports",
-        "sampleDescription": "Each sample is a full report for the week of December 28, 2026.",
+        "sampleDescription": "The samples are full reports for the week of December 28, 2026.",
         "price": "$39",
         "priceOriginal": null,
         "pricePeriod": "one-time payment",
@@ -1151,7 +1151,7 @@
         "homeEyebrow": "Women's basketball recruiting website",
         "homeTagline": "School Report Cards grades all 411 programs on nine criteria and ranks them by the priorities you set.",
         "homeFeatures": [
-          "Each grade runs from A+ to F.",
+          "Grades are on a scale from A+ to F.",
           "You can filter the list, open school profiles, and compare schools side by side."
         ],
         "homeButtonText": "Get School Report Cards",
@@ -1173,7 +1173,7 @@
           {
             "icon": "award",
             "title": "Grades",
-            "description": "Each school gets nine grades: regular season, tournament, coaching stability, roster stability, academics, player development, athletic department, net price, and school finances. Each grade runs from A+ to F and compares the school with all 411 programs."
+            "description": "A school gets nine grades: regular season, tournament, coaching stability, roster stability, academics, player development, athletic department, net price, and school finances. The grades are on a scale from A+ to F and compare the school with all 411 programs."
           },
           {
             "icon": "sliders",
