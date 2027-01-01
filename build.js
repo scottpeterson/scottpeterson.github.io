@@ -242,6 +242,14 @@ class TemplateEngine {
         'templates/home-hero.html',
         'utf8'
       );
+      this.templates.appHero = await fs.readFile(
+        'templates/app-hero.html',
+        'utf8'
+      );
+      this.templates.appContent = await fs.readFile(
+        'templates/app-content.html',
+        'utf8'
+      );
       console.log('✓ Templates loaded');
     } catch (error) {
       console.error('Error loading templates:', error);
@@ -361,6 +369,7 @@ class TemplateEngine {
           },
         ],
       },
+      { key: 'app', label: 'The App', href: 'app.html' },
       { key: 'premium', label: 'Premium', href: 'premium.html' },
       { key: 'contact', label: 'Contact & About', href: 'contact.html' },
       { key: 'reference', label: 'Reference', href: 'reference.html' },
@@ -870,6 +879,7 @@ ${grids}
       SPORT_CODE: data.sportSelect,
       CANONICAL: data.canonical,
       REPORT_TEAM: data.reportTeam,
+      ROBOTS: data.robots,
     };
 
     // Pre-rendered, build-generated markup, inserted verbatim. These are
@@ -1027,6 +1037,10 @@ ${grids}
       salesEnabled: data.salesEnabled,
       IS_PREMIUM_PAGE: data.isPremiumPage,
       IS_DISTANCES_PAGE: data.isDistancesPage,
+      IS_APP_PAGE: data.isAppPage,
+      APP_STORE: data.stores?.appStore,
+      GOOGLE_PLAY: data.stores?.googlePlay,
+      HAS_STORE: data.stores?.appStore || data.stores?.googlePlay,
       IS_RYAN_PAGE: data.isRyanPage,
       IS_HOMETOWN_PAGE: data.isHometownPage,
       IS_MEMBERSHIP_PAGE: data.isMembershipPage,
@@ -1664,6 +1678,10 @@ ${cards.join('\n')}
         // page with showInNav false. From wrap-reports.js it is a reports/
         // entry that appears in the Reports dropdown.
         tableContent = await this.renderEmbeddedHtml(pageKey, pageConfig);
+      } else if (pageConfig.isAppPage) {
+        tableContent = this.renderTemplate(this.templates.appContent, {
+          stores: pageConfig.stores,
+        });
       } else if (pageConfig.isPrivacyPage) {
         tableContent = this.renderTemplate(this.templates.privacyPage, {});
       } else if (pageConfig.isReferencePage) {
@@ -1731,6 +1749,8 @@ ${cards.join('\n')}
         !pageConfig.isSimplePage &&
         // The app opens this page, so it has nothing to buy.
         !pageConfig.isPrivacyPage &&
+        // This page sells the subscription of the app. The banner sells the PDF reports.
+        !pageConfig.isAppPage &&
         // The report is on sale for these sports only. A women's basketball page has no
         // sportCode, and a page of last season has another one, for example mten-last.
         (!pageConfig.sportCode ||
@@ -1841,18 +1861,32 @@ ${cards.join('\n')}
         // <main>) instead of the generic header.
         // An embedded document (odac) has its own h1 and intro, so
         // the site header would repeat the title.
-        showDefaultHeader: pageKey !== 'index' && !pageConfig.embedHtml,
+        // The App page has its own hero too.
+        showDefaultHeader:
+          pageKey !== 'index' && !pageConfig.embedHtml && !pageConfig.isAppPage,
         // The home page body has the class home, for the transparent-over-hero
         // nav. Other pages have no body class and use the default solid sticky
         // nav.
-        bodyClass: pageKey === 'index' ? 'home' : '',
+        bodyClass:
+          pageKey === 'index' ? 'home' : pageConfig.isAppPage ? 'app-page' : '',
         hero:
           pageKey === 'index'
             ? this.renderTemplate(this.templates.homeHero, {
                 heading: pageConfig.heading,
                 description: pageConfig.description,
               })
-            : '',
+            : pageConfig.isAppPage
+              ? this.renderTemplate(this.templates.appHero, {
+                  heading: pageConfig.heading,
+                  description: pageConfig.description,
+                  stores: pageConfig.stores,
+                })
+              : '',
+        // A page whose flag is off is in no list, so search engines must not list it.
+        robots: this.shouldShowPage(pageConfig)
+          ? 'noai, noimageai'
+          : 'noindex, noai, noimageai',
+        isAppPage: pageConfig.isAppPage || false,
         lastUpdated: lastUpdated,
         content: tableContent,
         legend: pageConfig.legend,
@@ -1962,7 +1996,11 @@ ${cards.join('\n')}
   // sport. No page links to every sport, because the dropdown is not a set of links.
   async generateSitemap(pages) {
     const addresses = pages
-      .filter(key => this.config[key].showInNav !== false)
+      .filter(
+        key =>
+          this.config[key].showInNav !== false &&
+          this.shouldShowPage(this.config[key])
+      )
       .map(pageAddress);
     const entries = [...addresses, `${SITE_URL}/reports/`]
       .sort()

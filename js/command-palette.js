@@ -46,6 +46,10 @@
    */
   const NAV_ENRICHMENT = {
     '/': { icon: 'home' },
+    'app.html': {
+      icon: 'star',
+      description: 'Scores, rankings, and reports on your phone',
+    },
     'npi.html': { icon: 'target', description: 'NCAA Power Index rankings' },
     'season_simulations.html': {
       icon: 'dice',

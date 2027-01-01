@@ -1,0 +1,61 @@
+<!--
+  The hero of the App page. build.js renders this file into the HERO slot in base.html, and
+  templates/app-content.html into the CONTENT slot. The store buttons come from "stores" of the
+  page in config/pages.json. The flag appPage puts the page into the menu, the palette, and the
+  sitemap.
+-->
+<section class="app-hero" aria-label="Introduction">
+  <div class="app-hero__text">
+    <h1>{{PAGE_HEADING}}</h1>
+    <p>{{PAGE_DESCRIPTION}}</p>
+    {{#HAS_STORE}}
+    <div class="app-stores">
+      {{#APP_STORE}}<a
+        class="btn btn--primary"
+        href="https://apps.apple.com/app/id6852625419"
+        >Get it on the App Store</a
+      >{{/APP_STORE}}{{#GOOGLE_PLAY}}<a
+        class="btn btn--primary"
+        href="https://play.google.com/store/apps/details?id=com.thed3statlab.app"
+        >Get it on Google Play</a
+      >{{/GOOGLE_PLAY}}
+    </div>
+    {{/HAS_STORE}}{{^HAS_STORE}}
+    <p class="app-yet">
+      The app is not in the App Store or on Google Play yet.
+    </p>
+    {{/HAS_STORE}}
+  </div>
+  <div class="app-stage">
+    <div class="app-phone">
+      <img
+        src="images/app/scores.webp"
+        alt="The Scores tab lists women's basketball games with their final scores."
+        width="720"
+        height="1134"
+      />
+    </div>
+    <div class="app-alert app-alert--1">
+      <img src="images/app/icon.webp" alt="" width="38" height="38" />
+      <div>
+        <strong>Final: Simpson 66, UW-Stout 60</strong>Women's Basketball
+      </div>
+    </div>
+    <div class="app-alert app-alert--2">
+      <img src="images/app/icon.webp" alt="" width="38" height="38" />
+      <div><strong>Final: Scranton 75, Emory 39</strong>Women's Basketball</div>
+    </div>
+    <div class="app-alert app-alert--3">
+      <img src="images/app/icon.webp" alt="" width="38" height="38" />
+      <div>
+        <strong>Final: Wartburg 76, Carroll 48</strong>Women's Basketball
+      </div>
+    </div>
+    <div class="app-alert app-alert--4">
+      <img src="images/app/icon.webp" alt="" width="38" height="38" />
+      <div>
+        <strong>Final: Emmanuel 57, Whitman 47</strong>Women's Basketball
+      </div>
+    </div>
+  </div>
+</section>

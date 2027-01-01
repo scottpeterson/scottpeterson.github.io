@@ -60,6 +60,10 @@ These tokens live in `styles.css` `:root`. They alias the values already in use,
   --text-3: #555; /* secondary; 4.7:1 on the dark end of the body gradient */
   --text-4: #707070; /* tertiary / hint; 4.9:1 on white */
 
+  /* The App page */
+  --navy-app: #14274a; /* hero and wide card; white text 14.8:1 */
+  --device: #0b0d12; /* frame of a phone or an iPad */
+
   /* Lines & surfaces */
   --border: #e1e5e8; /* hairline for cards */
   --border-control: #8a9199; /* field edge, 3.2:1 on white (SC 1.4.11) */

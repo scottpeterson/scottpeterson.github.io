@@ -43,6 +43,11 @@
   --text-on-dark: #fff;
   --text-on-dark-2: #d6e0ea;
 
+  /* The App page: the navy of its hero and of its wide card, and the frame of a
+     phone or an iPad. */
+  --navy-app: #14274a;
+  --device: #0b0d12;
+
   /* Lines & surfaces. `--border` is a hairline for cards. A field edge needs
      3:1 against white (WCAG success criterion 1.4.11), and `--border-control` gives it. */
   --border: #e1e5e8;
@@ -254,7 +259,7 @@ body {
 }
 
 .nav-links li {
-  margin: 0 4px;
+  margin: 0 2px;
 }
 
 .nav-links a {

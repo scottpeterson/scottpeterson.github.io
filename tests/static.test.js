@@ -48,7 +48,8 @@ const plain = s =>
     .replace(/\s+/g, '')
     .replace(/,(?=[}\]])/g, '');
 
-test('committed pages match a fresh build', t => {
+// A temporary folder with the files that the build reads
+const copyOfSite = t => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-build-'));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   for (const f of [
@@ -76,6 +77,11 @@ test('committed pages match a fresh build', t => {
     path.join(ROOT, 'node_modules'),
     path.join(tmp, 'node_modules')
   );
+  return tmp;
+};
+
+test('committed pages match a fresh build', t => {
+  const tmp = copyOfSite(t);
   for (const args of [['wrap-reports.js'], ['build.js', 'build']]) {
     execFileSync(process.execPath, args, { cwd: tmp, stdio: 'pipe' });
   }
@@ -165,6 +171,7 @@ const NO_SPORT = [
   'membership',
   'coaching_changes',
   'premium',
+  'app',
 ];
 test('a page about one sport names it first in its title and heading', () => {
   const bad = [];
@@ -329,6 +336,7 @@ test('the sitemap has each page of the menu and of each sport, and no other page
     'premium.html',
     'contact.html',
     'reference.html',
+    ...(config._featureFlags.appPage ? ['app.html'] : []),
     ...(HOMETOWN in config ? [`${HOMETOWN}.html`] : []),
     ...('membership' in config ? ['membership.html'] : []),
     ...('coaching_changes' in config ? ['coaching_changes.html'] : []),
@@ -341,6 +349,72 @@ test('the sitemap has each page of the menu and of each sport, and no other page
     fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'),
     /^Sitemap: https:\/\/thed3statlab\.com\/sitemap\.xml$/m
   );
+});
+
+test('the flag appPage puts The App into the menu, the palette, and the sitemap', t => {
+  const read = (root, f) => fs.readFileSync(path.join(root, f), 'utf8');
+  const count = (text, part) => text.split(part).length - 1;
+  const store = 'href="https://apps.apple.com/app/id6852625419"';
+  const notYet = 'class="app-yet"';
+  if (!config._featureFlags.appPage) {
+    const files = [
+      ...pageKeys.filter(k => k !== 'app').map(k => `${k}.html`),
+      'reports/index.html',
+      ...reports.map(r => `reports/${r}`),
+      'sitemap.xml',
+    ];
+    assert.deepEqual(
+      files.filter(f =>
+        /(href="\/?|href: '\/?|thed3statlab\.com\/)app\.html/.test(
+          read(ROOT, f)
+        )
+      ),
+      []
+    );
+    const page = read(ROOT, 'app.html');
+    assert.equal(count(page, 'app.html'), 1, 'only the canonical address');
+    assert.equal(count(page, 'content="noindex, noai, noimageai"'), 2);
+    assert.equal(count(read(ROOT, 'npi.html'), 'noindex'), 0);
+    if (!Object.values(config.app.stores).includes(true)) {
+      assert.equal(count(page, notYet), 1);
+      assert.equal(count(page, 'class="app-stores"'), 0);
+    }
+  }
+
+  const tmp = copyOfSite(t);
+  const pages = JSON.parse(read(tmp, 'config/pages.json'));
+  pages._featureFlags.appPage = true;
+  pages.app.stores = { appStore: true, googlePlay: false };
+  fs.writeFileSync(path.join(tmp, 'config/pages.json'), JSON.stringify(pages));
+  execFileSync(process.execPath, ['build.js', 'build'], {
+    cwd: tmp,
+    stdio: 'pipe',
+  });
+  for (const f of ['npi.html', 'reports/index.html']) {
+    assert.match(
+      read(tmp, f),
+      /<li>\s*<a href="\/?app\.html">The App<\/a>\s*<\/li>\s*<li>\s*<a href="\/?premium\.html"/,
+      f
+    );
+  }
+  const palette = [
+    ...read(tmp, 'npi.html')
+      .match(/__NAV_ITEMS__ = (\[.*?\]);/s)[1]
+      .matchAll(/href: '([^']+)'/g),
+  ].map(m => m[1]);
+  assert.equal(palette[palette.indexOf('premium.html') - 1], 'app.html');
+  assert.ok(
+    read(tmp, 'sitemap.xml').includes(
+      '<loc>https://thed3statlab.com/app.html</loc>'
+    )
+  );
+  const page = read(tmp, 'app.html');
+  const [hero, main] = page.split('<main');
+  assert.equal(count(hero, store), 1);
+  assert.equal(count(main, store), 1);
+  assert.equal(count(page, 'play.google.com'), 0);
+  assert.equal(count(page, notYet), 0);
+  assert.equal(count(page, 'noindex'), 0);
 });
 
 test('the pages about every sport say which texts are only about women\u0027s basketball', () => {

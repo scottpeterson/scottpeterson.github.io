@@ -1,0 +1,298 @@
+/* The page app.html. Only that page loads this file. */
+.app-hero {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--navy-app) 86%, transparent),
+      color-mix(in srgb, var(--navy-app) 96%, transparent)
+    ),
+    url('../images/arena-hero.jpg') center 35% / cover no-repeat;
+  color: var(--text-on-dark);
+  text-align: center;
+  padding-top: 64px;
+}
+.app-hero__text {
+  padding: 0 20px;
+}
+.app-hero h1 {
+  color: var(--text-on-dark);
+  font-size: var(--fs-h1);
+  line-height: 1.2;
+  max-width: 24ch;
+  margin: 0 auto 16px;
+  text-wrap: balance;
+}
+.app-hero p {
+  color: var(--text-on-dark-2);
+  font-size: var(--fs-h3);
+  line-height: 1.5;
+  max-width: 44ch;
+  margin: 0 auto 24px;
+  text-wrap: balance;
+}
+.app-hero .app-yet {
+  color: var(--text-on-dark);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  margin-bottom: 0;
+}
+.app-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* A phone with its lower end cut off by the section or the card */
+.app-phone {
+  width: 300px;
+  padding: 9px 9px 0;
+  border-radius: 46px 46px 0 0;
+  background: var(--device);
+}
+.app-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 37px 37px 0 0;
+}
+.app-stage {
+  position: relative;
+  height: 500px;
+  margin-top: 48px;
+  overflow: hidden;
+}
+.app-stage .app-phone {
+  width: 330px;
+  margin: 0 auto;
+}
+
+.app-alert {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 310px;
+  padding: 12px 16px;
+  border-radius: var(--r-lg);
+  corner-shape: squircle;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev-1);
+  outline: 1px solid transparent;
+  color: var(--text-2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  text-align: left;
+}
+.app-alert img {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+  corner-shape: squircle;
+}
+.app-alert strong {
+  display: block;
+  font-weight: 600;
+}
+.app-stage .app-alert {
+  position: absolute;
+}
+.app-alert--1 {
+  right: calc(50% + 190px);
+  top: 70px;
+}
+.app-alert--2 {
+  left: calc(50% + 190px);
+  top: 150px;
+}
+.app-alert--3 {
+  right: calc(50% + 190px);
+  top: 250px;
+}
+.app-alert--4 {
+  left: calc(50% + 190px);
+  top: 330px;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+  padding-top: 48px;
+}
+.app-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  corner-shape: squircle;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--elev-1);
+  outline: 1px solid transparent;
+}
+.app-card__text {
+  padding: 24px;
+}
+.app-card h2 {
+  margin: 12px 0 8px;
+  color: var(--text-1);
+  font-size: var(--fs-h3);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.app-card p {
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.app-tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  corner-shape: squircle;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--edge);
+  outline: 1px solid transparent;
+  color: var(--text-1);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: var(--tracking-caption);
+  line-height: 1.3;
+}
+.app-card__picture {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 340px;
+  margin-top: auto;
+  /* 4px above, so that the card does not cut the edge of an alert or the widget */
+  padding: 4px 24px 0;
+  overflow: hidden;
+}
+.app-card--wide {
+  grid-column: span 6;
+  flex-direction: row;
+  background: var(--navy-app);
+}
+.app-card--wide .app-card__text {
+  flex: 1;
+  align-self: center;
+  padding: 48px 24px 48px 48px;
+}
+.app-card--wide h2 {
+  color: var(--text-on-dark);
+  font-size: var(--fs-h2);
+}
+.app-card--wide p {
+  color: var(--text-on-dark-2);
+}
+.app-card--wide .app-card__picture {
+  flex: 1;
+  justify-content: flex-start;
+  height: 400px;
+  margin-top: 48px;
+  padding-right: 0;
+}
+.app-ipad {
+  width: 640px;
+  max-width: none;
+  height: auto;
+  border: 9px solid var(--device);
+  border-radius: 26px;
+}
+.app-card--third {
+  grid-column: span 2;
+}
+.app-card--third .app-card__picture {
+  height: 200px;
+}
+.app-live {
+  width: 100%;
+  max-width: 370px;
+  height: auto;
+  border-radius: 24px;
+}
+.app-stack {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  justify-items: center;
+}
+.app-stack .app-alert {
+  width: 100%;
+  max-width: 310px;
+}
+.app-widget {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--edge);
+  outline: 1px solid transparent;
+}
+
+.app-price {
+  padding: 64px 0 24px;
+  text-align: center;
+}
+.app-price h2 {
+  color: var(--text-1);
+  font-size: var(--fs-h2);
+}
+.app-price p {
+  margin: 8px 0 24px;
+}
+.app-price .app-fine {
+  margin: 16px 0 0;
+  color: var(--text-3);
+  font-size: var(--fs-small);
+}
+.app-fine a {
+  color: var(--text-1);
+}
+
+@media (max-width: 1040px) {
+  .app-stage .app-alert {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .app-hero {
+    padding-top: 40px;
+  }
+  .app-stage {
+    height: 400px;
+    margin-top: 32px;
+  }
+  .app-stage .app-phone {
+    width: 270px;
+  }
+  .app-grid {
+    gap: 16px;
+    padding-top: 24px;
+  }
+  .app-card,
+  .app-card--wide,
+  .app-card--third {
+    grid-column: span 6;
+    flex-direction: column;
+  }
+  .app-card--wide .app-card__text {
+    align-self: auto;
+    padding: 24px;
+  }
+  .app-card--wide .app-card__picture {
+    flex: none;
+    height: 340px;
+    margin-top: 0;
+  }
+  .app-card--third .app-card__picture {
+    height: auto;
+    padding-bottom: 24px;
+  }
+  .app-price {
+    padding-top: 48px;
+  }
+}

@@ -1,0 +1,438 @@
+<!doctype html>
+<!-- data-theme="light": the site ships one light theme. An embedded report (odac.html)
+     has its own dark theme keyed on :root:not([data-theme="light"]). -->
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- One light theme. These stop Firefox for iOS "Website Dark Mode" (Dark
+         Reader) and similar overlays from recoloring the page. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#2c3e50" />
+    <meta name="darkreader-lock" />
+    <title>The App - The D3 Stat Lab</title>
+    <link rel="canonical" href="https://thed3statlab.com/app.html" />
+    <meta
+      name="description"
+      content="Rankings and reports are free. Scores, favorites, and alerts need a subscription."
+    />
+    <!-- Abbreviations every reader of the site knows. The prose style checker
+         (check_page.py) skips them. -->
+    <meta
+      name="ste-allow"
+      content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI"
+    />
+
+    <!-- Per-page runtime config + early data fetch. build.js inlines it, so the
+         client does not fetch config/pages.json on every navigation. The data
+         download starts here, during head parse, instead of after
+         DOMContentLoaded. See data-loader.js (__PAGE_CONFIG__ / __DATA_PREFETCH__). -->
+    <script>
+      window.__PAGE_CONFIG__ = {};
+      window.__NAV_ITEMS__ = [
+        { title: 'Home', href: '/' },
+        { title: 'NPI', href: 'npi.html' },
+        { title: 'Season Simulations', href: 'season_simulations.html' },
+        {
+          title: 'Current Season Rankings',
+          href: 'current_season_rankings.html',
+        },
+        { title: 'Conference Rankings', href: 'conference_rankings.html' },
+        { title: 'Composite Rankings', href: 'composite_rankings.html' },
+        { title: 'Team Ratings', href: 'team_ratings.html' },
+        { title: 'Strength of Schedule', href: 'strength_of_schedule.html' },
+        { title: 'Transfers', href: 'transfers.html' },
+        { title: 'Distances', href: 'distances.html' },
+        { title: 'Bracket Builder', href: 'bracket_builder.html' },
+        { title: 'Reports', href: 'reports/' },
+        { title: '26-27 Preseason Rankings', href: 'preseason_rankings.html' },
+        { title: 'Returning and Non-Returning', href: 'returners.html' },
+        { title: 'Publishing Tracker', href: 'publishing_tracker.html' },
+        { title: 'Premium', href: 'premium.html' },
+        { title: 'Contact & About', href: 'contact.html' },
+        { title: 'Reference', href: 'reference.html' },
+      ];
+      (function () {
+        var ds = window.__PAGE_CONFIG__.dataSource;
+        if (ds) {
+          window.__DATA_PREFETCH__ = {
+            source: ds,
+            promise: fetch('data-encoded/' + ds + '.json'),
+          };
+        }
+      })();
+    </script>
+
+    <!-- Block AI/LLM crawlers from using content for training -->
+    <meta name="robots" content="noindex, noai, noimageai" />
+    <meta name="googlebot" content="noindex, noai, noimageai" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- The site's type: IBM Plex Sans and Mono (styles.css `--font-sans`). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+    <link rel="stylesheet" href="css/app-page.css" />
+
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
+    <link rel="stylesheet" href="css/command-palette.css" />
+
+    <!-- GoatCounter Analytics -->
+    <script
+      data-goatcounter="https://thed3statlab.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
+  </head>
+  <body class="app-page">
+    <nav class="main-nav">
+      <div class="nav-container">
+        <div class="logo"><a href="/">The D3 Stat Lab</a></div>
+
+        <!-- Hamburger Menu Toggle (only appears on mobile) -->
+        <div class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navMenu">
+          <!-- Close button placed separately at the top of the menu -->
+          <div class="menu-close" id="menuClose"></div>
+
+          <li><a href="/">Home</a></li>
+          <li><a href="npi.html">NPI</a></li>
+          <li><a href="season_simulations.html">Season Simulations</a></li>
+          <li>
+            <a href="current_season_rankings.html">Current Season Rankings</a>
+          </li>
+          <li><a href="conference_rankings.html">Conference Rankings</a></li>
+          <li><a href="composite_rankings.html">Composite Rankings</a></li>
+          <li><a href="team_ratings.html">Team Ratings</a></li>
+          <li><a href="strength_of_schedule.html">Strength of Schedule</a></li>
+          <li><a href="transfers.html">Transfers</a></li>
+          <li><a href="distances.html">Distances</a></li>
+          <li><a href="bracket_builder.html">Bracket Builder</a></li>
+          <li class="nav-dropdown">
+            <a href="reports/" class="dropdown-trigger"
+              >Reports <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu">
+              <li><a href="reports/">All Reports</a></li>
+              <li class="dropdown-divider"></li>
+              <li class="dropdown-heading">Women's Basketball</li>
+              <li>
+                <a href="reports/16th_win_countdown.html">16th Win Countdown</a>
+              </li>
+              <li>
+                <a href="reports/best_nonconference_games.html"
+                  >2026-27 Best Non-Conference Games</a
+                >
+              </li>
+              <li>
+                <a href="reports/alwyni_comparison.html"
+                  >At Large When You Need It (ALWYNI) changes</a
+                >
+              </li>
+              <li>
+                <a href="reports/bubble_watch.html">At-Large Bubble Watch</a>
+              </li>
+              <li><a href="reports/atlarge_tiers.html">At-Large Tiers</a></li>
+              <li>
+                <a href="reports/d3hoops_ballots.html">D3hoops.com Ballots</a>
+              </li>
+              <li>
+                <a href="reports/host_projections.html">Host Projections</a>
+              </li>
+              <li><a href="reports/npi_calculator.html">NPI Calculator</a></li>
+              <li>
+                <a href="reports/schedule_builder.html"
+                  >Schedule Builder: 2026-27</a
+                >
+              </li>
+              <li>
+                <a href="reports/top25_schedule_quality.html"
+                  >Schedule Quality by Team</a
+                >
+              </li>
+              <li>
+                <a href="reports/tournament_field_infographic.html"
+                  >Tournament Field</a
+                >
+              </li>
+              <li>
+                <a href="reports/undefeated_watch.html"
+                  >Undefeated Teams Watch</a
+                >
+              </li>
+              <li class="dropdown-divider"></li>
+              <li class="dropdown-heading">All Sports</li>
+              <li>
+                <a href="reports/d3hoops_schedule_report.html"
+                  >Basketball Daily Schedule</a
+                >
+              </li>
+              <li>
+                <a href="hometown_production.html">Hometown Production</a>
+              </li>
+              <li>
+                <a href="membership.html">Division III Membership Changes</a>
+              </li>
+              <li>
+                <a href="coaching_changes.html"
+                  >Division III Head Coaching Changes</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <a
+              href="#"
+              class="dropdown-trigger"
+              data-folder
+              aria-haspopup="true"
+              >Hibernating <span class="dropdown-arrow">▾</span></a
+            >
+            <ul class="dropdown-menu dropdown-menu--single">
+              <li>
+                <a href="preseason_rankings.html">26-27 Preseason Rankings</a>
+              </li>
+              <li><a href="returners.html">Returning and Non-Returning</a></li>
+              <li><a href="publishing_tracker.html">Publishing Tracker</a></li>
+            </ul>
+          </li>
+          <li><a href="premium.html">Premium</a></li>
+          <li><a href="contact.html">Contact &amp; About</a></li>
+          <li><a href="reference.html">Reference</a></li>
+        </ul>
+      </div>
+
+      <!-- Overlay for mobile -->
+      <div class="nav-overlay" id="navOverlay"></div>
+    </nav>
+
+    <!--
+  The hero of the App page. build.js renders this file into the HERO slot in base.html, and
+  templates/app-content.html into the CONTENT slot. The store buttons come from "stores" of the
+  page in config/pages.json. The flag appPage puts the page into the menu, the palette, and the
+  sitemap.
+-->
+    <section class="app-hero" aria-label="Introduction">
+      <div class="app-hero__text">
+        <h1>Scores, rankings, and reports for 16 Division III sports</h1>
+        <p>
+          Rankings and reports are free. Scores, favorites, and alerts need a
+          subscription.
+        </p>
+        <p class="app-yet">
+          The app is not in the App Store or on Google Play yet.
+        </p>
+      </div>
+      <div class="app-stage">
+        <div class="app-phone">
+          <img
+            src="images/app/scores.webp"
+            alt="The Scores tab lists women's basketball games with their final scores."
+            width="720"
+            height="1134"
+          />
+        </div>
+        <div class="app-alert app-alert--1">
+          <img src="images/app/icon.webp" alt="" width="38" height="38" />
+          <div>
+            <strong>Final: Simpson 66, UW-Stout 60</strong>Women's Basketball
+          </div>
+        </div>
+        <div class="app-alert app-alert--2">
+          <img src="images/app/icon.webp" alt="" width="38" height="38" />
+          <div>
+            <strong>Final: Scranton 75, Emory 39</strong>Women's Basketball
+          </div>
+        </div>
+        <div class="app-alert app-alert--3">
+          <img src="images/app/icon.webp" alt="" width="38" height="38" />
+          <div>
+            <strong>Final: Wartburg 76, Carroll 48</strong>Women's Basketball
+          </div>
+        </div>
+        <div class="app-alert app-alert--4">
+          <img src="images/app/icon.webp" alt="" width="38" height="38" />
+          <div>
+            <strong>Final: Emmanuel 57, Whitman 47</strong>Women's Basketball
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div class="app-grid">
+        <article class="app-card app-card--wide">
+          <div class="app-card__text">
+            <span class="app-tag">Subscription</span>
+            <h2>One unified scoreboard for all 16 sports that use NPI</h2>
+            <p>
+              Check upcoming games, win chances, and final scores. Basketball
+              and ice hockey games also have live scores when a live feed is
+              available.
+            </p>
+          </div>
+          <div class="app-card__picture">
+            <img
+              class="app-ipad"
+              src="images/app/ipad.webp"
+              alt="The Scores tab on an iPad shows three columns of games."
+              width="1280"
+              height="868"
+            />
+          </div>
+        </article>
+        <article class="app-card">
+          <div class="app-card__text">
+            <span class="app-tag">Free</span>
+            <h2>Rankings and season simulations</h2>
+            <p>
+              The NCAA uses the NCAA Power Index (NPI) to choose at-large teams
+              for its tournaments. The app also has team ratings, strength of
+              schedule, conference rankings, and season simulations.
+            </p>
+          </div>
+          <div class="app-card__picture">
+            <div class="app-phone">
+              <img
+                src="images/app/rankings.webp"
+                alt="The Rankings tab lists teams with their tournament chance in the season simulations."
+                width="720"
+                height="1134"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="app-card">
+          <div class="app-card__text">
+            <span class="app-tag">Free</span>
+            <h2>Tournament and roster reports</h2>
+            <p>
+              See which teams are near the at-large cutoff, which teams can
+              host, and where the players on a roster grew up.
+            </p>
+          </div>
+          <div class="app-card__picture">
+            <div class="app-phone">
+              <img
+                src="images/app/reports.webp"
+                alt="The Hometown Production report lists teams with the distance of their players' hometowns from campus."
+                width="720"
+                height="1134"
+              />
+            </div>
+          </div>
+        </article>
+        <article class="app-card app-card--third">
+          <div class="app-card__text">
+            <span class="app-tag">Subscription</span>
+            <h2>Live Activity for whatever game you select</h2>
+            <p>
+              Follow the score, clock, and win probability of a basketball or
+              ice hockey game on your iPhone Lock Screen and in the Dynamic
+              Island.
+            </p>
+          </div>
+          <div class="app-card__picture">
+            <img
+              class="app-live"
+              src="images/app/live.webp"
+              alt="A Live Activity shows St. Mary's (IN) 33, Redlands 27, with 3:42 left in the 2nd quarter."
+              width="740"
+              height="297"
+            />
+          </div>
+        </article>
+        <article class="app-card app-card--third">
+          <div class="app-card__text">
+            <span class="app-tag">Subscription</span>
+            <h2>Alerts for your favorites</h2>
+            <p>
+              For basketball and ice hockey, you can get an alert for a game
+              start, a close game, an upset in progress, and a final score.
+            </p>
+          </div>
+          <div class="app-card__picture">
+            <div class="app-stack">
+              <div class="app-alert">
+                <img src="images/app/icon.webp" alt="" width="38" height="38" />
+                <div>
+                  <strong>Final: Simpson 66, UW-Stout 60</strong>Women's
+                  Basketball
+                </div>
+              </div>
+              <div class="app-alert">
+                <img src="images/app/icon.webp" alt="" width="38" height="38" />
+                <div>
+                  <strong>Final: Scranton 75, Emory 39</strong>Women's
+                  Basketball
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="app-card app-card--third">
+          <div class="app-card__text">
+            <span class="app-tag">Subscription</span>
+            <h2>Home Screen widgets</h2>
+            <p>
+              See the games of your favorites or your Watchlist on the Home
+              Screen.
+            </p>
+          </div>
+          <div class="app-card__picture">
+            <img
+              class="app-widget"
+              src="images/app/widget.webp"
+              alt="A widget lists five games of favorite teams."
+              width="720"
+              height="754"
+            />
+          </div>
+        </article>
+      </div>
+      <section class="app-price">
+        <h2>$7.99 a month</h2>
+        <p>The subscription renews each month until you cancel.</p>
+        <p class="app-fine"><a href="privacy.html">App privacy policy</a></p>
+        <p class="app-fine">
+          D3 Stat Lab is independent. The NCAA does not sponsor or endorse it.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; <span id="currentYear">2026</span> The D3 Stat Lab. All rights
+        reserved.
+      </p>
+    </footer>
+    <script>
+      document.getElementById('currentYear').textContent =
+        new Date().getFullYear();
+    </script>
+
+    <!-- JavaScript for search, filter and active page functionality -->
+    <script src="js/navigation.js"></script>
+    <script src="js/reports-nav.js"></script>
+    <script src="js/formats.js"></script>
+    <script src="js/table-controls.js"></script>
+    <script src="js/data-loader.js"></script>
+    <script src="js/sport-dropdown.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Command Palette (Command+K), feature-flagged through the ?cmdK=true URL parameter -->
+    <script src="js/team-summary.js"></script>
+    <script src="js/command-palette.js"></script>
+  </body>
+</html>

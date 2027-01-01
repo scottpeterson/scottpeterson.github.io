@@ -2,7 +2,8 @@
   "_featureFlags": {
     "premium": true,
     "premiumSalesEnabled": true,
-    "multiProductPremium": true
+    "multiProductPremium": true,
+    "appPage": false
   },
   "index": {
     "title": "Home",
@@ -992,6 +993,17 @@
     "dataSource": null,
     "showInNav": false,
     "isPrivacyPage": true
+  },
+  "app": {
+    "title": "The App",
+    "heading": "Scores, rankings, and reports for 16 Division III sports",
+    "description": "Rankings and reports are free. Scores, favorites, and alerts need a subscription.",
+    "hasSearch": false,
+    "dataSource": null,
+    "featureFlag": "appPage",
+    "showInNav": true,
+    "isAppPage": true,
+    "stores": { "appStore": false, "googlePlay": false }
   },
   "premium": {
     "title": "Premium",
