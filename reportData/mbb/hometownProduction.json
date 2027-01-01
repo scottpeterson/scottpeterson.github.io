@@ -4,7 +4,7 @@
   "sport": "Men's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-31T09:07:00-05:00",
+  "updated": "2026-12-31T23:27:00-05:00",
   "production": "Production is a player's Game Scores added up over the season.",
   "teams": [
     {
@@ -69,14 +69,14 @@
           "to": 25,
           "players": 14,
           "playerShare": 87.5,
-          "share": 92.6
+          "share": 93.6
         },
         {
           "from": 25,
           "to": 50,
           "players": 1,
           "playerShare": 6.2,
-          "share": 7.4
+          "share": 6.4
         },
         {
           "from": 50,
@@ -171,14 +171,14 @@
           "to": 25,
           "players": 12,
           "playerShare": 63.2,
-          "share": 68.8
+          "share": 67.6
         },
         {
           "from": 25,
           "to": 50,
           "players": 6,
           "playerShare": 31.6,
-          "share": 31.2
+          "share": 32.4
         },
         {
           "from": 50,
@@ -426,14 +426,14 @@
           "to": 25,
           "players": 12,
           "playerShare": 80.0,
-          "share": 67.4
+          "share": 68.8
         },
         {
           "from": 25,
           "to": 50,
           "players": 2,
           "playerShare": 13.3,
-          "share": 32.6
+          "share": 31.2
         },
         {
           "from": 50,
@@ -620,6 +620,57 @@
       "rank": 12
     },
     {
+      "team": "Spalding",
+      "conference": "SLIAC",
+      "miles": 30,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 10,
+          "playerShare": 50.0,
+          "share": 75.2
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 1,
+          "playerShare": 5.0,
+          "share": 2.7
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 6,
+          "playerShare": 30.0,
+          "share": 19.8
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 1,
+          "playerShare": 5.0,
+          "share": 2.3
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 2,
+          "playerShare": 10.0,
+          "share": 0.0
+        }
+      ],
+      "rank": 13
+    },
+    {
       "team": "John Carroll",
       "conference": "NCAC",
       "miles": 31,
@@ -668,7 +719,7 @@
           "share": 0.0
         }
       ],
-      "rank": 13
+      "rank": 14
     },
     {
       "team": "Augsburg",
@@ -716,57 +767,6 @@
           "to": null,
           "players": 0,
           "playerShare": 0.0,
-          "share": 0.0
-        }
-      ],
-      "rank": 14
-    },
-    {
-      "team": "Spalding",
-      "conference": "SLIAC",
-      "miles": 34,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 10,
-          "playerShare": 50.0,
-          "share": 71.9
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 1,
-          "playerShare": 5.0,
-          "share": 3.9
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 6,
-          "playerShare": 30.0,
-          "share": 21.6
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 1,
-          "playerShare": 5.0,
-          "share": 2.7
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 2,
-          "playerShare": 10.0,
           "share": 0.0
         }
       ],
@@ -4200,28 +4200,28 @@
           "to": 25,
           "players": 1,
           "playerShare": 5.0,
-          "share": 3.4
+          "share": 3.0
         },
         {
           "from": 25,
           "to": 50,
           "players": 3,
           "playerShare": 15.0,
-          "share": 23.7
+          "share": 23.4
         },
         {
           "from": 50,
           "to": 100,
           "players": 3,
           "playerShare": 15.0,
-          "share": 27.7
+          "share": 28.5
         },
         {
           "from": 100,
           "to": 250,
           "players": 11,
           "playerShare": 55.0,
-          "share": 45.0
+          "share": 44.9
         },
         {
           "from": 250,
@@ -4957,7 +4957,7 @@
     {
       "team": "Roger Williams",
       "conference": "CNE",
-      "miles": 99,
+      "miles": 100,
       "known": 100.0,
       "bands": [
         {
@@ -4965,28 +4965,28 @@
           "to": 25,
           "players": 1,
           "playerShare": 7.7,
-          "share": 8.4
+          "share": 8.9
         },
         {
           "from": 25,
           "to": 50,
           "players": 4,
           "playerShare": 30.8,
-          "share": 23.5
+          "share": 22.7
         },
         {
           "from": 50,
           "to": 100,
           "players": 4,
           "playerShare": 30.8,
-          "share": 19.0
+          "share": 19.2
         },
         {
           "from": 100,
           "to": 250,
           "players": 4,
           "playerShare": 30.8,
-          "share": 49.1
+          "share": 49.2
         },
         {
           "from": 250,
@@ -6385,7 +6385,7 @@
     {
       "team": "Utica",
       "conference": "E8",
-      "miles": 126,
+      "miles": 125,
       "known": 100.0,
       "bands": [
         {
@@ -6393,28 +6393,28 @@
           "to": 25,
           "players": 7,
           "playerShare": 26.9,
-          "share": 1.6
+          "share": 1.4
         },
         {
           "from": 25,
           "to": 50,
           "players": 1,
           "playerShare": 3.8,
-          "share": 4.7
+          "share": 4.4
         },
         {
           "from": 50,
           "to": 100,
           "players": 5,
           "playerShare": 19.2,
-          "share": 39.4
+          "share": 40.6
         },
         {
           "from": 100,
           "to": 250,
           "players": 13,
           "playerShare": 50.0,
-          "share": 54.2
+          "share": 53.6
         },
         {
           "from": 250,
@@ -7607,6 +7607,57 @@
       "rank": 149
     },
     {
+      "team": "Oswego St.",
+      "conference": "SUNYAC",
+      "miles": 150,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 3,
+          "playerShare": 18.8,
+          "share": 16.9
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 4,
+          "playerShare": 25.0,
+          "share": 20.1
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 9,
+          "playerShare": 56.2,
+          "share": 63.0
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        }
+      ],
+      "rank": 150
+    },
+    {
       "team": "Howard Payne",
       "conference": "ASC",
       "miles": 151,
@@ -7646,57 +7697,6 @@
           "players": 1,
           "playerShare": 5.3,
           "share": 2.2
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        }
-      ],
-      "rank": 150
-    },
-    {
-      "team": "Oswego St.",
-      "conference": "SUNYAC",
-      "miles": 152,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 3,
-          "playerShare": 18.8,
-          "share": 15.6
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 4,
-          "playerShare": 25.0,
-          "share": 21.1
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 9,
-          "playerShare": 56.2,
-          "share": 63.2
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
         },
         {
           "from": null,
@@ -8525,6 +8525,57 @@
       "rank": 167
     },
     {
+      "team": "East Texas Baptist",
+      "conference": "ASC",
+      "miles": 168,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 1,
+          "playerShare": 7.7,
+          "share": 20.0
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 2,
+          "playerShare": 15.4,
+          "share": 11.2
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 8,
+          "playerShare": 61.5,
+          "share": 60.2
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 2,
+          "playerShare": 15.4,
+          "share": 8.6
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        }
+      ],
+      "rank": 168
+    },
+    {
       "team": "MUW",
       "conference": "SLIAC",
       "miles": 169,
@@ -8573,7 +8624,7 @@
           "share": 0.0
         }
       ],
-      "rank": 168
+      "rank": 169
     },
     {
       "team": "Mary Hardin-Baylor",
@@ -8624,7 +8675,7 @@
           "share": 0.0
         }
       ],
-      "rank": 169
+      "rank": 170
     },
     {
       "team": "Hampden-Sydney",
@@ -8675,7 +8726,7 @@
           "share": 0.0
         }
       ],
-      "rank": 170
+      "rank": 171
     },
     {
       "team": "Beloit",
@@ -8717,57 +8768,6 @@
           "players": 5,
           "playerShare": 23.8,
           "share": 10.6
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        }
-      ],
-      "rank": 171
-    },
-    {
-      "team": "East Texas Baptist",
-      "conference": "ASC",
-      "miles": 173,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 1,
-          "playerShare": 7.7,
-          "share": 17.7
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 2,
-          "playerShare": 15.4,
-          "share": 12.0
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 8,
-          "playerShare": 61.5,
-          "share": 61.5
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 2,
-          "playerShare": 15.4,
-          "share": 8.8
         },
         {
           "from": null,
@@ -8831,6 +8831,57 @@
       "rank": 173
     },
     {
+      "team": "Marian",
+      "conference": "NACC",
+      "miles": 174,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 3,
+          "playerShare": 15.0,
+          "share": 4.1
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 4,
+          "playerShare": 20.0,
+          "share": 1.0
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 5,
+          "playerShare": 25.0,
+          "share": 15.9
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 6,
+          "playerShare": 30.0,
+          "share": 71.5
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 2,
+          "playerShare": 10.0,
+          "share": 7.5
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        }
+      ],
+      "rank": 174
+    },
+    {
       "team": "Westminster (PA)",
       "conference": "PAC",
       "miles": 176,
@@ -8870,57 +8921,6 @@
           "players": 3,
           "playerShare": 15.0,
           "share": 16.4
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        }
-      ],
-      "rank": 174
-    },
-    {
-      "team": "Marian",
-      "conference": "NACC",
-      "miles": 176,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 3,
-          "playerShare": 15.0,
-          "share": 4.5
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 4,
-          "playerShare": 20.0,
-          "share": 1.1
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 5,
-          "playerShare": 25.0,
-          "share": 14.3
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 6,
-          "playerShare": 30.0,
-          "share": 72.2
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 2,
-          "playerShare": 10.0,
-          "share": 7.9
         },
         {
           "from": null,
@@ -9290,6 +9290,57 @@
       "rank": 182
     },
     {
+      "team": "Carroll",
+      "conference": "CCIW",
+      "miles": 195,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 6,
+          "playerShare": 30.0,
+          "share": 21.1
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 3,
+          "playerShare": 15.0,
+          "share": 38.6
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 9,
+          "playerShare": 45.0,
+          "share": 23.5
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 1,
+          "playerShare": 5.0,
+          "share": 6.3
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 1,
+          "playerShare": 5.0,
+          "share": 10.5
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        }
+      ],
+      "rank": 183
+    },
+    {
       "team": "Belhaven",
       "conference": "CCS",
       "miles": 198,
@@ -9338,7 +9389,7 @@
           "share": 0.0
         }
       ],
-      "rank": 183
+      "rank": 184
     },
     {
       "team": "Hardin-Simmons",
@@ -9389,7 +9440,7 @@
           "share": 0.0
         }
       ],
-      "rank": 184
+      "rank": 185
     },
     {
       "team": "Arcadia",
@@ -9431,57 +9482,6 @@
           "players": 1,
           "playerShare": 5.0,
           "share": 12.0
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        }
-      ],
-      "rank": 185
-    },
-    {
-      "team": "Carroll",
-      "conference": "CCIW",
-      "miles": 202,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 6,
-          "playerShare": 30.0,
-          "share": 22.3
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 3,
-          "playerShare": 15.0,
-          "share": 39.2
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 9,
-          "playerShare": 45.0,
-          "share": 22.2
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 1,
-          "playerShare": 5.0,
-          "share": 5.2
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 1,
-          "playerShare": 5.0,
-          "share": 11.2
         },
         {
           "from": null,
@@ -9800,57 +9800,6 @@
       "rank": 192
     },
     {
-      "team": "St. Lawrence",
-      "conference": "LL",
-      "miles": 208,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 11,
-          "playerShare": 68.8,
-          "share": 73.0
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 4,
-          "playerShare": 25.0,
-          "share": 25.0
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 1,
-          "playerShare": 6.2,
-          "share": 2.0
-        }
-      ],
-      "rank": 193
-    },
-    {
       "team": "Marymount",
       "conference": "AEC",
       "miles": 208,
@@ -9899,7 +9848,7 @@
           "share": 3.6
         }
       ],
-      "rank": 194
+      "rank": 193
     },
     {
       "team": "Marietta",
@@ -9950,7 +9899,7 @@
           "share": 0.0
         }
       ],
-      "rank": 195
+      "rank": 194
     },
     {
       "team": "Wabash",
@@ -10001,58 +9950,58 @@
           "share": 0.0
         }
       ],
-      "rank": 196
+      "rank": 195
     },
     {
-      "team": "Westfield St.",
-      "conference": "MASCAC",
-      "miles": 216,
-      "known": 99.2,
+      "team": "St. Lawrence",
+      "conference": "LL",
+      "miles": 214,
+      "known": 100.0,
       "bands": [
         {
           "from": 0,
           "to": 25,
-          "players": 5,
-          "playerShare": 25.0,
-          "share": 25.4
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
         },
         {
           "from": 25,
           "to": 50,
-          "players": 4,
-          "playerShare": 20.0,
-          "share": 19.3
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
         },
         {
           "from": 50,
           "to": 100,
-          "players": 4,
-          "playerShare": 20.0,
-          "share": 19.2
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
         },
         {
           "from": 100,
           "to": 250,
-          "players": 3,
-          "playerShare": 15.0,
-          "share": 26.7
+          "players": 11,
+          "playerShare": 68.8,
+          "share": 72.1
         },
         {
           "from": 250,
           "to": null,
-          "players": 3,
-          "playerShare": 15.0,
-          "share": 7.5
+          "players": 4,
+          "playerShare": 25.0,
+          "share": 26.8
         },
         {
           "from": null,
           "to": null,
           "players": 1,
-          "playerShare": 5.0,
-          "share": 1.9
+          "playerShare": 6.2,
+          "share": 1.1
         }
       ],
-      "rank": 197
+      "rank": 196
     },
     {
       "team": "Wheaton (MA)",
@@ -10103,7 +10052,7 @@
           "share": 0.0
         }
       ],
-      "rank": 198
+      "rank": 197
     },
     {
       "team": "Loras",
@@ -10152,6 +10101,57 @@
           "players": 1,
           "playerShare": 4.5,
           "share": 0.0
+        }
+      ],
+      "rank": 198
+    },
+    {
+      "team": "Westfield St.",
+      "conference": "MASCAC",
+      "miles": 219,
+      "known": 99.5,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 5,
+          "playerShare": 25.0,
+          "share": 24.0
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 4,
+          "playerShare": 20.0,
+          "share": 19.2
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 4,
+          "playerShare": 20.0,
+          "share": 20.6
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 3,
+          "playerShare": 15.0,
+          "share": 26.3
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 3,
+          "playerShare": 15.0,
+          "share": 7.9
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 1,
+          "playerShare": 5.0,
+          "share": 1.8
         }
       ],
       "rank": 199
@@ -11942,6 +11942,57 @@
       "rank": 234
     },
     {
+      "team": "Asbury",
+      "conference": "CCS",
+      "miles": 303,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 8,
+          "playerShare": 30.8,
+          "share": 30.2
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 5,
+          "playerShare": 19.2,
+          "share": 23.2
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 5,
+          "playerShare": 19.2,
+          "share": 29.7
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 3,
+          "playerShare": 11.5,
+          "share": 0.3
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 4,
+          "playerShare": 15.4,
+          "share": 10.6
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 1,
+          "playerShare": 3.8,
+          "share": 6.0
+        }
+      ],
+      "rank": 235
+    },
+    {
       "team": "Geneva",
       "conference": "PAC",
       "miles": 303,
@@ -11990,7 +12041,7 @@
           "share": 0.0
         }
       ],
-      "rank": 235
+      "rank": 236
     },
     {
       "team": "Fredonia St.",
@@ -12041,7 +12092,7 @@
           "share": 0.0
         }
       ],
-      "rank": 236
+      "rank": 237
     },
     {
       "team": "Denison",
@@ -12092,7 +12143,7 @@
           "share": 0.0
         }
       ],
-      "rank": 237
+      "rank": 238
     },
     {
       "team": "Maryville",
@@ -12143,7 +12194,58 @@
           "share": 0.0
         }
       ],
-      "rank": 238
+      "rank": 239
+    },
+    {
+      "team": "Salve Regina",
+      "conference": "NEWMAC",
+      "miles": 313,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 1,
+          "playerShare": 7.1,
+          "share": 0.2
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 2,
+          "playerShare": 14.3,
+          "share": 36.5
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 5,
+          "playerShare": 35.7,
+          "share": 40.8
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 1,
+          "playerShare": 7.1,
+          "share": 9.5
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 4,
+          "playerShare": 28.6,
+          "share": 13.0
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 1,
+          "playerShare": 7.1,
+          "share": 0.0
+        }
+      ],
+      "rank": 240
     },
     {
       "team": "Curry",
@@ -12194,58 +12296,7 @@
           "share": 0.5
         }
       ],
-      "rank": 239
-    },
-    {
-      "team": "Asbury",
-      "conference": "CCS",
-      "miles": 316,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 8,
-          "playerShare": 30.8,
-          "share": 29.5
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 5,
-          "playerShare": 19.2,
-          "share": 22.2
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 5,
-          "playerShare": 19.2,
-          "share": 31.1
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 3,
-          "playerShare": 11.5,
-          "share": 0.2
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 4,
-          "playerShare": 15.4,
-          "share": 10.7
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 1,
-          "playerShare": 3.8,
-          "share": 6.3
-        }
-      ],
-      "rank": 240
+      "rank": 241
     },
     {
       "team": "Franciscan",
@@ -12296,7 +12347,7 @@
           "share": 4.7
         }
       ],
-      "rank": 241
+      "rank": 242
     },
     {
       "team": "Buffalo St.",
@@ -12347,7 +12398,58 @@
           "share": 6.1
         }
       ],
-      "rank": 242
+      "rank": 243
+    },
+    {
+      "team": "Plattsburgh St.",
+      "conference": "SUNYAC",
+      "miles": 320,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 4,
+          "playerShare": 25.0,
+          "share": 49.5
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 12,
+          "playerShare": 75.0,
+          "share": 50.5
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        }
+      ],
+      "rank": 244
     },
     {
       "team": "Pomona-Pitzer",
@@ -12398,7 +12500,7 @@
           "share": 0.0
         }
       ],
-      "rank": 243
+      "rank": 245
     },
     {
       "team": "Drew",
@@ -12449,7 +12551,7 @@
           "share": 0.5
         }
       ],
-      "rank": 244
+      "rank": 246
     },
     {
       "team": "Wesleyan (CT)",
@@ -12500,7 +12602,7 @@
           "share": 0.0
         }
       ],
-      "rank": 245
+      "rank": 247
     },
     {
       "team": "Endicott",
@@ -12551,58 +12653,7 @@
           "share": 0.0
         }
       ],
-      "rank": 246
-    },
-    {
-      "team": "Salve Regina",
-      "conference": "NEWMAC",
-      "miles": 335,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 1,
-          "playerShare": 7.1,
-          "share": 0.0
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 2,
-          "playerShare": 14.3,
-          "share": 34.3
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 5,
-          "playerShare": 35.7,
-          "share": 42.6
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 1,
-          "playerShare": 7.1,
-          "share": 9.1
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 4,
-          "playerShare": 28.6,
-          "share": 14.0
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 1,
-          "playerShare": 7.1,
-          "share": 0.0
-        }
-      ],
-      "rank": 247
+      "rank": 248
     },
     {
       "team": "North Park",
@@ -12653,7 +12704,7 @@
           "share": 7.3
         }
       ],
-      "rank": 248
+      "rank": 249
     },
     {
       "team": "Hartwick",
@@ -12704,7 +12755,7 @@
           "share": 0.0
         }
       ],
-      "rank": 249
+      "rank": 250
     },
     {
       "team": "Penn St. Brandywine",
@@ -12755,7 +12806,7 @@
           "share": 0.0
         }
       ],
-      "rank": 250
+      "rank": 251
     },
     {
       "team": "Haverford",
@@ -12804,57 +12855,6 @@
           "players": 1,
           "playerShare": 5.9,
           "share": 4.5
-        }
-      ],
-      "rank": 251
-    },
-    {
-      "team": "Plattsburgh St.",
-      "conference": "SUNYAC",
-      "miles": 346,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 4,
-          "playerShare": 25.0,
-          "share": 47.3
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 12,
-          "playerShare": 75.0,
-          "share": 52.7
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
         }
       ],
       "rank": 252
@@ -14645,6 +14645,57 @@
       "rank": 287
     },
     {
+      "team": "Trinity (CT)",
+      "conference": "NESCAC",
+      "miles": 476,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 1,
+          "playerShare": 5.9,
+          "share": 0.0
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 1,
+          "playerShare": 5.9,
+          "share": 0.7
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 6,
+          "playerShare": 35.3,
+          "share": 42.7
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 4,
+          "playerShare": 23.5,
+          "share": 26.6
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 5,
+          "playerShare": 29.4,
+          "share": 30.0
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        }
+      ],
+      "rank": 288
+    },
+    {
       "team": "Wooster",
       "conference": "NCAC",
       "miles": 478,
@@ -14691,57 +14742,6 @@
           "players": 1,
           "playerShare": 4.2,
           "share": 9.2
-        }
-      ],
-      "rank": 288
-    },
-    {
-      "team": "Trinity (CT)",
-      "conference": "NESCAC",
-      "miles": 478,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 1,
-          "playerShare": 5.9,
-          "share": 0.0
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 1,
-          "playerShare": 5.9,
-          "share": 0.8
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 6,
-          "playerShare": 35.3,
-          "share": 43.5
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 4,
-          "playerShare": 23.5,
-          "share": 25.6
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 5,
-          "playerShare": 29.4,
-          "share": 30.1
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
         }
       ],
       "rank": 289
@@ -16685,6 +16685,57 @@
       "rank": 327
     },
     {
+      "team": "Middlebury",
+      "conference": "NESCAC",
+      "miles": 711,
+      "known": 100.0,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 1,
+          "playerShare": 6.2,
+          "share": 0.0
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 1,
+          "playerShare": 6.2,
+          "share": 14.7
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 1,
+          "playerShare": 6.2,
+          "share": 1.6
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 7,
+          "playerShare": 43.8,
+          "share": 27.2
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 6,
+          "playerShare": 37.5,
+          "share": 56.5
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 0,
+          "playerShare": 0.0,
+          "share": 0.0
+        }
+      ],
+      "rank": 328
+    },
+    {
       "team": "Mary Baldwin",
       "conference": "USAC",
       "miles": 711,
@@ -16733,7 +16784,7 @@
           "share": 12.7
         }
       ],
-      "rank": 328
+      "rank": 329
     },
     {
       "team": "Elmira",
@@ -16782,57 +16833,6 @@
           "players": 2,
           "playerShare": 9.5,
           "share": 9.0
-        }
-      ],
-      "rank": 329
-    },
-    {
-      "team": "Middlebury",
-      "conference": "NESCAC",
-      "miles": 715,
-      "known": 100.0,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 1,
-          "playerShare": 6.2,
-          "share": 0.0
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 1,
-          "playerShare": 6.2,
-          "share": 14.4
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 1,
-          "playerShare": 6.2,
-          "share": 2.2
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 7,
-          "playerShare": 43.8,
-          "share": 26.4
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 6,
-          "playerShare": 37.5,
-          "share": 57.0
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 0,
-          "playerShare": 0.0,
-          "share": 0.0
         }
       ],
       "rank": 330
@@ -17452,8 +17452,8 @@
     {
       "team": "NYU",
       "conference": "UAA",
-      "miles": 781,
-      "known": 98.4,
+      "miles": 771,
+      "known": 98.6,
       "bands": [
         {
           "from": 0,
@@ -17467,7 +17467,7 @@
           "to": 50,
           "players": 1,
           "playerShare": 5.9,
-          "share": 17.5
+          "share": 17.7
         },
         {
           "from": 50,
@@ -17481,14 +17481,14 @@
           "to": 250,
           "players": 2,
           "playerShare": 11.8,
-          "share": 4.4
+          "share": 5.1
         },
         {
           "from": 250,
           "to": null,
           "players": 7,
           "playerShare": 41.2,
-          "share": 49.1
+          "share": 48.0
         },
         {
           "from": null,
@@ -18778,7 +18778,7 @@
     {
       "team": "Rhode Island College",
       "conference": "LEC",
-      "miles": 1090,
+      "miles": 1126,
       "known": 100.0,
       "bands": [
         {
@@ -18786,42 +18786,42 @@
           "to": 25,
           "players": 7,
           "playerShare": 50.0,
-          "share": 39.8
+          "share": 37.2
         },
         {
           "from": 25,
           "to": 50,
           "players": 1,
           "playerShare": 7.1,
-          "share": 8.3
+          "share": 9.9
         },
         {
           "from": 50,
           "to": 100,
           "players": 1,
           "playerShare": 7.1,
-          "share": 3.5
+          "share": 3.0
         },
         {
           "from": 100,
           "to": 250,
           "players": 1,
           "playerShare": 7.1,
-          "share": 12.4
+          "share": 12.1
         },
         {
           "from": 250,
           "to": null,
           "players": 2,
           "playerShare": 14.3,
-          "share": 18.7
+          "share": 20.3
         },
         {
           "from": null,
           "to": null,
           "players": 2,
           "playerShare": 14.3,
-          "share": 17.2
+          "share": 17.5
         }
       ],
       "rank": 369

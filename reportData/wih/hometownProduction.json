@@ -4,7 +4,7 @@
   "sport": "Women's Ice Hockey",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2026-12-31T09:07:00-05:00",
+  "updated": "2026-12-31T23:27:00-05:00",
   "production": "Production is goals plus assists. The goalies share 10% of the team's production.",
   "teams": [
     {
@@ -1234,7 +1234,7 @@
     {
       "team": "Amherst",
       "conference": "NESCAC",
-      "miles": 557,
+      "miles": 555,
       "known": 100.0,
       "bands": [
         {
@@ -1249,35 +1249,35 @@
           "to": 50,
           "players": 2,
           "playerShare": 10.0,
-          "share": 13.0
+          "share": 11.2
         },
         {
           "from": 50,
           "to": 100,
           "players": 6,
           "playerShare": 30.0,
-          "share": 45.7
+          "share": 47.2
         },
         {
           "from": 100,
           "to": 250,
           "players": 4,
           "playerShare": 20.0,
-          "share": 10.4
+          "share": 9.0
         },
         {
           "from": 250,
           "to": null,
           "players": 6,
           "playerShare": 30.0,
-          "share": 20.4
+          "share": 20.1
         },
         {
           "from": null,
           "to": null,
           "players": 2,
           "playerShare": 10.0,
-          "share": 10.4
+          "share": 12.4
         }
       ],
       "rank": 25
@@ -1438,15 +1438,15 @@
     {
       "team": "Bowdoin",
       "conference": "NESCAC",
-      "miles": 589,
+      "miles": 605,
       "known": 100.0,
       "bands": [
         {
           "from": 0,
           "to": 25,
-          "players": 1,
-          "playerShare": 4.8,
-          "share": 7.2
+          "players": 2,
+          "playerShare": 9.1,
+          "share": 6.4
         },
         {
           "from": 25,
@@ -1466,22 +1466,22 @@
           "from": 100,
           "to": 250,
           "players": 8,
-          "playerShare": 38.1,
-          "share": 30.6
+          "playerShare": 36.4,
+          "share": 30.5
         },
         {
           "from": 250,
           "to": null,
           "players": 9,
-          "playerShare": 42.9,
-          "share": 51.4
+          "playerShare": 40.9,
+          "share": 53.4
         },
         {
           "from": null,
           "to": null,
           "players": 3,
-          "playerShare": 14.3,
-          "share": 10.8
+          "playerShare": 13.6,
+          "share": 9.6
         }
       ],
       "rank": 29
@@ -1742,6 +1742,57 @@
       "rank": 34
     },
     {
+      "team": "UMass Boston",
+      "conference": "LEC",
+      "miles": 751,
+      "known": 97.4,
+      "bands": [
+        {
+          "from": 0,
+          "to": 25,
+          "players": 8,
+          "playerShare": 33.3,
+          "share": 28.2
+        },
+        {
+          "from": 25,
+          "to": 50,
+          "players": 1,
+          "playerShare": 4.2,
+          "share": 5.4
+        },
+        {
+          "from": 50,
+          "to": 100,
+          "players": 3,
+          "playerShare": 12.5,
+          "share": 19.0
+        },
+        {
+          "from": 100,
+          "to": 250,
+          "players": 3,
+          "playerShare": 12.5,
+          "share": 4.2
+        },
+        {
+          "from": 250,
+          "to": null,
+          "players": 7,
+          "playerShare": 29.2,
+          "share": 29.9
+        },
+        {
+          "from": null,
+          "to": null,
+          "players": 2,
+          "playerShare": 8.3,
+          "share": 13.2
+        }
+      ],
+      "rank": 35
+    },
+    {
       "team": "Plymouth St.",
       "conference": "LEC",
       "miles": 752,
@@ -1788,57 +1839,6 @@
           "players": 3,
           "playerShare": 13.0,
           "share": 18.8
-        }
-      ],
-      "rank": 35
-    },
-    {
-      "team": "UMass Boston",
-      "conference": "LEC",
-      "miles": 761,
-      "known": 97.4,
-      "bands": [
-        {
-          "from": 0,
-          "to": 25,
-          "players": 8,
-          "playerShare": 33.3,
-          "share": 28.3
-        },
-        {
-          "from": 25,
-          "to": 50,
-          "players": 1,
-          "playerShare": 4.2,
-          "share": 5.4
-        },
-        {
-          "from": 50,
-          "to": 100,
-          "players": 3,
-          "playerShare": 12.5,
-          "share": 19.0
-        },
-        {
-          "from": 100,
-          "to": 250,
-          "players": 3,
-          "playerShare": 12.5,
-          "share": 3.9
-        },
-        {
-          "from": 250,
-          "to": null,
-          "players": 7,
-          "playerShare": 29.2,
-          "share": 29.9
-        },
-        {
-          "from": null,
-          "to": null,
-          "players": 2,
-          "playerShare": 8.3,
-          "share": 13.4
         }
       ],
       "rank": 36
@@ -2152,7 +2152,7 @@
     {
       "team": "Manhattanville",
       "conference": "UCHC",
-      "miles": 932,
+      "miles": 931,
       "known": 100.0,
       "bands": [
         {
