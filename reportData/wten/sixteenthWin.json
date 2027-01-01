@@ -4,7 +4,7 @@
   "sport": "Women's Tennis",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2027-01-01T07:58:00-05:00",
+  "updated": "2027-01-01T09:03:00-05:00",
   "minimumWins": 8,
   "lowAlwyniNpiRank": 49,
   "lowAlwyniBelow": 15.0,
@@ -198,7 +198,7 @@
       "npi": 55.467,
       "npiRank": 41,
       "lowestWin": 54.78,
-      "remainingSos": 48.52,
+      "remainingSos": 49.54,
       "nextGames": [
         {
           "opponent": "Concordia (WI)",
@@ -763,6 +763,42 @@
       "deltaSum": 6.7,
       "almostCertainBy": "2027-04-05",
       "alwyni": 1.2,
+      "lowAlwyni": true
+    },
+    {
+      "team": "St. Olaf",
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "countedWins": 1.0,
+      "npi": 59.648,
+      "npiRank": 17,
+      "lowestWin": 59.65,
+      "remainingSos": 48.48,
+      "nextGames": [
+        {
+          "opponent": "St. Scholastica",
+          "location": "home",
+          "date": "2027-02-19",
+          "winChance": 84
+        },
+        {
+          "opponent": "Bethany Lutheran",
+          "location": "home",
+          "date": "2027-02-26",
+          "winChance": 100
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-04-10",
+      "win16Npi": 59.737,
+      "delta16": 0.09,
+      "likelyBy17": "2027-04-30",
+      "win17Npi": 60.0,
+      "delta17": 0.26,
+      "deltaSum": 0.35,
+      "almostCertainBy": "2027-05-01",
+      "alwyni": 0.1,
       "lowAlwyni": true
     },
     {
@@ -1513,42 +1549,6 @@
       "likelyBy16": "2027-04-28",
       "win16Npi": 62.923,
       "delta16": 3.3,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.1,
-      "lowAlwyni": true
-    },
-    {
-      "team": "St. Olaf",
-      "wins": 1,
-      "losses": 0,
-      "ties": 0,
-      "countedWins": 1.0,
-      "npi": 59.648,
-      "npiRank": 17,
-      "lowestWin": 59.65,
-      "remainingSos": 48.13,
-      "nextGames": [
-        {
-          "opponent": "St. Scholastica",
-          "location": "home",
-          "date": "2027-02-19",
-          "winChance": 84
-        },
-        {
-          "opponent": "Bethany Lutheran",
-          "location": "home",
-          "date": "2027-02-26",
-          "winChance": 100
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-05-01",
-      "win16Npi": 58.705,
-      "delta16": 0.0,
       "likelyBy17": null,
       "win17Npi": null,
       "delta17": null,
@@ -3229,7 +3229,7 @@
       "npi": 45.655,
       "npiRank": 121,
       "lowestWin": 47.89,
-      "remainingSos": 42.55,
+      "remainingSos": 46.82,
       "nextGames": [
         {
           "opponent": "Edgewood",

@@ -4,7 +4,7 @@
   "sport": "Men's Tennis",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2027-01-01T07:58:00-05:00",
+  "updated": "2027-01-01T09:03:00-05:00",
   "minimumWins": 8,
   "lowAlwyniNpiRank": 44,
   "lowAlwyniBelow": 15.0,
@@ -1195,6 +1195,42 @@
       "deltaSum": 0.92,
       "almostCertainBy": "2027-04-27",
       "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "St. Olaf",
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "countedWins": 1.0,
+      "npi": 49.023,
+      "npiRank": 65,
+      "lowestWin": 49.02,
+      "remainingSos": 48.66,
+      "nextGames": [
+        {
+          "opponent": "Luther",
+          "location": "away",
+          "date": "2027-02-13",
+          "winChance": 8
+        },
+        {
+          "opponent": "St. Scholastica",
+          "location": "home",
+          "date": "2027-02-19",
+          "winChance": 44
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-04-23",
+      "win16Npi": 62.5,
+      "delta16": 13.48,
+      "likelyBy17": "2027-04-28",
+      "win17Npi": 62.5,
+      "delta17": 0.0,
+      "deltaSum": 13.48,
+      "almostCertainBy": "2027-04-28",
+      "alwyni": 0.1,
       "lowAlwyni": false
     },
     {
@@ -2602,42 +2638,6 @@
       "lowAlwyni": false
     },
     {
-      "team": "St. Olaf",
-      "wins": 1,
-      "losses": 0,
-      "ties": 0,
-      "countedWins": 1.0,
-      "npi": 49.023,
-      "npiRank": 65,
-      "lowestWin": 49.02,
-      "remainingSos": 49.37,
-      "nextGames": [
-        {
-          "opponent": "Luther",
-          "location": "away",
-          "date": "2027-02-13",
-          "winChance": 8
-        },
-        {
-          "opponent": "St. Scholastica",
-          "location": "home",
-          "date": "2027-02-19",
-          "winChance": 44
-        }
-      ],
-      "status": "open",
-      "likelyBy16": null,
-      "win16Npi": null,
-      "delta16": null,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.1,
-      "lowAlwyni": false
-    },
-    {
       "team": "Bard",
       "wins": 3,
       "losses": 5,
@@ -3222,7 +3222,7 @@
       "npi": 44.13,
       "npiRank": 89,
       "lowestWin": null,
-      "remainingSos": 50.95,
+      "remainingSos": 50.79,
       "nextGames": [
         {
           "opponent": "Concordia (WI)",
@@ -3762,7 +3762,7 @@
       "npi": 42.708,
       "npiRank": 104,
       "lowestWin": 49.02,
-      "remainingSos": 52.69,
+      "remainingSos": 52.38,
       "nextGames": [
         {
           "opponent": "Concordia (WI)",
