@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-31",
+  "games": [
+    {
+      "id": "2026-12-31-bowdoin-at-amherst",
+      "tip": null,
+      "neutral": true,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Bowdoin",
+        "division": 3,
+        "logo": "bowdoin.webp",
+        "ranks": {
+          "rating": 14,
+          "poll": 17,
+          "npi": 8
+        },
+        "record": [6, 1]
+      },
+      "home": {
+        "name": "Amherst",
+        "division": 3,
+        "logo": "amherst.webp",
+        "ranks": {
+          "rating": 1,
+          "poll": 4,
+          "npi": 1
+        },
+        "record": [8, 0]
+      },
+      "final": [4, 1],
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.743,
+      "interest": {
+        "npi": 28.0,
+        "poll": 22.0,
+        "rating": 24.8
+      },
+      "leverage": null,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": null,
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": "#000000",
+        "homeColor": "#3f1f69"
+      }
+    },
+    {
+      "id": "2026-12-31-manhattanville-at-umass-boston",
+      "tip": null,
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Manhattanville",
+        "division": 3,
+        "logo": "manhattanville.webp",
+        "ranks": {
+          "rating": 56,
+          "poll": 56,
+          "npi": 37
+        },
+        "record": [6, 4]
+      },
+      "home": {
+        "name": "UMass Boston",
+        "division": 3,
+        "logo": "umass-boston.webp",
+        "ranks": {
+          "rating": 45,
+          "poll": 45,
+          "npi": 52
+        },
+        "record": [3, 6]
+      },
+      "final": [6, 3],
+      "shootout": null,
+      "number": null,
+      "parts": null,
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.586,
+      "interest": {
+        "npi": 3.1,
+        "poll": 2.1,
+        "rating": 2.1
+      },
+      "leverage": null,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": null,
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": false,
+        "awayColor": "#b10021",
+        "homeColor": "#4267B2"
+      }
+    }
+  ]
+}
