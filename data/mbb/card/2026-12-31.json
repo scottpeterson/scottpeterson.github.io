@@ -12,9 +12,9 @@
         "division": 3,
         "logo": "east-texas-baptist.webp",
         "ranks": {
-          "rating": 251,
-          "poll": 252,
-          "npi": 271
+          "rating": 250,
+          "poll": 251,
+          "npi": 272
         },
         "record": [5, 7]
       },
@@ -23,9 +23,9 @@
         "division": 3,
         "logo": "central.webp",
         "ranks": {
-          "rating": 142,
-          "poll": 143,
-          "npi": 143
+          "rating": 145,
+          "poll": 146,
+          "npi": 144
         },
         "record": [5, 4]
       },
@@ -43,11 +43,11 @@
       "off": null,
       "label": null,
       "homeChance": null,
-      "winnerChance": 0.733,
+      "winnerChance": 0.731,
       "interest": {
-        "npi": 6.1,
+        "npi": 6.0,
         "poll": 6.4,
-        "rating": 6.5
+        "rating": 6.4
       },
       "leverage": 1.7,
       "upset": false,
@@ -65,6 +65,69 @@
       }
     },
     {
+      "id": "2026-12-31-calvin-at-colorado-college",
+      "tip": null,
+      "neutral": false,
+      "status": "final",
+      "live": null,
+      "away": {
+        "name": "Calvin",
+        "division": 3,
+        "logo": "calvin.webp",
+        "ranks": {
+          "rating": 119,
+          "poll": 120,
+          "npi": 164
+        },
+        "record": [4, 6]
+      },
+      "home": {
+        "name": "Colorado College",
+        "division": 3,
+        "logo": "colorado-college.webp",
+        "ranks": {
+          "rating": 258,
+          "poll": 258,
+          "npi": 240
+        },
+        "record": [4, 6]
+      },
+      "final": [68, 79],
+      "shootout": null,
+      "number": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [40, 39],
+          [28, 40]
+        ]
+      },
+      "off": null,
+      "label": null,
+      "homeChance": null,
+      "winnerChance": 0.635,
+      "interest": {
+        "npi": 6.4,
+        "poll": 7.9,
+        "rating": 8.0
+      },
+      "leverage": 0.5,
+      "upset": false,
+      "ripple": [],
+      "heightGap": null,
+      "watch": null,
+      "stats": "https://calvinknights.com/sports/mens-basketball/stats/2026-27/colorado-college/boxscore/9269",
+      "statsLabel": null,
+      "chart": {
+        "margin": null,
+        "plays": false,
+        "line": true,
+        "awayColor": "#8c2131",
+        "homeColor": "#000000"
+      }
+    },
+    {
       "id": "2026-12-31-mit-at-la-verne",
       "tip": "2026-12-31T21:00:00Z",
       "neutral": false,
@@ -75,9 +138,9 @@
         "division": 3,
         "logo": "mit.webp",
         "ranks": {
-          "rating": 198,
-          "poll": 198,
-          "npi": 267
+          "rating": 218,
+          "poll": 218,
+          "npi": 266
         },
         "record": [4, 6]
       },
@@ -86,36 +149,43 @@
         "division": 3,
         "logo": "la-verne.webp",
         "ranks": {
-          "rating": 106,
-          "poll": 108,
-          "npi": 146
+          "rating": 85,
+          "poll": 91,
+          "npi": 147
         },
         "record": [5, 4]
       },
       "final": [74, 57],
       "shootout": null,
       "number": null,
-      "parts": null,
+      "parts": {
+        "part": "half",
+        "regulation": 2,
+        "scores": [
+          [34, 30],
+          [40, 27]
+        ]
+      },
       "off": null,
       "label": null,
       "homeChance": null,
       "winnerChance": 0.72,
       "interest": {
         "npi": 5.6,
-        "poll": 9.3,
-        "rating": 9.4
+        "poll": 9.7,
+        "rating": 10.1
       },
       "leverage": 3.1,
       "upset": false,
       "ripple": ["La Verne"],
       "heightGap": null,
       "watch": null,
-      "stats": null,
+      "stats": "https://leopardathletics.com/sports/mens-basketball/stats/2026-27/massachusetts-institute-of-technology/boxscore/7887",
       "statsLabel": null,
       "chart": {
         "margin": null,
         "plays": false,
-        "line": false,
+        "line": true,
         "awayColor": "#9D1B34",
         "homeColor": "#2C5234"
       }
@@ -133,7 +203,7 @@
         "ranks": {
           "rating": 262,
           "poll": 263,
-          "npi": 290
+          "npi": 291
         },
         "record": [4, 8]
       },
@@ -164,8 +234,8 @@
       "homeChance": null,
       "winnerChance": 0.562,
       "interest": {
-        "npi": 8.8,
-        "poll": 9.4,
+        "npi": 8.7,
+        "poll": 9.3,
         "rating": 9.4
       },
       "leverage": 0.8,
@@ -205,8 +275,8 @@
         "division": 3,
         "logo": "middlebury.webp",
         "ranks": {
-          "rating": 137,
-          "poll": 139,
+          "rating": 139,
+          "poll": 141,
           "npi": 275
         },
         "record": [3, 7]
@@ -228,15 +298,15 @@
       "winnerChance": 0.871,
       "interest": {
         "npi": 0.3,
-        "poll": 2.0,
-        "rating": 2.0
+        "poll": 2.1,
+        "rating": 2.2
       },
       "leverage": 0.0,
       "upset": false,
       "ripple": [],
       "heightGap": {
         "team": "Middlebury",
-        "inches": 1.8
+        "inches": 1.9
       },
       "watch": null,
       "stats": "https://athletics.middlebury.edu/sports/mens-basketball/stats/2026-27/plattsburgh-state/boxscore/16447",
@@ -323,7 +393,7 @@
         "division": 3,
         "logo": "ccny.webp",
         "ranks": {
-          "rating": 245,
+          "rating": 244,
           "poll": 245,
           "npi": 212
         },
@@ -336,7 +406,7 @@
         "ranks": {
           "rating": 47,
           "poll": 36,
-          "npi": 50
+          "npi": 51
         },
         "record": [8, 2]
       },
@@ -356,7 +426,7 @@
       "homeChance": null,
       "winnerChance": 0.918,
       "interest": {
-        "npi": 17.8,
+        "npi": 17.7,
         "poll": 18.0,
         "rating": 16.9
       },
@@ -386,8 +456,8 @@
         "division": 3,
         "logo": "salve-regina.webp",
         "ranks": {
-          "rating": 150,
-          "poll": 151,
+          "rating": 153,
+          "poll": 154,
           "npi": 173
         },
         "record": [5, 3]
@@ -397,7 +467,7 @@
         "division": 3,
         "logo": "roger-williams.webp",
         "ranks": {
-          "rating": 133,
+          "rating": 134,
           "poll": 137,
           "npi": 170
         },
@@ -419,16 +489,16 @@
       "homeChance": null,
       "winnerChance": 0.508,
       "interest": {
-        "npi": 10.5,
-        "poll": 13.4,
-        "rating": 13.7
+        "npi": 10.4,
+        "poll": 13.1,
+        "rating": 13.4
       },
       "leverage": 5.1,
       "upset": false,
       "ripple": [],
       "heightGap": {
         "team": "Salve Regina",
-        "inches": 3.0
+        "inches": 3.1
       },
       "watch": null,
       "stats": "https://rwuhawks.com/sports/mens-basketball/stats/2026-27/salve-regina/boxscore/21558",
@@ -452,9 +522,9 @@
         "division": 3,
         "logo": "rhode-island-college.webp",
         "ranks": {
-          "rating": 205,
-          "poll": 205,
-          "npi": 220
+          "rating": 207,
+          "poll": 209,
+          "npi": 219
         },
         "record": [4, 5]
       },
@@ -463,9 +533,9 @@
         "division": 3,
         "logo": "suny-maritime.webp",
         "ranks": {
-          "rating": 318,
+          "rating": 317,
           "poll": 318,
-          "npi": 355
+          "npi": 356
         },
         "record": [1, 8]
       },
@@ -485,9 +555,9 @@
       "homeChance": null,
       "winnerChance": 0.772,
       "interest": {
-        "npi": 3.9,
-        "poll": 4.5,
-        "rating": 4.5
+        "npi": 4.0,
+        "poll": 4.4,
+        "rating": 4.4
       },
       "leverage": 2.7,
       "upset": false,
@@ -515,8 +585,8 @@
         "division": 3,
         "logo": "asbury.webp",
         "ranks": {
-          "rating": 297,
-          "poll": 297,
+          "rating": 296,
+          "poll": 296,
           "npi": 264
         },
         "record": [5, 4]
@@ -546,11 +616,11 @@
       "off": null,
       "label": null,
       "homeChance": null,
-      "winnerChance": 0.448,
+      "winnerChance": 0.449,
       "interest": {
-        "npi": 11.2,
-        "poll": 10.0,
-        "rating": 10.0
+        "npi": 10.9,
+        "poll": 9.7,
+        "rating": 9.7
       },
       "leverage": 1.4,
       "upset": false,
@@ -578,8 +648,8 @@
         "division": 3,
         "logo": "westfield-st.webp",
         "ranks": {
-          "rating": 159,
-          "poll": 160,
+          "rating": 158,
+          "poll": 159,
           "npi": 167
         },
         "record": [5, 4]
@@ -613,7 +683,7 @@
       "interest": {
         "npi": 17.4,
         "poll": 18.5,
-        "rating": 18.6
+        "rating": 18.7
       },
       "leverage": 3.8,
       "upset": false,
@@ -644,7 +714,7 @@
         "division": 3,
         "logo": "st-lawrence.webp",
         "ranks": {
-          "rating": 348,
+          "rating": 347,
           "poll": 348,
           "npi": 360
         },
@@ -657,7 +727,7 @@
         "ranks": {
           "rating": 239,
           "poll": 239,
-          "npi": 202
+          "npi": 201
         },
         "record": [4, 4]
       },
@@ -677,9 +747,9 @@
       "homeChance": null,
       "winnerChance": 0.622,
       "interest": {
-        "npi": 12.1,
-        "poll": 11.0,
-        "rating": 11.0
+        "npi": 11.4,
+        "poll": 10.3,
+        "rating": 10.3
       },
       "leverage": 0.7,
       "upset": false,
@@ -698,9 +768,9 @@
     },
     {
       "id": "2026-12-31-sarah-lawrence-at-columbia",
-      "tip": "2026-12-31T18:00:00Z",
+      "tip": null,
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Sarah Lawrence",
@@ -724,7 +794,7 @@
         },
         "record": null
       },
-      "final": null,
+      "final": [112, 52],
       "shootout": null,
       "number": null,
       "parts": null,
@@ -742,7 +812,7 @@
       "ripple": [],
       "heightGap": null,
       "watch": null,
-      "stats": "https://gocolumbialions.com/sidearmstats/mbball/summary",
+      "stats": null,
       "statsLabel": null,
       "chart": {
         "margin": null,
@@ -754,9 +824,9 @@
     },
     {
       "id": "2026-12-31-thiel-at-fairmont-state",
-      "tip": "2026-12-31T21:00:00Z",
+      "tip": null,
       "neutral": false,
-      "status": "scheduled",
+      "status": "final",
       "live": null,
       "away": {
         "name": "Thiel",
@@ -780,7 +850,7 @@
         },
         "record": null
       },
-      "final": null,
+      "final": [102, 42],
       "shootout": null,
       "number": null,
       "parts": null,
@@ -797,8 +867,8 @@
       "upset": false,
       "ripple": [],
       "heightGap": null,
-      "watch": "https://www.mountaineast.tv/watch/45",
-      "stats": "https://fightingfalcons.com/sidearmstats/mbball/summary",
+      "watch": null,
+      "stats": null,
       "statsLabel": null,
       "chart": {
         "margin": null,
