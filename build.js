@@ -18,6 +18,7 @@ const {
   bracketWords,
   dropPagesWithNoSource,
 } = require('./lib/sport-pages');
+const { siteHead } = require('./lib/site-head');
 const { formatUpdated } = require('./js/format-updated.js');
 const {
   seasonYear,
@@ -504,7 +505,7 @@ ${links}
     const navItems = await this.generateNavigation({ absolute, reports });
     return `<nav class="main-nav">
       <div class="nav-container">
-        <div class="logo"><a href="/">The D3 Stat Lab</a></div>
+        <div class="logo"><a href="/"><img src="/images/mark.svg" alt="" width="30" height="30" />The D3 Stat Lab</a></div>
 
         <!-- Hamburger Menu Toggle (only appears on mobile) -->
         <div class="menu-toggle" id="menuToggle">
@@ -715,6 +716,7 @@ ${cards}
     // every other page. It gets new nav items, feature-flag checks, and label
     // changes automatically, with no hand-maintained copy that drifts.
     const navShell = await this.renderNavShell({ absolute: true });
+    const description = 'Reports on Division III sports from The D3 Stat Lab.';
 
     const html = `<!doctype html>
 <html lang="en" data-theme="light">
@@ -726,7 +728,7 @@ ${cards}
     <meta name="theme-color" content="#2c3e50" />
     <meta name="darkreader-lock" />
     <title>Reports - The D3 Stat Lab</title>
-    <meta name="description" content="Reports on Division III sports from The D3 Stat Lab." />
+    <meta name="description" content="${description}" />
     <!-- Abbreviations every reader of the site knows, as in templates/base.html. -->
     <meta name="ste-allow" content="III,NPI,WBB,NCAA,EST,EDT,ET,AQ,AL,QWB,SOS,SOR,STAT,STDEV,ALWYNI" />
 
@@ -734,7 +736,11 @@ ${cards}
     <meta name="robots" content="noai, noimageai" />
     <meta name="googlebot" content="noai, noimageai" />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    ${siteHead({
+      title: 'Reports',
+      description,
+      address: `${SITE_URL}/reports/`,
+    })}
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/css/reports.css" />
 
@@ -891,6 +897,16 @@ ${grids}
       PREMIUM_BAND: data.premiumBand || '',
       HERO: data.hero || '',
       HEAD_PRELOAD: data.headPreload || '',
+      SITE_HEAD: data.canonical
+        ? siteHead({
+            // The title of the home page is only Home.
+            title: this.escapeHtml(
+              data.isHome ? 'The D3 Stat Lab' : data.title || ''
+            ),
+            description: this.escapeHtml(data.description || ''),
+            address: data.canonical,
+          })
+        : '',
       // A page with hideDescription has no text below its title. Search engines
       // still get the description.
       PAGE_INTRO: data.hideDescription
@@ -1857,6 +1873,7 @@ ${cards.join('\n')}
         sportSelect:
           pageConfig.sportCode || (pageConfig.sportPages ? 'wbb' : ''),
         canonical: pageAddress(pageKey),
+        isHome: pageKey === 'index',
         // Home page renders its own full-bleed hero (in the {{HERO}} slot above
         // <main>) instead of the generic header.
         // An embedded document (odac) has its own h1 and intro, so

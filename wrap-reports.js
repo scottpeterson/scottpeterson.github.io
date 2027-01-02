@@ -39,6 +39,7 @@
 const fs = require('fs').promises;
 const path = require('path');
 const TemplateEngine = require('./build.js');
+const { siteHead } = require('./lib/site-head');
 const {
   extractTitle,
   extractStyles,
@@ -145,6 +146,11 @@ function generateWrappedReport(report, nav) {
   // and "PG" flagged although each report allows them).
   const carriedMetaTags = carriedMetas.map(m => `    ${m}\n`).join('');
 
+  const descriptionMeta =
+    carriedMetas.find(m => /name=["']description["']/i.test(m)) || '';
+  const description =
+    descriptionMeta.match(/content=(["'])(.*?)\1/is)?.[2] || '';
+
   // Generate external script tags
   const externalScriptTags = externalScripts
     .map(src => `    <script src="${src}"></script>`)
@@ -177,7 +183,11 @@ ${carriedMetaTags}    <!-- No site-name suffix: the nav logo already shows "The 
     <meta name="robots" content="noai, noimageai" />
     <meta name="googlebot" content="noai, noimageai" />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    ${siteHead({
+      title: title.replace(/"/g, '&quot;'),
+      description: description.replace(/"/g, '&quot;'),
+      address: `https://thed3statlab.com/reports/${slug}.html`,
+    })}
     <!-- IBM Plex Sans and Mono, the site's type (styles.css --font-sans). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

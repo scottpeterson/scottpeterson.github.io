@@ -351,6 +351,40 @@ test('the sitemap has each page of the menu and of each sport, and no other page
   );
 });
 
+test('each page has the icon and preview tags one time', () => {
+  const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const exists = address =>
+    fs.existsSync(path.join(ROOT, new URL(address, 'https://x.test').pathname));
+  const files = [
+    ...pageKeys.filter(k => !config[k].redirectTo).map(k => `${k}.html`),
+    ...reports.map(r => `reports/${r}`),
+    'reports/index.html',
+  ];
+  assert.ok(pageKeys.length > 0 && reports.length > 0);
+  for (const f of files) {
+    const page = read(f);
+    const counts = [
+      'href="/favicon.svg"',
+      'href="/apple-touch-icon.png"',
+      'property="og:title"',
+      'src="/images/mark.svg"',
+      'href="/favicon.png"',
+    ].map(part => page.split(part).length - 1);
+    assert.deepEqual(counts, [1, 1, 1, 1, 0], f);
+  }
+  const value = (f, name) =>
+    read(f).match(new RegExp(`property="${name}"\\s+content="([^"]*)"`))[1];
+  assert.equal(value('index.html', 'og:title'), 'The D3 Stat Lab');
+  assert.equal(
+    value('npi.html', 'og:url'),
+    'https://thed3statlab.com/npi.html'
+  );
+  assert.ok(exists(value('npi.html', 'og:image')));
+  const { icons } = JSON.parse(read('site.webmanifest'));
+  assert.equal(icons.length, 2);
+  assert.ok(icons.every(icon => exists(icon.src)));
+});
+
 test('the flag appPage puts The App into the menu, the palette, and the sitemap', t => {
   const read = (root, f) => fs.readFileSync(path.join(root, f), 'utf8');
   const count = (text, part) => text.split(part).length - 1;
@@ -372,7 +406,8 @@ test('the flag appPage puts The App into the menu, the palette, and the sitemap'
       []
     );
     const page = read(ROOT, 'app.html');
-    assert.equal(count(page, 'app.html'), 1, 'only the canonical address');
+    // The canonical address, and the same address in the link preview
+    assert.equal(count(page, 'app.html'), 2);
     assert.equal(count(page, 'content="noindex, noai, noimageai"'), 2);
     assert.equal(count(read(ROOT, 'npi.html'), 'noindex'), 0);
     if (!Object.values(config.app.stores).includes(true)) {
@@ -2064,10 +2099,11 @@ test('Bracket Builder is a menu item of every page, and no page links to ryan.ht
     ...pageKeys.filter(k => !config[k].redirectTo).map(k => `${k}.html`),
     ...reports.map(r => `reports/${r}`),
   ]) {
-    // The canonical address of a page is not a link that a visitor sees.
+    // The address of a page in its own head is not a link that a visitor sees.
     const html = fs
       .readFileSync(path.join(ROOT, f), 'utf8')
-      .replace(/<link\s+rel="canonical"[^>]*>/, '');
+      .replace(/<link\s+rel="canonical"[^>]*>/, '')
+      .replace(/<meta\s+property="og:url"[^>]*>/, '');
     if (!item.test(html)) {
       bad.push(`${f}: no menu item`);
     }

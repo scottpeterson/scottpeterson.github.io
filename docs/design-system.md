@@ -194,6 +194,11 @@ are context variants of one base. New markup should use `.eyebrow`.
 
 ---
 
+### Flask in the menu
+
+`images/mark.svg` is the flask of the app, beside the site name. The browser tab has `favicon.svg`.
+The menu shows the flask below 769 px and from 1200 px. Between them, it adds a row of links.
+
 ### Sport dropdown
 
 `.sport-select` is a `.filter-select` in the page header, on each page with more than one

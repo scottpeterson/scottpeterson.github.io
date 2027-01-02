@@ -243,6 +243,9 @@ body {
 }
 
 .main-nav .logo a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
   color: #fff;
   text-decoration: none;
   transition: none;
@@ -250,6 +253,25 @@ body {
 
 .main-nav .logo a:hover {
   color: #fff;
+}
+
+.main-nav .logo img {
+  width: 30px;
+  height: 30px;
+  margin: -4px 0;
+}
+
+/* Here the flask adds a row of links to the sticky menu. */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .main-nav .logo img {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-nav .logo a {
+    justify-content: center;
+  }
 }
 
 .nav-links {
