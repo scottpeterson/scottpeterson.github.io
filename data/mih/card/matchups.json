@@ -81,7 +81,8 @@
   "2026-11-03": [
     ["Neumann", "King's"],
     ["Beloit", "Lake Forest"],
-    ["St. Scholastica", "UW-River Falls"]
+    ["St. Scholastica", "UW-River Falls"],
+    [null, "Salem St."]
   ],
   "2026-11-04": [
     ["Buffalo St.", "Chatham"],
@@ -157,10 +158,12 @@
     ["Augsburg", "UW-Stevens Point"],
     ["Endicott", "University of New England"],
     ["Salve Regina", "Western New England"],
-    [null, "Adrian"]
+    [null, "Adrian"],
+    [null, "Framingham St."]
   ],
   "2026-11-10": [
     ["Beloit", "Marian"],
+    ["Fitchburg St.", null],
     [null, "Manhattanville"]
   ],
   "2026-11-11": [["St. Scholastica", "Hamline"]],
@@ -359,6 +362,7 @@
     ["King's", "Wilkes"],
     ["Johnson & Wales Providence", "Worcester St."],
     ["Amherst", null],
+    [null, "Framingham St."],
     ["Rivier", null],
     ["UMass Dartmouth", null]
   ],
@@ -583,6 +587,18 @@
     ["Albright", "Salve Regina"],
     [null, "Hiram"]
   ],
+  "2027-01-01": [
+    ["SUNY Cortland", "Adrian"],
+    ["Roger Williams", "Amherst"],
+    ["St. John Fisher", "Arcadia"],
+    ["Williams", "Gustavus Adolphus"],
+    ["Albright", "Hiram"],
+    ["SUNY Potsdam", "Johnson & Wales Providence"],
+    ["Alvernia", "Norwich"],
+    ["Trinity (CT)", "Skidmore"],
+    ["St. Norbert", "UW-Stevens Point"],
+    [null, "Salve Regina"]
+  ],
   "2027-01-02": [
     ["SUNY Cortland", "Adrian"],
     ["Tufts", "Albertus Magnus"],
@@ -625,7 +641,8 @@
     ["UW-Superior", "Hamline"],
     ["St. Mary's (MN)", "MSOE"],
     ["Norwich", "Middlebury"],
-    ["St. John Fisher", "SUNY Potsdam"]
+    ["St. John Fisher", "SUNY Potsdam"],
+    [null, "Framingham St."]
   ],
   "2027-01-06": [
     ["Keene St.", "Fitchburg St."],
@@ -663,6 +680,7 @@
     ["Augsburg", "UW-Superior"],
     ["Framingham St.", "VTSU Castleton"],
     ["Trinity (CT)", "Williams"],
+    [null, "Suffolk"],
     [null, "Western New England"]
   ],
   "2027-01-09": [
@@ -792,14 +810,18 @@
     ["Colby", "Wesleyan (CT)"],
     ["Norwich", "Western Connecticut St."],
     ["Wentworth", "Western New England"],
-    ["Middlebury", "Williams"]
+    ["Middlebury", "Williams"],
+    [null, "Salem St."]
   ],
   "2027-01-17": [
     ["Neumann", "Albright"],
     ["Bethel", "St. John's"],
     ["MCLA", "Williams"]
   ],
-  "2027-01-19": [["Wesleyan (CT)", null]],
+  "2027-01-19": [
+    ["Framingham St.", null],
+    ["Wesleyan (CT)", null]
+  ],
   "2027-01-22": [
     ["Utica", "Albertus Magnus"],
     ["Stevenson", "Arcadia"],

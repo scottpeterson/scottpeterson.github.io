@@ -63,9 +63,19 @@
         "away": "Maranatha Baptist",
         "home": "Rockford",
         "homeChance": 0.707
+      },
+      {
+        "away": "SUNY New Paltz",
+        "home": "Sacred Heart",
+        "homeDivision": 1
       }
     ],
     "2027-01-12": [
+      {
+        "away": "FDU",
+        "home": "NYU",
+        "awayDivision": 1
+      },
       {
         "away": "Juniata",
         "home": "Thiel",
@@ -349,6 +359,16 @@
         "neutral": true
       },
       {
+        "away": "Adrian",
+        "home": "Central State (OH)",
+        "homeDivision": 2
+      },
+      {
+        "away": "Springfield",
+        "home": "Concordia University Irvine",
+        "homeDivision": 2
+      },
+      {
         "away": "Emerson",
         "home": "Dean",
         "homeChance": 0.517
@@ -383,6 +403,11 @@
         "away": "Randolph",
         "home": "Elizabethtown",
         "homeChance": 0.72
+      },
+      {
+        "away": "American International",
+        "home": "Emmanuel",
+        "awayDivision": 2
       },
       {
         "away": "Chatham",
@@ -708,14 +733,19 @@
         "homeChance": 0.687
       },
       {
+        "away": "St. Thomas Aquinas",
+        "home": "Baruch",
+        "awayDivision": 2
+      },
+      {
         "away": "Randolph",
         "home": "Batten",
         "homeChance": 0.707
       },
       {
-        "away": "Carlow",
-        "home": "Chatham",
-        "homeChance": 0.993
+        "away": "Chatham",
+        "home": "Carlow",
+        "homeChance": 0.016
       },
       {
         "away": "Kean",
@@ -808,6 +838,11 @@
         "away": "Purchase",
         "home": "Ramapo",
         "homeChance": 0.878
+      },
+      {
+        "away": "CCNY",
+        "home": "St. Thomas Aquinas",
+        "homeDivision": 2
       },
       {
         "away": "Greenville",
@@ -904,9 +939,9 @@
         "homeChance": 0.049
       },
       {
-        "away": "Chatham",
-        "home": "Carlow",
-        "homeChance": 0.016
+        "away": "Carlow",
+        "home": "Chatham",
+        "homeChance": 0.993
       },
       {
         "away": "VTSU Johnson",
@@ -955,6 +990,11 @@
         "neutral": true
       },
       {
+        "away": "Warren Wilson",
+        "home": "Lees-McRae",
+        "homeDivision": 2
+      },
+      {
         "away": "Lehman",
         "home": "Mt. St. Vincent",
         "homeChance": 0.44
@@ -974,6 +1014,12 @@
         "away": "Misericordia",
         "home": "Scranton",
         "homeChance": 0.228
+      },
+      {
+        "away": "Barton",
+        "home": "Southern Virginia",
+        "awayDivision": 2,
+        "neutral": true
       },
       {
         "away": "Marymount",
@@ -1029,6 +1075,11 @@
         "away": "Springfield",
         "home": "Baruch",
         "homeChance": 0.012
+      },
+      {
+        "away": "Barton",
+        "home": "Batten",
+        "awayDivision": 2
       },
       {
         "away": "Southern Virginia",
@@ -1165,6 +1216,12 @@
         "away": "Olivet",
         "home": "Lake Forest",
         "homeChance": 0.887
+      },
+      {
+        "away": "Barton",
+        "home": "Lancaster Bible",
+        "awayDivision": 2,
+        "neutral": true
       },
       {
         "away": "Dean",
@@ -1572,6 +1629,11 @@
         "away": "SUNY Poly",
         "home": "Sage",
         "homeChance": 0.483
+      },
+      {
+        "away": "Benedict",
+        "home": "Warren Wilson",
+        "awayDivision": 2
       }
     ],
     "2027-01-28": [
@@ -1594,6 +1656,11 @@
         "away": "St. Vincent",
         "home": "Chatham",
         "homeChance": 0.308
+      },
+      {
+        "away": "Dominican (NY)",
+        "home": "Drew",
+        "awayDivision": 2
       },
       {
         "away": "Franklin",
@@ -1666,6 +1733,11 @@
         "away": "Mt. Aloysius",
         "home": "Bethany",
         "homeChance": 0.543
+      },
+      {
+        "away": "Cal State Northridge",
+        "home": "Cal Lutheran",
+        "awayDivision": 1
       },
       {
         "away": "Washington & Jefferson",
@@ -2127,6 +2199,11 @@
         "homeChance": 0.64
       },
       {
+        "away": "Newberry",
+        "home": "Warren Wilson",
+        "awayDivision": 2
+      },
+      {
         "away": "William Peace",
         "home": "Warren Wilson",
         "homeChance": 0.019
@@ -2215,6 +2292,11 @@
     ],
     "2027-02-01": [
       {
+        "away": "Westminster (MO)",
+        "home": "Missouri S&T",
+        "homeDivision": 2
+      },
+      {
         "away": "CCNY",
         "home": "Purchase",
         "homeChance": 0.776
@@ -2240,6 +2322,11 @@
         "away": "Eastern Mennonite",
         "home": "Bridgewater (VA)",
         "homeChance": 0.143
+      },
+      {
+        "away": "UC Santa Barbara",
+        "home": "Cal Lutheran",
+        "awayDivision": 1
       },
       {
         "away": "Notre Dame (MD)",
@@ -2285,6 +2372,11 @@
         "away": "Marian",
         "home": "Maranatha Baptist",
         "homeChance": 0.052
+      },
+      {
+        "away": "Central State (OH)",
+        "home": "Mt. St. Joseph",
+        "awayDivision": 2
       },
       {
         "away": "Chatham",
@@ -2521,12 +2613,6 @@
         "away": "Stevens",
         "home": "SUNY New Paltz",
         "homeChance": 0.548
-      },
-      {
-        "away": "Elmira",
-        "home": "Scranton",
-        "homeChance": 0.587,
-        "neutral": true
       },
       {
         "away": "Edgewood",
@@ -2858,11 +2944,6 @@
         "neutral": true
       },
       {
-        "away": "Vassar",
-        "home": "Springfield",
-        "homeChance": 0.871
-      },
-      {
         "away": "Drew",
         "home": "St. Joseph's Long Island",
         "homeChance": 0.526,
@@ -3174,6 +3255,16 @@
         "homeChance": 0.987
       },
       {
+        "away": "Warren Wilson",
+        "home": "King",
+        "homeDivision": 2
+      },
+      {
+        "away": "Virginia Tech",
+        "home": "Southern Virginia",
+        "awayDivision": 1
+      },
+      {
         "away": "Greenville",
         "home": "Spalding",
         "homeChance": 0.694
@@ -3204,6 +3295,11 @@
         "away": "Ramapo",
         "home": "Centenary (NJ)",
         "homeChance": 0.631
+      },
+      {
+        "away": "Roosevelt University",
+        "home": "Concordia (IL)",
+        "awayDivision": 2
       },
       {
         "away": "Widener",
@@ -3348,6 +3444,11 @@
         "homeChance": 0.424
       },
       {
+        "away": "Lees-McRae",
+        "home": "Warren Wilson",
+        "awayDivision": 2
+      },
+      {
         "away": "Southern Virginia",
         "home": "Wittenberg",
         "homeChance": 0.363,
@@ -3364,6 +3465,12 @@
         "away": "Rockford",
         "home": "Aurora",
         "homeChance": 1.0
+      },
+      {
+        "away": "Rutgers",
+        "home": "Averett",
+        "awayDivision": 1,
+        "neutral": true
       },
       {
         "away": "UC Santa Cruz",
@@ -3514,6 +3621,11 @@
         "away": "John Jay",
         "home": "King's",
         "homeChance": 0.531
+      },
+      {
+        "away": "Wabash",
+        "home": "Lincoln Memorial",
+        "homeDivision": 2
       },
       {
         "away": "UW-Stevens Point",
@@ -3809,6 +3921,11 @@
     ],
     "2027-02-15": [
       {
+        "away": "John Jay",
+        "home": "Ramapo",
+        "homeChance": 0.752
+      },
+      {
         "away": "Medgar Evers",
         "home": "Yeshiva",
         "homeChance": 0.814
@@ -3881,11 +3998,6 @@
         "homeChance": 0.127
       },
       {
-        "away": "John Jay",
-        "home": "Ramapo",
-        "homeChance": 0.752
-      },
-      {
         "away": "Batten",
         "home": "Randolph-Macon",
         "homeChance": 0.869
@@ -3909,6 +4021,11 @@
         "away": "Wilson",
         "home": "Scranton",
         "homeChance": 0.66
+      },
+      {
+        "away": "Georgetown",
+        "home": "Spalding",
+        "awayDivision": 1
       },
       {
         "away": "Arcadia",
@@ -3971,6 +4088,11 @@
         "away": "Kean",
         "home": "SUNY New Paltz",
         "homeChance": 0.751
+      },
+      {
+        "away": "Liberty",
+        "home": "Southern Virginia",
+        "awayDivision": 1
       },
       {
         "away": "St. Joseph's Brooklyn",
@@ -4226,6 +4348,11 @@
         "homeChance": 0.851
       },
       {
+        "away": "D'Youville",
+        "home": "Buffalo St.",
+        "awayDivision": 2
+      },
+      {
         "away": "Arcadia",
         "home": "Cairn",
         "homeChance": 0.093,
@@ -4364,11 +4491,6 @@
         "away": "Stevenson",
         "home": "Misericordia",
         "homeChance": 0.668
-      },
-      {
-        "away": "Purchase",
-        "home": "Mt. St. Vincent",
-        "homeChance": 0.319
       },
       {
         "away": "Eastern Mennonite",
@@ -4582,6 +4704,11 @@
     ],
     "2027-02-22": [
       {
+        "away": "Spalding",
+        "home": "Georgetown",
+        "homeDivision": 1
+      },
+      {
         "away": "Pratt",
         "home": "Lehman",
         "homeChance": 0.898
@@ -4634,6 +4761,11 @@
         "homeChance": 0.972
       },
       {
+        "away": "Davenport",
+        "home": "Olivet",
+        "awayDivision": 2
+      },
+      {
         "away": "Stevens",
         "home": "Rutgers-Newark",
         "homeChance": 0.371
@@ -4648,6 +4780,11 @@
         "home": "Stevens",
         "homeChance": 0.996,
         "neutral": true
+      },
+      {
+        "away": "King",
+        "home": "Warren Wilson",
+        "awayDivision": 2
       }
     ],
     "2027-02-24": [
@@ -4665,6 +4802,11 @@
         "away": "Ramapo",
         "home": "Brooklyn",
         "homeChance": 0.214
+      },
+      {
+        "away": "Cal Lutheran",
+        "home": "Cal State Northridge",
+        "homeDivision": 1
       },
       {
         "away": "North Park",
@@ -4737,6 +4879,11 @@
         "homeChance": 0.506
       },
       {
+        "away": "John Jay",
+        "home": "St. Thomas Aquinas",
+        "homeDivision": 2
+      },
+      {
         "away": "St. Vincent",
         "home": "Washington & Jefferson",
         "homeChance": 0.236
@@ -4752,6 +4899,11 @@
         "away": "Immaculata",
         "home": "Arcadia",
         "homeChance": 0.978
+      },
+      {
+        "away": "Warren Wilson",
+        "home": "Benedict",
+        "homeDivision": 2
       },
       {
         "away": "Concordia (IL)",
@@ -5115,6 +5267,11 @@
         "away": "Randolph-Macon",
         "home": "Roanoke",
         "homeChance": 0.343
+      },
+      {
+        "away": "Nazareth",
+        "home": "Roberts Wesleyan",
+        "homeDivision": 2
       },
       {
         "away": "Lakeland",
@@ -5985,6 +6142,11 @@
         "homeChance": 0.196
       },
       {
+        "away": "Wabash",
+        "home": "Kentucky State",
+        "homeDivision": 1
+      },
+      {
         "away": "Concordia (IL)",
         "home": "William Peace",
         "homeChance": 0.306
@@ -6286,6 +6448,11 @@
         "neutral": true
       },
       {
+        "away": "Lancaster Bible",
+        "home": "Maryland Eastern Shore",
+        "homeDivision": 1
+      },
+      {
         "away": "Wentworth",
         "home": "SUNY New Paltz",
         "homeChance": 0.76
@@ -6305,6 +6472,16 @@
         "home": "UC Santa Cruz",
         "homeChance": 0.654,
         "neutral": true
+      },
+      {
+        "away": "Nichols",
+        "home": "VTSU Johnson",
+        "homeChance": 0.02
+      },
+      {
+        "away": "Nichols",
+        "home": "VTSU Johnson",
+        "homeChance": 0.02
       }
     ],
     "2027-03-13": [
@@ -6542,11 +6719,6 @@
         "neutral": true
       },
       {
-        "away": "Nichols",
-        "home": "VTSU Johnson",
-        "homeChance": 0.02
-      },
-      {
         "away": "Roanoke",
         "home": "Wabash",
         "homeChance": 0.26,
@@ -6713,11 +6885,6 @@
         "homeChance": 0.417
       },
       {
-        "away": "Westminster (MO)",
-        "home": "Greenville",
-        "homeChance": 0.08
-      },
-      {
         "away": "Hiram",
         "home": "Grove City",
         "homeChance": 0.751
@@ -6822,6 +6989,11 @@
         "away": "Nichols",
         "home": "Wentworth",
         "homeChance": 0.892
+      },
+      {
+        "away": "Greenville",
+        "home": "Westminster (MO)",
+        "homeChance": 0.956
       }
     ],
     "2027-03-18": [
@@ -6859,6 +7031,11 @@
         "away": "Edgewood",
         "home": "Marian",
         "homeChance": 0.529
+      },
+      {
+        "away": "Vassar",
+        "home": "Roberts Wesleyan",
+        "homeDivision": 2
       }
     ],
     "2027-03-19": [
@@ -6921,6 +7098,11 @@
         "away": "Hilbert",
         "home": "Penn St. Behrend",
         "homeChance": 0.978
+      },
+      {
+        "away": "UW-Stevens Point",
+        "home": "Purdue Fort Wayne",
+        "homeDivision": 1
       },
       {
         "away": "Baldwin Wallace",
@@ -7008,11 +7190,6 @@
         "away": "Grove City",
         "home": "Franciscan",
         "homeChance": 0.634
-      },
-      {
-        "away": "Mt. St. Joseph",
-        "home": "Franciscan",
-        "homeChance": 0.763
       },
       {
         "away": "Mt. St. Joseph",
@@ -7427,6 +7604,11 @@
         "homeChance": 0.349
       },
       {
+        "away": "Cal Lutheran",
+        "home": "UC Santa Barbara",
+        "homeDivision": 1
+      },
+      {
         "away": "Concordia (IL)",
         "home": "UC Santa Cruz",
         "homeChance": 0.892,
@@ -7804,11 +7986,6 @@
         "away": "Baruch",
         "home": "John Jay",
         "homeChance": 0.255
-      },
-      {
-        "away": "Manhattanville",
-        "home": "John Jay",
-        "homeChance": 0.784
       },
       {
         "away": "Regis",
@@ -8628,6 +8805,11 @@
       }
     ],
     "2027-04-10": [
+      {
+        "away": "Warren Wilson",
+        "home": "Tusculum",
+        "homeDivision": 2
+      },
       {
         "away": "Cal Lutheran",
         "home": "UC Santa Cruz",

@@ -4,45 +4,81 @@
   "sport": "Men's Ice Hockey",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2027-01-02T07:59:00-05:00",
+  "updated": "2027-01-02T09:44:00-05:00",
   "minimumWins": 9.0,
   "lowAlwyniNpiRank": 14,
   "lowAlwyniBelow": 15.0,
   "teams": [
+    {
+      "team": "St. John Fisher",
+      "wins": 8,
+      "losses": 2,
+      "ties": 1,
+      "countedWins": 8.9,
+      "npi": 55.277,
+      "npiRank": 20,
+      "lowestWin": 57.21,
+      "remainingSos": 46.96,
+      "nextGames": [
+        {
+          "opponent": "Arcadia",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 74
+        },
+        {
+          "opponent": "SUNY Potsdam",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 72
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-02",
+      "win16Npi": 62.549,
+      "delta16": 0.41,
+      "likelyBy17": "2027-01-15",
+      "win17Npi": 57.202,
+      "delta17": 0.0,
+      "deltaSum": 0.41,
+      "almostCertainBy": "2027-01-15",
+      "alwyni": 1.0,
+      "lowAlwyni": false
+    },
     {
       "team": "Neumann",
       "wins": 8,
       "losses": 2,
       "ties": 1,
       "countedWins": 8.3,
-      "npi": 54.102,
+      "npi": 54.088,
       "npiRank": 27,
-      "lowestWin": 52.56,
-      "remainingSos": 46.71,
+      "lowestWin": 55.08,
+      "remainingSos": 47.31,
       "nextGames": [
         {
           "opponent": "Elmira",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 59
+          "winChance": 58
         },
         {
           "opponent": "Elmira",
           "location": "away",
           "date": "2027-01-03",
-          "winChance": 59
+          "winChance": 58
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-03",
-      "win16Npi": 60.912,
-      "delta16": 0.71,
+      "win16Npi": 60.996,
+      "delta16": 0.5,
       "likelyBy17": "2027-01-09",
-      "win17Npi": 64.427,
-      "delta17": 0.95,
-      "deltaSum": 1.66,
+      "win17Npi": 64.543,
+      "delta17": 0.93,
+      "deltaSum": 1.44,
       "almostCertainBy": "2027-01-09",
-      "alwyni": 1.2,
+      "alwyni": 0.9,
       "lowAlwyni": false
     },
     {
@@ -51,10 +87,10 @@
       "losses": 3,
       "ties": 0,
       "countedWins": 7.8,
-      "npi": 52.389,
-      "npiRank": 37,
-      "lowestWin": 54.13,
-      "remainingSos": 47.28,
+      "npi": 52.141,
+      "npiRank": 39,
+      "lowestWin": 53.01,
+      "remainingSos": 47.1,
       "nextGames": [
         {
           "opponent": "SUNY Morrisville",
@@ -71,12 +107,12 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-03",
-      "win16Npi": 58.004,
-      "delta16": 0.33,
+      "win16Npi": 57.915,
+      "delta16": 0.42,
       "likelyBy17": "2027-01-14",
-      "win17Npi": 54.131,
+      "win17Npi": 53.015,
       "delta17": 0.0,
-      "deltaSum": 0.33,
+      "deltaSum": 0.42,
       "almostCertainBy": "2027-01-14",
       "alwyni": 0.0,
       "lowAlwyni": false
@@ -87,10 +123,10 @@
       "losses": 2,
       "ties": 0,
       "countedWins": 7.2,
-      "npi": 56.244,
-      "npiRank": 15,
-      "lowestWin": 54.07,
-      "remainingSos": 54.58,
+      "npi": 56.189,
+      "npiRank": 16,
+      "lowestWin": 54.27,
+      "remainingSos": 54.59,
       "nextGames": [
         {
           "opponent": "Oswego St.",
@@ -107,14 +143,50 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-09",
-      "win16Npi": 72.048,
-      "delta16": 2.1,
+      "win16Npi": 71.857,
+      "delta16": 2.06,
       "likelyBy17": "2027-01-16",
       "win17Npi": 71.087,
-      "delta17": 1.65,
-      "deltaSum": 3.76,
+      "delta17": 1.64,
+      "deltaSum": 3.7,
       "almostCertainBy": "2027-01-22",
-      "alwyni": 46.1,
+      "alwyni": 45.9,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Gustavus Adolphus",
+      "wins": 10,
+      "losses": 3,
+      "ties": 0,
+      "countedWins": 8.6,
+      "npi": 55.258,
+      "npiRank": 21,
+      "lowestWin": 59.52,
+      "remainingSos": 48.85,
+      "nextGames": [
+        {
+          "opponent": "UW-Stevens Point",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 54
+        },
+        {
+          "opponent": "UW-Stout",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 42
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-09",
+      "win16Npi": 64.127,
+      "delta16": 0.25,
+      "likelyBy17": "2027-01-16",
+      "win17Npi": 59.501,
+      "delta17": 0.0,
+      "deltaSum": 0.25,
+      "almostCertainBy": "2027-01-15",
+      "alwyni": 1.1,
       "lowAlwyni": false
     },
     {
@@ -123,10 +195,10 @@
       "losses": 4,
       "ties": 1,
       "countedWins": 7.3,
-      "npi": 52.916,
-      "npiRank": 32,
-      "lowestWin": 54.57,
-      "remainingSos": 48.92,
+      "npi": 52.915,
+      "npiRank": 31,
+      "lowestWin": 54.3,
+      "remainingSos": 49.24,
       "nextGames": [
         {
           "opponent": "St. Mary's (MN)",
@@ -143,12 +215,12 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-09",
-      "win16Npi": 54.131,
+      "win16Npi": 53.015,
       "delta16": 0.0,
       "likelyBy17": "2027-01-16",
-      "win17Npi": 56.991,
-      "delta17": 0.18,
-      "deltaSum": 0.18,
+      "win17Npi": 57.084,
+      "delta17": 0.21,
+      "deltaSum": 0.21,
       "almostCertainBy": "2027-01-16",
       "alwyni": 0.1,
       "lowAlwyni": false
@@ -156,37 +228,37 @@
     {
       "team": "Alvernia",
       "wins": 7,
-      "losses": 3,
+      "losses": 4,
       "ties": 2,
       "countedWins": 9.0,
-      "npi": 52.57,
-      "npiRank": 35,
-      "lowestWin": 52.56,
-      "remainingSos": 48.17,
+      "npi": 52.724,
+      "npiRank": 34,
+      "lowestWin": 53.78,
+      "remainingSos": 48.01,
       "nextGames": [
         {
           "opponent": "Neumann",
           "location": "away",
           "date": "2027-01-08",
-          "winChance": 50
+          "winChance": 49
         },
         {
           "opponent": "Neumann",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 50
+          "winChance": 49
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-09",
-      "win16Npi": 66.128,
-      "delta16": 1.23,
+      "win16Npi": 66.11,
+      "delta16": 1.04,
       "likelyBy17": "2027-01-16",
-      "win17Npi": 59.786,
-      "delta17": 0.65,
-      "deltaSum": 1.88,
+      "win17Npi": 59.759,
+      "delta17": 0.39,
+      "deltaSum": 1.43,
       "almostCertainBy": "2027-01-15",
-      "alwyni": 2.0,
+      "alwyni": 0.4,
       "lowAlwyni": false
     },
     {
@@ -195,10 +267,10 @@
       "losses": 4,
       "ties": 0,
       "countedWins": 6.9,
-      "npi": 52.185,
-      "npiRank": 41,
-      "lowestWin": 54.57,
-      "remainingSos": 48.47,
+      "npi": 52.126,
+      "npiRank": 40,
+      "lowestWin": 54.3,
+      "remainingSos": 48.32,
       "nextGames": [
         {
           "opponent": "Hamline",
@@ -215,14 +287,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-09",
-      "win16Npi": 59.499,
-      "delta16": 0.47,
+      "win16Npi": 59.501,
+      "delta16": 0.5,
       "likelyBy17": "2027-01-16",
-      "win17Npi": 63.308,
+      "win17Npi": 63.248,
       "delta17": 0.66,
-      "deltaSum": 1.14,
+      "deltaSum": 1.16,
       "almostCertainBy": "2027-01-22",
-      "alwyni": 0.1,
+      "alwyni": 0.0,
       "lowAlwyni": false
     },
     {
@@ -231,10 +303,10 @@
       "losses": 4,
       "ties": 2,
       "countedWins": 8.0,
-      "npi": 50.594,
-      "npiRank": 50,
-      "lowestWin": 52.56,
-      "remainingSos": 47.3,
+      "npi": 50.803,
+      "npiRank": 48,
+      "lowestWin": 53.01,
+      "remainingSos": 47.69,
       "nextGames": [
         {
           "opponent": "Albright",
@@ -251,12 +323,12 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-09",
-      "win16Npi": 52.561,
-      "delta16": 0.0,
+      "win16Npi": 55.076,
+      "delta16": 0.14,
       "likelyBy17": "2027-01-23",
-      "win17Npi": 63.607,
-      "delta17": 0.93,
-      "deltaSum": 0.93,
+      "win17Npi": 62.549,
+      "delta17": 0.74,
+      "deltaSum": 0.88,
       "almostCertainBy": "2027-01-22",
       "alwyni": 0.0,
       "lowAlwyni": false
@@ -267,70 +339,70 @@
       "losses": 2,
       "ties": 0,
       "countedWins": 8.2,
-      "npi": 59.133,
+      "npi": 59.173,
       "npiRank": 3,
-      "lowestWin": 56.42,
-      "remainingSos": 51.05,
+      "lowestWin": 56.24,
+      "remainingSos": 51.27,
       "nextGames": [
         {
           "opponent": "Bowdoin",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 43
+          "winChance": 44
         },
         {
           "opponent": "Williams",
           "location": "away",
           "date": "2027-01-12",
-          "winChance": 64
+          "winChance": 67
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-12",
-      "win16Npi": 67.05,
-      "delta16": 0.65,
+      "win16Npi": 65.377,
+      "delta16": 0.56,
       "likelyBy17": "2027-01-16",
-      "win17Npi": 63.682,
-      "delta17": 0.82,
-      "deltaSum": 1.47,
-      "almostCertainBy": "2027-01-16",
-      "alwyni": 60.9,
+      "win17Npi": 63.846,
+      "delta17": 0.85,
+      "deltaSum": 1.41,
+      "almostCertainBy": "2027-01-15",
+      "alwyni": 61.4,
       "lowAlwyni": false
     },
     {
       "team": "Norwich",
-      "wins": 8,
+      "wins": 9,
       "losses": 1,
       "ties": 0,
-      "countedWins": 7.1,
-      "npi": 61.506,
+      "countedWins": 8.0,
+      "npi": 61.822,
       "npiRank": 2,
-      "lowestWin": 61.25,
-      "remainingSos": 52.09,
+      "lowestWin": 61.29,
+      "remainingSos": 52.1,
       "nextGames": [
         {
           "opponent": "Middlebury",
           "location": "away",
           "date": "2027-01-05",
-          "winChance": 55
+          "winChance": 57
         },
         {
           "opponent": "VTSU Castleton",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 80
+          "winChance": 81
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-15",
-      "win16Npi": 62.447,
-      "delta16": 0.12,
+      "win16Npi": 62.51,
+      "delta16": 0.11,
       "likelyBy17": "2027-01-16",
-      "win17Npi": 62.409,
-      "delta17": 0.07,
-      "deltaSum": 0.19,
+      "win17Npi": 62.435,
+      "delta17": 0.06,
+      "deltaSum": 0.18,
       "almostCertainBy": "2027-01-16",
-      "alwyni": 78.2,
+      "alwyni": 87.6,
       "lowAlwyni": false
     },
     {
@@ -339,10 +411,10 @@
       "losses": 2,
       "ties": 1,
       "countedWins": 6.6,
-      "npi": 58.385,
-      "npiRank": 6,
-      "lowestWin": 61.25,
-      "remainingSos": 51.44,
+      "npi": 58.237,
+      "npiRank": 7,
+      "lowestWin": 61.29,
+      "remainingSos": 51.52,
       "nextGames": [
         {
           "opponent": "Lebanon Valley",
@@ -359,14 +431,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-15",
-      "win16Npi": 61.724,
+      "win16Npi": 61.751,
       "delta16": 0.06,
       "likelyBy17": "2027-01-22",
-      "win17Npi": 62.409,
+      "win17Npi": 62.435,
       "delta17": 0.08,
       "deltaSum": 0.14,
       "almostCertainBy": "2027-01-22",
-      "alwyni": 29.7,
+      "alwyni": 29.8,
       "lowAlwyni": false
     },
     {
@@ -375,16 +447,16 @@
       "losses": 2,
       "ties": 0,
       "countedWins": 7.5,
-      "npi": 57.641,
-      "npiRank": 10,
-      "lowestWin": 58.0,
-      "remainingSos": 51.95,
+      "npi": 57.343,
+      "npiRank": 11,
+      "lowestWin": 57.91,
+      "remainingSos": 51.58,
       "nextGames": [
         {
           "opponent": "Connecticut College",
           "location": "neutral",
           "date": "2027-01-02",
-          "winChance": 45
+          "winChance": 44
         },
         {
           "opponent": "Fredonia St.",
@@ -395,51 +467,15 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-15",
-      "win16Npi": 68.719,
-      "delta16": 1.0,
+      "win16Npi": 68.542,
+      "delta16": 0.99,
       "likelyBy17": "2027-01-23",
-      "win17Npi": 69.61,
-      "delta17": 1.12,
-      "deltaSum": 2.12,
+      "win17Npi": 69.517,
+      "delta17": 1.11,
+      "deltaSum": 2.1,
       "almostCertainBy": "2027-01-29",
-      "alwyni": 8.2,
+      "alwyni": 6.3,
       "lowAlwyni": true
-    },
-    {
-      "team": "St. John Fisher",
-      "wins": 7,
-      "losses": 2,
-      "ties": 1,
-      "countedWins": 7.8,
-      "npi": 54.541,
-      "npiRank": 22,
-      "lowestWin": 57.28,
-      "remainingSos": 47.4,
-      "nextGames": [
-        {
-          "opponent": "Arcadia",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 70
-        },
-        {
-          "opponent": "SUNY Potsdam",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 69
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-15",
-      "win16Npi": 57.277,
-      "delta16": 0.0,
-      "likelyBy17": "2027-01-22",
-      "win17Npi": 64.292,
-      "delta17": 0.6,
-      "deltaSum": 0.6,
-      "almostCertainBy": "2027-01-22",
-      "alwyni": 0.9,
-      "lowAlwyni": false
     },
     {
       "team": "Trine",
@@ -447,10 +483,10 @@
       "losses": 4,
       "ties": 0,
       "countedWins": 8.3,
-      "npi": 54.346,
-      "npiRank": 24,
-      "lowestWin": 56.99,
-      "remainingSos": 53.46,
+      "npi": 54.4,
+      "npiRank": 25,
+      "lowestWin": 57.08,
+      "remainingSos": 54.02,
       "nextGames": [
         {
           "opponent": "Utica",
@@ -462,19 +498,19 @@
           "opponent": "Adrian",
           "location": "away",
           "date": "2027-01-07",
-          "winChance": 30
+          "winChance": 31
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-15",
-      "win16Npi": 64.77,
-      "delta16": 0.59,
+      "win16Npi": 65.246,
+      "delta16": 0.62,
       "likelyBy17": "2027-01-16",
-      "win17Npi": 64.77,
-      "delta17": 0.59,
-      "deltaSum": 1.17,
+      "win17Npi": 65.246,
+      "delta17": 0.62,
+      "deltaSum": 1.23,
       "almostCertainBy": "2027-01-16",
-      "alwyni": 5.1,
+      "alwyni": 5.4,
       "lowAlwyni": false
     },
     {
@@ -483,10 +519,10 @@
       "losses": 4,
       "ties": 1,
       "countedWins": 5.9,
-      "npi": 52.224,
-      "npiRank": 40,
-      "lowestWin": 54.57,
-      "remainingSos": 49.52,
+      "npi": 52.169,
+      "npiRank": 38,
+      "lowestWin": 54.3,
+      "remainingSos": 49.41,
       "nextGames": [
         {
           "opponent": "Augsburg",
@@ -503,14 +539,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-15",
-      "win16Npi": 54.568,
+      "win16Npi": 54.296,
       "delta16": 0.0,
       "likelyBy17": "2027-01-16",
-      "win17Npi": 54.568,
+      "win17Npi": 54.296,
       "delta17": 0.0,
       "deltaSum": 0.0,
       "almostCertainBy": "2027-01-16",
-      "alwyni": 0.7,
+      "alwyni": 0.5,
       "lowAlwyni": false
     },
     {
@@ -519,34 +555,34 @@
       "losses": 2,
       "ties": 1,
       "countedWins": 6.9,
-      "npi": 58.838,
+      "npi": 58.686,
       "npiRank": 4,
-      "lowestWin": 54.07,
-      "remainingSos": 53.25,
+      "lowestWin": 54.27,
+      "remainingSos": 53.39,
       "nextGames": [
         {
           "opponent": "University of New England",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 57
+          "winChance": 56
         },
         {
           "opponent": "Amherst",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 76
+          "winChance": 75
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-16",
-      "win16Npi": 65.375,
-      "delta16": 1.1,
+      "win16Npi": 66.849,
+      "delta16": 1.23,
       "likelyBy17": "2027-01-22",
-      "win17Npi": 67.05,
-      "delta17": 0.56,
-      "deltaSum": 1.66,
+      "win17Npi": 65.377,
+      "delta17": 0.37,
+      "deltaSum": 1.59,
       "almostCertainBy": "2027-01-23",
-      "alwyni": 46.6,
+      "alwyni": 44.8,
       "lowAlwyni": false
     },
     {
@@ -555,10 +591,10 @@
       "losses": 2,
       "ties": 1,
       "countedWins": 6.7,
-      "npi": 56.888,
-      "npiRank": 12,
-      "lowestWin": 57.28,
-      "remainingSos": 51.24,
+      "npi": 56.814,
+      "npiRank": 13,
+      "lowestWin": 57.2,
+      "remainingSos": 50.85,
       "nextGames": [
         {
           "opponent": "Hamilton",
@@ -575,50 +611,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-16",
-      "win16Npi": 57.284,
+      "win16Npi": 57.207,
       "delta16": 0.0,
       "likelyBy17": "2027-01-22",
-      "win17Npi": 62.503,
-      "delta17": 0.38,
-      "deltaSum": 0.38,
+      "win17Npi": 61.557,
+      "delta17": 0.32,
+      "deltaSum": 0.32,
       "almostCertainBy": "2027-01-22",
-      "alwyni": 26.9,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Gustavus Adolphus",
-      "wins": 9,
-      "losses": 3,
-      "ties": 0,
-      "countedWins": 7.7,
-      "npi": 54.327,
-      "npiRank": 25,
-      "lowestWin": 59.38,
-      "remainingSos": 48.88,
-      "nextGames": [
-        {
-          "opponent": "UW-Stevens Point",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 52
-        },
-        {
-          "opponent": "UW-Stout",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 40
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-16",
-      "win16Npi": 59.499,
-      "delta16": 0.01,
-      "likelyBy17": "2027-01-22",
-      "win17Npi": 61.288,
-      "delta17": 0.14,
-      "deltaSum": 0.15,
-      "almostCertainBy": "2027-01-23",
-      "alwyni": 0.6,
+      "alwyni": 22.9,
       "lowAlwyni": false
     },
     {
@@ -627,16 +627,16 @@
       "losses": 2,
       "ties": 0,
       "countedWins": 7.3,
-      "npi": 54.041,
+      "npi": 54.069,
       "npiRank": 28,
-      "lowestWin": 53.79,
-      "remainingSos": 46.38,
+      "lowestWin": 53.64,
+      "remainingSos": 46.4,
       "nextGames": [
         {
           "opponent": "UMass Boston",
           "location": "away",
           "date": "2027-01-02",
-          "winChance": 49
+          "winChance": 48
         },
         {
           "opponent": "Keene St.",
@@ -647,14 +647,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-16",
-      "win16Npi": 70.682,
-      "delta16": 1.7,
+      "win16Npi": 70.882,
+      "delta16": 1.73,
       "likelyBy17": "2027-01-23",
-      "win17Npi": 58.466,
-      "delta17": 0.54,
-      "deltaSum": 2.23,
+      "win17Npi": 58.213,
+      "delta17": 0.48,
+      "deltaSum": 2.21,
       "almostCertainBy": "2027-01-28",
-      "alwyni": 2.0,
+      "alwyni": 1.8,
       "lowAlwyni": false
     },
     {
@@ -663,10 +663,10 @@
       "losses": 6,
       "ties": 0,
       "countedWins": 7.8,
-      "npi": 50.91,
-      "npiRank": 47,
-      "lowestWin": 54.13,
-      "remainingSos": 50.48,
+      "npi": 50.953,
+      "npiRank": 46,
+      "lowestWin": 53.01,
+      "remainingSos": 50.66,
       "nextGames": [
         {
           "opponent": "Lake Forest",
@@ -683,14 +683,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-16",
-      "win16Npi": 60.124,
-      "delta16": 0.39,
+      "win16Npi": 60.288,
+      "delta16": 0.47,
       "likelyBy17": "2027-01-23",
-      "win17Npi": 56.991,
+      "win17Npi": 57.084,
       "delta17": 0.0,
-      "deltaSum": 0.39,
+      "deltaSum": 0.47,
       "almostCertainBy": "2027-01-22",
-      "alwyni": 0.2,
+      "alwyni": 0.3,
       "lowAlwyni": false
     },
     {
@@ -699,10 +699,10 @@
       "losses": 4,
       "ties": 3,
       "countedWins": 8.0,
-      "npi": 52.068,
-      "npiRank": 42,
-      "lowestWin": 56.4,
-      "remainingSos": 50.46,
+      "npi": 52.109,
+      "npiRank": 41,
+      "lowestWin": 56.42,
+      "remainingSos": 50.66,
       "nextGames": [
         {
           "opponent": "UW-Stout",
@@ -719,12 +719,12 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-17",
-      "win16Npi": 66.376,
+      "win16Npi": 66.437,
       "delta16": 0.35,
       "likelyBy17": "2027-01-30",
-      "win17Npi": 61.288,
+      "win17Npi": 61.339,
       "delta17": 0.42,
-      "deltaSum": 0.77,
+      "deltaSum": 0.78,
       "almostCertainBy": "2027-01-30",
       "alwyni": 0.1,
       "lowAlwyni": false
@@ -735,10 +735,10 @@
       "losses": 2,
       "ties": 2,
       "countedWins": 7.0,
-      "npi": 57.746,
-      "npiRank": 9,
-      "lowestWin": 61.72,
-      "remainingSos": 52.15,
+      "npi": 57.905,
+      "npiRank": 10,
+      "lowestWin": 61.75,
+      "remainingSos": 52.16,
       "nextGames": [
         {
           "opponent": "Babson",
@@ -755,14 +755,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-22",
-      "win16Npi": 64.194,
-      "delta16": 0.27,
+      "win16Npi": 64.068,
+      "delta16": 0.25,
       "likelyBy17": "2027-01-29",
-      "win17Npi": 62.409,
+      "win17Npi": 62.435,
       "delta17": 0.0,
-      "deltaSum": 0.27,
+      "deltaSum": 0.25,
       "almostCertainBy": "2027-01-29",
-      "alwyni": 20.2,
+      "alwyni": 20.1,
       "lowAlwyni": false
     },
     {
@@ -771,16 +771,16 @@
       "losses": 1,
       "ties": 2,
       "countedWins": 6.8,
-      "npi": 56.849,
-      "npiRank": 13,
-      "lowestWin": 54.07,
+      "npi": 57.025,
+      "npiRank": 12,
+      "lowestWin": 54.27,
       "remainingSos": 53.51,
       "nextGames": [
         {
           "opponent": "SUNY Canton",
           "location": "neutral",
           "date": "2027-01-02",
-          "winChance": 55
+          "winChance": 56
         },
         {
           "opponent": "Manhattanville",
@@ -791,14 +791,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-22",
-      "win16Npi": 57.283,
-      "delta16": 0.32,
+      "win16Npi": 57.449,
+      "delta16": 0.31,
       "likelyBy17": "2027-01-30",
-      "win17Npi": 67.05,
-      "delta17": 1.18,
-      "deltaSum": 1.5,
+      "win17Npi": 65.377,
+      "delta17": 0.96,
+      "deltaSum": 1.27,
       "almostCertainBy": "2027-02-05",
-      "alwyni": 4.1,
+      "alwyni": 4.5,
       "lowAlwyni": true
     },
     {
@@ -807,16 +807,16 @@
       "losses": 3,
       "ties": 0,
       "countedWins": 7.0,
-      "npi": 54.301,
+      "npi": 54.35,
       "npiRank": 26,
-      "lowestWin": 59.38,
-      "remainingSos": 48.19,
+      "lowestWin": 59.52,
+      "remainingSos": 48.28,
       "nextGames": [
         {
           "opponent": "Williams",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 57
+          "winChance": 59
         },
         {
           "opponent": "St. Scholastica",
@@ -827,14 +827,50 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-22",
-      "win16Npi": 59.499,
-      "delta16": 0.01,
+      "win16Npi": 59.501,
+      "delta16": 0.0,
       "likelyBy17": "2027-01-29",
-      "win17Npi": 56.404,
+      "win17Npi": 56.424,
       "delta17": 0.0,
-      "deltaSum": 0.01,
+      "deltaSum": 0.0,
       "almostCertainBy": "2027-01-29",
       "alwyni": 0.7,
+      "lowAlwyni": false
+    },
+    {
+      "team": "St. Norbert",
+      "wins": 5,
+      "losses": 6,
+      "ties": 0,
+      "countedWins": 4.9,
+      "npi": 51.634,
+      "npiRank": 44,
+      "lowestWin": 61.28,
+      "remainingSos": 49.9,
+      "nextGames": [
+        {
+          "opponent": "UW-Eau Claire",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 71
+        },
+        {
+          "opponent": "Lake Forest",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 84
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-22",
+      "win16Npi": 66.5,
+      "delta16": 0.54,
+      "likelyBy17": "2027-01-29",
+      "win17Npi": 57.864,
+      "delta17": 0.0,
+      "deltaSum": 0.54,
+      "almostCertainBy": "2027-01-30",
+      "alwyni": 1.8,
       "lowAlwyni": false
     },
     {
@@ -843,10 +879,10 @@
       "losses": 2,
       "ties": 0,
       "countedWins": 6.7,
-      "npi": 58.069,
-      "npiRank": 8,
-      "lowestWin": 57.28,
-      "remainingSos": 53.69,
+      "npi": 58.07,
+      "npiRank": 9,
+      "lowestWin": 57.45,
+      "remainingSos": 53.73,
       "nextGames": [
         {
           "opponent": "Albertus Magnus",
@@ -858,19 +894,19 @@
           "opponent": "Endicott",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 45
+          "winChance": 44
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-23",
-      "win16Npi": 57.283,
+      "win16Npi": 57.449,
       "delta16": 0.0,
       "likelyBy17": "2027-01-29",
-      "win17Npi": 67.05,
-      "delta17": 1.14,
-      "deltaSum": 1.14,
+      "win17Npi": 65.377,
+      "delta17": 0.93,
+      "deltaSum": 0.93,
       "almostCertainBy": "2027-01-30",
-      "alwyni": 21.5,
+      "alwyni": 22.2,
       "lowAlwyni": false
     },
     {
@@ -879,10 +915,10 @@
       "losses": 3,
       "ties": 1,
       "countedWins": 5.9,
-      "npi": 56.175,
+      "npi": 56.033,
       "npiRank": 17,
-      "lowestWin": 57.28,
-      "remainingSos": 51.98,
+      "lowestWin": 57.21,
+      "remainingSos": 51.51,
       "nextGames": [
         {
           "opponent": "Manhattanville",
@@ -894,19 +930,19 @@
           "opponent": "Skidmore",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 63
+          "winChance": 65
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-23",
-      "win16Npi": 58.004,
+      "win16Npi": 57.915,
       "delta16": 0.07,
       "likelyBy17": "2027-01-30",
-      "win17Npi": 69.61,
+      "win17Npi": 69.517,
       "delta17": 1.4,
       "deltaSum": 1.47,
       "almostCertainBy": "2027-02-05",
-      "alwyni": 9.7,
+      "alwyni": 7.9,
       "lowAlwyni": false
     },
     {
@@ -915,10 +951,10 @@
       "losses": 2,
       "ties": 0,
       "countedWins": 6.6,
-      "npi": 54.423,
+      "npi": 54.763,
       "npiRank": 23,
-      "lowestWin": 56.96,
-      "remainingSos": 48.91,
+      "lowestWin": 57.08,
+      "remainingSos": 48.88,
       "nextGames": [
         {
           "opponent": "King's",
@@ -930,15 +966,15 @@
           "opponent": "MCLA",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 77
+          "winChance": 78
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-23",
-      "win16Npi": 56.419,
+      "win16Npi": 56.242,
       "delta16": 0.0,
       "likelyBy17": "2027-01-29",
-      "win17Npi": 54.475,
+      "win17Npi": 54.464,
       "delta17": 0.0,
       "deltaSum": 0.0,
       "almostCertainBy": "2027-01-29",
@@ -951,10 +987,10 @@
       "losses": 6,
       "ties": 1,
       "countedWins": 7.4,
-      "npi": 51.078,
-      "npiRank": 46,
-      "lowestWin": 54.57,
-      "remainingSos": 49.9,
+      "npi": 50.998,
+      "npiRank": 45,
+      "lowestWin": 54.3,
+      "remainingSos": 49.88,
       "nextGames": [
         {
           "opponent": "St. Norbert",
@@ -971,12 +1007,12 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-23",
-      "win16Npi": 61.815,
-      "delta16": 0.48,
+      "win16Npi": 61.282,
+      "delta16": 0.46,
       "likelyBy17": "2027-02-05",
-      "win17Npi": 64.168,
-      "delta17": 0.38,
-      "deltaSum": 0.86,
+      "win17Npi": 64.127,
+      "delta17": 0.37,
+      "deltaSum": 0.83,
       "almostCertainBy": "2027-02-06",
       "alwyni": 0.0,
       "lowAlwyni": false
@@ -987,10 +1023,10 @@
       "losses": 7,
       "ties": 0,
       "countedWins": 7.3,
-      "npi": 50.486,
-      "npiRank": 51,
-      "lowestWin": 56.99,
-      "remainingSos": 46.17,
+      "npi": 50.695,
+      "npiRank": 49,
+      "lowestWin": 57.08,
+      "remainingSos": 46.26,
       "nextGames": [
         {
           "opponent": "UW-Eau Claire",
@@ -1007,50 +1043,50 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-23",
-      "win16Npi": 59.382,
+      "win16Npi": 59.521,
       "delta16": 0.19,
       "likelyBy17": "2027-01-30",
-      "win17Npi": 59.737,
+      "win17Npi": 59.901,
       "delta17": 0.22,
-      "deltaSum": 0.41,
+      "deltaSum": 0.42,
       "almostCertainBy": "2027-01-30",
       "alwyni": 0.0,
       "lowAlwyni": false
     },
     {
-      "team": "SUNY Cortland",
-      "wins": 6,
+      "team": "Johnson & Wales Providence",
+      "wins": 5,
       "losses": 5,
-      "ties": 0,
-      "countedWins": 6.4,
-      "npi": 53.175,
-      "npiRank": 30,
-      "lowestWin": 57.28,
-      "remainingSos": 53.63,
+      "ties": 1,
+      "countedWins": 6.1,
+      "npi": 50.438,
+      "npiRank": 51,
+      "lowestWin": 54.27,
+      "remainingSos": 49.92,
       "nextGames": [
         {
-          "opponent": "Adrian",
-          "location": "away",
+          "opponent": "SUNY Potsdam",
+          "location": "home",
           "date": "2027-01-02",
-          "winChance": 21
+          "winChance": 52
         },
         {
-          "opponent": "Hobart",
+          "opponent": "Westfield St.",
           "location": "home",
-          "date": "2027-01-08",
-          "winChance": 12
+          "date": "2027-01-09",
+          "winChance": 52
         }
       ],
       "status": "open",
-      "likelyBy16": "2027-01-29",
-      "win16Npi": 57.284,
-      "delta16": 0.0,
-      "likelyBy17": "2027-01-30",
-      "win17Npi": 62.839,
-      "delta17": 0.54,
-      "deltaSum": 0.54,
-      "almostCertainBy": "2027-02-05",
-      "alwyni": 2.0,
+      "likelyBy16": "2027-01-23",
+      "win16Npi": 58.389,
+      "delta16": 0.42,
+      "likelyBy17": "2027-02-13",
+      "win17Npi": 69.466,
+      "delta17": 1.27,
+      "deltaSum": 1.69,
+      "almostCertainBy": "2027-02-19",
+      "alwyni": 0.0,
       "lowAlwyni": false
     },
     {
@@ -1059,10 +1095,10 @@
       "losses": 5,
       "ties": 1,
       "countedWins": 5.4,
-      "npi": 52.389,
-      "npiRank": 38,
-      "lowestWin": 56.24,
-      "remainingSos": 51.78,
+      "npi": 52.537,
+      "npiRank": 36,
+      "lowestWin": 56.29,
+      "remainingSos": 51.85,
       "nextGames": [
         {
           "opponent": "Trine",
@@ -1079,14 +1115,50 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-29",
-      "win16Npi": 66.676,
-      "delta16": 0.85,
+      "win16Npi": 67.596,
+      "delta16": 0.92,
       "likelyBy17": "2027-01-30",
-      "win17Npi": 66.676,
-      "delta17": 0.85,
-      "deltaSum": 1.7,
+      "win17Npi": 67.596,
+      "delta17": 0.92,
+      "deltaSum": 1.84,
       "almostCertainBy": "2027-02-05",
-      "alwyni": 7.4,
+      "alwyni": 7.6,
+      "lowAlwyni": false
+    },
+    {
+      "team": "SUNY Cortland",
+      "wins": 6,
+      "losses": 6,
+      "ties": 0,
+      "countedWins": 6.4,
+      "npi": 52.295,
+      "npiRank": 37,
+      "lowestWin": 57.2,
+      "remainingSos": 53.4,
+      "nextGames": [
+        {
+          "opponent": "Adrian",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 22
+        },
+        {
+          "opponent": "Hobart",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 12
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-29",
+      "win16Npi": 57.207,
+      "delta16": 0.0,
+      "likelyBy17": "2027-01-30",
+      "win17Npi": 62.764,
+      "delta17": 0.5,
+      "deltaSum": 0.5,
+      "almostCertainBy": "2027-02-05",
+      "alwyni": 0.8,
       "lowAlwyni": false
     },
     {
@@ -1095,10 +1167,10 @@
       "losses": 3,
       "ties": 3,
       "countedWins": 6.0,
-      "npi": 52.259,
-      "npiRank": 39,
-      "lowestWin": 54.13,
-      "remainingSos": 52.33,
+      "npi": 52.091,
+      "npiRank": 42,
+      "lowestWin": 53.01,
+      "remainingSos": 52.4,
       "nextGames": [
         {
           "opponent": "Framingham St.",
@@ -1110,17 +1182,17 @@
           "opponent": "Norwich",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 20
+          "winChance": 19
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-29",
-      "win16Npi": 61.724,
-      "delta16": 0.64,
+      "win16Npi": 61.751,
+      "delta16": 0.74,
       "likelyBy17": "2027-02-05",
-      "win17Npi": 71.482,
+      "win17Npi": 71.297,
       "delta17": 1.14,
-      "deltaSum": 1.79,
+      "deltaSum": 1.88,
       "almostCertainBy": "2027-02-06",
       "alwyni": 0.1,
       "lowAlwyni": false
@@ -1131,88 +1203,52 @@
       "losses": 4,
       "ties": 0,
       "countedWins": 5.5,
-      "npi": 51.576,
+      "npi": 51.795,
       "npiRank": 43,
-      "lowestWin": 56.42,
-      "remainingSos": 50.08,
+      "lowestWin": 56.24,
+      "remainingSos": 50.16,
       "nextGames": [
         {
           "opponent": "Amherst",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 51
+          "winChance": 49
         },
         {
           "opponent": "Albertus Magnus",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 67
+          "winChance": 66
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-29",
-      "win16Npi": 58.392,
-      "delta16": 0.22,
+      "win16Npi": 58.389,
+      "delta16": 0.23,
       "likelyBy17": "2027-01-30",
-      "win17Npi": 58.392,
-      "delta17": 0.18,
-      "deltaSum": 0.39,
+      "win17Npi": 58.389,
+      "delta17": 0.19,
+      "deltaSum": 0.43,
       "almostCertainBy": "2027-02-05",
-      "alwyni": 0.1,
-      "lowAlwyni": false
-    },
-    {
-      "team": "St. Norbert",
-      "wins": 4,
-      "losses": 6,
-      "ties": 0,
-      "countedWins": 3.8,
-      "npi": 50.327,
-      "npiRank": 53,
-      "lowestWin": 62.86,
-      "remainingSos": 49.87,
-      "nextGames": [
-        {
-          "opponent": "UW-Eau Claire",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 71
-        },
-        {
-          "opponent": "Lake Forest",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 85
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-29",
-      "win16Npi": 57.861,
-      "delta16": 0.0,
-      "likelyBy17": "2027-01-30",
-      "win17Npi": 57.861,
-      "delta17": 0.0,
-      "deltaSum": 0.0,
-      "almostCertainBy": "2027-02-05",
-      "alwyni": 1.6,
+      "alwyni": 0.2,
       "lowAlwyni": false
     },
     {
       "team": "UW-Stevens Point",
       "wins": 6,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
       "countedWins": 5.4,
-      "npi": 49.087,
-      "npiRank": 60,
-      "lowestWin": 54.57,
-      "remainingSos": 50.43,
+      "npi": 48.377,
+      "npiRank": 63,
+      "lowestWin": 54.3,
+      "remainingSos": 50.53,
       "nextGames": [
         {
           "opponent": "Gustavus Adolphus",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 48
+          "winChance": 46
         },
         {
           "opponent": "St. Norbert",
@@ -1223,14 +1259,50 @@
       ],
       "status": "open",
       "likelyBy16": "2027-01-30",
-      "win16Npi": 54.568,
+      "win16Npi": 54.296,
       "delta16": 0.0,
       "likelyBy17": "2027-02-12",
-      "win17Npi": 64.168,
-      "delta17": 0.8,
-      "deltaSum": 0.8,
+      "win17Npi": 64.127,
+      "delta17": 0.76,
+      "deltaSum": 0.76,
       "almostCertainBy": null,
       "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Trinity (CT)",
+      "wins": 4,
+      "losses": 3,
+      "ties": 2,
+      "countedWins": 5.3,
+      "npi": 54.679,
+      "npiRank": 24,
+      "lowestWin": 54.46,
+      "remainingSos": 53.35,
+      "nextGames": [
+        {
+          "opponent": "Williams",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 59
+        },
+        {
+          "opponent": "Middlebury",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 54
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-02-05",
+      "win16Npi": 65.377,
+      "delta16": 1.09,
+      "likelyBy17": "2027-02-06",
+      "win17Npi": 68.804,
+      "delta17": 1.14,
+      "deltaSum": 2.23,
+      "almostCertainBy": "2027-02-19",
+      "alwyni": 3.8,
       "lowAlwyni": false
     },
     {
@@ -1239,10 +1311,10 @@
       "losses": 3,
       "ties": 2,
       "countedWins": 4.9,
-      "npi": 56.201,
-      "npiRank": 16,
-      "lowestWin": 62.38,
-      "remainingSos": 54.51,
+      "npi": 56.243,
+      "npiRank": 15,
+      "lowestWin": 62.3,
+      "remainingSos": 54.52,
       "nextGames": [
         {
           "opponent": "Hobart",
@@ -1254,91 +1326,19 @@
           "opponent": "Norwich",
           "location": "home",
           "date": "2027-01-05",
-          "winChance": 45
+          "winChance": 43
         }
       ],
       "status": "open",
       "likelyBy16": "2027-02-06",
-      "win16Npi": 65.375,
-      "delta16": 0.2,
-      "likelyBy17": "2027-02-20",
-      "win17Npi": 64.381,
-      "delta17": 0.12,
-      "deltaSum": 0.32,
-      "almostCertainBy": null,
-      "alwyni": 2.2,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Arcadia",
-      "wins": 3,
-      "losses": 2,
-      "ties": 2,
-      "countedWins": 3.9,
-      "npi": 51.476,
-      "npiRank": 44,
-      "lowestWin": 53.57,
-      "remainingSos": 46.23,
-      "nextGames": [
-        {
-          "opponent": "St. John Fisher",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 30
-        },
-        {
-          "opponent": "Misericordia",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 60
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-02-06",
-      "win16Npi": 52.561,
-      "delta16": 0.0,
+      "win16Npi": 66.849,
+      "delta16": 0.3,
       "likelyBy17": "2027-02-19",
-      "win17Npi": 64.427,
-      "delta17": 1.46,
-      "deltaSum": 1.46,
+      "win17Npi": 68.736,
+      "delta17": 0.38,
+      "deltaSum": 0.68,
       "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Skidmore",
-      "wins": 5,
-      "losses": 4,
-      "ties": 2,
-      "countedWins": 5.5,
-      "npi": 51.092,
-      "npiRank": 45,
-      "lowestWin": 54.47,
-      "remainingSos": 53.34,
-      "nextGames": [
-        {
-          "opponent": "Plattsburgh St.",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 37
-        },
-        {
-          "opponent": "SUNY Potsdam",
-          "location": "away",
-          "date": "2027-01-15",
-          "winChance": 66
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-02-06",
-      "win16Npi": 62.839,
-      "delta16": 0.68,
-      "likelyBy17": "2027-02-19",
-      "win17Npi": 70.551,
-      "delta17": 1.08,
-      "deltaSum": 1.77,
-      "almostCertainBy": "2027-02-20",
-      "alwyni": 0.2,
+      "alwyni": 2.1,
       "lowAlwyni": false
     },
     {
@@ -1347,10 +1347,10 @@
       "losses": 1,
       "ties": 1,
       "countedWins": 5.5,
-      "npi": 50.898,
-      "npiRank": 48,
-      "lowestWin": 53.79,
-      "remainingSos": 45.46,
+      "npi": 50.874,
+      "npiRank": 47,
+      "lowestWin": 53.64,
+      "remainingSos": 45.57,
       "nextGames": [
         {
           "opponent": "Johnson & Wales Providence",
@@ -1367,50 +1367,86 @@
       ],
       "status": "open",
       "likelyBy16": "2027-02-06",
-      "win16Npi": 58.466,
-      "delta16": 0.49,
+      "win16Npi": 58.213,
+      "delta16": 0.47,
       "likelyBy17": "2027-02-11",
-      "win17Npi": 54.073,
+      "win17Npi": 54.266,
       "delta17": 0.0,
-      "deltaSum": 0.49,
+      "deltaSum": 0.47,
       "almostCertainBy": "2027-02-13",
       "alwyni": 0.0,
       "lowAlwyni": false
     },
     {
-      "team": "UMass Boston",
-      "wins": 4,
-      "losses": 4,
-      "ties": 0,
-      "countedWins": 3.5,
-      "npi": 50.638,
-      "npiRank": 49,
-      "lowestWin": 53.79,
-      "remainingSos": 52.62,
+      "team": "Arcadia",
+      "wins": 3,
+      "losses": 3,
+      "ties": 2,
+      "countedWins": 3.9,
+      "npi": 50.065,
+      "npiRank": 53,
+      "lowestWin": 53.78,
+      "remainingSos": 46.87,
       "nextGames": [
         {
-          "opponent": "Fitchburg St.",
+          "opponent": "St. John Fisher",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 51
+          "winChance": 26
         },
         {
-          "opponent": "Western Connecticut St.",
-          "location": "home",
+          "opponent": "Misericordia",
+          "location": "away",
           "date": "2027-01-08",
-          "winChance": 89
+          "winChance": 57
         }
       ],
       "status": "open",
       "likelyBy16": "2027-02-06",
-      "win16Npi": 64.572,
-      "delta16": 1.27,
-      "likelyBy17": "2027-02-13",
-      "win17Npi": 61.254,
-      "delta17": 0.69,
-      "deltaSum": 1.96,
-      "almostCertainBy": "2027-02-20",
-      "alwyni": 0.7,
+      "win16Npi": 55.076,
+      "delta16": 0.15,
+      "likelyBy17": "2027-02-20",
+      "win17Npi": 64.543,
+      "delta17": 1.09,
+      "deltaSum": 1.24,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Skidmore",
+      "wins": 5,
+      "losses": 5,
+      "ties": 2,
+      "countedWins": 5.5,
+      "npi": 50.042,
+      "npiRank": 54,
+      "lowestWin": 54.46,
+      "remainingSos": 52.93,
+      "nextGames": [
+        {
+          "opponent": "Plattsburgh St.",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 35
+        },
+        {
+          "opponent": "SUNY Potsdam",
+          "location": "away",
+          "date": "2027-01-15",
+          "winChance": 66
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-02-06",
+      "win16Npi": 62.764,
+      "delta16": 0.62,
+      "likelyBy17": "2027-02-20",
+      "win17Npi": 61.557,
+      "delta17": 0.32,
+      "deltaSum": 0.94,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
       "lowAlwyni": false
     },
     {
@@ -1419,10 +1455,10 @@
       "losses": 4,
       "ties": 3,
       "countedWins": 5.0,
-      "npi": 48.383,
-      "npiRank": 62,
-      "lowestWin": 56.99,
-      "remainingSos": 50.33,
+      "npi": 48.452,
+      "npiRank": 61,
+      "lowestWin": 57.08,
+      "remainingSos": 50.54,
       "nextGames": [
         {
           "opponent": "MSOE",
@@ -1439,50 +1475,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-02-06",
-      "win16Npi": 56.404,
+      "win16Npi": 56.424,
       "delta16": 0.0,
       "likelyBy17": "2027-02-19",
-      "win17Npi": 62.865,
-      "delta17": 0.27,
-      "deltaSum": 0.27,
+      "win17Npi": 63.021,
+      "delta17": 0.28,
+      "deltaSum": 0.28,
       "almostCertainBy": null,
       "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Trinity (CT)",
-      "wins": 3,
-      "losses": 3,
-      "ties": 2,
-      "countedWins": 4.2,
-      "npi": 53.5,
-      "npiRank": 29,
-      "lowestWin": 54.47,
-      "remainingSos": 53.51,
-      "nextGames": [
-        {
-          "opponent": "Williams",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 55
-        },
-        {
-          "opponent": "Middlebury",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 52
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-02-12",
-      "win16Npi": 62.376,
-      "delta16": 0.9,
-      "likelyBy17": "2027-02-19",
-      "win17Npi": 57.283,
-      "delta17": 0.0,
-      "deltaSum": 0.9,
-      "almostCertainBy": null,
-      "alwyni": 2.3,
       "lowAlwyni": false
     },
     {
@@ -1491,10 +1491,10 @@
       "losses": 5,
       "ties": 2,
       "countedWins": 6.0,
-      "npi": 52.763,
-      "npiRank": 33,
-      "lowestWin": 61.72,
-      "remainingSos": 53.51,
+      "npi": 52.804,
+      "npiRank": 32,
+      "lowestWin": 61.75,
+      "remainingSos": 53.55,
       "nextGames": [
         {
           "opponent": "Southern Maine",
@@ -1511,50 +1511,50 @@
       ],
       "status": "open",
       "likelyBy16": "2027-02-12",
-      "win16Npi": 70.682,
-      "delta16": 0.84,
+      "win16Npi": 70.882,
+      "delta16": 0.85,
       "likelyBy17": "2027-02-20",
-      "win17Npi": 61.254,
+      "win17Npi": 61.294,
       "delta17": 0.0,
-      "deltaSum": 0.84,
+      "deltaSum": 0.85,
       "almostCertainBy": null,
-      "alwyni": 0.0,
+      "alwyni": 0.1,
       "lowAlwyni": false
     },
     {
-      "team": "Johnson & Wales Providence",
+      "team": "UMass Boston",
       "wins": 4,
-      "losses": 5,
-      "ties": 1,
-      "countedWins": 5.2,
-      "npi": 49.199,
-      "npiRank": 58,
-      "lowestWin": 54.07,
-      "remainingSos": 50.05,
+      "losses": 4,
+      "ties": 0,
+      "countedWins": 3.5,
+      "npi": 50.632,
+      "npiRank": 50,
+      "lowestWin": 53.64,
+      "remainingSos": 52.65,
       "nextGames": [
         {
-          "opponent": "SUNY Potsdam",
+          "opponent": "Fitchburg St.",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 51
+          "winChance": 52
         },
         {
-          "opponent": "Westfield St.",
+          "opponent": "Western Connecticut St.",
           "location": "home",
-          "date": "2027-01-09",
-          "winChance": 52
+          "date": "2027-01-08",
+          "winChance": 89
         }
       ],
       "status": "open",
       "likelyBy16": "2027-02-12",
-      "win16Npi": 69.523,
-      "delta16": 1.72,
-      "likelyBy17": "2027-02-20",
-      "win17Npi": 54.475,
-      "delta17": 0.04,
-      "deltaSum": 1.75,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
+      "win16Npi": 71.297,
+      "delta16": 2.07,
+      "likelyBy17": "2027-02-19",
+      "win17Npi": 62.51,
+      "delta17": 0.9,
+      "deltaSum": 2.97,
+      "almostCertainBy": "2027-02-20",
+      "alwyni": 0.8,
       "lowAlwyni": false
     },
     {
@@ -1563,9 +1563,9 @@
       "losses": 4,
       "ties": 0,
       "countedWins": 5.2,
-      "npi": 49.185,
-      "npiRank": 59,
-      "lowestWin": 52.56,
+      "npi": 49.729,
+      "npiRank": 58,
+      "lowestWin": 54.46,
       "remainingSos": 52.18,
       "nextGames": [
         {
@@ -1583,50 +1583,14 @@
       ],
       "status": "open",
       "likelyBy16": "2027-02-12",
-      "win16Npi": 58.392,
-      "delta16": 0.59,
+      "win16Npi": 58.389,
+      "delta16": 0.4,
       "likelyBy17": "2027-02-13",
-      "win17Npi": 58.392,
-      "delta17": 0.4,
-      "deltaSum": 0.99,
+      "win17Npi": 58.389,
+      "delta17": 0.49,
+      "deltaSum": 0.89,
       "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Williams",
-      "wins": 3,
-      "losses": 4,
-      "ties": 1,
-      "countedWins": 4.0,
-      "npi": 54.84,
-      "npiRank": 20,
-      "lowestWin": 62.38,
-      "remainingSos": 53.06,
-      "nextGames": [
-        {
-          "opponent": "Bethel",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 43
-        },
-        {
-          "opponent": "Trinity (CT)",
-          "location": "home",
-          "date": "2027-01-08",
-          "winChance": 45
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-02-13",
-      "win16Npi": 68.751,
-      "delta16": 0.7,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 1.1,
+      "alwyni": 0.1,
       "lowAlwyni": false
     },
     {
@@ -1635,10 +1599,10 @@
       "losses": 4,
       "ties": 2,
       "countedWins": 4.6,
-      "npi": 50.451,
+      "npi": 50.352,
       "npiRank": 52,
-      "lowestWin": 57.28,
-      "remainingSos": 53.4,
+      "lowestWin": 57.21,
+      "remainingSos": 52.9,
       "nextGames": [
         {
           "opponent": "Hiram",
@@ -1650,13 +1614,13 @@
           "opponent": "SUNY Potsdam",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 63
+          "winChance": 64
         }
       ],
       "status": "open",
       "likelyBy16": "2027-02-13",
-      "win16Npi": 62.503,
-      "delta16": 0.47,
+      "win16Npi": 61.557,
+      "delta16": 0.39,
       "likelyBy17": null,
       "win17Npi": null,
       "delta17": null,
@@ -1666,15 +1630,87 @@
       "lowAlwyni": false
     },
     {
+      "team": "Williams",
+      "wins": 3,
+      "losses": 5,
+      "ties": 1,
+      "countedWins": 4.0,
+      "npi": 53.502,
+      "npiRank": 29,
+      "lowestWin": 62.3,
+      "remainingSos": 53.24,
+      "nextGames": [
+        {
+          "opponent": "Bethel",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 41
+        },
+        {
+          "opponent": "Trinity (CT)",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 41
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-02-19",
+      "win16Npi": 64.557,
+      "delta16": 0.22,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 0.2,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Amherst",
+      "wins": 4,
+      "losses": 1,
+      "ties": 4,
+      "countedWins": 4.8,
+      "npi": 52.742,
+      "npiRank": 33,
+      "lowestWin": 56.24,
+      "remainingSos": 54.48,
+      "nextGames": [
+        {
+          "opponent": "Curry",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 51
+        },
+        {
+          "opponent": "Bowdoin",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 25
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-02-19",
+      "win16Npi": 65.377,
+      "delta16": 0.91,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 0.3,
+      "lowAlwyni": false
+    },
+    {
       "team": "UMass Dartmouth",
       "wins": 5,
       "losses": 4,
       "ties": 1,
       "countedWins": 5.1,
-      "npi": 48.966,
-      "npiRank": 61,
-      "lowestWin": 54.07,
-      "remainingSos": 52.76,
+      "npi": 49.001,
+      "npiRank": 59,
+      "lowestWin": 54.27,
+      "remainingSos": 52.79,
       "nextGames": [
         {
           "opponent": "Keene St.",
@@ -1691,44 +1727,8 @@
       ],
       "status": "open",
       "likelyBy16": "2027-02-19",
-      "win16Npi": 62.409,
-      "delta16": 0.75,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Misericordia",
-      "wins": 4,
-      "losses": 7,
-      "ties": 1,
-      "countedWins": 4.4,
-      "npi": 46.381,
-      "npiRank": 66,
-      "lowestWin": 53.57,
-      "remainingSos": 46.67,
-      "nextGames": [
-        {
-          "opponent": "Arcadia",
-          "location": "home",
-          "date": "2027-01-08",
-          "winChance": 40
-        },
-        {
-          "opponent": "Arcadia",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 40
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-02-20",
-      "win16Npi": 66.128,
-      "delta16": 0.9,
+      "win16Npi": 62.435,
+      "delta16": 0.73,
       "likelyBy17": null,
       "win17Npi": null,
       "delta17": null,
@@ -1743,10 +1743,10 @@
       "losses": 8,
       "ties": 1,
       "countedWins": 3.4,
-      "npi": 46.316,
-      "npiRank": 67,
-      "lowestWin": 56.4,
-      "remainingSos": 49.02,
+      "npi": 46.535,
+      "npiRank": 66,
+      "lowestWin": 56.42,
+      "remainingSos": 49.13,
       "nextGames": [
         {
           "opponent": "Marian",
@@ -1763,7 +1763,7 @@
       ],
       "status": "open",
       "likelyBy16": "2027-02-20",
-      "win16Npi": 66.376,
+      "win16Npi": 66.437,
       "delta16": 0.82,
       "likelyBy17": null,
       "win17Npi": null,
@@ -1774,69 +1774,33 @@
       "lowAlwyni": false
     },
     {
-      "team": "Amherst",
-      "wins": 3,
-      "losses": 1,
-      "ties": 4,
-      "countedWins": 3.9,
-      "npi": 52.507,
-      "npiRank": 36,
-      "lowestWin": 57.28,
-      "remainingSos": 54.47,
-      "nextGames": [
-        {
-          "opponent": "Curry",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 49
-        },
-        {
-          "opponent": "Bowdoin",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 24
-        }
-      ],
-      "status": "open",
-      "likelyBy16": null,
-      "win16Npi": null,
-      "delta16": null,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.3,
-      "lowAlwyni": false
-    },
-    {
-      "team": "SUNY Potsdam",
-      "wins": 3,
-      "losses": 5,
+      "team": "Misericordia",
+      "wins": 4,
+      "losses": 7,
       "ties": 1,
-      "countedWins": 3.2,
-      "npi": 50.004,
-      "npiRank": 54,
-      "lowestWin": 58.0,
-      "remainingSos": 52.12,
+      "countedWins": 4.4,
+      "npi": 46.345,
+      "npiRank": 67,
+      "lowestWin": 53.78,
+      "remainingSos": 46.82,
       "nextGames": [
         {
-          "opponent": "Johnson & Wales Providence",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 49
+          "opponent": "Arcadia",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 43
         },
         {
-          "opponent": "St. John Fisher",
+          "opponent": "Arcadia",
           "location": "home",
-          "date": "2027-01-05",
-          "winChance": 31
+          "date": "2027-01-09",
+          "winChance": 43
         }
       ],
       "status": "open",
-      "likelyBy16": null,
-      "win16Npi": null,
-      "delta16": null,
+      "likelyBy16": "2027-02-20",
+      "win16Npi": 66.11,
+      "delta16": 0.89,
       "likelyBy17": null,
       "win17Npi": null,
       "delta17": null,
@@ -1851,10 +1815,10 @@
       "losses": 5,
       "ties": 1,
       "countedWins": 4.0,
-      "npi": 49.929,
+      "npi": 50.013,
       "npiRank": 55,
-      "lowestWin": 54.47,
-      "remainingSos": 53.42,
+      "lowestWin": 54.46,
+      "remainingSos": 53.46,
       "nextGames": [
         {
           "opponent": "Fitchburg St.",
@@ -1887,10 +1851,10 @@
       "losses": 3,
       "ties": 1,
       "countedWins": 2.6,
-      "npi": 49.879,
+      "npi": 49.913,
       "npiRank": 56,
-      "lowestWin": 59.47,
-      "remainingSos": 52.24,
+      "lowestWin": 59.51,
+      "remainingSos": 52.29,
       "nextGames": [
         {
           "opponent": "St. Joseph (CT)",
@@ -1923,10 +1887,10 @@
       "losses": 6,
       "ties": 0,
       "countedWins": 2.6,
-      "npi": 49.834,
+      "npi": 49.737,
       "npiRank": 57,
-      "lowestWin": 62.45,
-      "remainingSos": 52.37,
+      "lowestWin": 62.51,
+      "remainingSos": 52.49,
       "nextGames": [
         {
           "opponent": "Southern Maine",
@@ -1938,7 +1902,43 @@
           "opponent": "Roger Williams",
           "location": "home",
           "date": "2027-01-05",
-          "winChance": 90
+          "winChance": 91
+        }
+      ],
+      "status": "open",
+      "likelyBy16": null,
+      "win16Npi": null,
+      "delta16": null,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "SUNY Potsdam",
+      "wins": 3,
+      "losses": 6,
+      "ties": 1,
+      "countedWins": 3.2,
+      "npi": 48.743,
+      "npiRank": 60,
+      "lowestWin": 57.91,
+      "remainingSos": 51.96,
+      "nextGames": [
+        {
+          "opponent": "Johnson & Wales Providence",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 48
+        },
+        {
+          "opponent": "St. John Fisher",
+          "location": "home",
+          "date": "2027-01-05",
+          "winChance": 28
         }
       ],
       "status": "open",
@@ -1959,10 +1959,10 @@
       "losses": 5,
       "ties": 1,
       "countedWins": 3.1,
-      "npi": 48.339,
-      "npiRank": 63,
-      "lowestWin": 57.89,
-      "remainingSos": 53.0,
+      "npi": 48.391,
+      "npiRank": 62,
+      "lowestWin": 57.91,
+      "remainingSos": 53.04,
       "nextGames": [
         {
           "opponent": "Colby",
@@ -1995,22 +1995,22 @@
       "losses": 7,
       "ties": 1,
       "countedWins": 3.1,
-      "npi": 47.883,
+      "npi": 47.995,
       "npiRank": 64,
-      "lowestWin": 55.3,
-      "remainingSos": 50.22,
+      "lowestWin": 55.54,
+      "remainingSos": 50.19,
       "nextGames": [
         {
           "opponent": "Neumann",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 41
+          "winChance": 42
         },
         {
           "opponent": "Neumann",
           "location": "home",
           "date": "2027-01-03",
-          "winChance": 41
+          "winChance": 42
         }
       ],
       "status": "open",
@@ -2031,10 +2031,10 @@
       "losses": 8,
       "ties": 1,
       "countedWins": 3.6,
-      "npi": 46.833,
+      "npi": 47.051,
       "npiRank": 65,
-      "lowestWin": 54.57,
-      "remainingSos": 48.41,
+      "lowestWin": 54.3,
+      "remainingSos": 48.62,
       "nextGames": [
         {
           "opponent": "Beloit",
@@ -2046,79 +2046,7 @@
           "opponent": "St. Norbert",
           "location": "home",
           "date": "2027-01-08",
-          "winChance": 15
-        }
-      ],
-      "status": "open",
-      "likelyBy16": null,
-      "win16Npi": null,
-      "delta16": null,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Augsburg",
-      "wins": 4,
-      "losses": 6,
-      "ties": 0,
-      "countedWins": 4.1,
-      "npi": 45.999,
-      "npiRank": 68,
-      "lowestWin": 56.4,
-      "remainingSos": 51.9,
-      "nextGames": [
-        {
-          "opponent": "UW-Stout",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 21
-        },
-        {
-          "opponent": "UW-Stout",
-          "location": "away",
-          "date": "2027-01-03",
-          "winChance": 15
-        }
-      ],
-      "status": "open",
-      "likelyBy16": null,
-      "win16Npi": null,
-      "delta16": null,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Albertus Magnus",
-      "wins": 4,
-      "losses": 7,
-      "ties": 0,
-      "countedWins": 3.7,
-      "npi": 45.955,
-      "npiRank": 69,
-      "lowestWin": 53.79,
-      "remainingSos": 48.75,
-      "nextGames": [
-        {
-          "opponent": "Tufts",
-          "location": "neutral",
-          "date": "2027-01-02",
-          "winChance": 19
-        },
-        {
-          "opponent": "Curry",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 33
+          "winChance": 16
         }
       ],
       "status": "open",
@@ -2139,10 +2067,10 @@
       "losses": 9,
       "ties": 1,
       "countedWins": 3.3,
-      "npi": 45.842,
-      "npiRank": 70,
-      "lowestWin": 56.4,
-      "remainingSos": 48.73,
+      "npi": 46.028,
+      "npiRank": 68,
+      "lowestWin": 56.42,
+      "remainingSos": 48.8,
       "nextGames": [
         {
           "opponent": "UW-Superior",
@@ -2170,27 +2098,63 @@
       "lowAlwyni": false
     },
     {
-      "team": "MCLA",
-      "wins": 5,
-      "losses": 4,
+      "team": "Albertus Magnus",
+      "wins": 4,
+      "losses": 7,
       "ties": 0,
-      "countedWins": 4.3,
-      "npi": 44.621,
-      "npiRank": 71,
-      "lowestWin": 54.07,
-      "remainingSos": 47.27,
+      "countedWins": 3.7,
+      "npi": 46.013,
+      "npiRank": 69,
+      "lowestWin": 53.64,
+      "remainingSos": 48.79,
       "nextGames": [
         {
-          "opponent": "Nichols",
-          "location": "away",
-          "date": "2027-01-09",
-          "winChance": 23
+          "opponent": "Tufts",
+          "location": "neutral",
+          "date": "2027-01-02",
+          "winChance": 19
         },
         {
-          "opponent": "Williams",
+          "opponent": "Curry",
           "location": "away",
-          "date": "2027-01-17",
-          "winChance": 7
+          "date": "2027-01-08",
+          "winChance": 34
+        }
+      ],
+      "status": "open",
+      "likelyBy16": null,
+      "win16Npi": null,
+      "delta16": null,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Augsburg",
+      "wins": 4,
+      "losses": 6,
+      "ties": 0,
+      "countedWins": 4.1,
+      "npi": 46.001,
+      "npiRank": 70,
+      "lowestWin": 56.42,
+      "remainingSos": 52.07,
+      "nextGames": [
+        {
+          "opponent": "UW-Stout",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 21
+        },
+        {
+          "opponent": "UW-Stout",
+          "location": "away",
+          "date": "2027-01-03",
+          "winChance": 15
         }
       ],
       "status": "open",
@@ -2211,10 +2175,10 @@
       "losses": 8,
       "ties": 0,
       "countedWins": 0.9,
-      "npi": 44.523,
-      "npiRank": 72,
-      "lowestWin": 64.19,
-      "remainingSos": 47.6,
+      "npi": 44.519,
+      "npiRank": 71,
+      "lowestWin": 64.07,
+      "remainingSos": 47.94,
       "nextGames": [
         {
           "opponent": "Western New England",
@@ -2242,15 +2206,51 @@
       "lowAlwyni": false
     },
     {
+      "team": "MCLA",
+      "wins": 5,
+      "losses": 4,
+      "ties": 0,
+      "countedWins": 4.3,
+      "npi": 44.284,
+      "npiRank": 72,
+      "lowestWin": 53.01,
+      "remainingSos": 47.19,
+      "nextGames": [
+        {
+          "opponent": "Nichols",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 22
+        },
+        {
+          "opponent": "Williams",
+          "location": "away",
+          "date": "2027-01-17",
+          "winChance": 8
+        }
+      ],
+      "status": "open",
+      "likelyBy16": null,
+      "win16Npi": null,
+      "delta16": null,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
       "team": "SUNY Morrisville",
       "wins": 3,
       "losses": 8,
       "ties": 0,
       "countedWins": 3.5,
-      "npi": 44.005,
+      "npi": 43.886,
       "npiRank": 73,
-      "lowestWin": 53.57,
-      "remainingSos": 54.5,
+      "lowestWin": 53.64,
+      "remainingSos": 54.09,
       "nextGames": [
         {
           "opponent": "Chatham",
@@ -2283,10 +2283,10 @@
       "losses": 8,
       "ties": 0,
       "countedWins": 2.0,
-      "npi": 43.857,
+      "npi": 43.874,
       "npiRank": 74,
-      "lowestWin": 53.79,
-      "remainingSos": 46.23,
+      "lowestWin": 53.64,
+      "remainingSos": 46.27,
       "nextGames": [
         {
           "opponent": "Endicott",
@@ -2319,10 +2319,10 @@
       "losses": 9,
       "ties": 1,
       "countedWins": 2.4,
-      "npi": 43.814,
+      "npi": 43.819,
       "npiRank": 75,
-      "lowestWin": 54.57,
-      "remainingSos": 48.6,
+      "lowestWin": 54.3,
+      "remainingSos": 48.95,
       "nextGames": [
         {
           "opponent": "Concordia (MN)",
@@ -2350,27 +2350,27 @@
       "lowAlwyni": false
     },
     {
-      "team": "Fredonia St.",
-      "wins": 2,
-      "losses": 9,
+      "team": "Wesleyan (CT)",
+      "wins": 1,
+      "losses": 8,
       "ties": 0,
-      "countedWins": 1.8,
-      "npi": 43.046,
+      "countedWins": 1.6,
+      "npi": 43.265,
       "npiRank": 76,
-      "lowestWin": 57.28,
-      "remainingSos": 54.05,
+      "lowestWin": 54.27,
+      "remainingSos": 54.98,
       "nextGames": [
         {
-          "opponent": "SUNY Canton",
-          "location": "home",
+          "opponent": "Middlebury",
+          "location": "away",
           "date": "2027-01-08",
-          "winChance": 26
+          "winChance": 28
         },
         {
-          "opponent": "SUNY Potsdam",
-          "location": "home",
+          "opponent": "Williams",
+          "location": "away",
           "date": "2027-01-09",
-          "winChance": 48
+          "winChance": 30
         }
       ],
       "status": "open",
@@ -2386,27 +2386,27 @@
       "lowAlwyni": false
     },
     {
-      "team": "Wesleyan (CT)",
-      "wins": 1,
-      "losses": 8,
+      "team": "Fredonia St.",
+      "wins": 2,
+      "losses": 9,
       "ties": 0,
-      "countedWins": 1.6,
-      "npi": 43.044,
+      "countedWins": 1.8,
+      "npi": 42.943,
       "npiRank": 77,
-      "lowestWin": 54.07,
-      "remainingSos": 55.01,
+      "lowestWin": 57.2,
+      "remainingSos": 53.62,
       "nextGames": [
         {
-          "opponent": "Middlebury",
-          "location": "away",
+          "opponent": "SUNY Canton",
+          "location": "home",
           "date": "2027-01-08",
-          "winChance": 28
+          "winChance": 26
         },
         {
-          "opponent": "Williams",
-          "location": "away",
+          "opponent": "SUNY Potsdam",
+          "location": "home",
           "date": "2027-01-09",
-          "winChance": 27
+          "winChance": 49
         }
       ],
       "status": "open",
@@ -2427,10 +2427,10 @@
       "losses": 11,
       "ties": 1,
       "countedWins": 2.0,
-      "npi": 43.036,
+      "npi": 42.936,
       "npiRank": 78,
-      "lowestWin": 60.91,
-      "remainingSos": 49.37,
+      "lowestWin": 61.0,
+      "remainingSos": 49.48,
       "nextGames": [
         {
           "opponent": "Elmira",
@@ -2442,7 +2442,7 @@
           "opponent": "St. John Fisher",
           "location": "home",
           "date": "2027-01-15",
-          "winChance": 32
+          "winChance": 30
         }
       ],
       "status": "open",
@@ -2463,10 +2463,10 @@
       "losses": 11,
       "ties": 1,
       "countedWins": 1.8,
-      "npi": 42.654,
+      "npi": 42.779,
       "npiRank": 79,
-      "lowestWin": 56.4,
-      "remainingSos": 47.37,
+      "lowestWin": 56.42,
+      "remainingSos": 47.57,
       "nextGames": [
         {
           "opponent": "Beloit",
@@ -2478,7 +2478,7 @@
           "opponent": "Beloit",
           "location": "away",
           "date": "2027-01-09",
-          "winChance": 69
+          "winChance": 70
         }
       ],
       "status": "open",
@@ -2499,10 +2499,10 @@
       "losses": 6,
       "ties": 2,
       "countedWins": 1.9,
-      "npi": 42.618,
+      "npi": 42.768,
       "npiRank": 80,
-      "lowestWin": 55.62,
-      "remainingSos": 43.3,
+      "lowestWin": 55.59,
+      "remainingSos": 43.28,
       "nextGames": [
         {
           "opponent": "Salem St.",
@@ -2530,51 +2530,15 @@
       "lowAlwyni": false
     },
     {
-      "team": "Roger Williams",
-      "wins": 1,
-      "losses": 9,
-      "ties": 0,
-      "countedWins": 1.3,
-      "npi": 41.892,
-      "npiRank": 81,
-      "lowestWin": 55.62,
-      "remainingSos": 49.2,
-      "nextGames": [
-        {
-          "opponent": "Colby",
-          "location": "away",
-          "date": "2027-01-05",
-          "winChance": 10
-        },
-        {
-          "opponent": "Johnson & Wales Providence",
-          "location": "home",
-          "date": "2027-01-15",
-          "winChance": 31
-        }
-      ],
-      "status": "open",
-      "likelyBy16": null,
-      "win16Npi": null,
-      "delta16": null,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
       "team": "St. Scholastica",
       "wins": 1,
       "losses": 9,
       "ties": 1,
       "countedWins": 2.0,
-      "npi": 41.872,
-      "npiRank": 82,
+      "npi": 41.899,
+      "npiRank": 81,
       "lowestWin": 59.5,
-      "remainingSos": 50.28,
+      "remainingSos": 50.54,
       "nextGames": [
         {
           "opponent": "Bethel",
@@ -2607,10 +2571,10 @@
       "losses": 8,
       "ties": 0,
       "countedWins": 0.9,
-      "npi": 41.659,
-      "npiRank": 83,
-      "lowestWin": 54.07,
-      "remainingSos": 50.89,
+      "npi": 41.717,
+      "npiRank": 82,
+      "lowestWin": 54.27,
+      "remainingSos": 50.95,
       "nextGames": [
         {
           "opponent": "Plattsburgh St.",
@@ -2638,15 +2602,51 @@
       "lowAlwyni": false
     },
     {
+      "team": "Roger Williams",
+      "wins": 1,
+      "losses": 10,
+      "ties": 0,
+      "countedWins": 1.3,
+      "npi": 41.656,
+      "npiRank": 83,
+      "lowestWin": 55.59,
+      "remainingSos": 49.52,
+      "nextGames": [
+        {
+          "opponent": "Colby",
+          "location": "away",
+          "date": "2027-01-05",
+          "winChance": 9
+        },
+        {
+          "opponent": "Johnson & Wales Providence",
+          "location": "home",
+          "date": "2027-01-15",
+          "winChance": 30
+        }
+      ],
+      "status": "open",
+      "likelyBy16": null,
+      "win16Npi": null,
+      "delta16": null,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
       "team": "Framingham St.",
       "wins": 1,
       "losses": 5,
       "ties": 1,
       "countedWins": 1.6,
-      "npi": 40.82,
+      "npi": 40.786,
       "npiRank": 84,
-      "lowestWin": 56.96,
-      "remainingSos": 45.4,
+      "lowestWin": 57.08,
+      "remainingSos": 45.38,
       "nextGames": [
         {
           "opponent": "VTSU Castleton",
@@ -2679,10 +2679,10 @@
       "losses": 10,
       "ties": 0,
       "countedWins": 2.0,
-      "npi": 40.398,
+      "npi": 40.715,
       "npiRank": 85,
-      "lowestWin": 52.56,
-      "remainingSos": 47.52,
+      "lowestWin": 53.78,
+      "remainingSos": 47.99,
       "nextGames": [
         {
           "opponent": "Nichols",
@@ -2710,27 +2710,27 @@
       "lowAlwyni": false
     },
     {
-      "team": "Beloit",
-      "wins": 1,
-      "losses": 10,
-      "ties": 1,
-      "countedWins": 1.4,
-      "npi": 39.424,
+      "team": "Albright",
+      "wins": 2,
+      "losses": 9,
+      "ties": 0,
+      "countedWins": 1.6,
+      "npi": 40.101,
       "npiRank": 86,
-      "lowestWin": 54.13,
-      "remainingSos": 50.2,
+      "lowestWin": 53.01,
+      "remainingSos": 46.01,
       "nextGames": [
         {
-          "opponent": "Lake Forest",
-          "location": "home",
-          "date": "2027-01-05",
-          "winChance": 21
-        },
-        {
-          "opponent": "Lawrence",
+          "opponent": "Stevenson",
           "location": "away",
           "date": "2027-01-08",
-          "winChance": 24
+          "winChance": 7
+        },
+        {
+          "opponent": "Stevenson",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 7
         }
       ],
       "status": "open",
@@ -2751,10 +2751,10 @@
       "losses": 10,
       "ties": 1,
       "countedWins": 0.6,
-      "npi": 39.3,
+      "npi": 39.286,
       "npiRank": 87,
-      "lowestWin": 63.17,
-      "remainingSos": 50.12,
+      "lowestWin": 63.16,
+      "remainingSos": 50.39,
       "nextGames": [
         {
           "opponent": "Wentworth",
@@ -2782,27 +2782,27 @@
       "lowAlwyni": false
     },
     {
-      "team": "Hiram",
+      "team": "Beloit",
       "wins": 1,
-      "losses": 8,
+      "losses": 10,
       "ties": 1,
-      "countedWins": 1.6,
-      "npi": 38.842,
+      "countedWins": 1.4,
+      "npi": 39.061,
       "npiRank": 88,
-      "lowestWin": 53.79,
-      "remainingSos": 49.49,
+      "lowestWin": 53.01,
+      "remainingSos": 50.09,
       "nextGames": [
         {
-          "opponent": "Buffalo St.",
+          "opponent": "Lake Forest",
           "location": "home",
-          "date": "2027-01-06",
-          "winChance": 8
+          "date": "2027-01-05",
+          "winChance": 21
         },
         {
-          "opponent": "Marian",
+          "opponent": "Lawrence",
           "location": "away",
           "date": "2027-01-08",
-          "winChance": 9
+          "winChance": 24
         }
       ],
       "status": "open",
@@ -2823,10 +2823,10 @@
       "losses": 11,
       "ties": 0,
       "countedWins": 1.2,
-      "npi": 38.764,
+      "npi": 39.021,
       "npiRank": 89,
-      "lowestWin": 57.28,
-      "remainingSos": 44.23,
+      "lowestWin": 57.45,
+      "remainingSos": 44.2,
       "nextGames": [
         {
           "opponent": "Western Connecticut St.",
@@ -2854,51 +2854,15 @@
       "lowAlwyni": false
     },
     {
-      "team": "Rivier",
-      "wins": 1,
-      "losses": 7,
-      "ties": 0,
-      "countedWins": 1.2,
-      "npi": 38.385,
-      "npiRank": 90,
-      "lowestWin": 58.47,
-      "remainingSos": 44.49,
-      "nextGames": [
-        {
-          "opponent": "Curry",
-          "location": "home",
-          "date": "2027-01-09",
-          "winChance": 1
-        },
-        {
-          "opponent": "St. Joseph (CT)",
-          "location": "away",
-          "date": "2027-01-16",
-          "winChance": 11
-        }
-      ],
-      "status": "open",
-      "likelyBy16": null,
-      "win16Npi": null,
-      "delta16": null,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
       "team": "Lebanon Valley",
       "wins": 1,
       "losses": 9,
       "ties": 0,
       "countedWins": 1.3,
-      "npi": 38.094,
-      "npiRank": 91,
-      "lowestWin": 52.56,
-      "remainingSos": 48.91,
+      "npi": 38.379,
+      "npiRank": 90,
+      "lowestWin": 55.08,
+      "remainingSos": 49.26,
       "nextGames": [
         {
           "opponent": "Babson",
@@ -2926,27 +2890,63 @@
       "lowAlwyni": false
     },
     {
-      "team": "Albright",
+      "team": "Rivier",
       "wins": 1,
-      "losses": 9,
+      "losses": 7,
       "ties": 0,
-      "countedWins": 0.6,
-      "npi": 36.748,
-      "npiRank": 92,
-      "lowestWin": 53.57,
-      "remainingSos": 46.23,
+      "countedWins": 1.2,
+      "npi": 38.187,
+      "npiRank": 91,
+      "lowestWin": 58.21,
+      "remainingSos": 44.55,
       "nextGames": [
         {
-          "opponent": "Stevenson",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 7
+          "opponent": "Curry",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 1
         },
         {
-          "opponent": "Stevenson",
+          "opponent": "St. Joseph (CT)",
           "location": "away",
-          "date": "2027-01-09",
-          "winChance": 7
+          "date": "2027-01-16",
+          "winChance": 11
+        }
+      ],
+      "status": "open",
+      "likelyBy16": null,
+      "win16Npi": null,
+      "delta16": null,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Hiram",
+      "wins": 1,
+      "losses": 9,
+      "ties": 1,
+      "countedWins": 1.6,
+      "npi": 37.353,
+      "npiRank": 92,
+      "lowestWin": 53.64,
+      "remainingSos": 49.82,
+      "nextGames": [
+        {
+          "opponent": "Buffalo St.",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 8
+        },
+        {
+          "opponent": "Marian",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 8
         }
       ],
       "status": "open",
@@ -2967,10 +2967,10 @@
       "losses": 0,
       "ties": 0,
       "countedWins": 10.9,
-      "npi": 64.864,
+      "npi": 64.648,
       "npiRank": 1,
-      "lowestWin": 57.28,
-      "remainingSos": 50.67,
+      "lowestWin": 57.2,
+      "remainingSos": 50.3,
       "nextGames": [
         {
           "opponent": "Middlebury",
@@ -3003,10 +3003,10 @@
       "losses": 1,
       "ties": 1,
       "countedWins": 11.5,
-      "npi": 58.422,
+      "npi": 58.656,
       "npiRank": 5,
       "lowestWin": 57.86,
-      "remainingSos": 52.04,
+      "remainingSos": 52.5,
       "nextGames": [
         {
           "opponent": "Concordia (MN)",
@@ -3030,7 +3030,7 @@
       "delta17": null,
       "deltaSum": null,
       "almostCertainBy": null,
-      "alwyni": 2.8,
+      "alwyni": 3.1,
       "lowAlwyni": true
     },
     {
@@ -3039,10 +3039,10 @@
       "losses": 1,
       "ties": 1,
       "countedWins": 9.5,
-      "npi": 58.225,
-      "npiRank": 7,
-      "lowestWin": 54.47,
-      "remainingSos": 50.58,
+      "npi": 58.246,
+      "npiRank": 6,
+      "lowestWin": 54.46,
+      "remainingSos": 50.88,
       "nextGames": [
         {
           "opponent": "Salem St.",
@@ -3054,7 +3054,7 @@
           "opponent": "Tufts",
           "location": "home",
           "date": "2027-01-09",
-          "winChance": 55
+          "winChance": 56
         }
       ],
       "status": "achieved",
@@ -3066,31 +3066,31 @@
       "delta17": null,
       "deltaSum": null,
       "almostCertainBy": null,
-      "alwyni": 60.7,
+      "alwyni": 61.5,
       "lowAlwyni": false
     },
     {
       "team": "Adrian",
-      "wins": 9,
+      "wins": 10,
       "losses": 2,
       "ties": 1,
-      "countedWins": 10.2,
-      "npi": 57.32,
-      "npiRank": 11,
-      "lowestWin": 56.99,
-      "remainingSos": 52.36,
+      "countedWins": 11.2,
+      "npi": 58.077,
+      "npiRank": 8,
+      "lowestWin": 57.08,
+      "remainingSos": 52.35,
       "nextGames": [
         {
           "opponent": "SUNY Cortland",
           "location": "home",
           "date": "2027-01-02",
-          "winChance": 79
+          "winChance": 78
         },
         {
           "opponent": "Trine",
           "location": "home",
           "date": "2027-01-07",
-          "winChance": 70
+          "winChance": 69
         }
       ],
       "status": "achieved",
@@ -3102,7 +3102,7 @@
       "delta17": null,
       "deltaSum": null,
       "almostCertainBy": null,
-      "alwyni": 62.2,
+      "alwyni": 66.8,
       "lowAlwyni": false
     },
     {
@@ -3111,10 +3111,10 @@
       "losses": 1,
       "ties": 0,
       "countedWins": 9.2,
-      "npi": 56.818,
+      "npi": 56.773,
       "npiRank": 14,
-      "lowestWin": 54.47,
-      "remainingSos": 52.64,
+      "lowestWin": 54.46,
+      "remainingSos": 53.01,
       "nextGames": [
         {
           "opponent": "Framingham St.",
@@ -3138,7 +3138,7 @@
       "delta17": null,
       "deltaSum": null,
       "almostCertainBy": null,
-      "alwyni": 36.7,
+      "alwyni": 36.3,
       "lowAlwyni": false
     },
     {
@@ -3147,10 +3147,10 @@
       "losses": 4,
       "ties": 2,
       "countedWins": 9.6,
-      "npi": 55.893,
+      "npi": 55.789,
       "npiRank": 18,
-      "lowestWin": 57.28,
-      "remainingSos": 47.74,
+      "lowestWin": 57.21,
+      "remainingSos": 47.73,
       "nextGames": [
         {
           "opponent": "Manhattanville",
@@ -3174,7 +3174,7 @@
       "delta17": null,
       "deltaSum": null,
       "almostCertainBy": null,
-      "alwyni": 4.6,
+      "alwyni": 3.9,
       "lowAlwyni": false
     },
     {
@@ -3183,10 +3183,10 @@
       "losses": 2,
       "ties": 0,
       "countedWins": 9.4,
-      "npi": 55.651,
+      "npi": 55.622,
       "npiRank": 19,
-      "lowestWin": 54.57,
-      "remainingSos": 48.61,
+      "lowestWin": 54.3,
+      "remainingSos": 48.43,
       "nextGames": [
         {
           "opponent": "Augsburg",
@@ -3210,7 +3210,7 @@
       "delta17": null,
       "deltaSum": null,
       "almostCertainBy": null,
-      "alwyni": 2.4,
+      "alwyni": 2.2,
       "lowAlwyni": false
     },
     {
@@ -3219,10 +3219,10 @@
       "losses": 1,
       "ties": 2,
       "countedWins": 10.8,
-      "npi": 54.696,
-      "npiRank": 21,
-      "lowestWin": 53.57,
-      "remainingSos": 47.87,
+      "npi": 54.844,
+      "npiRank": 22,
+      "lowestWin": 55.08,
+      "remainingSos": 47.8,
       "nextGames": [
         {
           "opponent": "King's",
@@ -3246,7 +3246,7 @@
       "delta17": null,
       "deltaSum": null,
       "almostCertainBy": null,
-      "alwyni": 2.5,
+      "alwyni": 1.8,
       "lowAlwyni": false
     },
     {
@@ -3255,10 +3255,10 @@
       "losses": 5,
       "ties": 0,
       "countedWins": 10.1,
-      "npi": 53.016,
-      "npiRank": 31,
-      "lowestWin": 54.57,
-      "remainingSos": 52.08,
+      "npi": 53.397,
+      "npiRank": 30,
+      "lowestWin": 54.3,
+      "remainingSos": 52.15,
       "nextGames": [
         {
           "opponent": "Trine",
@@ -3291,10 +3291,10 @@
       "losses": 6,
       "ties": 1,
       "countedWins": 9.1,
-      "npi": 52.72,
-      "npiRank": 34,
-      "lowestWin": 55.3,
-      "remainingSos": 48.76,
+      "npi": 52.639,
+      "npiRank": 35,
+      "lowestWin": 55.54,
+      "remainingSos": 48.95,
       "nextGames": [
         {
           "opponent": "Utica",

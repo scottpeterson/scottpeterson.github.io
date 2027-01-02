@@ -4,13 +4,13 @@
   "sport": "Men's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2027-01-02T07:59:00-05:00",
+  "updated": "2027-01-02T09:44:00-05:00",
   "automaticBids": 42,
   "atLargeBids": 22,
   "lastAtLargeTeam": {
     "team": "Vassar",
     "bidType": "AL-22",
-    "alwyni": 16.8
+    "alwyni": 16.9
   },
   "tiers": [
     {
@@ -40,7 +40,7 @@
           "team": "Roanoke",
           "conference": "ODAC",
           "automaticBid": true,
-          "alwyni": 99.9
+          "alwyni": 99.8
         },
         {
           "team": "Western New England",
@@ -49,21 +49,21 @@
           "alwyni": 99.8
         },
         {
-          "team": "Mary Washington",
-          "conference": "C2C",
-          "automaticBid": false,
-          "alwyni": 99.6
-        },
-        {
           "team": "Gustavus Adolphus",
           "conference": "MIAC",
           "automaticBid": true,
-          "alwyni": 99.5
+          "alwyni": 99.7
         },
         {
           "team": "Randolph-Macon",
           "conference": "ODAC",
           "automaticBid": false,
+          "alwyni": 99.6
+        },
+        {
+          "team": "Claremont-Mudd-Scripps",
+          "conference": "SCIAC",
+          "automaticBid": true,
           "alwyni": 99.5
         }
       ]
@@ -71,104 +71,104 @@
     {
       "name": "Likely",
       "description": "90-99.4% ALWYNI",
-      "total": 8,
+      "total": 9,
       "teams": [
         {
-          "team": "Claremont-Mudd-Scripps",
-          "conference": "SCIAC",
-          "automaticBid": true,
+          "team": "Mary Washington",
+          "conference": "C2C",
+          "automaticBid": false,
           "alwyni": 99.4
         },
         {
           "team": "Wesleyan (CT)",
           "conference": "NESCAC",
           "automaticBid": false,
-          "alwyni": 99.0
+          "alwyni": 98.5
         },
         {
           "team": "St. Norbert",
           "conference": "NACC",
           "automaticBid": true,
-          "alwyni": 97.3
+          "alwyni": 96.3
+        },
+        {
+          "team": "WashU",
+          "conference": "UAA",
+          "automaticBid": true,
+          "alwyni": 96.2
         },
         {
           "team": "Redlands",
           "conference": "SCIAC",
           "automaticBid": false,
-          "alwyni": 94.5
+          "alwyni": 95.0
         },
         {
           "team": "UW-Stevens Point",
           "conference": "WIAC",
           "automaticBid": true,
-          "alwyni": 93.7
+          "alwyni": 93.8
         },
         {
           "team": "St. Thomas (TX)",
           "conference": "SCAC",
           "automaticBid": true,
-          "alwyni": 93.5
+          "alwyni": 93.3
         },
         {
-          "team": "WashU",
-          "conference": "UAA",
+          "team": "Wheaton (IL)",
+          "conference": "CCIW",
           "automaticBid": false,
-          "alwyni": 92.6
+          "alwyni": 91.9
         },
         {
           "team": "NYU",
           "conference": "UAA",
           "automaticBid": false,
-          "alwyni": 90.4
+          "alwyni": 90.8
         }
       ]
     },
     {
       "name": "Bubble In",
       "description": "At or above the last at-large team in (AL-22)",
-      "total": 28,
+      "total": 27,
       "teams": [
         {
           "team": "Carthage",
           "conference": "CCIW",
           "automaticBid": true,
-          "alwyni": 87.1
+          "alwyni": 86.8
         },
         {
           "team": "Connecticut College",
           "conference": "NESCAC",
           "automaticBid": false,
-          "alwyni": 84.8
-        },
-        {
-          "team": "Wheaton (IL)",
-          "conference": "CCIW",
-          "automaticBid": false,
-          "alwyni": 84.0
-        },
-        {
-          "team": "Hope",
-          "conference": "MIAA",
-          "automaticBid": true,
-          "alwyni": 82.5
-        },
-        {
-          "team": "Christopher Newport",
-          "conference": "C2C",
-          "automaticBid": false,
-          "alwyni": 80.2
-        },
-        {
-          "team": "Catholic",
-          "conference": "LAND",
-          "automaticBid": true,
-          "alwyni": 77.4
+          "alwyni": 85.3
         },
         {
           "team": "Johns Hopkins",
           "conference": "CC",
           "automaticBid": true,
-          "alwyni": 74.7
+          "alwyni": 83.1
+        },
+        {
+          "team": "Hope",
+          "conference": "MIAA",
+          "automaticBid": true,
+          "alwyni": 81.3
+        },
+        {
+          "team": "Christopher Newport",
+          "conference": "C2C",
+          "automaticBid": false,
+          "alwyni": 79.4
+        },
+        {
+          "team": "Catholic",
+          "conference": "LAND",
+          "automaticBid": true,
+          "alwyni": 78.3
         },
         {
           "team": "Endicott",
@@ -180,315 +180,315 @@
           "team": "Otterbein",
           "conference": "OAC",
           "automaticBid": true,
-          "alwyni": 71.1
+          "alwyni": 71.8
         },
         {
           "team": "Bridgewater (VA)",
           "conference": "ODAC",
           "automaticBid": false,
-          "alwyni": 65.5
+          "alwyni": 66.0
         },
         {
           "team": "Trinity (TX)",
           "conference": "SAA",
-          "automaticBid": false,
-          "alwyni": 57.8
-        },
-        {
-          "team": "Montclair St.",
-          "conference": "NJAC",
           "automaticBid": true,
-          "alwyni": 56.5
+          "alwyni": 65.9
         },
         {
           "team": "Penn St. Behrend",
           "conference": "AMCC",
           "automaticBid": true,
-          "alwyni": 55.1
+          "alwyni": 56.8
+        },
+        {
+          "team": "Montclair St.",
+          "conference": "NJAC",
+          "automaticBid": true,
+          "alwyni": 56.7
+        },
+        {
+          "team": "Maryville",
+          "conference": "SAA",
+          "automaticBid": false,
+          "alwyni": 56.2
         },
         {
           "team": "Chapman",
           "conference": "SCIAC",
           "automaticBid": false,
-          "alwyni": 54.9
-        },
-        {
-          "team": "Maryville",
-          "conference": "SAA",
-          "automaticBid": true,
-          "alwyni": 53.4
+          "alwyni": 56.0
         },
         {
           "team": "Mt. Union",
           "conference": "OAC",
           "automaticBid": false,
-          "alwyni": 46.5
+          "alwyni": 46.8
         },
         {
           "team": "Stevens",
           "conference": "MACF",
           "automaticBid": true,
-          "alwyni": 44.1
+          "alwyni": 43.8
         },
         {
           "team": "Union",
           "conference": "LL",
           "automaticBid": true,
-          "alwyni": 43.5
+          "alwyni": 42.8
         },
         {
           "team": "Carnegie Mellon",
           "conference": "UAA",
-          "automaticBid": true,
-          "alwyni": 41.0
+          "automaticBid": false,
+          "alwyni": 40.2
         },
         {
           "team": "UW-Oshkosh",
           "conference": "WIAC",
           "automaticBid": false,
-          "alwyni": 40.2
+          "alwyni": 39.6
         },
         {
           "team": "Hamline",
           "conference": "MIAC",
           "automaticBid": false,
-          "alwyni": 34.9
+          "alwyni": 34.5
         },
         {
           "team": "Hampden-Sydney",
           "conference": "ODAC",
           "automaticBid": false,
-          "alwyni": 33.7
+          "alwyni": 32.6
         },
         {
           "team": "Olivet",
           "conference": "MIAA",
           "automaticBid": false,
-          "alwyni": 33.1
+          "alwyni": 32.4
         },
         {
           "team": "Oswego St.",
           "conference": "SUNYAC",
           "automaticBid": true,
-          "alwyni": 29.4
-        },
-        {
-          "team": "WPI",
-          "conference": "NEWMAC",
-          "automaticBid": true,
-          "alwyni": 21.2
+          "alwyni": 27.8
         },
         {
           "team": "Lancaster Bible",
           "conference": "UEC",
           "automaticBid": true,
-          "alwyni": 18.8
+          "alwyni": 17.3
         },
         {
           "team": "Elmhurst",
           "conference": "CCIW",
           "automaticBid": false,
-          "alwyni": 18.1
+          "alwyni": 17.1
+        },
+        {
+          "team": "Hood",
+          "conference": "MACC",
+          "automaticBid": true,
+          "alwyni": 17.0
         },
         {
           "team": "Vassar",
           "conference": "LL",
           "automaticBid": false,
-          "alwyni": 16.8
+          "alwyni": 16.9
         }
       ]
     },
     {
       "name": "Bubble Out",
       "description": "Below the last at-large team in (AL-22)",
-      "total": 97,
+      "total": 93,
       "teams": [
         {
-          "team": "Hood",
-          "conference": "MACC",
-          "automaticBid": true,
-          "alwyni": 16.7
+          "team": "Concordia (TX)",
+          "conference": "SCAC",
+          "automaticBid": false,
+          "alwyni": 16.4
         },
         {
           "team": "Western Connecticut St.",
           "conference": "LEC",
           "automaticBid": true,
-          "alwyni": 16.3
+          "alwyni": 15.9
         },
         {
           "team": "Lynchburg",
           "conference": "ODAC",
           "automaticBid": false,
-          "alwyni": 16.0
+          "alwyni": 15.7
+        },
+        {
+          "team": "WPI",
+          "conference": "NEWMAC",
+          "automaticBid": true,
+          "alwyni": 14.6
         },
         {
           "team": "SUNY Poly",
           "conference": "E8",
           "automaticBid": false,
-          "alwyni": 14.5
-        },
-        {
-          "team": "Williams",
-          "conference": "NESCAC",
-          "automaticBid": false,
-          "alwyni": 13.5
+          "alwyni": 13.3
         },
         {
           "team": "UW-La Crosse",
           "conference": "WIAC",
           "automaticBid": false,
-          "alwyni": 13.0
+          "alwyni": 13.3
         },
         {
           "team": "Penn St. Harrisburg",
           "conference": "UEC",
           "automaticBid": false,
-          "alwyni": 12.8
-        },
-        {
-          "team": "UW-Whitewater",
-          "conference": "WIAC",
-          "automaticBid": false,
-          "alwyni": 12.2
+          "alwyni": 13.2
         },
         {
           "team": "Suffolk",
           "conference": "CNE",
           "automaticBid": false,
-          "alwyni": 11.2
+          "alwyni": 12.3
+        },
+        {
+          "team": "UW-Whitewater",
+          "conference": "WIAC",
+          "automaticBid": false,
+          "alwyni": 11.8
         },
         {
           "team": "Muskingum",
           "conference": "OAC",
           "automaticBid": false,
-          "alwyni": 11.2
+          "alwyni": 10.2
         },
         {
           "team": "Heidelberg",
           "conference": "OAC",
           "automaticBid": false,
-          "alwyni": 10.3
-        },
-        {
-          "team": "Concordia (TX)",
-          "conference": "SCAC",
-          "automaticBid": false,
-          "alwyni": 9.7
-        },
-        {
-          "team": "Belhaven",
-          "conference": "CCS",
-          "automaticBid": true,
-          "alwyni": 9.3
+          "alwyni": 10.0
         },
         {
           "team": "Case Western",
           "conference": "UAA",
           "automaticBid": false,
-          "alwyni": 9.2
+          "alwyni": 9.7
         },
         {
-          "team": "Southern Maine",
-          "conference": "LEC",
+          "team": "Ursinus",
+          "conference": "CC",
           "automaticBid": false,
-          "alwyni": 9.2
+          "alwyni": 9.6
+        },
+        {
+          "team": "Belhaven",
+          "conference": "CCS",
+          "automaticBid": true,
+          "alwyni": 8.2
+        },
+        {
+          "team": "Chicago",
+          "conference": "UAA",
+          "automaticBid": false,
+          "alwyni": 8.1
         }
       ]
     },
     {
       "name": "Long Shot",
       "description": "The next 15 teams",
-      "total": 97,
+      "total": 93,
       "teams": [
-        {
-          "team": "Ursinus",
-          "conference": "CC",
-          "automaticBid": false,
-          "alwyni": 9.1
-        },
-        {
-          "team": "Albertus Magnus",
-          "conference": "GNAC",
-          "automaticBid": true,
-          "alwyni": 8.4
-        },
         {
           "team": "Stockton",
           "conference": "NJAC",
           "automaticBid": false,
-          "alwyni": 8.0
+          "alwyni": 8.1
         },
         {
           "team": "Wabash",
           "conference": "NCAC",
           "automaticBid": false,
-          "alwyni": 7.9
+          "alwyni": 7.8
         },
         {
-          "team": "Chicago",
-          "conference": "UAA",
+          "team": "Albertus Magnus",
+          "conference": "GNAC",
+          "automaticBid": true,
+          "alwyni": 7.7
+        },
+        {
+          "team": "Southern Maine",
+          "conference": "LEC",
           "automaticBid": false,
-          "alwyni": 7.1
+          "alwyni": 7.4
         },
         {
           "team": "Hilbert",
           "conference": "AMCC",
           "automaticBid": false,
-          "alwyni": 6.9
+          "alwyni": 7.0
         },
         {
           "team": "Augsburg",
           "conference": "MIAC",
           "automaticBid": false,
-          "alwyni": 6.4
-        },
-        {
-          "team": "Ohio Northern",
-          "conference": "OAC",
-          "automaticBid": false,
-          "alwyni": 6.1
+          "alwyni": 6.5
         },
         {
           "team": "Franklin",
           "conference": "HCAC",
           "automaticBid": true,
-          "alwyni": 5.7
+          "alwyni": 6.4
         },
         {
           "team": "Wisconsin Lutheran",
           "conference": "NACC",
           "automaticBid": false,
+          "alwyni": 6.1
+        },
+        {
+          "team": "Ohio Northern",
+          "conference": "OAC",
+          "automaticBid": false,
+          "alwyni": 5.8
+        },
+        {
+          "team": "Swarthmore",
+          "conference": "CC",
+          "automaticBid": false,
           "alwyni": 5.6
+        },
+        {
+          "team": "Millikin",
+          "conference": "CCIW",
+          "automaticBid": false,
+          "alwyni": 5.6
+        },
+        {
+          "team": "Williams",
+          "conference": "NESCAC",
+          "automaticBid": false,
+          "alwyni": 5.5
         },
         {
           "team": "SUNY Geneseo",
           "conference": "E8",
           "automaticBid": true,
-          "alwyni": 5.5
-        },
-        {
-          "team": "Westminster (PA)",
-          "conference": "PAC",
-          "automaticBid": true,
           "alwyni": 5.4
-        },
-        {
-          "team": "Denison",
-          "conference": "NCAC",
-          "automaticBid": true,
-          "alwyni": 5.0
         },
         {
           "team": "St. Joseph's (ME)",
           "conference": "GNAC",
           "automaticBid": false,
-          "alwyni": 4.9
+          "alwyni": 5.2
         },
         {
-          "team": "SUNY Oneonta",
-          "conference": "SUNYAC",
-          "automaticBid": false,
-          "alwyni": 4.9
+          "team": "Denison",
+          "conference": "NCAC",
+          "automaticBid": true,
+          "alwyni": 5.2
         }
       ]
     }
