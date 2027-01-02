@@ -4,7 +4,7 @@
   "sport": "Men's Basketball",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2027-01-01T16:52:00-05:00",
+  "updated": "2027-01-02T07:59:00-05:00",
   "minimumWins": 12.5,
   "lowAlwyniNpiRank": 64,
   "lowAlwyniBelow": 15.0,
@@ -838,42 +838,6 @@
       "lowAlwyni": true
     },
     {
-      "team": "Wheaton (IL)",
-      "wins": 10,
-      "losses": 0,
-      "ties": 0,
-      "countedWins": 9.1,
-      "npi": 64.93,
-      "npiRank": 5,
-      "lowestWin": 59.64,
-      "remainingSos": 52.72,
-      "nextGames": [
-        {
-          "opponent": "Williams",
-          "location": "neutral",
-          "date": "2027-01-01",
-          "winChance": 73
-        },
-        {
-          "opponent": "Carroll",
-          "location": "away",
-          "date": "2027-01-06",
-          "winChance": 84
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-20",
-      "win16Npi": 63.263,
-      "delta16": 0.32,
-      "likelyBy17": "2027-01-27",
-      "win17Npi": 62.776,
-      "delta17": 0.01,
-      "deltaSum": 0.33,
-      "almostCertainBy": "2027-01-27",
-      "alwyni": 84.0,
-      "lowAlwyni": false
-    },
-    {
       "team": "Randolph-Macon",
       "wins": 9,
       "losses": 2,
@@ -1126,42 +1090,6 @@
       "lowAlwyni": false
     },
     {
-      "team": "WashU",
-      "wins": 9,
-      "losses": 0,
-      "ties": 0,
-      "countedWins": 9.2,
-      "npi": 64.397,
-      "npiRank": 7,
-      "lowestWin": 60.36,
-      "remainingSos": 55.39,
-      "nextGames": [
-        {
-          "opponent": "Clarkson",
-          "location": "neutral",
-          "date": "2027-01-01",
-          "winChance": 94
-        },
-        {
-          "opponent": "WPI",
-          "location": "neutral",
-          "date": "2027-01-02",
-          "winChance": 78
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-22",
-      "win16Npi": 64.319,
-      "delta16": 0.34,
-      "likelyBy17": "2027-01-24",
-      "win17Npi": 77.116,
-      "delta17": 2.16,
-      "deltaSum": 2.5,
-      "almostCertainBy": "2027-01-29",
-      "alwyni": 92.6,
-      "lowAlwyni": false
-    },
-    {
       "team": "NYU",
       "wins": 10,
       "losses": 0,
@@ -1196,42 +1124,6 @@
       "almostCertainBy": "2027-01-31",
       "alwyni": 90.4,
       "lowAlwyni": false
-    },
-    {
-      "team": "Concordia (TX)",
-      "wins": 10,
-      "losses": 1,
-      "ties": 0,
-      "countedWins": 9.2,
-      "npi": 58.01,
-      "npiRank": 44,
-      "lowestWin": 53.96,
-      "remainingSos": 47.89,
-      "nextGames": [
-        {
-          "opponent": "LeTourneau",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 66
-        },
-        {
-          "opponent": "Centenary (LA)",
-          "location": "away",
-          "date": "2027-01-02",
-          "winChance": 73
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-22",
-      "win16Npi": 57.56,
-      "delta16": 0.31,
-      "likelyBy17": "2027-01-23",
-      "win17Npi": 53.958,
-      "delta17": 0.0,
-      "deltaSum": 0.31,
-      "almostCertainBy": "2027-01-23",
-      "alwyni": 9.7,
-      "lowAlwyni": true
     },
     {
       "team": "Oswego St.",
@@ -1270,6 +1162,42 @@
       "lowAlwyni": false
     },
     {
+      "team": "Wheaton (IL)",
+      "wins": 10,
+      "losses": 0,
+      "ties": 0,
+      "countedWins": 9.1,
+      "npi": 64.93,
+      "npiRank": 5,
+      "lowestWin": 59.64,
+      "remainingSos": 52.47,
+      "nextGames": [
+        {
+          "opponent": "Carroll",
+          "location": "away",
+          "date": "2027-01-06",
+          "winChance": 84
+        },
+        {
+          "opponent": "North Park",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 81
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-23",
+      "win16Npi": 64.299,
+      "delta16": 0.41,
+      "likelyBy17": "2027-01-27",
+      "win17Npi": 62.776,
+      "delta17": 0.01,
+      "deltaSum": 0.42,
+      "almostCertainBy": "2027-02-03",
+      "alwyni": 84.0,
+      "lowAlwyni": false
+    },
+    {
       "team": "Hamline",
       "wins": 8,
       "losses": 3,
@@ -1304,6 +1232,42 @@
       "almostCertainBy": "2027-01-27",
       "alwyni": 34.9,
       "lowAlwyni": false
+    },
+    {
+      "team": "Concordia (TX)",
+      "wins": 10,
+      "losses": 1,
+      "ties": 0,
+      "countedWins": 9.2,
+      "npi": 58.01,
+      "npiRank": 44,
+      "lowestWin": 53.96,
+      "remainingSos": 47.59,
+      "nextGames": [
+        {
+          "opponent": "Centenary (LA)",
+          "location": "away",
+          "date": "2027-01-02",
+          "winChance": 73
+        },
+        {
+          "opponent": "St. Thomas (TX)",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 28
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-23",
+      "win16Npi": 53.958,
+      "delta16": 0.0,
+      "likelyBy17": "2027-01-29",
+      "win17Npi": 63.907,
+      "delta17": 0.86,
+      "deltaSum": 0.86,
+      "almostCertainBy": "2027-01-29",
+      "alwyni": 9.7,
+      "lowAlwyni": true
     },
     {
       "team": "Widener",
@@ -1522,6 +1486,42 @@
       "lowAlwyni": false
     },
     {
+      "team": "WashU",
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "countedWins": 9.2,
+      "npi": 64.397,
+      "npiRank": 7,
+      "lowestWin": 60.36,
+      "remainingSos": 55.62,
+      "nextGames": [
+        {
+          "opponent": "WPI",
+          "location": "neutral",
+          "date": "2027-01-02",
+          "winChance": 78
+        },
+        {
+          "opponent": "Chicago",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 71
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-24",
+      "win16Npi": 77.116,
+      "delta16": 1.46,
+      "likelyBy17": "2027-01-31",
+      "win17Npi": 68.837,
+      "delta17": 1.08,
+      "deltaSum": 2.53,
+      "almostCertainBy": "2027-02-05",
+      "alwyni": 92.6,
+      "lowAlwyni": false
+    },
+    {
       "team": "Belhaven",
       "wins": 9,
       "losses": 2,
@@ -1638,30 +1638,30 @@
       "npi": 58.784,
       "npiRank": 33,
       "lowestWin": 59.26,
-      "remainingSos": 50.7,
+      "remainingSos": 50.14,
       "nextGames": [
-        {
-          "opponent": "Trinity (TX)",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 31
-        },
         {
           "opponent": "WashU",
           "location": "neutral",
           "date": "2027-01-02",
           "winChance": 22
+        },
+        {
+          "opponent": "Springfield",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 73
         }
       ],
       "status": "open",
       "likelyBy16": "2027-01-27",
       "win16Npi": 59.79,
       "delta16": 0.08,
-      "likelyBy17": "2027-02-01",
-      "win17Npi": 59.727,
-      "delta17": 0.04,
-      "deltaSum": 0.13,
-      "almostCertainBy": "2027-02-03",
+      "likelyBy17": "2027-02-03",
+      "win17Npi": 63.083,
+      "delta17": 0.39,
+      "deltaSum": 0.47,
+      "almostCertainBy": "2027-02-06",
       "alwyni": 21.2,
       "lowAlwyni": false
     },
@@ -1771,42 +1771,6 @@
       "deltaSum": 2.41,
       "almostCertainBy": "2027-02-06",
       "alwyni": 80.2,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Johns Hopkins",
-      "wins": 6,
-      "losses": 3,
-      "ties": 0,
-      "countedWins": 6.0,
-      "npi": 58.04,
-      "npiRank": 43,
-      "lowestWin": 55.95,
-      "remainingSos": 51.79,
-      "nextGames": [
-        {
-          "opponent": "Hardin-Simmons",
-          "location": "neutral",
-          "date": "2027-01-01",
-          "winChance": 78
-        },
-        {
-          "opponent": "Williams",
-          "location": "neutral",
-          "date": "2027-01-02",
-          "winChance": 82
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-27",
-      "win16Npi": 62.928,
-      "delta16": 0.63,
-      "likelyBy17": "2027-01-30",
-      "win17Npi": 60.702,
-      "delta17": 0.0,
-      "deltaSum": 0.63,
-      "almostCertainBy": "2027-02-03",
-      "alwyni": 74.7,
       "lowAlwyni": false
     },
     {
@@ -2059,6 +2023,42 @@
       "deltaSum": 0.36,
       "almostCertainBy": "2027-02-03",
       "alwyni": 33.1,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Johns Hopkins",
+      "wins": 6,
+      "losses": 3,
+      "ties": 0,
+      "countedWins": 6.0,
+      "npi": 58.04,
+      "npiRank": 43,
+      "lowestWin": 55.95,
+      "remainingSos": 51.44,
+      "nextGames": [
+        {
+          "opponent": "Williams",
+          "location": "neutral",
+          "date": "2027-01-02",
+          "winChance": 82
+        },
+        {
+          "opponent": "Christopher Newport",
+          "location": "home",
+          "date": "2027-01-06",
+          "winChance": 63
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-01-30",
+      "win16Npi": 60.702,
+      "delta16": 0.43,
+      "likelyBy17": "2027-02-03",
+      "win17Npi": 66.895,
+      "delta17": 0.56,
+      "deltaSum": 1.0,
+      "almostCertainBy": "2027-02-06",
+      "alwyni": 74.7,
       "lowAlwyni": false
     },
     {
@@ -2422,42 +2422,6 @@
       "lowAlwyni": false
     },
     {
-      "team": "Trinity (TX)",
-      "wins": 8,
-      "losses": 3,
-      "ties": 0,
-      "countedWins": 8.2,
-      "npi": 59.61,
-      "npiRank": 26,
-      "lowestWin": 56.57,
-      "remainingSos": 51.59,
-      "nextGames": [
-        {
-          "opponent": "WPI",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 69
-        },
-        {
-          "opponent": "Millsaps",
-          "location": "away",
-          "date": "2027-01-08",
-          "winChance": 80
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-01-31",
-      "win16Npi": 56.574,
-      "delta16": 0.0,
-      "likelyBy17": "2027-02-05",
-      "win17Npi": 62.436,
-      "delta17": 0.46,
-      "deltaSum": 0.46,
-      "almostCertainBy": "2027-02-05",
-      "alwyni": 57.8,
-      "lowAlwyni": false
-    },
-    {
       "team": "Elmhurst",
       "wins": 9,
       "losses": 4,
@@ -2682,30 +2646,30 @@
       "npi": 54.464,
       "npiRank": 102,
       "lowestWin": 55.78,
-      "remainingSos": 46.99,
+      "remainingSos": 47.32,
       "nextGames": [
-        {
-          "opponent": "Rockford",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 88
-        },
         {
           "opponent": "Monmouth",
           "location": "home",
           "date": "2027-01-06",
           "winChance": 57
+        },
+        {
+          "opponent": "Lawrence",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 61
         }
       ],
       "status": "open",
       "likelyBy16": "2027-02-03",
       "win16Npi": 58.882,
       "delta16": 0.29,
-      "likelyBy17": "2027-02-06",
-      "win17Npi": 60.054,
-      "delta17": 0.49,
-      "deltaSum": 0.78,
-      "almostCertainBy": "2027-02-09",
+      "likelyBy17": "2027-02-09",
+      "win17Npi": 61.888,
+      "delta17": 0.72,
+      "deltaSum": 1.01,
+      "almostCertainBy": "2027-02-20",
       "alwyni": 0.0,
       "lowAlwyni": false
     },
@@ -2815,6 +2779,42 @@
       "deltaSum": 2.02,
       "almostCertainBy": "2027-02-18",
       "alwyni": 1.0,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Trinity (TX)",
+      "wins": 8,
+      "losses": 3,
+      "ties": 0,
+      "countedWins": 8.2,
+      "npi": 59.61,
+      "npiRank": 26,
+      "lowestWin": 56.57,
+      "remainingSos": 50.99,
+      "nextGames": [
+        {
+          "opponent": "Millsaps",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 80
+        },
+        {
+          "opponent": "Rhodes",
+          "location": "away",
+          "date": "2027-01-10",
+          "winChance": 55
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-02-05",
+      "win16Npi": 62.436,
+      "delta16": 0.46,
+      "likelyBy17": "2027-02-07",
+      "win17Npi": 67.019,
+      "delta17": 0.53,
+      "deltaSum": 0.99,
+      "almostCertainBy": "2027-02-07",
+      "alwyni": 57.8,
       "lowAlwyni": false
     },
     {
@@ -3754,42 +3754,6 @@
       "lowAlwyni": true
     },
     {
-      "team": "Hardin-Simmons",
-      "wins": 8,
-      "losses": 5,
-      "ties": 0,
-      "countedWins": 7.0,
-      "npi": 56.985,
-      "npiRank": 59,
-      "lowestWin": 53.79,
-      "remainingSos": 50.96,
-      "nextGames": [
-        {
-          "opponent": "Johns Hopkins",
-          "location": "neutral",
-          "date": "2027-01-01",
-          "winChance": 22
-        },
-        {
-          "opponent": "McMurry",
-          "location": "home",
-          "date": "2027-01-14",
-          "winChance": 81
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-02-13",
-      "win16Npi": 64.686,
-      "delta16": 0.78,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 1.4,
-      "lowAlwyni": true
-    },
-    {
       "team": "Millikin",
       "wins": 7,
       "losses": 4,
@@ -3859,42 +3823,6 @@
       "deltaSum": 0.63,
       "almostCertainBy": null,
       "alwyni": 0.6,
-      "lowAlwyni": false
-    },
-    {
-      "team": "Williams",
-      "wins": 7,
-      "losses": 3,
-      "ties": 0,
-      "countedWins": 6.8,
-      "npi": 55.979,
-      "npiRank": 76,
-      "lowestWin": 51.96,
-      "remainingSos": 55.83,
-      "nextGames": [
-        {
-          "opponent": "Wheaton (IL)",
-          "location": "neutral",
-          "date": "2027-01-01",
-          "winChance": 27
-        },
-        {
-          "opponent": "Johns Hopkins",
-          "location": "neutral",
-          "date": "2027-01-02",
-          "winChance": 18
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-02-13",
-      "win16Npi": 62.523,
-      "delta16": 1.33,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
-      "almostCertainBy": null,
-      "alwyni": 13.5,
       "lowAlwyni": false
     },
     {
@@ -4073,42 +4001,6 @@
       "win17Npi": 62.628,
       "delta17": 0.81,
       "deltaSum": 0.85,
-      "almostCertainBy": null,
-      "alwyni": 0.0,
-      "lowAlwyni": false
-    },
-    {
-      "team": "LeTourneau",
-      "wins": 5,
-      "losses": 5,
-      "ties": 0,
-      "countedWins": 4.7,
-      "npi": 51.876,
-      "npiRank": 142,
-      "lowestWin": 57.33,
-      "remainingSos": 47.23,
-      "nextGames": [
-        {
-          "opponent": "Concordia (TX)",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 34
-        },
-        {
-          "opponent": "Texas Lutheran",
-          "location": "home",
-          "date": "2027-01-02",
-          "winChance": 89
-        }
-      ],
-      "status": "open",
-      "likelyBy16": "2027-02-13",
-      "win16Npi": 57.56,
-      "delta16": 0.02,
-      "likelyBy17": null,
-      "win17Npi": null,
-      "delta17": null,
-      "deltaSum": null,
       "almostCertainBy": null,
       "alwyni": 0.0,
       "lowAlwyni": false
@@ -4690,6 +4582,42 @@
       "lowAlwyni": false
     },
     {
+      "team": "Hardin-Simmons",
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "countedWins": 7.0,
+      "npi": 56.985,
+      "npiRank": 59,
+      "lowestWin": 53.79,
+      "remainingSos": 50.25,
+      "nextGames": [
+        {
+          "opponent": "McMurry",
+          "location": "home",
+          "date": "2027-01-14",
+          "winChance": 81
+        },
+        {
+          "opponent": "Howard Payne",
+          "location": "away",
+          "date": "2027-01-21",
+          "winChance": 69
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-02-18",
+      "win16Npi": 59.256,
+      "delta16": 0.39,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 1.4,
+      "lowAlwyni": true
+    },
+    {
       "team": "Hobart",
       "wins": 6,
       "losses": 4,
@@ -4723,6 +4651,42 @@
       "deltaSum": null,
       "almostCertainBy": null,
       "alwyni": 0.1,
+      "lowAlwyni": false
+    },
+    {
+      "team": "LeTourneau",
+      "wins": 5,
+      "losses": 5,
+      "ties": 0,
+      "countedWins": 4.7,
+      "npi": 51.876,
+      "npiRank": 142,
+      "lowestWin": 57.33,
+      "remainingSos": 46.46,
+      "nextGames": [
+        {
+          "opponent": "Texas Lutheran",
+          "location": "home",
+          "date": "2027-01-02",
+          "winChance": 89
+        },
+        {
+          "opponent": "Austin",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 54
+        }
+      ],
+      "status": "open",
+      "likelyBy16": "2027-02-19",
+      "win16Npi": 60.549,
+      "delta16": 0.28,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 0.0,
       "lowAlwyni": false
     },
     {
@@ -5119,6 +5083,42 @@
       "deltaSum": null,
       "almostCertainBy": null,
       "alwyni": 0.4,
+      "lowAlwyni": false
+    },
+    {
+      "team": "Williams",
+      "wins": 7,
+      "losses": 3,
+      "ties": 0,
+      "countedWins": 6.8,
+      "npi": 55.979,
+      "npiRank": 76,
+      "lowestWin": 51.96,
+      "remainingSos": 55.13,
+      "nextGames": [
+        {
+          "opponent": "Johns Hopkins",
+          "location": "neutral",
+          "date": "2027-01-02",
+          "winChance": 18
+        },
+        {
+          "opponent": "Trinity (CT)",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 3
+        }
+      ],
+      "status": "open",
+      "likelyBy16": null,
+      "win16Npi": null,
+      "delta16": null,
+      "likelyBy17": null,
+      "win17Npi": null,
+      "delta17": null,
+      "deltaSum": null,
+      "almostCertainBy": null,
+      "alwyni": 13.5,
       "lowAlwyni": false
     },
     {
@@ -5922,19 +5922,19 @@
       "npi": 51.943,
       "npiRank": 140,
       "lowestWin": 55.36,
-      "remainingSos": 50.99,
+      "remainingSos": 50.03,
       "nextGames": [
-        {
-          "opponent": "WashU",
-          "location": "neutral",
-          "date": "2027-01-01",
-          "winChance": 6
-        },
         {
           "opponent": "St. Lawrence",
           "location": "away",
           "date": "2027-01-05",
           "winChance": 62
+        },
+        {
+          "opponent": "Bard",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 95
         }
       ],
       "status": "open",
@@ -6642,19 +6642,19 @@
       "npi": 50.777,
       "npiRank": 169,
       "lowestWin": 55.44,
-      "remainingSos": 51.15,
+      "remainingSos": 51.18,
       "nextGames": [
-        {
-          "opponent": "Bridgewater St.",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 71
-        },
         {
           "opponent": "MIT",
           "location": "away",
           "date": "2027-01-06",
           "winChance": 46
+        },
+        {
+          "opponent": "WPI",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 27
         }
       ],
       "status": "open",
@@ -6714,19 +6714,19 @@
       "npi": 50.662,
       "npiRank": 172,
       "lowestWin": 56.51,
-      "remainingSos": 47.06,
+      "remainingSos": 46.75,
       "nextGames": [
-        {
-          "opponent": "Springfield",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 29
-        },
         {
           "opponent": "Fitchburg St.",
           "location": "home",
           "date": "2027-01-06",
           "winChance": 49
+        },
+        {
+          "opponent": "Salem St.",
+          "location": "away",
+          "date": "2027-01-09",
+          "winChance": 23
         }
       ],
       "status": "open",
@@ -8838,19 +8838,19 @@
       "npi": 47.399,
       "npiRank": 243,
       "lowestWin": 59.8,
-      "remainingSos": 47.53,
+      "remainingSos": 48.18,
       "nextGames": [
-        {
-          "opponent": "Texas Lutheran",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 86
-        },
         {
           "opponent": "Concordia (TX)",
           "location": "home",
           "date": "2027-01-02",
           "winChance": 27
+        },
+        {
+          "opponent": "Dallas",
+          "location": "away",
+          "date": "2027-01-08",
+          "winChance": 49
         }
       ],
       "status": "open",
@@ -10350,19 +10350,19 @@
       "npi": 45.685,
       "npiRank": 288,
       "lowestWin": 57.12,
-      "remainingSos": 49.65,
+      "remainingSos": 51.03,
       "nextGames": [
-        {
-          "opponent": "Thomas",
-          "location": "neutral",
-          "date": "2027-01-01",
-          "winChance": 79
-        },
         {
           "opponent": "Eastern Connecticut St.",
           "location": "home",
           "date": "2027-01-05",
           "winChance": 32
+        },
+        {
+          "opponent": "UMass Boston",
+          "location": "away",
+          "date": "2027-01-07",
+          "winChance": 42
         }
       ],
       "status": "open",
@@ -12042,19 +12042,19 @@
       "npi": 42.68,
       "npiRank": 335,
       "lowestWin": 50.78,
-      "remainingSos": 48.22,
+      "remainingSos": 47.77,
       "nextGames": [
-        {
-          "opponent": "Grinnell",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 12
-        },
         {
           "opponent": "Concordia (IL)",
           "location": "home",
           "date": "2027-01-06",
           "winChance": 57
+        },
+        {
+          "opponent": "Maranatha Baptist",
+          "location": "home",
+          "date": "2027-01-09",
+          "winChance": 99
         }
       ],
       "status": "open",
@@ -13518,19 +13518,19 @@
       "npi": 38.392,
       "npiRank": 376,
       "lowestWin": 53.96,
-      "remainingSos": 50.7,
+      "remainingSos": 50.95,
       "nextGames": [
-        {
-          "opponent": "Centenary (LA)",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 14
-        },
         {
           "opponent": "LeTourneau",
           "location": "away",
           "date": "2027-01-02",
           "winChance": 11
+        },
+        {
+          "opponent": "Colorado College",
+          "location": "home",
+          "date": "2027-01-08",
+          "winChance": 34
         }
       ],
       "status": "open",
@@ -14202,19 +14202,19 @@
       "npi": 30.333,
       "npiRank": 395,
       "lowestWin": null,
-      "remainingSos": 42.52,
+      "remainingSos": 42.31,
       "nextGames": [
-        {
-          "opponent": "UMass Dartmouth",
-          "location": "neutral",
-          "date": "2027-01-01",
-          "winChance": 21
-        },
         {
           "opponent": "VTSU Lyndon",
           "location": "home",
           "date": "2027-01-09",
           "winChance": 76
+        },
+        {
+          "opponent": "VTSU Johnson",
+          "location": "home",
+          "date": "2027-01-10",
+          "winChance": 92
         }
       ],
       "status": "open",

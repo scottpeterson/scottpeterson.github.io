@@ -4,9 +4,9 @@
   "sport": "Men's Ice Hockey",
   "season": "2026-27",
   "seasonYear": 2027,
-  "updated": "2027-01-01T16:52:00-05:00",
-  "today": "2027-01-01",
-  "alwyniDaysAgo": [10, 9, 8, 5, 4, 3, 2, 1, 0],
+  "updated": "2027-01-02T07:59:00-05:00",
+  "today": "2027-01-02",
+  "alwyniDaysAgo": [11, 10, 9, 6, 5, 4, 3, 2, 1, 0],
   "teams": [
     {
       "bidType": "AQ",
@@ -18,13 +18,13 @@
       "ties": 0,
       "alwyni": 100.0,
       "alwyniHistory": [
-        100.0, 100.0, 99.9, 99.9, 99.9, 99.9, 99.9, 100.0, 100.0
+        100.0, 100.0, 99.9, 99.9, 99.9, 99.9, 99.9, 100.0, 100.0, 100.0
       ],
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Middlebury",
@@ -79,20 +79,15 @@
       "losses": 1,
       "ties": 0,
       "alwyni": 78.2,
-      "alwyniHistory": [79.3, 79.3, 78.7, 78.8, 78.8, 78.8, 79.2, 78.2, 78.2],
+      "alwyniHistory": [
+        79.3, 79.3, 78.7, 78.8, 78.8, 78.8, 79.2, 78.2, 78.2, 78.2
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 4,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "canLose",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Alvernia",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 67,
-          "mustWin": false
-        },
         {
           "opponent": "Middlebury",
           "location": "away",
@@ -127,6 +122,13 @@
           "date": "2027-01-22",
           "winChance": 82,
           "mustWin": true
+        },
+        {
+          "opponent": "Plymouth St.",
+          "location": "home",
+          "date": "2027-01-23",
+          "winChance": 71,
+          "mustWin": false
         }
       ]
     },
@@ -139,20 +141,15 @@
       "losses": 2,
       "ties": 1,
       "alwyni": 62.2,
-      "alwyniHistory": [61.6, 61.6, 63.5, 62.2, 62.2, 62.2, 60.9, 62.2, 62.2],
+      "alwyniHistory": [
+        61.6, 61.6, 63.5, 62.2, 62.2, 62.2, 60.9, 62.2, 62.2, 62.2
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "SUNY Cortland",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 79,
-          "mustWin": true
-        },
         {
           "opponent": "SUNY Cortland",
           "location": "home",
@@ -187,6 +184,13 @@
           "date": "2027-01-22",
           "winChance": 80,
           "mustWin": true
+        },
+        {
+          "opponent": "MSOE",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 80,
+          "mustWin": true
         }
       ]
     },
@@ -199,12 +203,14 @@
       "losses": 2,
       "ties": 0,
       "alwyni": 60.9,
-      "alwyniHistory": [60.5, 60.5, 60.0, 61.9, 61.9, 61.9, 61.3, 60.9, 60.9],
+      "alwyniHistory": [
+        60.5, 60.5, 60.0, 61.9, 61.9, 61.9, 61.3, 60.9, 60.9, 60.9
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Bowdoin",
@@ -259,7 +265,9 @@
       "losses": 1,
       "ties": 1,
       "alwyni": 60.7,
-      "alwyniHistory": [61.0, 61.0, 59.6, 59.3, 59.3, 59.3, 60.9, 60.7, 60.7],
+      "alwyniHistory": [
+        61.0, 61.0, 59.6, 59.3, 59.3, 59.3, 60.9, 60.7, 60.7, 60.7
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -319,12 +327,14 @@
       "losses": 2,
       "ties": 1,
       "alwyni": 46.6,
-      "alwyniHistory": [46.7, 46.7, 45.7, 45.4, 45.4, 45.4, 46.7, 46.6, 46.6],
+      "alwyniHistory": [
+        46.7, 46.7, 45.7, 45.4, 45.4, 45.4, 46.7, 46.6, 46.6, 46.6
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "University of New England",
@@ -379,12 +389,14 @@
       "losses": 2,
       "ties": 0,
       "alwyni": 46.1,
-      "alwyniHistory": [46.9, 46.9, 46.8, 48.3, 48.3, 48.3, 47.2, 46.1, 46.1],
+      "alwyniHistory": [
+        46.9, 46.9, 46.8, 48.3, 48.3, 48.3, 47.2, 46.1, 46.1, 46.1
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Oswego St.",
@@ -439,7 +451,9 @@
       "losses": 1,
       "ties": 0,
       "alwyni": 36.7,
-      "alwyniHistory": [36.3, 36.3, 35.6, 36.3, 36.3, 36.3, 35.0, 36.7, 36.7],
+      "alwyniHistory": [
+        36.3, 36.3, 35.6, 36.3, 36.3, 36.3, 35.0, 36.7, 36.7, 36.7
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
@@ -499,20 +513,15 @@
       "losses": 2,
       "ties": 1,
       "alwyni": 29.7,
-      "alwyniHistory": [28.3, 28.3, 28.7, 28.5, 28.5, 28.5, 28.5, 29.7, 29.7],
+      "alwyniHistory": [
+        28.3, 28.3, 28.7, 28.5, 28.5, 28.5, 28.5, 29.7, 29.7, 29.7
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Lebanon Valley",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 95,
-          "mustWin": true
-        },
         {
           "opponent": "Lebanon Valley",
           "location": "home",
@@ -547,6 +556,13 @@
           "date": "2027-01-16",
           "winChance": 68,
           "mustWin": true
+        },
+        {
+          "opponent": "Western Connecticut St.",
+          "location": "away",
+          "date": "2027-01-22",
+          "winChance": 90,
+          "mustWin": true
         }
       ]
     },
@@ -559,12 +575,14 @@
       "losses": 2,
       "ties": 1,
       "alwyni": 26.9,
-      "alwyniHistory": [27.0, 27.0, 27.7, 25.9, 25.9, 25.9, 26.5, 26.9, 26.9],
+      "alwyniHistory": [
+        27.0, 27.0, 27.7, 25.9, 25.9, 25.9, 26.5, 26.9, 26.9, 26.9
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "canLose",
       "games": [
         {
           "opponent": "Hamilton",
@@ -619,12 +637,14 @@
       "losses": 2,
       "ties": 0,
       "alwyni": 21.5,
-      "alwyniHistory": [21.0, 21.0, 21.4, 21.2, 21.2, 21.2, 21.2, 21.5, 21.5],
+      "alwyniHistory": [
+        21.0, 21.0, 21.4, 21.2, 21.2, 21.2, 21.2, 21.5, 21.5, 21.5
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 3,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Albertus Magnus",
@@ -679,7 +699,9 @@
       "losses": 2,
       "ties": 2,
       "alwyni": 20.2,
-      "alwyniHistory": [19.9, 19.9, 19.5, 20.0, 20.0, 20.0, 19.0, 20.2, 20.2],
+      "alwyniHistory": [
+        19.9, 19.9, 19.5, 20.0, 20.0, 20.0, 19.0, 20.2, 20.2, 20.2
+      ],
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -739,12 +761,12 @@
       "losses": 3,
       "ties": 1,
       "alwyni": 9.7,
-      "alwyniHistory": [9.9, 9.9, 10.1, 9.6, 9.6, 9.6, 10.1, 9.7, 9.7],
+      "alwyniHistory": [9.9, 9.9, 10.1, 9.6, 9.6, 9.6, 10.1, 9.7, 9.7, 9.7],
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Manhattanville",
@@ -799,12 +821,12 @@
       "losses": 2,
       "ties": 0,
       "alwyni": 8.2,
-      "alwyniHistory": [8.2, 8.2, 8.4, 8.5, 8.5, 8.5, 8.8, 8.2, 8.2],
+      "alwyniHistory": [8.2, 8.2, 8.4, 8.5, 8.5, 8.5, 8.8, 8.2, 8.2, 8.2],
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Connecticut College",
@@ -859,12 +881,12 @@
       "losses": 5,
       "ties": 1,
       "alwyni": 7.4,
-      "alwyniHistory": [8.2, 8.2, 8.1, 7.3, 7.3, 7.3, 8.2, 7.4, 7.4],
+      "alwyniHistory": [8.2, 8.2, 8.1, 7.3, 7.3, 7.3, 8.2, 7.4, 7.4, 7.4],
       "lossesLeftStatus": "number",
       "lossesLeft": 0,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Trine",
@@ -919,12 +941,12 @@
       "losses": 4,
       "ties": 0,
       "alwyni": 5.1,
-      "alwyniHistory": [5.0, 5.0, 5.1, 5.8, 5.8, 5.8, 5.1, 5.1, 5.1],
+      "alwyniHistory": [5.0, 5.0, 5.1, 5.8, 5.8, 5.8, 5.1, 5.1, 5.1, 5.1],
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Utica",
@@ -979,7 +1001,7 @@
       "losses": 4,
       "ties": 2,
       "alwyni": 4.6,
-      "alwyniHistory": [4.6, 4.6, 4.9, 4.7, 4.7, 4.7, 4.5, 4.6, 4.6],
+      "alwyniHistory": [4.6, 4.6, 4.9, 4.7, 4.7, 4.7, 4.5, 4.6, 4.6, 4.6],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1042,12 +1064,12 @@
       "losses": 1,
       "ties": 2,
       "alwyni": 4.1,
-      "alwyniHistory": [4.4, 4.4, 4.4, 4.0, 4.0, 4.0, 4.3, 4.1, 4.1],
+      "alwyniHistory": [4.4, 4.4, 4.4, 4.0, 4.0, 4.0, 4.3, 4.1, 4.1, 4.1],
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "SUNY Canton",
@@ -1102,7 +1124,7 @@
       "losses": 1,
       "ties": 1,
       "alwyni": 2.8,
-      "alwyniHistory": [2.3, 2.3, 2.6, 2.4, 2.4, 2.4, 2.6, 2.8, 2.8],
+      "alwyniHistory": [2.3, 2.3, 2.6, 2.4, 2.4, 2.4, 2.6, 2.8, 2.8, 2.8],
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
@@ -1162,7 +1184,7 @@
       "losses": 1,
       "ties": 2,
       "alwyni": 2.5,
-      "alwyniHistory": [2.8, 2.8, 2.6, 2.6, 2.6, 2.6, 2.4, 2.5, 2.5],
+      "alwyniHistory": [2.8, 2.8, 2.6, 2.6, 2.6, 2.6, 2.4, 2.5, 2.5, 2.5],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1225,7 +1247,7 @@
       "losses": 2,
       "ties": 0,
       "alwyni": 2.4,
-      "alwyniHistory": [2.7, 2.7, 2.7, 2.8, 2.8, 2.8, 2.6, 2.4, 2.4],
+      "alwyniHistory": [2.7, 2.7, 2.7, 2.8, 2.8, 2.8, 2.6, 2.4, 2.4, 2.4],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1288,20 +1310,13 @@
       "losses": 3,
       "ties": 2,
       "alwyni": 2.3,
-      "alwyniHistory": [2.1, 2.1, 2.4, 2.2, 2.2, 2.2, 2.3, 2.3, 2.3],
+      "alwyniHistory": [2.1, 2.1, 2.4, 2.2, 2.2, 2.2, 2.3, 2.3, 2.3, 2.3],
       "lossesLeftStatus": "number",
       "lossesLeft": 1,
       "bestAtLarge": null,
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Skidmore",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 61,
-          "mustWin": true
-        },
         {
           "opponent": "Williams",
           "location": "away",
@@ -1336,6 +1351,13 @@
           "date": "2027-01-22",
           "winChance": 38,
           "mustWin": true
+        },
+        {
+          "opponent": "Connecticut College",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 51,
+          "mustWin": true
         }
       ]
     },
@@ -1348,7 +1370,7 @@
       "losses": 3,
       "ties": 2,
       "alwyni": 2.2,
-      "alwyniHistory": [2.2, 2.2, 2.1, 2.3, 2.3, 2.3, 2.0, 2.2, 2.2],
+      "alwyniHistory": [2.2, 2.2, 2.1, 2.3, 2.3, 2.3, 2.0, 2.2, 2.2, 2.2],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1367,7 +1389,7 @@
           "simulations": 45
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Hobart",
@@ -1422,7 +1444,7 @@
       "losses": 2,
       "ties": 0,
       "alwyni": 2.0,
-      "alwyniHistory": [1.6, 1.6, 1.5, 1.6, 1.6, 1.6, 1.9, 2.0, 2.0],
+      "alwyniHistory": [1.6, 1.6, 1.5, 1.6, 1.6, 1.6, 1.9, 2.0, 2.0, 2.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1430,7 +1452,7 @@
         "losses": 3
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "UMass Boston",
@@ -1485,7 +1507,7 @@
       "losses": 3,
       "ties": 2,
       "alwyni": 2.0,
-      "alwyniHistory": [2.4, 2.4, 2.6, 2.1, 2.1, 2.1, 2.4, 2.0, 2.0],
+      "alwyniHistory": [2.4, 2.4, 2.6, 2.1, 2.1, 2.1, 2.4, 2.0, 2.0, 2.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1493,15 +1515,8 @@
         "losses": 4
       },
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Norwich",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 33,
-          "mustWin": true
-        },
         {
           "opponent": "Neumann",
           "location": "away",
@@ -1536,6 +1551,13 @@
           "date": "2027-01-29",
           "winChance": 95,
           "mustWin": true
+        },
+        {
+          "opponent": "Lebanon Valley",
+          "location": "home",
+          "date": "2027-01-30",
+          "winChance": 95,
+          "mustWin": true
         }
       ]
     },
@@ -1548,7 +1570,7 @@
       "losses": 5,
       "ties": 0,
       "alwyni": 2.0,
-      "alwyniHistory": [1.7, 1.7, 1.9, 1.7, 1.7, 1.7, 2.0, 2.0, 2.0],
+      "alwyniHistory": [1.7, 1.7, 1.9, 1.7, 1.7, 1.7, 2.0, 2.0, 2.0, 2.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1569,13 +1591,6 @@
       ],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Adrian",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 21,
-          "mustWin": true
-        },
         {
           "opponent": "Adrian",
           "location": "away",
@@ -1610,6 +1625,13 @@
           "date": "2027-01-22",
           "winChance": 46,
           "mustWin": true
+        },
+        {
+          "opponent": "Skidmore",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 56,
+          "mustWin": true
         }
       ]
     },
@@ -1622,7 +1644,7 @@
       "losses": 6,
       "ties": 0,
       "alwyni": 1.6,
-      "alwyniHistory": [1.5, 1.5, 1.7, 1.4, 1.4, 1.4, 1.5, 1.6, 1.6],
+      "alwyniHistory": [1.5, 1.5, 1.7, 1.4, 1.4, 1.4, 1.5, 1.6, 1.6, 1.6],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1632,13 +1654,6 @@
       "thinLossTotals": [],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "UW-Stevens Point",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 63,
-          "mustWin": true
-        },
         {
           "opponent": "UW-Eau Claire",
           "location": "home",
@@ -1673,6 +1688,13 @@
           "date": "2027-01-15",
           "winChance": 73,
           "mustWin": true
+        },
+        {
+          "opponent": "Dubuque",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 73,
+          "mustWin": true
         }
       ]
     },
@@ -1685,7 +1707,7 @@
       "losses": 2,
       "ties": 1,
       "alwyni": 1.2,
-      "alwyniHistory": [1.2, 1.2, 1.1, 1.4, 1.4, 1.4, 1.3, 1.2, 1.2],
+      "alwyniHistory": [1.2, 1.2, 1.1, 1.4, 1.4, 1.4, 1.3, 1.2, 1.2, 1.2],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1693,7 +1715,7 @@
         "losses": 3
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Elmira",
@@ -1748,20 +1770,13 @@
       "losses": 4,
       "ties": 1,
       "alwyni": 1.1,
-      "alwyniHistory": [1.2, 1.2, 1.2, 1.1, 1.1, 1.1, 0.9, 1.1, 1.1],
+      "alwyniHistory": [1.2, 1.2, 1.2, 1.1, 1.1, 1.1, 0.9, 1.1, 1.1, 1.1],
       "lossesLeftStatus": "number",
       "lossesLeft": 2,
       "bestAtLarge": null,
       "thinLossTotals": [],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Gustavus Adolphus",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 40,
-          "mustWin": true
-        },
         {
           "opponent": "Bethel",
           "location": "away",
@@ -1796,6 +1811,13 @@
           "date": "2027-01-16",
           "winChance": 52,
           "mustWin": true
+        },
+        {
+          "opponent": "MCLA",
+          "location": "home",
+          "date": "2027-01-17",
+          "winChance": 93,
+          "mustWin": true
         }
       ]
     },
@@ -1808,7 +1830,7 @@
       "losses": 2,
       "ties": 1,
       "alwyni": 0.9,
-      "alwyniHistory": [0.9, 0.9, 0.8, 0.8, 0.8, 0.8, 0.9, 0.9, 0.9],
+      "alwyniHistory": [0.9, 0.9, 0.8, 0.8, 0.8, 0.8, 0.9, 0.9, 0.9, 0.9],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1818,13 +1840,6 @@
       "thinLossTotals": [],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Arcadia",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 70,
-          "mustWin": true
-        },
         {
           "opponent": "Arcadia",
           "location": "away",
@@ -1859,6 +1874,13 @@
           "date": "2027-01-22",
           "winChance": 55,
           "mustWin": true
+        },
+        {
+          "opponent": "Chatham",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 55,
+          "mustWin": true
         }
       ]
     },
@@ -1871,7 +1893,7 @@
       "losses": 4,
       "ties": 1,
       "alwyni": 0.7,
-      "alwyniHistory": [0.5, 0.5, 0.6, 0.5, 0.5, 0.5, 0.6, 0.7, 0.7],
+      "alwyniHistory": [0.5, 0.5, 0.6, 0.5, 0.5, 0.5, 0.6, 0.7, 0.7, 0.7],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1879,7 +1901,7 @@
         "losses": 5
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Augsburg",
@@ -1934,7 +1956,7 @@
       "losses": 3,
       "ties": 0,
       "alwyni": 0.7,
-      "alwyniHistory": [0.7, 0.7, 0.8, 0.5, 0.5, 0.5, 0.5, 0.7, 0.7],
+      "alwyniHistory": [0.7, 0.7, 0.8, 0.5, 0.5, 0.5, 0.5, 0.7, 0.7, 0.7],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -1942,7 +1964,7 @@
         "losses": 4
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Williams",
@@ -1997,7 +2019,7 @@
       "losses": 4,
       "ties": 0,
       "alwyni": 0.7,
-      "alwyniHistory": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.7, 0.7, 0.7],
+      "alwyniHistory": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.7, 0.7, 0.7, 0.7],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2011,7 +2033,7 @@
           "simulations": 14
         }
       ],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Fitchburg St.",
@@ -2066,7 +2088,7 @@
       "losses": 3,
       "ties": 0,
       "alwyni": 0.6,
-      "alwyniHistory": [0.6, 0.6, 0.5, 0.4, 0.4, 0.4, 0.6, 0.6, 0.6],
+      "alwyniHistory": [0.6, 0.6, 0.5, 0.4, 0.4, 0.4, 0.6, 0.6, 0.6, 0.6],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2074,15 +2096,8 @@
         "losses": 5
       },
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Williams",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 60,
-          "mustWin": true
-        },
         {
           "opponent": "UW-Stevens Point",
           "location": "away",
@@ -2117,6 +2132,13 @@
           "date": "2027-01-22",
           "winChance": 62,
           "mustWin": true
+        },
+        {
+          "opponent": "St. Mary's (MN)",
+          "location": "home",
+          "date": "2027-01-23",
+          "winChance": 69,
+          "mustWin": true
         }
       ]
     },
@@ -2129,7 +2151,7 @@
       "losses": 1,
       "ties": 4,
       "alwyni": 0.3,
-      "alwyniHistory": [0.2, 0.2, 0.4, 0.4, 0.4, 0.4, 0.4, 0.3, 0.3],
+      "alwyniHistory": [0.2, 0.2, 0.4, 0.4, 0.4, 0.4, 0.4, 0.3, 0.3, 0.3],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2150,13 +2172,6 @@
       ],
       "gameToday": "mustWin",
       "games": [
-        {
-          "opponent": "Roger Williams",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 90,
-          "mustWin": true
-        },
         {
           "opponent": "Curry",
           "location": "away",
@@ -2191,6 +2206,13 @@
           "date": "2027-01-16",
           "winChance": 43,
           "mustWin": true
+        },
+        {
+          "opponent": "Hamilton",
+          "location": "away",
+          "date": "2027-01-22",
+          "winChance": 23,
+          "mustWin": true
         }
       ]
     },
@@ -2203,7 +2225,7 @@
       "losses": 6,
       "ties": 0,
       "alwyni": 0.2,
-      "alwyniHistory": [0.1, 0.1, 0.3, 0.3, 0.3, 0.3, 0.3, 0.2, 0.2],
+      "alwyniHistory": [0.1, 0.1, 0.3, 0.3, 0.3, 0.3, 0.3, 0.2, 0.2, 0.2],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2266,7 +2288,7 @@
       "losses": 2,
       "ties": 0,
       "alwyni": 0.2,
-      "alwyniHistory": [0.3, 0.3, 0.2, 0.3, 0.3, 0.3, 0.3, 0.2, 0.2],
+      "alwyniHistory": [0.3, 0.3, 0.2, 0.3, 0.3, 0.3, 0.3, 0.2, 0.2, 0.2],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2274,7 +2296,7 @@
         "losses": 5
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "King's",
@@ -2329,7 +2351,7 @@
       "losses": 4,
       "ties": 2,
       "alwyni": 0.2,
-      "alwyniHistory": [0.2, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2],
+      "alwyniHistory": [0.2, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2337,15 +2359,8 @@
         "losses": 7
       },
       "thinLossTotals": [],
-      "gameToday": "mustWin",
+      "gameToday": null,
       "games": [
-        {
-          "opponent": "Trinity (CT)",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 39,
-          "mustWin": true
-        },
         {
           "opponent": "Plattsburgh St.",
           "location": "away",
@@ -2380,6 +2395,13 @@
           "date": "2027-01-23",
           "winChance": 44,
           "mustWin": true
+        },
+        {
+          "opponent": "Oswego St.",
+          "location": "away",
+          "date": "2027-01-29",
+          "winChance": 29,
+          "mustWin": true
         }
       ]
     },
@@ -2392,7 +2414,7 @@
       "losses": 5,
       "ties": 0,
       "alwyni": 0.1,
-      "alwyniHistory": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0, 0.1, 0.1],
+      "alwyniHistory": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0, 0.1, 0.1, 0.1],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2455,7 +2477,7 @@
       "losses": 4,
       "ties": 0,
       "alwyni": 0.1,
-      "alwyniHistory": [0.2, 0.2, 0.2, 0.1, 0.1, 0.1, 0.2, 0.1, 0.1],
+      "alwyniHistory": [0.2, 0.2, 0.2, 0.1, 0.1, 0.1, 0.2, 0.1, 0.1, 0.1],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2463,7 +2485,7 @@
         "losses": 6
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Amherst",
@@ -2518,7 +2540,7 @@
       "losses": 4,
       "ties": 1,
       "alwyni": 0.1,
-      "alwyniHistory": [0.1, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.1, 0.1],
+      "alwyniHistory": [0.1, 0.1, 0.1, 0.0, 0.0, 0.0, 0.1, 0.1, 0.1, 0.1],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2526,7 +2548,7 @@
         "losses": 7
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "St. Mary's (MN)",
@@ -2581,7 +2603,7 @@
       "losses": 4,
       "ties": 3,
       "alwyni": 0.1,
-      "alwyniHistory": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "alwyniHistory": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2644,7 +2666,7 @@
       "losses": 4,
       "ties": 0,
       "alwyni": 0.1,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.1, 0.1, 0.1, 0.0, 0.1, 0.1],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.1, 0.1, 0.1, 0.0, 0.1, 0.1, 0.1],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2652,7 +2674,7 @@
         "losses": 6
       },
       "thinLossTotals": [],
-      "gameToday": null,
+      "gameToday": "mustWin",
       "games": [
         {
           "opponent": "Hamline",
@@ -2707,7 +2729,7 @@
       "losses": 3,
       "ties": 3,
       "alwyni": 0.1,
-      "alwyniHistory": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "alwyniHistory": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2770,7 +2792,7 @@
       "losses": 7,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2833,7 +2855,7 @@
       "losses": 9,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2896,7 +2918,7 @@
       "losses": 2,
       "ties": 2,
       "alwyni": 0.0,
-      "alwyniHistory": [0.1, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.1, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -2906,13 +2928,6 @@
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
-        {
-          "opponent": "St. John Fisher",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 30,
-          "mustWin": null
-        },
         {
           "opponent": "St. John Fisher",
           "location": "home",
@@ -2947,6 +2962,13 @@
           "date": "2027-01-16",
           "winChance": 77,
           "mustWin": null
+        },
+        {
+          "opponent": "Stevenson",
+          "location": "home",
+          "date": "2027-01-22",
+          "winChance": 33,
+          "mustWin": null
         }
       ]
     },
@@ -2959,7 +2981,7 @@
       "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3022,7 +3044,7 @@
       "losses": 10,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3085,7 +3107,7 @@
       "losses": 4,
       "ties": 2,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3148,7 +3170,7 @@
       "losses": 3,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3211,7 +3233,7 @@
       "losses": 6,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3274,7 +3296,7 @@
       "losses": 8,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3337,7 +3359,7 @@
       "losses": 7,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3400,7 +3422,7 @@
       "losses": 5,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3463,7 +3485,7 @@
       "losses": 9,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3526,7 +3548,7 @@
       "losses": 9,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3589,7 +3611,7 @@
       "losses": 8,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3652,7 +3674,7 @@
       "losses": 5,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3662,13 +3684,6 @@
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
-        {
-          "opponent": "SUNY Potsdam",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 51,
-          "mustWin": null
-        },
         {
           "opponent": "SUNY Potsdam",
           "location": "home",
@@ -3703,6 +3718,13 @@
           "date": "2027-01-22",
           "winChance": 65,
           "mustWin": null
+        },
+        {
+          "opponent": "Wentworth",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 58,
+          "mustWin": null
         }
       ]
     },
@@ -3715,7 +3737,7 @@
       "losses": 5,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3778,7 +3800,7 @@
       "losses": 10,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3841,7 +3863,7 @@
       "losses": 8,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3904,7 +3926,7 @@
       "losses": 11,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3967,7 +3989,7 @@
       "losses": 9,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -3977,13 +3999,6 @@
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
-        {
-          "opponent": "Babson",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 5,
-          "mustWin": null
-        },
         {
           "opponent": "Babson",
           "location": "away",
@@ -4018,6 +4033,13 @@
           "date": "2027-01-16",
           "winChance": 23,
           "mustWin": null
+        },
+        {
+          "opponent": "Misericordia",
+          "location": "away",
+          "date": "2027-01-23",
+          "winChance": 26,
+          "mustWin": null
         }
       ]
     },
@@ -4030,7 +4052,7 @@
       "losses": 4,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4093,7 +4115,7 @@
       "losses": 8,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4156,7 +4178,7 @@
       "losses": 9,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4219,7 +4241,7 @@
       "losses": 7,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4282,7 +4304,7 @@
       "losses": 6,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4345,7 +4367,7 @@
       "losses": 5,
       "ties": 2,
       "alwyni": 0.0,
-      "alwyniHistory": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4408,7 +4430,7 @@
       "losses": 7,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4471,7 +4493,7 @@
       "losses": 9,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4481,13 +4503,6 @@
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
-        {
-          "opponent": "Amherst",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 10,
-          "mustWin": null
-        },
         {
           "opponent": "Colby",
           "location": "away",
@@ -4522,6 +4537,13 @@
           "date": "2027-01-23",
           "winChance": 23,
           "mustWin": null
+        },
+        {
+          "opponent": "Salve Regina",
+          "location": "away",
+          "date": "2027-01-29",
+          "winChance": 13,
+          "mustWin": null
         }
       ]
     },
@@ -4534,7 +4556,7 @@
       "losses": 11,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4597,7 +4619,7 @@
       "losses": 8,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4660,7 +4682,7 @@
       "losses": 5,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4670,13 +4692,6 @@
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
-        {
-          "opponent": "Johnson & Wales Providence",
-          "location": "away",
-          "date": "2027-01-01",
-          "winChance": 49,
-          "mustWin": null
-        },
         {
           "opponent": "Johnson & Wales Providence",
           "location": "away",
@@ -4711,6 +4726,13 @@
           "date": "2027-01-15",
           "winChance": 34,
           "mustWin": null
+        },
+        {
+          "opponent": "Plattsburgh St.",
+          "location": "home",
+          "date": "2027-01-16",
+          "winChance": 25,
+          "mustWin": null
         }
       ]
     },
@@ -4723,7 +4745,7 @@
       "losses": 8,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4786,7 +4808,7 @@
       "losses": 4,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4855,7 +4877,7 @@
       "losses": 5,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4918,7 +4940,7 @@
       "losses": 11,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -4981,7 +5003,7 @@
       "losses": 4,
       "ties": 3,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5044,7 +5066,7 @@
       "losses": 7,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5107,7 +5129,7 @@
       "losses": 9,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5170,7 +5192,7 @@
       "losses": 4,
       "ties": 2,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5233,7 +5255,7 @@
       "losses": 4,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5296,7 +5318,7 @@
       "losses": 6,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5359,7 +5381,7 @@
       "losses": 7,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5369,13 +5391,6 @@
       "thinLossTotals": [],
       "gameToday": null,
       "games": [
-        {
-          "opponent": "St. Norbert",
-          "location": "home",
-          "date": "2027-01-01",
-          "winChance": 37,
-          "mustWin": null
-        },
         {
           "opponent": "Gustavus Adolphus",
           "location": "home",
@@ -5410,6 +5425,13 @@
           "date": "2027-01-23",
           "winChance": 54,
           "mustWin": null
+        },
+        {
+          "opponent": "Beloit",
+          "location": "home",
+          "date": "2027-01-29",
+          "winChance": 94,
+          "mustWin": null
         }
       ]
     },
@@ -5422,7 +5444,7 @@
       "losses": 8,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5485,7 +5507,7 @@
       "losses": 8,
       "ties": 0,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5548,7 +5570,7 @@
       "losses": 3,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5611,7 +5633,7 @@
       "losses": 10,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5674,7 +5696,7 @@
       "losses": 1,
       "ties": 1,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
@@ -5737,7 +5759,7 @@
       "losses": 6,
       "ties": 2,
       "alwyni": 0.0,
-      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "alwyniHistory": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
       "lossesLeftStatus": "none",
       "lossesLeft": null,
       "bestAtLarge": {
