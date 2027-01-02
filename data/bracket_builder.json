@@ -86,8 +86,22 @@
       "last_tournament": 2025
     },
     {
-      "team": "Christopher Newport",
+      "team": "Chicago",
       "overall_seed": 9,
+      "seed_line": 3,
+      "conference": "UAA",
+      "region": 8,
+      "bid_type": "At-large",
+      "nonconference_opponents": [
+        "Illinois Wesleyan",
+        "Transylvania",
+        "Wisconsin Lutheran"
+      ],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Christopher Newport",
+      "overall_seed": 10,
       "seed_line": 3,
       "conference": "C2C",
       "region": 6,
@@ -98,20 +112,6 @@
         "Catholic",
         "Denison",
         "TCNJ"
-      ],
-      "last_tournament": 2026
-    },
-    {
-      "team": "Chicago",
-      "overall_seed": 10,
-      "seed_line": 3,
-      "conference": "UAA",
-      "region": 8,
-      "bid_type": "At-large",
-      "nonconference_opponents": [
-        "Illinois Wesleyan",
-        "Transylvania",
-        "Wisconsin Lutheran"
       ],
       "last_tournament": 2026
     },
@@ -185,18 +185,8 @@
       "last_tournament": 2026
     },
     {
-      "team": "Ripon",
-      "overall_seed": 17,
-      "seed_line": 5,
-      "conference": "MWC",
-      "region": 9,
-      "bid_type": "AQ",
-      "nonconference_opponents": ["Gettysburg", "UW-Oshkosh"],
-      "last_tournament": 2026
-    },
-    {
       "team": "Smith",
-      "overall_seed": 18,
+      "overall_seed": 17,
       "seed_line": 5,
       "conference": "NEWMAC",
       "region": 2,
@@ -211,12 +201,22 @@
     },
     {
       "team": "Johnson & Wales Providence",
-      "overall_seed": 19,
+      "overall_seed": 18,
       "seed_line": 5,
       "conference": "CNE",
       "region": 2,
       "bid_type": "AQ",
       "nonconference_opponents": ["Smith"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Ripon",
+      "overall_seed": 19,
+      "seed_line": 5,
+      "conference": "MWC",
+      "region": 9,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Gettysburg", "UW-Oshkosh"],
       "last_tournament": 2026
     },
     {
@@ -299,23 +299,23 @@
       "last_tournament": 2026
     },
     {
-      "team": "Gustavus Adolphus",
-      "overall_seed": 27,
-      "seed_line": 7,
-      "conference": "MIAC",
-      "region": 9,
-      "bid_type": "AQ",
-      "nonconference_opponents": ["Carnegie Mellon"],
-      "last_tournament": 2026
-    },
-    {
       "team": "Messiah",
-      "overall_seed": 28,
+      "overall_seed": 27,
       "seed_line": 7,
       "conference": "MACC",
       "region": 5,
       "bid_type": "AQ",
       "nonconference_opponents": ["Gettysburg", "SUNY Cortland"],
+      "last_tournament": 2026
+    },
+    {
+      "team": "Gustavus Adolphus",
+      "overall_seed": 28,
+      "seed_line": 7,
+      "conference": "MIAC",
+      "region": 9,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Carnegie Mellon"],
       "last_tournament": 2026
     },
     {
@@ -409,18 +409,8 @@
       "last_tournament": 2019
     },
     {
-      "team": "Western New England",
-      "overall_seed": 38,
-      "seed_line": 10,
-      "conference": "CNE",
-      "region": 2,
-      "bid_type": "At-large",
-      "nonconference_opponents": ["Amherst", "Rensselaer"],
-      "last_tournament": 2025
-    },
-    {
       "team": "East Texas Baptist",
-      "overall_seed": 39,
+      "overall_seed": 38,
       "seed_line": 10,
       "conference": "ASC",
       "region": 10,
@@ -430,7 +420,7 @@
     },
     {
       "team": "Carnegie Mellon",
-      "overall_seed": 40,
+      "overall_seed": 39,
       "seed_line": 10,
       "conference": "UAA",
       "region": 7,
@@ -441,6 +431,16 @@
         "Otterbein",
         "Washington & Jefferson"
       ],
+      "last_tournament": 2025
+    },
+    {
+      "team": "Western New England",
+      "overall_seed": 40,
+      "seed_line": 10,
+      "conference": "CNE",
+      "region": 2,
+      "bid_type": "At-large",
+      "nonconference_opponents": ["Amherst", "Rensselaer"],
       "last_tournament": 2025
     },
     {
@@ -554,19 +554,9 @@
       "last_tournament": 2026
     },
     {
-      "team": "Nazareth",
+      "team": "SUNY Cortland",
       "overall_seed": 52,
       "seed_line": 13,
-      "conference": "E8",
-      "region": 3,
-      "bid_type": "AQ",
-      "nonconference_opponents": ["Rensselaer"],
-      "last_tournament": 1998
-    },
-    {
-      "team": "SUNY Cortland",
-      "overall_seed": 53,
-      "seed_line": 14,
       "conference": "SUNYAC",
       "region": 3,
       "bid_type": "AQ",
@@ -579,6 +569,16 @@
       "last_tournament": 2026
     },
     {
+      "team": "Nazareth",
+      "overall_seed": 53,
+      "seed_line": 14,
+      "conference": "E8",
+      "region": 3,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Rensselaer"],
+      "last_tournament": 1998
+    },
+    {
       "team": "Pfeiffer",
       "overall_seed": 54,
       "seed_line": 14,
@@ -589,24 +589,24 @@
       "last_tournament": null
     },
     {
-      "team": "Hendrix",
-      "overall_seed": 55,
-      "seed_line": 14,
-      "conference": "SCAC",
-      "region": 10,
-      "bid_type": "AQ",
-      "nonconference_opponents": ["Hardin-Simmons"],
-      "last_tournament": 2017
-    },
-    {
       "team": "Stevens",
-      "overall_seed": 56,
+      "overall_seed": 55,
       "seed_line": 14,
       "conference": "MACF",
       "region": 4,
       "bid_type": "AQ",
       "nonconference_opponents": ["Babson", "Bowdoin", "TCNJ"],
       "last_tournament": 2025
+    },
+    {
+      "team": "Hendrix",
+      "overall_seed": 56,
+      "seed_line": 14,
+      "conference": "SCAC",
+      "region": 10,
+      "bid_type": "AQ",
+      "nonconference_opponents": ["Hardin-Simmons"],
+      "last_tournament": 2017
     },
     {
       "team": "Rensselaer",
@@ -3083,5 +3083,5 @@
       }
     ]
   },
-  "field_updated": "2027-01-01T13:03:06Z"
+  "field_updated": "2027-01-02T13:08:36Z"
 }
