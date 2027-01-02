@@ -24,7 +24,18 @@
   The four reference/link sections that used to live here now live on the
   combined Contact & About page (templates/contact-page.html). Do not re-add
   them here.
--->
+-->{{#APP_ON}}
+<section class="home-app">
+  <img src="/apple-touch-icon.png" alt="" width="88" height="88" />
+  <div>
+    <h2>The D3 Stat Lab app</h2>
+    <p>
+      Scores, rankings, and reports for 16 Division III sports{{APP_PHONES}}.
+    </p>
+    <a href="app.html" class="cta-button">See the app</a>
+  </div>
+</section>
+{{/APP_ON}}
 <section class="home-explore" id="explore">
   <h2 class="home-section__title">Explore the data</h2>
   <div class="home-grid home-grid--explore">

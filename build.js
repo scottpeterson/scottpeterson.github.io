@@ -294,6 +294,22 @@ class TemplateEngine {
     return this.isFeatureEnabled(pageConfig.featureFlag);
   }
 
+  // True when the site shows the app and its App Store page is open.
+  isInAppStore() {
+    return this.isFeatureEnabled('appPage') && this.config.app.stores.appStore;
+  }
+
+  // The phones of the stores that are open, as the end of a sentence
+  appPhones() {
+    const { appStore, googlePlay } = this.config.app.stores;
+    if (appStore) {
+      return googlePlay
+        ? ', on iPhone, iPad, and Android'
+        : ', on iPhone and iPad';
+    }
+    return googlePlay ? ', on Android' : '';
+  }
+
   // Generate navigation HTML based on config and feature flags. This list is the
   // single source of truth for the site's top-level navigation. It sets the
   // order, labels, and hrefs, and the config key each item maps to. 'reports' is
@@ -740,6 +756,7 @@ ${cards}
       title: 'Reports',
       description,
       address: `${SITE_URL}/reports/`,
+      appStore: this.isInAppStore(),
     })}
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/css/reports.css" />
@@ -886,6 +903,7 @@ ${grids}
       CANONICAL: data.canonical,
       REPORT_TEAM: data.reportTeam,
       ROBOTS: data.robots,
+      APP_PHONES: data.appPhones,
     };
 
     // Pre-rendered, build-generated markup, inserted verbatim. These are
@@ -905,6 +923,7 @@ ${grids}
             ),
             description: this.escapeHtml(data.description || ''),
             address: data.canonical,
+            appStore: this.isInAppStore(),
           })
         : '',
       // A page with hideDescription has no text below its title. Search engines
@@ -1054,6 +1073,7 @@ ${grids}
       IS_PREMIUM_PAGE: data.isPremiumPage,
       IS_DISTANCES_PAGE: data.isDistancesPage,
       IS_APP_PAGE: data.isAppPage,
+      APP_ON: data.appOn,
       APP_STORE: data.stores?.appStore,
       GOOGLE_PLAY: data.stores?.googlePlay,
       HAS_STORE: data.stores?.appStore || data.stores?.googlePlay,
@@ -1593,6 +1613,8 @@ ${cards.join('\n')}
           heading: pageConfig.heading,
           description: pageConfig.description,
           premiumBand: this.renderHomePremium(),
+          appOn: this.isFeatureEnabled('appPage'),
+          appPhones: this.appPhones(),
         });
       } else if (pageConfig.isContactPage) {
         // Combined Contact + About page: contact form/connect links up top, then

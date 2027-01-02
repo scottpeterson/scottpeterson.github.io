@@ -127,7 +127,7 @@ function copyButton(slug) {
  * share it. The client-side navigation.js handles the active-link highlight,
  * so no page needs its own nav.
  */
-function generateWrappedReport(report, nav) {
+function generateWrappedReport(report, nav, appStore) {
   const {
     slug,
     title,
@@ -187,6 +187,7 @@ ${carriedMetaTags}    <!-- No site-name suffix: the nav logo already shows "The 
       title: title.replace(/"/g, '&quot;'),
       description: description.replace(/"/g, '&quot;'),
       address: `https://thed3statlab.com/reports/${slug}.html`,
+      appStore,
     })}
     <!-- IBM Plex Sans and Mono, the site's type (styles.css --font-sans). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -398,7 +399,7 @@ async function main() {
     // changes no files.
     console.log('\n📝 Generating wrapped reports...\n');
     for (const report of reports) {
-      const html = generateWrappedReport(report, nav);
+      const html = generateWrappedReport(report, nav, engine.isInAppStore());
       const outputPath = path.join(OUTPUT_DIR, `${report.slug}.html`);
       await engine.writeHtml(outputPath, html);
       console.log(`  ✓ Generated ${outputPath}`);

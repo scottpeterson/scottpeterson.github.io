@@ -405,6 +405,14 @@ test('the flag appPage puts The App into the menu, the palette, and the sitemap'
       ),
       []
     );
+    for (const k of pageKeys) {
+      const html = read(ROOT, `${k}.html`);
+      assert.equal(count(html, 'class="home-app"'), 0, k);
+      assert.equal(count(html, 'apple-itunes-app'), 0, k);
+    }
+    for (const f of ['index.html', ...reports]) {
+      assert.equal(count(read(ROOT, `reports/${f}`), 'apple-itunes-app'), 0, f);
+    }
     const page = read(ROOT, 'app.html');
     // The canonical address, and the same address in the link preview
     assert.equal(count(page, 'app.html'), 2);
@@ -443,6 +451,14 @@ test('the flag appPage puts The App into the menu, the palette, and the sitemap'
       '<loc>https://thed3statlab.com/app.html</loc>'
     )
   );
+  const home = read(tmp, 'index.html');
+  assert.equal(count(home, 'class="home-app"'), 1);
+  assert.ok(
+    home.replace(/\s+/g, ' ').includes('III sports, on iPhone and iPad.')
+  );
+  for (const f of ['index.html', 'npi.html', 'reports/index.html']) {
+    assert.equal(count(read(tmp, f), 'apple-itunes-app'), 1, f);
+  }
   const page = read(tmp, 'app.html');
   const [hero, main] = page.split('<main');
   assert.equal(count(hero, store), 1);

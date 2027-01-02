@@ -840,6 +840,60 @@ pre {
   gap: 12px;
 }
 
+/* --- The app -------------------------------------------------------------- */
+.home-app {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 48px;
+  padding: var(--space-4);
+  border-radius: var(--r-lg);
+  corner-shape: squircle;
+  background: var(--navy-app);
+  box-shadow: var(--elev-3);
+}
+
+.home-app img {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+}
+
+.home-app h2 {
+  margin: 0 0 8px;
+  color: var(--text-on-dark);
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+}
+
+.home-app p {
+  margin: 0 0 16px;
+  color: var(--text-on-dark-2);
+  font-size: var(--fs-body);
+}
+
+@media (max-width: 768px) {
+  .home-app {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .home-app img {
+    width: 56px;
+    height: 56px;
+    border-radius: 13px;
+  }
+}
+
+/* With The App in the menu, 8px on each side gives a third row of links. */
+@media (min-width: 1200px) {
+  .nav-links:has(a[href$='app.html']) > li > a {
+    padding-inline: 7px;
+  }
+}
+
 /* --- Explore hub ---------------------------------------------------------- */
 .home-explore {
   margin: 48px 0;
